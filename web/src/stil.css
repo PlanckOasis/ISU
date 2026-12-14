@@ -14,3 +14,4 @@ input, select { padding:6px 8px; font-size:1rem; }
 .not { font-size:.8rem; color:#5a6a5a; margin-top:8px; }
 .bos { background:#fff8e1; border:1px solid #f0c36d; }
 canvas { max-height: 320px; }
+.bulgu { font-size:1.2rem; font-weight:600; margin:0 0 16px; }
