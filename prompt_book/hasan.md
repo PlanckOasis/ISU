@@ -563,3 +563,13 @@
 - **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h48](tam/hasan.md#h48)
 - **Doğrulama / değişiklik:** `tsc`, `npm run build`, `analysis/test_hesapla.py`, `server/yz/test.mjs` çalıştırıldı ve geçti; anahtar deseni taraması (zip içeriği dahil) eşleşme vermedi.
 - **Commit:** bu commit
+
+### H49 · 14.12 15.29 · Faz 3
+- **Araç:** Claude (Anthropic), Sonnet 5.5
+- **Amaç:** YZ Kullanım Beyanı'ndaki boş tablo satırını kaldırmak.
+- **Prompt:**
+> yz kullanım beyanında boş şablon var onu sil bitmiş olması lazım
+- **Çıktı özeti:** YZ Kullanım Beyanı tablosundaki boş satır (`| | | |`) silindi; dolu satırlara dokunulmadı. Prompt Book kayıt şablonu ("ŞABLON (kayıt değil)") AGENTS.md kuralı gereği kayıt eklemek için durduğundan bırakıldı.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h49](tam/hasan.md#h49)
+- **Doğrulama / değişiklik:** `git diff` ile yalnız boş satırın silindiği görüldü.
+- **Commit:** bu commit
