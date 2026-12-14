@@ -43,15 +43,6 @@ export function sayfaYesil(el: HTMLElement, v: Veri, gitFn?: (s: string) => void
               </div>
             </div>
 
-            <div class="kaydir-konsol">
-              <div class="konsol-ust">
-                <label>kWh <input id="kwh" type="number" min="0.1" step="0.1" value="1" style="width:76px"></label>
-                <label>Şu anki saat <select id="sec">${ort.map((s) => `<option value="${s.saat}" ${s.saat === 19 ? "selected" : ""}>${sa(s.saat)}</option>`).join("")}</select></label>
-                <label>Ölçüt <select id="olcut"><option value="co2">En düşük CO₂</option><option value="fiyat">En ucuz (PTF)</option></select></label>
-              </div>
-              <div class="konsol-sonuc" id="sonuc" aria-live="polite"></div>
-            </div>
-
             <div class="eylemler">
               <button class="eylem" id="hero-plan" data-imlec="PLANLA">Günümü planla</button>
               <button class="eylem ikincil" id="hero-kaynak" data-imlec="BAK">Elektrik nereden geliyor?</button>
@@ -136,25 +127,6 @@ export function sayfaYesil(el: HTMLElement, v: Veri, gitFn?: (s: string) => void
   modCiz("yarin");
   el.querySelectorAll<HTMLButtonElement>("[data-mod]").forEach((b) => (b.onclick = () => modCiz(b.dataset.mod!)));
 
-  const hesapla = () => {
-    const kwh = +el.querySelector<HTMLInputElement>("#kwh")!.value || 0;
-    if (kwh <= 0) {
-      el.querySelector("#sonuc")!.innerHTML = `<span class="uyar">Sıfırdan büyük bir kWh gir</span>`;
-      return;
-    }
-    const sec = +el.querySelector<HTMLSelectElement>("#sec")!.value;
-    const olcut = el.querySelector<HTMLSelectElement>("#olcut")!.value;
-    const hedef = ort.reduce((a, b) => ((olcut === "fiyat" ? b.fiyat < a.fiyat : b.co2 < a.co2) ? b : a));
-    const g = kwh * (ort[sec].co2 - hedef.co2), tl = (kwh * (ort[sec].fiyat - hedef.fiyat)) / 1000;
-    el.querySelector("#sonuc")!.innerHTML =
-      hedef.saat === sec
-        ? `<span class="iyi">${sa(sec)} ZATEN EN OPTİMAL SAAT</span>`
-        : `<span>${sa(sec)} → <strong>${sa(hedef.saat)}</strong></span>
-           <span class="${g >= 0 ? "iyi" : "uyar"}">${g >= 0 ? "−" : "+"}${fmt(Math.abs(g), 1)} g CO₂</span>
-           <span class="${tl >= 0 ? "iyi" : "uyar"}">${tl >= 0 ? "−" : "+"}${fmt(Math.abs(tl), 2)} TL PTF</span>`;
-  };
-  ["#kwh", "#sec", "#olcut"].forEach((s) => el.querySelector(s)!.addEventListener("input", hesapla));
-  hesapla();
 
   el.querySelector<HTMLButtonElement>("#hero-plan")?.addEventListener("click", () => gitFn?.("plan"));
   el.querySelector<HTMLButtonElement>("#hero-kaynak")?.addEventListener("click", () => {

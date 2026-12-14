@@ -6,7 +6,7 @@
 :root{--bg:#0C1411;--panel:#15221C;--ink:#E6F0EA;--mute:#9DB0A6;--green:#3DDC84;--amber:#F2B544;--red:#F0714B;--violet:#A8B8FF;--line:rgba(230,240,234,.14)}
 *{box-sizing:border-box;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html,body{background:#070D0B;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
-.slide{width:1280px;height:720px;padding:48px 64px 36px;background:var(--bg);display:none;flex-direction:column;gap:22px;overflow:hidden}
+.slide{position:relative;width:1280px;height:720px;padding:48px 64px 36px;background:var(--bg);display:none;flex-direction:column;gap:22px;overflow:hidden}
 .slide.on{display:flex}
 .tag{font-size:16px;font-weight:700;letter-spacing:.06em;color:var(--green);text-transform:uppercase}
 h1{font-size:50px;line-height:1.12;font-weight:800;letter-spacing:-.02em}
@@ -63,13 +63,13 @@ td.n{font-weight:800;font-variant-numeric:tabular-nums}
   <div class="tag">Çalışan prototip · yesilsaat.citadel3d.com</div>
   <h2>Gerçek veriyi okuyan site: <span class="g">hangi işi hangi saate</span> kaydırmalı?</h2>
   <div class="row c3">
-    <div class="card"><div class="mid g" style="font-size:40px">1 · Evim</div><div class="lbl">Çamaşır, bulaşık, şarj gibi işlerin <b>saatini seç</b>. Ad ve adres sorulmaz.</div></div>
+    <div class="card"><div class="mid g" style="font-size:40px">1 · Evim</div><div class="lbl">Çamaşır, bulaşık, şarj gibi işlerin <b>saatini seç</b>; o saatte elektriğin yüzde kaçı güneş, kömür, gaz. <b>Beta:</b> konumu gir, sayaç verisi gelsin (şimdilik yapay veri).</div></div>
     <div class="card"><div class="mid g" style="font-size:40px">2 · Yeşil saatler</div><div class="lbl"><b>24 saatlik</b> CO₂ ve fiyat kadranı, <b>yarının tahmini</b>.</div></div>
     <div class="card"><div class="mid v" style="font-size:40px">3 · Planlayıcı</div><div class="lbl">YZ yalnızca metni tabloya çevirir; <b>sayıyı hesap üretir</b>. YZ yoksa elle çalışır.</div></div>
   </div>
   <div class="card" style="flex-direction:row;align-items:center;gap:36px">
     <div class="lbl" style="font-size:24px">1 kWh'lik işi 19.00 yerine 12.00'de yapmak:</div>
-    <div class="mid g">≈ 50 g CO₂ daha az</div>
+    <div class="mid g">≈ 52 g CO₂ daha az</div>
   </div>
   <div class="foot"><span>Python (pandas) → data.json → TypeScript + Vite · her gün 07.00'de veri otomatik güncellenir · kişisel veri yok</span><span>3 / 5</span></div>
 </section>
@@ -85,7 +85,7 @@ td.n{font-weight:800;font-variant-numeric:tabular-nums}
     </table>
   </div>
   <p class="lbl" style="font-size:22px">Hata: MAE, g CO₂/kWh · kıyas: "dünkü aynı saat" · yöntem, doğrulama penceresinde seçildi, teste bakılmadı. Ürün saatleri sıraladığı için isabet daha önemli.</p>
-  <div><span class="chip">Fiyat toptan PTF, ev faturası değil</span><span class="chip">Ortalama emisyon faktörü, marjinal değil</span><span class="chip">Tek ulusal şebeke, ilçe verisi yok</span><span class="chip">Ev tüketimi tahmin, sayaç değil</span></div>
+  <div><span class="chip">Fiyat toptan PTF, ev faturası değil</span><span class="chip">Ortalama emisyon faktörü, marjinal değil</span><span class="chip">Tek ulusal şebeke, ilçe verisi yok</span><span class="chip">Ev tüketimi tahmin; Beta sayacı yapay veri</span></div>
   <div class="foot"><span>Prompt Book, YZ Kullanım Beyanı ve veri kaynakları GitHub'da · YZ sayı üretmez</span><span>4 / 5</span></div>
 </section>
 
@@ -102,6 +102,7 @@ td.n{font-weight:800;font-variant-numeric:tabular-nums}
     <div class="lbl" style="font-size:24px"><b class="a">2 · Mahalle</b></div><div class="m">→</div>
     <div class="lbl" style="font-size:24px"><b class="v">3 · Şehir</b> (belediye, dağıtım şirketi)</div>
   </div>
+  <div style="position:absolute;right:64px;top:28px;text-align:center;font-size:12px"><img src="qr_site.png" alt="Site QR kodu" style="width:112px;height:112px;display:block;background:#fff;border-radius:8px"><span>yesilsaat.citadel3d.com</span></div>
   <div class="foot"><span>Maliyet ≈ 0 · Ekip: Muhammed Enes (YZ/yazılım, kaptan) · Hasan Emir (veri) · Emir Selahattin (tasarım) · Yağız Eren (yayın)</span><span>5 / 5</span></div>
 </section>
 

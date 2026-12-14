@@ -205,23 +205,6 @@ export function sayfaPlan(el: HTMLElement, v: Veri) {
             </aside>
           </div>
         </div>
-      </section>
-
-      <section class="ekran zemin-acik pl-puan dalga-ust" id="plan-puan" data-tema="acik" data-ad="Puan & Seri" data-dalga-renk="#070A09">
-        <div class="doku-nokta" aria-hidden="true"></div>
-        <div class="ic">
-          <div class="grafik-bas">
-            <div class="hud-satir" data-karis>04 // KİŞİSEL ETKİ</div>
-            <span class="sentetik-etiket">YEREL TARAYICI KAYDI · KENDİ BEYANI</span>
-          </div>
-          <div class="puan-izgara">
-            <div class="kart"><div class="etiket">Puanın</div><p class="puan-sayi mono">${fmt(toplamP)}</p></div>
-            <div class="kart"><div class="etiket">Kaçınılan CO₂</div><p class="puan-sayi mono" style="color:var(--yesil-koyu)">${fmt(toplamG, 1)} <small>g</small></p></div>
-            <div class="kart"><div class="etiket">Ardışık Seri</div><p class="puan-sayi mono">${seri} <small>gün</small></p></div>
-          </div>
-          <div class="rozetler">${rozetler.map(([a, ok]) => `<span class="rozet ${ok ? "acik" : ""}">${a}</span>`).join("")}</div>
-          <button class="eylem ikincil" id="sifirla">Kaydı sıfırla</button>
-        </div>
       </section>`;
 
     sayfa = el.querySelector(".pl");
@@ -280,10 +263,6 @@ export function sayfaPlan(el: HTMLElement, v: Veri) {
     el.querySelector<HTMLButtonElement>("#yz-sor")!.onclick = () => {
       if (yzMetin.trim()) yzSor();
       else kutu.focus();
-    };
-    el.querySelector<HTMLButtonElement>("#sifirla")!.onclick = () => {
-      localStorage.removeItem(ANAHTAR);
-      ciz();
     };
   };
   ciz();

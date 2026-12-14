@@ -308,6 +308,15 @@
 - **Doğrulama / değişiklik:** Testler geçti; derleme temiz; masaüstü ve telefon genişliğinde iki sayfa gezildi, yatay taşma ve konsol hatası yok.
 - **Commit:** bu kayıtla aynı commit
 
+### R38 ★ · 14.12 15.55 · Faz 3
+- **Amaç:** Son toparlama: Evim'e konumdan sayaç verisi BETA'sı (yapay veri), sadeleştirme, konuşma şeması ve QR, son kontrol.
+- **Prompt:**
+  > alerenabi.zip dosyasında yeni bir şey daha var. şimdi tasarımları ve sistemleri toparla. site sayfalarında eğer gereksiz sadeliği bozan şeyleri çıkar. son tasarımlar güzel ama benim anlattığım proje dışında evim kısmında mesela Dediğim gibi hani mesela çamaşır makineleri ekleyebileyim, işte şu görevi diye ekleyebilirim. Esas olay o değil de esas olay kabul edildikten sonra konumdan işte senin eklediğin şeyin bir veri setinden almasıydı. Bunu demo olarak koyuyorum. Verileri şu an işte enerjisiyle falan konuşup alamayız. Oraya beta kısmını ekle. Beta kısmında şey olsun işte. Evin konumunu gir, şey olsun. Sadece orada çalıştığını gösterelim. Yapay bir şey olsun. Yapay verilerle yapıldığı gibi bir şey olsun. Onun dışında şu an bir sürü şey var. Bu bir sürü şeyi toparla. Hani son bir sunum, son bir web sitesi, son bir video, işte son bir sunum, konuşma. QR kod. Sitenin QR kodu orada olur. Konuşma şeması haline getir. Bunları yapmak için 10 dakikam var. Sonrasında biz sunuma çalışmaya başlayacağız. Tasarımlar dediğim gibi zaten neredeyse hazır. Senden istediğim hani repoyu gözden geçirmek, sunumları ve dosyaları gözden geçirmek. En son sıkıntı var mı? Son bir cilalayıp bitir.
+  > (ek) gerekirse alt ajanlarla yap hızlı ol
+- **Çıktı özeti:** alerenabi.zip incelendi: 15.21 tarihli v2 derlemesinin yedeği, yeni içerik yok. Evim'e "BETA · YAPAY VERİ" kartı eklendi: konum yazılınca adresten tohumlanan yapay sayaç profili listeye yüklenir; konum tarayıcıda kalır, sunucuya gitmez. Planlayıcı'dan Puan & Seri bölümü, Yeşil saatler'den kWh hesaplayıcısı çıkarıldı. EPİAŞ verisi yeniden çekildi; kaynak payları artık sitede (ör. 13.00: güneş %28, kömür %28,7). Bir alt ajan (Claude Sonnet) `docs/sunum/KONUSMA_SEMASI.md` ve site QR kodunu yazdı, QR'ı çözerek doğruladı. Sunumda 50 g → 52 g, Evim kartına kaynak payı ve Beta, sınır etiketine "Beta sayacı yapay veri" ve son slayta QR eklendi; PDF yeniden üretildi. README'deki eski sekme açıklaması güncellendi.
+- **Doğrulama / değişiklik:** Derleme temiz; üç sekme tarayıcıda gezildi, konsol hatası yok; iki farklı konum iki farklı profil verdi; son slayt görüntüsü kontrol edildi.
+- **Commit:** bu kayıtla aynı commit
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
 
 ### R32 · 14.12 · Faz 3 · ★ Yerel geliştirme

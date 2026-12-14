@@ -5,7 +5,20 @@ import { planla } from "./planla";
 import { DILIMLER, DAGITIM, gunlukTl } from "./tarife";
 import { SAATLER, YESIL, SICAK, fmt, grafik, sa, temizleGrafikler } from "./ortak";
 
+/** BETA: adresten tohumlanan YAPAY sayaç profili. Gerçekte dağıtım şirketinin akıllı sayaç verisi gerekir. */
+function yapaySayac(adres: string) {
+  let t = 2166136261;
+  for (const ch of adres.trim().toLocaleLowerCase("tr")) t = Math.imul(t ^ ch.charCodeAt(0), 16777619);
+  const rnd = () => ((t = Math.imul(t ^ (t >>> 15), 2246822507) >>> 0) % 1000) / 1000;
+  const saat: Record<string, [number, number]> = { camasir: [17, 22], bulasik: [19, 23], utu: [18, 22], firin: [17, 20], klima: [13, 17], sarj: [21, 24], arac: [18, 21] };
+  return durum.cihazlar.filter((c) => c.id !== "arac" || rnd() < 0.4).filter(() => rnd() < 0.8).map((c) => {
+    const [a, b] = saat[c.id] ?? [18, 22];
+    return { cihaz: c, baslangic: a + Math.floor(rnd() * (b - a)), sure: c.sure_saat };
+  });
+}
+
 export function sayfaEvim(el: HTMLElement, v: Veri) {
+  let betaAdres = "";
   let donem = 1; // 1 gün, 7 hafta, 30 ay
   if (!durum.profil) profilYukle("aile");
   const ciz = () => {
@@ -34,6 +47,15 @@ export function sayfaEvim(el: HTMLElement, v: Veri) {
             <span class="sentetik-etiket">SENTETİK PROFİL · TAHMİNİ kW</span>
           </div>
           <h1 data-bol class="esnek" style="margin-bottom:24px">Evinde elektriği ne zaman kullanıyorsun?</h1>
+
+          <div class="terminal-kart beta-kart">
+            <div class="satir" style="align-items:flex-end">
+              <span class="sentetik-etiket">BETA · YAPAY VERİ</span>
+              <label style="flex:1;min-width:200px">Evinin konumu (il, ilçe)<input id="beta-adres" type="text" maxlength="60" placeholder="ör. Sancaktepe, İstanbul" value="${betaAdres.replace(/"/g, "&quot;")}" autocomplete="off"></label>
+              <button class="eylem" id="beta-al">Sayaç verimi getir</button>
+            </div>
+            <p class="not" id="beta-not" style="margin:10px 0 0">${betaAdres ? `Demo: “${betaAdres.replace(/</g, "&lt;")}” için yapay bir sayaç profili üretildi ve aşağıdaki listeye yüklendi. Gerçek sürümde bu veri dağıtım şirketinin akıllı sayacından gelecek; konum sunucuya gönderilmez.` : "Gerçek sürümde konumuna göre akıllı sayaç verin otomatik gelecek. Şimdilik yapay veriyle nasıl çalışacağını gösteriyoruz; konum sunucuya gönderilmez."}</p>
+          </div>
 
           <div class="terminal-izgara">
             <div class="terminal-kart">
@@ -161,6 +183,13 @@ export function sayfaEvim(el: HTMLElement, v: Veri) {
     const q = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
     q("#yukle").onclick = () => {
       profilYukle(q<HTMLSelectElement>("#profil").value);
+      ciz();
+    };
+    q("#beta-al").onclick = () => {
+      const a = q<HTMLInputElement>("#beta-adres").value.trim();
+      if (!a) return q<HTMLInputElement>("#beta-adres").focus();
+      betaAdres = a;
+      durum.isler = yapaySayac(a);
       ciz();
     };
     q("#temiz").onclick = () => {
