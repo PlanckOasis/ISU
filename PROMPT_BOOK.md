@@ -12,7 +12,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 | Emir | [prompt_book/emir.md](prompt_book/emir.md) | 82 | 28 |
 | Enes | [prompt_book/enes.md](prompt_book/enes.md) | 3 | 2 |
 | Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 31 | 13 |
-| Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 44 | 14 |
+| Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 45 | 14 |
 
 - Emir'in 13 Aralık kayıtları (E01–E09) **açılış öncesi hazırlıktır**: MCP kurulumu, şartname okuma, takım tanıtımı. Kod, tasarım veya sunum üretilmedi.
 - Aşağıdaki **Ortak kayıtlar** (P0, P1…) repoya iş üreten önemli promptlardır ve commit kodlarıyla eşleşir. Kişi dosyalarında karşılığı vardır (ör. P0 = Emir E18, P0b = Emir E33).
@@ -35,7 +35,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 | Claude (Anthropic), web sitesi sohbeti (Claude Code, Emir'in bilgisayarı) | Faz 2a, Faz 2b | Web sitesinin (`web/`) içerik ve tasarım kodu, Enes'in verisinin kontrolü, `web/` birleştirmesi |
 | Claude (Anthropic), Sonnet 5.5 (Hearth/Claude Code bulut oturumu, Hasan'ın hesabı) | Faz 2b, Faz 3 | Veri doğrulama (Zenodo/EPİAŞ kaynaklı açık veriyle yıl ve mevsim kontrolü, IPCC katsayıları), sunum stratejisi ve literatür, README/PROJE sayı güncellemeleri, Prompt Book ve şartname uygunluk kontrolü. Kayıtlar: `prompt_book/hasan.md` H21–H43 |
 | OpenAI Codex | Faz 2b | Planlayıcı kapalı saat dışlama düzeltmesi, YZ yokken elle çalışma akışı ve arayüz iyileştirmeleri (`b9fb92d`, Prompt Book P17 / E80) |
-| Antigravity (Google) | Faz 3 | 5 slaytlık etkileşimli HTML sunum (`docs/sunum/sunum.html`), 5 sayfalık teslim PDF'i (`docs/sunum/Yesil_Saat_Sunum.pdf`), 3 dakikalık kişi paylaşımlı konuşma metni (`docs/SUNUM_STRATEJISI.md` §6) ve şartname uygunluk belgeleri; tüm sayılar `web/public/data.json` ve `README.md`'den birebir alındı |
+| Antigravity (Google); modeller: Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen, Gemini 3.8 Flash (Antigravity konuşma kaydına göre) | Faz 3 | 5 slaytlık etkileşimli HTML sunum (`docs/sunum/sunum.html`), 5 sayfalık teslim PDF'i (`docs/sunum/Yesil_Saat_Sunum.pdf`), 3 dakikalık kişi paylaşımlı konuşma metni (`docs/SUNUM_STRATEJISI.md` §6) ve şartname uygunluk belgeleri; tüm sayılar `web/public/data.json` ve `README.md`'den birebir alındı |
 | | | |
 
 > **Yaş koşulu beyanı (Şartname 8.2f):** 18 yaş sınırı bulunan tüm YZ araçları ve API servisleri (NVIDIA NIM, Google Gemini API, Antigravity, OpenAI Codex vb.), 14.12.2026 tarihinde etkinlik mentörlerinden alınan izin ve organizatörün belirlediği yöntem çerçevesinde kullanılmıştır.
