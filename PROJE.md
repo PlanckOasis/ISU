@@ -357,3 +357,81 @@ Site ad, adres, telefon, e-posta ya da konum koordinatı toplamaz. Konum yalnız
 | 81 il merkezi koordinatları | 1.1 "konumumu bul", 2.5 | Kaynaklı açık liste |
 | Sorumlular | Her şey | §13 tablosu |
 | Görev Kartı içeriği | Kapsamın karta uyması | Kart repoya yazılır |
+
+## 16. Web sitesi inşa planı (14.12.2026 12.15)
+
+Sayfaların içeriği §15'te. Bu bölüm **nasıl yapılacağını** söyler: dosyalar, alt adımlar, sıra. Görev Kartı İSÜ tarafından iptal edildi (commit `03f3488`), kapsamı yalnızca §15 belirler.
+
+### Teknik iskelet
+
+```
+analysis/hesapla.py   → web/public/data.json        (hazır: saatlik CO2, yeşil pay, yeşil saatler, tahmin, doğrulama)
+web/                   Vite + TypeScript + Chart.js, tek HTML, 3 sekme (Evim · Yeşil saatler · Planlayıcı)
+  src/veri.ts          data.json + cihazlar.json + iller.json okur
+  src/hesap.ts         kWh, CO2, kaçınılan CO2, puan, TL (saf fonksiyonlar, test edilir)
+  src/planla.ts        kural tabanlı yerleştirici (müsait en düşük CO2 saati)
+  src/sayfa1.ts, sayfa2.ts, sayfa3.ts
+  public/cihazlar.json kaynaklı cihaz güçleri (A3)
+  public/iller.json    81 il merkezi koordinatı
+server/plan.mjs        Node, bağımlılıksız: web/dist'i sunar + POST /api/plan → NVIDIA NIM (anahtar ortam değişkeninde)
+```
+
+- Open-Meteo anahtarsızdır, tarayıcıdan doğrudan çağrılır. Sunucunun tek işi YZ isteğini iletmektir.
+- `/api/plan` cevap vermezse site kural tabanlı plana düşer. GitHub Pages yedeği bu yüzden de çalışır.
+
+### Alt adımlar (sırayla; her biri ayrı commit)
+
+**Adım 0 · İskelet** (Z)
+- [ ] 0.1 `web/` Vite + TS projesi, Chart.js, 3 sekmeli tek sayfa, `npm run dev` çalışır.
+- [ ] 0.2 `veri.ts`: `data.json`'ı okur; dosya yoksa ekranda hata yazar.
+
+**Adım 1 · Sayfa 2 Yeşil saatler** (Z; veri hazır olduğu için önce bu)
+- [ ] 1.1 Saatlik kaynak payı grafiği (yenilenebilir / fosil yığılmış alan).
+- [ ] 1.2 Saatlik CO₂ çubukları, en düşük 4 saat yeşil.
+- [ ] 1.3 Yarın tahmini çizgisi + doğrulama kutusu (model ve kıyas MAE, isabet; ikisi de yazılı).
+- [ ] 1.4 (E) İl seçilince Open-Meteo'dan yarının güneş ışınımı ve rüzgârı; 81 il ilk 10 listesi.
+
+**Adım 2 · Sayfa 1 Evim** (Z)
+- [ ] 2.1 `cihazlar.json` (A3, kaynaklı) ve `iller.json`.
+- [ ] 2.2 İl seçimi + "Konumumu bul" (tarayıcıda en yakın il; koordinat gönderilmez).
+- [ ] 2.3 Cihaz formu (cihaz, başlangıç saati, süre) + 2 "örnek/sentetik" hazır profil.
+- [ ] 2.4 `hesap.ts`: saatlik kWh dizisi, günlük kWh, yeşil pay, CO₂; haftalık ×7, aylık ×30.
+- [ ] 2.5 Grafik: ev kWh çubuk + şebeke yenilenebilir payı çizgi.
+- [ ] 2.6 (E) TL kartı: üç zamanlı tarife ile mevcut ve kaydırılmış maliyet (A5).
+
+**Adım 3 · Sayfa 3 Planlayıcı** (Z)
+- [ ] 3.1 Görev girişi (Sayfa 1'deki cihaz listesi) + müsait olmayan saat aralıkları.
+- [ ] 3.2 `planla.ts` kural tabanlı plan + test (bilinen girdiye bilinen saat).
+- [ ] 3.3 Plan tablosu: iş · eski saat · yeni saat · kaçınılan CO₂ · [Yaptım].
+- [ ] 3.4 (E) Puan ve 4 rozet, `localStorage`, Sıfırla düğmesi; rozet kartı PNG indirme ("kendi beyanı").
+- [ ] 3.5 (E) Kasaba simülasyonu (§14): aynı görevler rastgele saatlerde vs planlı; termik kWh, CO₂, boşa giden yenilenebilir.
+
+**Adım 4 · YZ** (E)
+- [ ] 4.1 `server/plan.mjs`: POST /api/plan, metin uzunluk sınırı, IP başına dakikalık sınır, istek içeriği kaydedilmez.
+- [ ] 4.2 Sistem promptu: metni JSON görev listesine çevir (cihaz, süre, müsait olmayan saatler); saat ve sayı üretme. Prompt Book'a yazılır.
+- [ ] 4.3 Site: YZ'nin listesi → `planla.ts` → aynı tablo; YZ açıklaması tablonun üstünde.
+
+**Adım 5 · Yayın** (Z: biri yeterli)
+- [ ] 5.1 GitHub Pages (statik, YZ'siz) — repo public olunca.
+- [ ] 5.2 (E) Oracle + myRouter: Podman servisi `server/plan.mjs`, 80/443, ücretsiz adres, HTTPS.
+
+**Adım 6 · Teslim** (Z)
+- [ ] 6.1 Ekran görüntüleri, README kurulum ve çalıştırma, veri kaynakları tam.
+- [ ] 6.2 5 sayfa PDF (aşağıda), Prompt Book, YZ beyanı.
+- [ ] 6.3 `teslim` etiketi.
+
+### Sunum: 5 sayfa PDF, 2,5 dakika (~30 sn/sayfa)
+
+| Sayfa | Başlık | İçerik (tek mesaj) |
+|---|---|---|
+| 1 | Sorun | Yenilenebilir enerji depolanamıyor; aynı 1 kWh öğlen ve akşam aynı değil. Grafik 1 (gerçek veri). |
+| 2 | Çözüm: GreenHour | Vatandaşa "ne zaman kullan" diyen site. 3 sayfanın ekran görüntüsü yan yana, birer satır. |
+| 3 | Veri ve doğrulama | Kaynak (EPİAŞ/Mendeley), formül tek satır, yeşil saat isabeti ve MAE kıyasıyla. |
+| 4 | Etki | Kasaba simülasyonu: termik kWh ve CO₂ düşüşü (sentetik etiketli) + bir evin örnek planı. Puan/rozet tek satır. |
+| 5 | YZ, sınırlar, sonraki adım | YZ yalnızca metni yapılandırır, sayıları hesap üretir; il düzeyi veri yok; sonraki adım akıllı sayaç ve güncel EPİAŞ verisi. |
+
+### Bilinmeyenler
+
+**Claude araştırıp kaynakla yazacak:** A3 cihaz güçleri, A5 EPDK üç zamanlı konut tarifesi, 81 il merkezi koordinatları, C1 NIM uç noktası ve kotası, Open-Meteo lisansı.
+
+**Takımdan gelecek:** sorumlular, NIM hesabı ve model, sunucu durumu, teslim saati teyidi, sunumu kimin yapacağı ve hangi araçla. (Cevaplar geldikçe bu satır güncellenir.)
