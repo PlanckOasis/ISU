@@ -8,7 +8,7 @@
 
 | Veri | Uç / bağlantı | Aralık | Durum |
 |---|---|---|---|
-| **EPİAŞ gerçek zamanlı üretim** (lisanslı santraller, kaynak türüne göre, saatlik MWh) | `POST v1/generation/data/realtime-generation` | 01.01.2024 – 13.12.2026 | ✔ İndirildi. Takımın EPİAŞ hesabıyla (TGT bileti) |
+| **EPİAŞ gerçek zamanlı üretim** (lisanslı santraller, kaynak türüne göre, saatlik MWh) | `POST v1/generation/data/realtime-generation` | 01.01.2024 – 31.10.2026 (Kasım lisanssız henüz yayınlanmadı) | ✔ İndirildi. Takımın EPİAŞ hesabıyla (TGT bileti) |
 | **EPİAŞ lisanssız üretim** (güneş, rüzgâr, kanal hidro, biyokütle, diğer; saatlik MWh) | `POST v1/renewables/data/unlicensed-generation-amount` | aynı | ✔ İndirildi. **Gerçek zamanlı üretimde yok.** Haziran 2026'da öğlen ~15.500 MWh lisanssız güneş, lisanslı güneş ~2.700 MWh. Eklenmezse güneş neredeyse görünmez |
 | **EPİAŞ PTF** (gün öncesi piyasa takas fiyatı, TL/MWh) | `POST v1/markets/dam/data/mcp` | aynı | ✔ İndirildi. TL tasarrufu hesabı için |
 | EPİAŞ lisanslı YEKDEM gerçek zamanlı üretim | `POST v1/renewables/data/licensed-realtime-generation` | — | ✔ Uç çalışıyor, kullanılmıyor (gerçek zamanlı üretimin alt kümesi) |
