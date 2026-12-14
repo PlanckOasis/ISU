@@ -21,3 +21,6 @@ venv/
 .DS_Store
 Thumbs.db
 *.log
+
+# Ham veri: lisansı netleşmeden repoya girmez (docs/veri_kaynaklari.md)
+data/ham/

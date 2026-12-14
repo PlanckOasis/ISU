@@ -1,0 +1,107 @@
+"""Saatlik elektrik üretim CSV'sini okur, kaynakları ortak adlara çevirir, temizler.
+
+EPİAŞ (Türkçe) ve Kaggle (İngilizce) sütun adlarını tanır. Hangi sütunun neye
+eşlendiğini ve atılan satır sayısını ekrana yazar: jüriye "veriyi nasıl okudunuz"
+sorusunun cevabı budur.
+"""
+import sys
+import unicodedata
+
+import pandas as pd
+
+# Sıra önemli: "biogas" önce biyokütleye, "natural gas" sonra doğal gaza düşmeli.
+KURALLAR = [
+    ("_atla", ["toplam", "total", "uluslararasi", "international", "ithalat", "ihracat", "import", "export"]),
+    ("tuketim", ["tuketim", "consumption", "demand", "talep", "load"]),
+    ("fiyat", ["fiyat", "price", "ptf", "mcp", "smf"]),
+    ("biyokutle", ["biyokutle", "biomass", "biyogaz", "biogas"]),
+    ("dogalgaz", ["dogalgaz", "dogal gaz", "natural gas", "lng", "gas"]),
+    ("komur", ["komur", "coal", "linyit", "lignite", "asfaltit", "asphaltite"]),
+    ("petrol", ["fuel", "nafta", "naphta", "motorin", "oil"]),
+    ("ruzgar", ["ruzgar", "wind"]),
+    ("gunes", ["gunes", "solar"]),
+    ("jeotermal", ["jeotermal", "geothermal"]),
+    ("hidro", ["hidro", "hydro", "baraj", "dam", "akarsu", "river"]),
+    ("nukleer", ["nukleer", "nuclear"]),
+    ("diger", ["atik", "waste", "diger", "other"]),
+]
+KAYNAKLAR = ["gunes", "ruzgar", "hidro", "jeotermal", "biyokutle", "dogalgaz", "komur", "petrol", "nukleer", "diger"]
+
+
+def sade(ad):
+    """Küçük harf, Türkçe karakterleri ASCII'ye indir: 'Rüzgâr' -> 'ruzgar'."""
+    ad = str(ad).replace("ı", "i").replace("İ", "i").lower()
+    return "".join(c for c in unicodedata.normalize("NFKD", ad) if not unicodedata.combining(c)).strip()
+
+
+def sutun_esle(sutunlar):
+    """{orijinal sütun adı: ortak ad}. Zaman sütunları ve tanınmayanlar dışarıda kalır."""
+    esleme = {}
+    for s in sutunlar:
+        n = sade(s)
+        for hedef, anahtarlar in KURALLAR:
+            if any(k in n for k in anahtarlar):
+                if hedef != "_atla":
+                    esleme[s] = hedef
+                break
+    return esleme
+
+
+def sayiya(seri):
+    """'1.234,56' (Türkçe) ve '1234.56' biçimlerini sayıya çevirir."""
+    if pd.api.types.is_numeric_dtype(seri):
+        return seri.astype(float)
+    s = seri.astype(str).str.strip()
+    if s.str.contains(",", regex=False).any():
+        s = s.str.replace(".", "", regex=False).str.replace(",", ".", regex=False)
+    return pd.to_numeric(s, errors="coerce")
+
+
+def zaman_bul(df):
+    """Saatlik zaman damgası serisi. Ayrı 'Tarih' + 'Saat' sütunlarını birleştirir."""
+    adlar = {sade(c): c for c in df.columns}
+    tarih = next((adlar[a] for a in adlar if a.startswith(("tarih", "date", "datetime", "zaman", "time"))), None)
+    saat = next((adlar[a] for a in adlar if a in ("saat", "hour", "hours")), None)
+    if tarih is None:
+        raise ValueError(f"Zaman sütunu bulunamadı. Sütunlar: {list(df.columns)}")
+    metin = df[tarih].astype(str)
+    if saat is not None and saat != tarih:
+        metin = metin + " " + df[saat].astype(str)
+    # "2023-01-05" (ISO, Kaggle) yıl başta; "05.01.2023" (EPİAŞ) gün başta.
+    gun_basta = not metin.str.match(r"^\s*\d{4}-").all()
+    zaman = pd.to_datetime(metin, dayfirst=gun_basta, errors="coerce", format="mixed")
+    return zaman.dt.tz_localize(None) if zaman.dt.tz is not None else zaman
+
+
+def oku(yol):
+    """CSV -> saatlik DataFrame (indeks: saat, sütunlar: ortak kaynak adları, MWh)."""
+    ham = pd.read_csv(yol, sep=None, engine="python", encoding="utf-8-sig")
+    esleme = sutun_esle(ham.columns)
+    if not any(h in KAYNAKLAR for h in esleme.values()):
+        raise ValueError(f"Kaynak sütunu tanınmadı. Sütunlar: {list(ham.columns)}")
+
+    df = pd.DataFrame({"zaman": zaman_bul(ham)})
+    for orj, hedef in esleme.items():
+        deger = sayiya(ham[orj])
+        df[hedef] = df[hedef] + deger.fillna(0) if hedef in df else deger
+
+    print(f"Okunan satır: {len(ham)}  |  dosya: {yol}")
+    for orj, hedef in esleme.items():
+        print(f"  {orj!r:32} -> {hedef}")
+    tanimsiz = [c for c in ham.columns if c not in esleme]
+    print(f"  Kullanılmayan sütunlar: {tanimsiz}")
+
+    kaynak = [k for k in KAYNAKLAR if k in df]
+    once = len(df)
+    df = df.dropna(subset=["zaman"])
+    df = df[df[kaynak].sum(axis=1, min_count=1) > 0]
+    # Yaz saati geçişinde aynı saat iki kez gelebilir: ortalaması alınır.
+    df = df.groupby(df["zaman"].dt.floor("h")).mean(numeric_only=True).sort_index()
+    df[kaynak] = df[kaynak].fillna(0)
+    print(f"Temizlik: {once} -> {len(df)} saat (zamanı ya da üretimi olmayan satırlar atıldı, tekrar eden saatler birleştirildi)")
+    print(f"Aralık: {df.index.min()} -> {df.index.max()}")
+    return df
+
+
+if __name__ == "__main__":
+    oku(sys.argv[1])
