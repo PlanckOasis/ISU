@@ -344,6 +344,38 @@
 - **Doğrulama / değişiklik:** Canlı /sunum#16 açıldı, QR adresin solunda görünüyor.
 - **Commit:** bu kayıtla aynı commit
 
+### R42 · 14.12 14.20 · Faz 3
+- **Amaç:** GPT ile paralel geliştirme için GitHub'a bağlı olmayan yerel kopya.
+- **Prompt:**
+  > gpt ile de geliştirme yapacağım ama githuba bağlayamıyorum bir yerel klasör oluştur githubdaki herşeyi bu klasöre aktar masaüstünde olsun. gpt ile değişiklikler olduğunda ben sana söyleyeceğim
+- **Çıktı özeti:** Masaüstüne `ISU_GPT` klasörü olarak repo klonlandı, origin bağlantısı kaldırıldı, `.env` kopyalanmadı. GPT'nin yaptığı değişiklikler kullanıcı söyleyince ana repoya aktarılacak (R32, R33 bu yolla geldi).
+- **Doğrulama / değişiklik:** Klasörde git remote yok; anahtar dosyası yok.
+- **Commit:** kod değişikliği yok (geç eklenen kayıt)
+
+### R43 · 14.12 14.30 · Faz 3
+- **Amaç:** GitHub'daki yeni commitleri gözden geçirmek.
+- **Prompt:**
+  > github a bak neler yeni
+- **Çıktı özeti:** Ekip arkadaşlarının yeni commitleri çekildi ve özetlendi; sunum, planlayıcı ve belge iddialarının tutarlılığı kontrol edildi.
+- **Doğrulama / değişiklik:** Derleme geçti; çelişki listesi kullanıcıya verildi.
+- **Commit:** kod değişikliği yok (geç eklenen kayıt)
+
+### R44 · 14.12 14.55 · Faz 3
+- **Amaç:** GPT kopyasındaki durumu kontrol etmek.
+- **Prompt:**
+  > gpt de durum nasıl
+- **Çıktı özeti:** `ISU_GPT` klasöründeki 3 yeni commit ve commitlenmemiş dosyalar incelendi; anahtar sızıntısı taraması yapıldı, derleme ve testler çalıştırıldı.
+- **Doğrulama / değişiklik:** Gizli anahtar bulunmadı; derleme ve testler geçti.
+- **Commit:** kod değişikliği yok (geç eklenen kayıt)
+
+### R45 · 14.12 16.20 · Faz 3
+- **Amaç:** Prompt Book'ta eksik promptları tamamlamak; sunuma doğru yere video slaytı eklemek.
+- **Prompt:**
+  > tüm proompt larını pormpt booka commitle ekleyeceğin gibi ayrıca sunumun doğru slaydınada işte videomuz diye yeni bir slayt açıp videomuzu göstereceksin doğru kısmına
+- **Çıktı özeti:** Eksik kalan R42–R44 (ISU_GPT klasörü, GitHub yenilikleri, GPT durumu) eklendi. 16 slaytlık sunuma 8. slayt (canlı prototip) ile canlı deneme arasına "09 // DEMO VİDEOSU · İşte videomuz." slaytı eklendi; `video/yesil_saat_tanitim.mp4` oynatılıyor, slayttan çıkınca duruyor; videoya tıklamak slayt değiştirmiyor. Sonraki bölüm numaraları ve "Slayt 09" düğmesi kaydırıldı (17 slayt). Containerfile videoyu `/video` altına koyuyor.
+- **Doğrulama / değişiklik:** Canlı sitede 9. slaytta video yüklendi (52,5 sn, 1920 px) ve oynadı; son slayttaki demo düğmesi 10. slayta (canlı deneme) gidiyor; konsol hatası yok.
+- **Commit:** bu kayıtla aynı commit
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
 
 ### R32 · 14.12 · Faz 3 · ★ Yerel geliştirme

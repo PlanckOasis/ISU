@@ -283,7 +283,7 @@
   zamanBtn.ondblclick = () => { clearInterval(zTimer); zTimer = null; kalan = 180; zamanCiz(); };
 
   addEventListener("keydown", (e) => {
-    if (e.target?.closest("input, textarea")) return;
+    if (e.target?.closest("input, textarea, video")) return;
     if (e.key === "Escape") { $("#izgara-panel").classList.remove("acik"); return; }
     if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); git(aktif + 1); }
     else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); git(aktif - 1); }
@@ -296,7 +296,7 @@
   });
 
   sahne.addEventListener("click", (e) => {
-    if (e.target.closest("button, input, a, svg, canvas, .kart")) return;
+    if (e.target.closest("button, input, a, svg, canvas, video, .kart")) return;
     const r = sahne.getBoundingClientRect();
     git(e.clientX < r.left + r.width * 0.22 ? aktif - 1 : aktif + 1);
   });
@@ -304,7 +304,7 @@
   let dokunX = null;
   addEventListener("touchstart", (e) => { if (e.touches.length === 1) dokunX = e.touches[0].clientX; }, { passive: true });
   addEventListener("touchend", (e) => {
-    if (dokunX === null || e.target.closest("input, button")) return;
+    if (dokunX === null || e.target.closest("input, button, video")) return;
     const dx = e.changedTouches[0].clientX - dokunX;
     if (Math.abs(dx) > 55) git(aktif + (dx < 0 ? 1 : -1));
     dokunX = null;
@@ -381,6 +381,7 @@
   cikisHook.s1 = () => halka1.durdur();
   girisHook.s16 = () => halka16.baslat();
   cikisHook.s16 = () => halka16.durdur();
+  cikisHook["s-video"] = () => $("#tanitim-video")?.pause();
 
   // Slayt 1 24H Kadran SVG
   (() => {
@@ -980,7 +981,7 @@
   })();
 
   // ==================== SLAYT 16 KISAYOLLAR ====================
-  if ($("#s16-demo-git")) $("#s16-demo-git").onclick = () => git(8);
+  if ($("#s16-demo-git")) $("#s16-demo-git").onclick = () => git(9);
   if ($("#s16-bas")) $("#s16-bas").onclick = () => git(0);
 
   // Başlat

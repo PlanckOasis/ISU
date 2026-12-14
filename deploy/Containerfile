@@ -5,6 +5,7 @@ RUN apk add --no-cache caddy tini
 COPY web/dist /srv
 # Sunum: 16 slaytlık animasyonlu sürüm /sunum adresinde
 COPY docs/sunum/animasyonlu/v1 /srv/sunum
+COPY video /srv/video
 COPY server /app
 COPY deploy/Caddyfile /etc/caddy/Caddyfile
 ENV XDG_DATA_HOME=/data XDG_CONFIG_HOME=/data/config CIHAZ_DOSYA=/srv/cihazlar.json
