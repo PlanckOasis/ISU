@@ -183,7 +183,7 @@ D. Yayın: Oracle ARM sunucu + myRouter + ücretsiz adres (yedek: GitHub Pages)
 - **Gerçek hayatta:** Akıllı sayaçlar evin saatlik tüketimini dijital olarak ölçebiliyor. Bu, sunumda "zorluklar ve sonraki adım" başlığında anlatılır, prototipe bağlanmaz.
 
 **Gereken araştırma ve veri:**
-- [ ] A1. Saatlik kaynak dağılımı verisi indirilip `data/ham/`'a konacak; sütunlar ve lisans kontrol edilecek (§3, Faz 1'in tek eksiği).
+- [x] A1. (EPİAŞ kaynaklı 2015–2020 saatlik veri okundu, commit `e2eabeb`; lisans `docs/veri_kaynaklari.md`'de kontrol edilecek) Saatlik kaynak dağılımı verisi indirilip `data/ham/`'a konacak; sütunlar ve lisans kontrol edilecek (§3, Faz 1'in tek eksiği).
 - [ ] A2. Akıllı sayaç: Türkiye'de kimin kurduğu, ne kadar yaygın olduğu ve saatlik veriye vatandaşın nasıl eriştiği (EPDK / dağıtım şirketi kaynağıyla). Yalnızca sunumun "zorluklar" kısmı için.
 - [ ] A3. Örnek ev profilleri için cihaz güçleri (çamaşır, bulaşık, klima, fırın, ütü, şarj; kW ve tipik süre). Kaynaklı tablo `docs/veri_kaynaklari.md`'ye.
 - [ ] A4. Kaynak dağılımı **Türkiye geneli**dir; bölgesel saatlik üretim verisi var mı araştırılacak. Yoksa sitede "Türkiye şebekesi" yazar (§12).
@@ -254,3 +254,27 @@ D. Yayın: Oracle ARM sunucu + myRouter + ücretsiz adres (yedek: GitHub Pages)
 | A2, B4 | | | Sunum "zorluklar", §12 |
 | C1–C5 | | | Bu bölüm + `PROMPT_BOOK.md` |
 | D1–D5 | | | README "Kurulum" |
+
+## 14. Gösterim yöntemi: gerçek veri + kasaba simülasyonu (öneri, takım onayı bekliyor)
+
+**Soru:** Etkiyi simülasyonla mı, yalnızca gerçek veriyle mi gösterelim?
+
+**Öneri: ikisi birlikte, rolleri ayrı.**
+
+| | Gerçek veri (ana kanıt) | Kasaba simülasyonu (etkiyi görünür kılan demo) |
+|---|---|---|
+| Ne gösterir | Türkiye şebekesinde saat saat kaynak dağılımı, yeşil saatler, tahminin doğrulaması (MAE, isabet) | 1 güneş + 1 rüzgâr + 1 termik santralin beslediği bir kasaba: rastgele kullanım vs YZ planlı kullanım, termik üretimin ne kadar düştüğü |
+| Neden gerekli | Minimum Başarı Çıktısı gerçek veri ve test ister; jüri "nereden biliyorsunuz?" sorusunu buna sorar | Ulusal şebekede tek bir evin kaydırması ölçülemeyecek kadar küçüktür; etkiyi ancak kapalı bir sistemde gösterebiliriz |
+| Etiket | Kaynak ve tarih | Her grafikte **"örnek/sentetik veri (simülasyon)"** (şartname 8.2) |
+
+**Simülasyonun güvenilir olması için kurallar:**
+- Güneş ve rüzgâr üretim **eğrileri gerçek veriden** alınır (seçilen bir bölgenin ya da Türkiye'nin saatlik güneş/rüzgâr profili, kasaba boyutuna ölçeklenir). Sadece ölçek sentetiktir.
+- Termik santral açığı kapatır: termik = max(0, talep − güneş − rüzgâr). Depolama yok; fazla yenilenebilir "kullanılamayan" olarak ayrıca gösterilir (esas sorunumuz tam bu).
+- Rastgele kullanım ile planlı kullanımda **toplam kWh aynıdır**, yalnızca saatler değişir. Aksi hâlde kazanç hileli görünür.
+- Aynı simülasyon birkaç farklı gün (güneşli, bulutlu, rüzgârlı) ve birkaç rastgele tohum ile koşulur; ortalama ve aralık verilir, tek iyi gün seçilmez.
+- Ölçütler: termik kWh düşüşü, CO₂ düşüşü, boşa giden yenilenebilir kWh düşüşü, yenilenebilir payı artışı.
+- Planı YZ yerleştirse de sonuç hesabı koddan gelir (§4, §11).
+
+**Sunumda cümle:** "Gerçek veride yeşil saatleri bulduk ve tahminimizi test ettik. Bu saatlere kaydırmanın etkisini görmek için gerçek üretim eğrileriyle bir kasaba simülasyonu kurduk."
+
+**Dikkat:** İlk gerçek veri koşusunda (commit `e2eabeb`) tahmin modelinin MAE'si (34,1) "dünkü aynı saat" kıyasından (25,6) kötü; yeşil saat isabeti ise daha iyi (0,83 / 0,73). Sunumda ikisi de dürüstçe yazılır (§5).
