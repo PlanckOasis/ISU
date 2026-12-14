@@ -14,7 +14,7 @@
 
 ## 2. Zayıf yanlar, cevaplar ve 16.00'a kadar kapatma adımları
 
-Rol adları `PROJE.md` §8'deki **onaylanmamış öneridir**; takım kendi dağılımını yapsın. Süreler tahmindir. Teslim hedefi 15.45; **15.00'ten sonra yeni özellik eklemeyin**, yalnızca metin/README/slayt düzeltin.
+Roller kesindir: `PROJE.md` §8 (Enes veri setleri ve kaptan, Hasan sunum, Eren web sitesi, Emir uygulama ve fikir). Süreler tahmindir. Teslim hedefi 15.45; **15.00'ten sonra yeni özellik eklemeyin**, yalnızca metin/README/slayt düzeltin.
 
 | # | Zayıf yan | Jüri sorusu | Cevap | Bugün kapat: ne / kim / süre |
 |---|---|---|---|---|
@@ -183,16 +183,16 @@ Kayıt masası (repoda değil, kaptan kontrol eder): müdürlük onaylı başvur
 
 > **Dosya:** `docs/sunum/sunum.html` (onaylı etkileşimli HTML sunum) ve `docs/sunum/Yesil_Saat_Sunum.pdf` (5 sayfalık teslim PDF yedeği; 16:9). Toplam konuşma hedefi: **2 dk 55 sn** (3 dakikalık üst sınır için 5 sn güvenlik payı). Kişi dağılımı takım provasında değiştirilebilir; önemli olan **4 üyenin de konuşmasıdır (Ö6)**.
 
-### Slayt 1 · Problem, Depolama Kısıtı ve Önemi (0.00 – 0.35 · 35 sn) — *Konuşmacı 1 (Emir Selahattin · Tasarım ve Anlatım)*
+### Slayt 1 · Problem, Depolama Kısıtı ve Önemi (0.00 – 0.35 · 35 sn) — *Konuşmacı 1 (Emir Selahattin · Uygulama ve Fikir)*
 > "Merhaba, biz İstanbul Atatürk Fen Lisesi'nden **A-Eye** takımıyız. Projemiz **Yeşil Saat** çoğu kişinin fark etmediği bir fiziksel gerçeğe dayanıyor: **elektrik su gibi depoda bekletilemez; şebekede üretilen her kilovatsaat aynı saniyede tüketilmek zorundadır.** Türkiye'nin saatlik ~40 bin megavatsaatlik yükünü öğleden akşama saklayacak dev bataryalar milyarlarca dolarlık yatırım gerektirir ve mevcut depolama kapasitesi çok sınırlıdır. Bu yüzden öğlen güneş zirvedeyken üretilen temiz elektrik o anda kullanılmazsa akşama aktarılamaz; akşam herkes eve döndüğünde ise güneş sıfırlanır, açığı doğal gaz ve kömür kapatır, toptan fiyat **2,3 katına** fırlar. Tek zamanlı faturada her saat aynı göründüğü için vatandaş bunu fark etmez. Biz **COP31 35x35** ve **2053 net sıfır** hedefleriyle uyumlu en ucuz sanal bataryayı, yani esnek tüketimi doğru saate kaydırmayı sunuyoruz."
 
-### Slayt 2 · Gerçek Veri ve Ana Bulgu (0.35 – 1.15 · 40 sn) — *Konuşmacı 2 (Hasan Emir · Veri Sorumlusu)*
+### Slayt 2 · Gerçek Veri ve Ana Bulgu (0.35 – 1.15 · 40 sn) — *Konuşmacı 2 (Hasan Emir · Sunum Hazırlığı)*
 > "EPİAŞ Şeffaflık Platformu'ndan **2024–2026 dönemine ait 24 bin 840 saatlik** lisanslı ve lisanssız gerçek üretim verisiyle toptan fiyatları analiz ettik ve IPCC yaşam döngüsü katsayılarıyla saatlik karbon yoğunluğunu hesapladık. Ana bulgumuz çok net: **en ucuz saat ile en yeşil saat örtüşüyor.** Saat **12.00** hem **323 gram CO₂/kWh** ile en temiz hem de **1.357 TL/MWh** ile toptanda en ucuz saatken; akşam **20.00**'de karbon yoğunluğu **377 grama**, toptan fiyat ise **3.118 TL'ye (2,3 katına)** çıkıyor. Bu bulgu üç yılın tamamında ve dört mevsimin hepsinde sabit. İlk incelediğimiz Kaggle setinde lisanssız güneş eksik olduğu için akşam yeşil görünüyordu; Ember toplamlarıyla çapraz doğrulayıp bu hatayı yakaladık ve lisanssız güneşi ekleyerek gerçek tabloyu ortaya çıkardık."
 
-### Slayt 3 · Çalışan Prototip ve Sorumlu YZ (1.15 – 2.00 · 45 sn) — *Konuşmacı 3 (Yağız Eren · Yayın ve Altyapı)*
+### Slayt 3 · Çalışan Prototip ve Sorumlu YZ (1.15 – 2.00 · 45 sn) — *Konuşmacı 3 (Yağız Eren · Web Sitesi)*
 > "Canlı yayındaki **yesilsaat.citadel3d.com** sitemiz doğrudan bu `data.json` çıktısını okuyor ve üç sekmeden oluşuyor. **Evim** sekmesinde hiçbir kişisel veri ya da adres toplamadan kullanıcının esnek cihaz profilini çıkarıyoruz. **Yeşil saatler** sekmesinde 24 saatlik CO₂ renk kadranını ve yarının tahminini sunuyoruz. **Planlayıcı** sekmesinde ise 8 basamaklı sorumlu yapay zekâ zincirimiz var: kullanıcı rutinini doğal dille yazıyor; NIM ve Gemini modelleri metni yalnızca şemalı JSON'a çeviriyor. **Hiçbir sayıyı yapay zekâ üretmiyor**; tüm CO₂ ve fiyat hesabını kural tabanlı kodumuz yapıyor ve sistem yapay zekâ kapalıyken de yüzde yüz çalışıyor. Yalnızca **1 kWh'lik** bir işi **19.00'dan 12.00'ye** kaydırmak **52 gram daha düşük karbon yoğunluğu**, toptan piyasada **1,73 TL**, üç zamanlı mesken tarifesinde ise **yaklaşık 1,80 TL** fark sağlıyor."
 
-### Slayt 4 · Doğrulama ve Dürüst Sınırlar (2.00 – 2.28 · 28 sn) — *Konuşmacı 4 (Muhammed Enes · Takım Kaptanı, YZ & Yazılım)*
+### Slayt 4 · Doğrulama ve Dürüst Sınırlar (2.00 – 2.28 · 28 sn) — *Konuşmacı 4 (Muhammed Enes · Takım Kaptanı, Veri Setleri)*
 > "Tahmin modelimizi 'dünkü aynı saat' kıyasıyla sınadık ve sonucu dürüstçe raporluyoruz: **son 365 günde** modelimiz MAE'de kıyastan iyi (**23,7'ye karşı 24,6**); **son 28 günde** mutlak hatası kıyastan yüksek (**30,4'e karşı 26,5**). Ancak ürünümüzün asıl görevi günün **en yeşil 4 saatini doğru sıralamak** ve modelimiz yeşil saat isabetinde her iki pencerede de üstün (**%84'e karşı %73**). Sınırlarımız da açık: ortalama yoğunluk kullandığımız için kesin 'kaçınılan emisyon' yerine 'daha yeşil saat' diyoruz; ayrıca üç zamanlı tarifede en ucuz dilim olan gecenin **416 gramla** aslında en kirli dilim olduğunu gösteriyoruz."
 
 ### Slayt 5 · Etki, Kazan-Kazan Teşvik Önerisi ve Kapanış (2.28 – 2.55 · 27 sn) — *Konuşmacı 4 (Muhammed Enes · Kaptan)*

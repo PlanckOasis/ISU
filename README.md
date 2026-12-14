@@ -56,14 +56,14 @@ Her rakamın formülü ve kaynağı yanında. Hepsi **ortalama emisyon faktörü
 **Sınırlar:** tarife ve PTF farkı aynı şey değildir; CO₂ farkı orta büyüklüktedir; kaydırılabilir yük payı ölçülmedi; çok kişi aynı saate kaydırırsa fark azalır.
 
 ## Ekip
-| GitHub | Rol (şartname/kılavuz iş bölümü) |
+| GitHub | Rol (takımın kesin iş bölümü, 14.12.2026) |
 |---|---|
-| [@PlanckOasis](https://github.com/PlanckOasis) | **Yağız Eren Yitik** · Yayın ve altyapı: YZ API anahtarları, sunucu, alan adı |
-| [@mhdkr2012-ai](https://github.com/mhdkr2012-ai) | **Muhammed Enes Kara** · **Takım kaptanı** (teslimi yapar) · Yapay zekâ ve yazılım: EPİAŞ verisi, analiz, tahmin modeli, otomatik güncelleme |
-| [@hasanemirkul9-coder](https://github.com/hasanemirkul9-coder) | **Hasan Emir Kul** · Veri sorumlusu: veri setlerinin karşılaştırılması ve doğrulanması, kod birleştirme ve çakışmalar |
-| [@emirselahattindemirci78-max](https://github.com/emirselahattindemirci78-max) | **Emir Selahattin Demirci** · Tasarım ve anlatım: web sitesi arayüzü, sunum |
+| [@PlanckOasis](https://github.com/PlanckOasis) | **Yağız Eren Yitik** · Web sitesi: geliştirme ve yayın, YZ API anahtarları, sunucu, alan adı |
+| [@mhdkr2012-ai](https://github.com/mhdkr2012-ai) | **Muhammed Enes Kara** · **Takım kaptanı** (teslimi yapar) · Veri setleri: EPİAŞ verisi, analiz, tahmin modeli, otomatik güncelleme |
+| [@hasanemirkul9-coder](https://github.com/hasanemirkul9-coder) | **Hasan Emir Kul** · Sunum hazırlığı ve sunum; veri doğrulama, kod birleştirme ve çakışmalar |
+| [@emirselahattindemirci78-max](https://github.com/emirselahattindemirci78-max) | **Emir Selahattin Demirci** · Uygulama ve fikir: proje fikri, uygulamanın içerik ve kullanım akışı |
 
-Roller: **Problem sahibi** (problemi tanımlar) · **Veri sorumlusu** (veriyi temizler, grafikler) · **Yapay zekâ ve yazılım** (prototip, Prompt Book) · **Tasarım ve anlatım** (arayüz, sunum, README). Bir kişi takım kaptanı olur ve teslimi yapar.
+Kılavuzun önerdiği roller (problem sahibi, veri sorumlusu, YZ ve yazılım, tasarım ve anlatım) takımda yukarıdaki iş bölümüyle karşılandı. Takım kaptanı teslimi yapar.
 
 ## Önce bunları oku
 1. **[HACKATHON_BAGLAM.md](HACKATHON_BAGLAM.md):** günün saatleri, veri, mimari, takım kararları.

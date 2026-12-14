@@ -114,10 +114,10 @@ Jüri ağırlıklı olarak bilişim/YZ uzmanı. Puanı şunlar getirir:
 
 | Kişi | Rol |
 |-----|-------|
-| Muhammed Enes Kara | Takım kaptanı; YZ ve yazılım (veri, analiz, model, otomatik güncelleme) |
-| Yağız Eren Yitik | Yayın ve altyapı (API anahtarları, sunucu, alan adı) |
-| Emir Selahattin Demirci | Tasarım ve anlatım (arayüz, sunum) |
-| Hasan Emir Kul | Veri sorumlusu (veri setlerinin doğrulanması, birleştirme ve çakışmalar) |
+| Muhammed Enes Kara | Takım kaptanı; veri setleri (EPİAŞ verisi, analiz, model, otomatik güncelleme) |
+| Yağız Eren Yitik | Web sitesi (geliştirme ve yayın, API anahtarları, sunucu, alan adı) |
+| Emir Selahattin Demirci | Uygulama ve fikir (proje fikri, uygulamanın içerik ve kullanım akışı) |
+| Hasan Emir Kul | Sunum hazırlığı ve sunum (veri doğrulama, birleştirme ve çakışmalar) |
 
 Ayrıntı README "Ekip" tablosunda.
 
