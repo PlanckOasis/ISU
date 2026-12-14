@@ -68,6 +68,20 @@ Kaggle dosyasında tüketim − toplam üretim farkı, Ember'e göre eksik olan 
 | IPCC AR5 katsayıları | **doğrulanamadı** (ipcc.ch PDF'i 403 verdi) |
 | EPİAŞ 2024-2026: yıl/mevsim ayrımı, lisanslı-toplam kıyası, Ember TWh, PTF uçları, boş değer | **yapılmadı**, ham `epias_2024-01-01_2026-10-31.csv` gerekli |
 
+## Literatür ve bağlam kaynakları (sunum için; veri değil, 14.12.2026)
+
+Sayfaları açılıp özeti okundu; yalnızca metin ve atıf için kullanılır, lisans ayrıca kontrol edilmedi. Yorumlar: `docs/SUNUM_STRATEJISI.md` §4.
+
+| Kaynak | Bağlantı | Erişim tarihi | Ne için |
+|---|---|---|---|
+| Radovanovic ve ark., *Carbon-Aware Computing for Datacenters*, 2021 | https://arxiv.org/abs/2106.11750 | 14.12.2026 | Esnek yükü düşük karbonlu saate kaydırma |
+| Radovanovic, Google blog, 22.04.2020 | https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/data-centers-work-harder-sun-shines-wind-blows/ | 14.12.2026 | Aynı sistemin açıklaması |
+| WattTime, *Average vs. Marginal Emissions* | https://watttime.org/?p=1737 | 14.12.2026 | Ortalama ve marjinal faktör tartışması (sınır notu) |
+| Lavalley, Electricity Maps, 23.12.2024 | https://www.electricitymaps.com/blog/optimizing-electricity-consumption-with-a-marginal-signal-may-not-reduce-its-carbon-footprint | 14.12.2026 | Aynı tartışmanın karşı görüşü |
+| Aydem Perakende, *Day and Night Tariff / Peak Times*, 15.06.2026 | https://www.aydemperakende.com.tr/en/blog/day-and-night-tariff-peak-times | 14.12.2026 | Üç zamanlı tarife saatleri. **Sayfada TL fiyatı yok; tarife rakamları doğrulanacak** |
+| Brandon, List ve ark., PNAS, 2018 | https://pmc.ncbi.nlm.nih.gov/articles/PMC6431171 | 14.12.2026 | Dürtmenin pik tüketime etkisi (ABD) |
+| List, Pragidis, Price, NBER WP 32837, 2024 | https://nber.org/system/files/working_papers/w32837/w32837.pdf | 14.12.2026 | Dürtme ve yük kaydırma (İsveç) |
+
 ## Denenip alınamayanlar (14.12.2026)
 
 - EPİAŞ Şeffaflık API: PTF, gerçek zamanlı üretim ve tüketim uçları giriş (TGT) istiyor, veri çekilmedi.
