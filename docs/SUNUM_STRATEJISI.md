@@ -10,24 +10,33 @@
 4. **İki ölçüt örtüşüyor.** En ucuz saat (12.00, 1.357 TL/MWh) ile en düşük CO₂ (12.00, ~323 g/kWh) aynı: kullanıcıya "ya para ya iklim" dedirtmiyor. 20.00'de PTF 3.118, CO₂ ~377.
 5. **Açıklanabilir, düşük maliyetli.** Basit kural + tahmin; YZ sayı üretmiyor, yalnızca metni tabloya çevirip yorumluyor (Ö7). Maliyet ≈ 0, veri günlük otomatik güncelleniyor (Ö4).
 6. **COP31 uyumu net.** Temiz enerji, elektrifikasyon (35x35), talep tarafı esnekliği; Türkiye 2053 net sıfır ve 7552 sayılı İklim Kanunu.
-7. **Somut, anlatılabilir örnek.** 19.00 → 12.00, 1 kWh: yaklaşık 50 g CO₂ ve 1,73 TL (toptan fiyatla) daha az. (Saatlik ortalamalardan 376 − 323 = 53 g; README 52 g yazıyor, yuvarlama farkı. Sunumda "yaklaşık 50 g" denir.)
+7. **Somut, anlatılabilir örnek.** 19.00 → 12.00, 1 kWh: 52 g CO₂ ve 1,73 TL (toptan fiyatla) daha az. Üç zamanlı tarifede de ~1,80 TL fark var (§4, kaynak 6).
 
-## 2. Zayıf yanlar ve jürinin zor soruları
+## 2. Zayıf yanlar, cevaplar ve 16.00'a kadar kapatma adımları
 
-| # | Zayıf yan | Jüri sorusu | Önerilen cevap |
-|---|-----------|-------------|----------------|
-| 1 | **PTF toptan fiyat**, evin faturası değil | "Ev gerçekten 1,73 TL kazanır mı?" | "Hayır, tek zamanlı tarifede kazanmaz. TL, toptan piyasadaki maliyet farkını gösterir. Üç zamanlı tarifede ev bunu kısmen görür." (Tarifede 17–22 zaten 'puant' ve en pahalı; bkz. §4 kaynak 5.) |
-| 2 | **Ortalama emisyon faktörü**, marjinal değil | "Çamaşırı kaydırınca gerçekten ne kadar CO₂ azalır?" | "Biz ortalama yoğunluk kullandık: şebekenin o saatteki karışımı. Gerçek kaçınılan emisyon marjinal santrale bağlı ve farklı olabilir; bu bilimsel bir tartışma (kaynak 3–4). Sıralama için kullanıyoruz, kesin tasarruf iddiası için değil." |
-| 3 | **CO₂ farkı orta büyüklükte** (323 ↔ 377 g/kWh, ~%15) | "Bu fark etki yaratacak kadar büyük mü?" | "Tek ev için küçük, ama yük kaydırma toplamda anlamlı: akşam pikinin düşmesi gaz santralini devreden çıkarır. Yine de tek tek etkiyi şişirmiyoruz." |
-| 4 | **IPCC katsayıları doğrulanmadı** | "Katsayılar nereden?" | "IPCC AR5 WG3 Annex III yaşam döngüsü medyanları. Takımca ayrıca doğrulanmadı; liste `docs/veri_kaynaklari.md`'de." (Sunumdan önce Annex III tablosuna bakıp rakamları teyit edin.) |
-| 5 | **Tahmin modeli son 28 günde kıyastan kötü** (MAE 30,4 / 26,5) | "Modeliniz basit kıyasa yenildi, neden kullanıyorsunuz?" | "Son 365 günde iyi (23,7 / 24,6), yeşil saat isabeti her iki pencerede iyi (%84 / %73; %68 / %60). Ürün saatleri sıralıyor, mutlak değeri değil; o yüzden isabeti esas aldık. Seçimi doğrulama penceresinde yaptık, teste bakarak değil." |
-| 6 | **EPİAŞ verisinin lisansı belirsiz** | "Veriyi yeniden dağıtıyor musunuz?" | "Hayır. Ham veri repoda yok; herkes kendi ücretsiz hesabıyla indiriyor. Repoda yalnızca türetilmiş özet var." |
-| 7 | **Kullanım verisi ev ölçümü değil** | "Evin tüketimini nereden biliyorsunuz?" | "Bilmiyoruz; kullanıcının anlattığı alışkanlıktan tahmin ediyoruz ve sitede 'tahmin' yazıyor. Kişisel veri toplamıyoruz (11.3)." |
-| 8 | **Davranış değişir mi?** Kanıt yok | "İnsanlar gerçekten kaydırır mı?" | "Alan deneylerinde bilgi mesajları pik tüketimi yüzde birkaç düşürüyor (kaynak 6–7). Biz bunu ölçmedik; pilotta ölçmek bir sonraki adımımız." |
-| 9 | **Akşam talebi esnek mi?** | "Klima/ocak kaydırılamaz" | "Kaydırılabilir olanlar: çamaşır, bulaşık, şarj, su ısıtıcı. Uygulamada cihaz 'ertelenebilir' diye işaretleniyor." |
-| 10 | **Türkiye geneli veri, ilçe yok** | "Sancaktepe için mi?" | "Veri ulusal. İlçe yalnızca bağlam; ilçe iddiası yapmıyoruz." |
-| 11 | **YZ asistanı güvenilirliği** | "YZ yanlış saat önerirse?" | "YZ sayı üretmez; saatleri hesap verir. YZ çalışmazsa tablo elle doldurulur." |
-| 12 | **"Fazla enerji boşa gidiyor"** kaynaksız | "Kayıp ne kadar?" | Bu cümleyi kullanmayın. "En çok bu saatlerde üretiliyor" deyin (PROJE.md §12). |
+Rol adları `PROJE.md` §8'deki **onaylanmamış öneridir**; takım kendi dağılımını yapsın. Süreler tahmindir. Teslim hedefi 15.45; **15.00'ten sonra yeni özellik eklemeyin**, yalnızca metin/README/slayt düzeltin.
+
+| # | Zayıf yan | Jüri sorusu | Cevap | Bugün kapat: ne / kim / süre |
+|---|---|---|---|---|
+| 1 | **PTF toptan fiyat**, evin faturası değil | "Ev gerçekten 1,73 TL kazanır mı?" | "Tek zamanlı tarifede hayır. Üç zamanlı tarifede evet: 17–22 puant 6,1725, 06–17 gündüz 4,3755 TL/kWh (EPDK 4 Nis 2026 tablosu; §4 kaynak 6, PDF'in kendisi doğrulanmadı). 19.00→12.00 kaydırınca 1 kWh için ~1,80 TL fark. Toptan fiyat bunu doğrulayan bağımsız göstergedir." | Arayüze "üç zamanlı tarife" satırı ekle ve rakamı resmî tabloyla (EPDK sitesi / dağıtım şirketi) teyit et / yazılım + veri / 20 + 10 dk |
+| 2 | **Ortalama emisyon faktörü**, marjinal değil | "Kaçınılan CO₂ gerçekten bu mu?" | "Ortalama yoğunluk kullandık; marjinal faktör tartışması var (kaynak 3–4). Kesin 'X g kaçınıldı' yerine 'bu saat daha yeşil' diyoruz." | Slayt 4'e ve README sınırlar bölümüne tek cümle / problem sahibi / 5 dk |
+| 3 | **CO₂ farkı orta büyüklükte** | "Fark etki için yeterli mi?" | "19.00→12.00: 52 g/kWh, yani ~%14 daha az (376→323). Günde yalnızca 1 kWh kaydıran bir ev yılda ~19 kg CO₂ (0,052 × 365). Tek ev için küçük, ama bedeli sıfır ve ölçeklenir. Çok kişi kaydırırsa fark azalabilir, bu yüzden pilotta izlenmeli." | 19 kg hesabını README'ye yaz, slayt 5'e koy / veri sorumlusu / 5 dk |
+| 4 | **IPCC katsayıları doğrulanmadı** | "Katsayılar nereden?" | "IPCC AR5 WG3 Annex III yaşam döngüsü medyanları; takımca teyit edildi." (yalnızca teyit ederseniz söyleyin) | Annex III tablosunu açıp 8 katsayıyı koddakiyle karşılaştır, `veri_kaynaklari.md`'ye link+tarih yaz. Yapamazsan "doğrulanıyor" de / veri sorumlusu / 15 dk |
+| 5 | **Model son 28 günde kıyastan kötü** | "Basit kıyasa yenildiniz, neden bu model?" | "Son 365 günde iyi (23,7 / 24,6); yeşil saat isabeti iki pencerede de iyi (%84 / %73 ve %68 / %60). Ürün saatleri sıralıyor. Yöntemi test penceresine bakmadan, doğrulama penceresinde seçtik." | Slayt 4 cümlesini ezberle; arayüzde kıyas MAE'sini göster / yazılım / 10 dk |
+| 6 | **EPİAŞ veri lisansı belirsiz** | "Veriyi paylaşabilir misiniz?" | "Ham veri repoda yok; herkes kendi ücretsiz hesabıyla indirir. Repoda yalnızca türetilmiş özet var." | Şeffaflık Platformu kullanım koşullarını oku (bu çalışmada okunmadı), bulduğunu `veri_kaynaklari.md`'ye yaz; bulamazsan "lisans belirtilmemiş, yeniden dağıtılmıyor" yaz / veri sorumlusu / 10 dk |
+| 7 | **Veri dönemi kısa** (01.2024–10.2026, ~2,8 yıl; Kasım–Aralık yok) | "Mevsim farkı? Bulgu kırılgan mı?" | "Kaggle'daki ters sonuç lisanssız güneş eksikliğinden çıktı ve bunu biz yakaladık. Yıl ve mevsim bazında ayrı bakılması gerek." | 2024, 2025, 2026 ayrı ayrı ve yaz/kış için en düşük CO₂ saatini hesapla; 11–14 çıkıyorsa slayt 2'ye "her yıl aynı" yaz, çıkmıyorsa dürüstçe yaz / veri sorumlusu / 20 dk |
+| 8 | **Tek şebeke, il/ilçe verisi yok** | "Sancaktepe için mi?" | "Veri Türkiye geneli; ilçe yalnızca bağlam, ilçe iddiası yapmıyoruz. Yenilenebilir üretim bölgeye göre çok değişir; ulusal ortalama kullanıcıya ortalama bir kılavuzdur." | Sitedeki ve slayttaki "Sancaktepe/rüzgâr türbini" ifadelerini kontrol et, kaynaksız olanı sil / tasarım / 5 dk |
+| 9 | **Hane tüketim verisi yok** | "Evin tüketimini nereden biliyorsunuz?" | "Bilmiyoruz, kullanıcının anlattığı alışkanlıktan tahmin ediyoruz; sitede 'tahmin' yazıyor. Kişisel veri toplamıyoruz." Gelecekte sayaç verisi gerekir; bunun nasıl alınacağı doğrulanmadı. | Demo profilinin "örnek/sentetik veri" etiketi ekranda var mı kontrol et; cihaz kWh değerlerinin kaynağı/varsayımı `veri_kaynaklari.md`'de yazılı mı bak / tasarım + veri / 10 dk |
+| 10 | **Davranış değişikliği kanıtı yok** | "İnsanlar gerçekten kaydırır mı?" | "Yabancı alan deneylerinde bilgi raporları pik tüketimi %3,8–6,8, İsveç'te toplamı %9,8 düşürdü (kaynak 7–8). Türkiye'de ölçmedik; pilotun hedefi bu." | README'ye 2 satırlık "pilot ölçüm planı" (örn. 2 hafta, kaydırılan kWh sayacı) / tasarım ve anlatım / 10 dk |
+| 11 | **Gerçek kullanıcıya ulaşma planı yok** | "Kim kullanacak, nasıl yayılır?" | "Önce okul: pano + QR kod; sonra veli grupları. Maliyet ≈ 0: statik site + günlük veri güncelleme." | Slayt 5'e 3 maddelik "3 adımlı plan" (okul → mahalle → şehir) ekle / tasarım ve anlatım / 10 dk |
+| 12 | **Canlıya alma ve güncelleme** | "Veri nasıl güncellenir, yaşar mı?" | "GitHub Actions her gün 07.00'de EPİAŞ'tan indirip `data.json`'ı yeniler; kimlik GitHub Secrets'ta." | Actions'ta son koşunun yeşil olduğunu kontrol et, değilse düzelt veya "elle güncelleme" de / yazılım / 5 dk |
+| 13 | **YZ asistanı hata yapar / anahtar** | "YZ yanlış saat verirse?" | "YZ sayı üretmez, yalnızca metni tabloya çevirir ve hesabı yorumlar; anahtarsız elle doldurma modu var." | Demoyu YZ'siz modda da bir kez çalıştır, kayda al / yazılım / 5 dk |
+| 14 | **Akşam talebi ne kadar kaydırılabilir** | "Klima ve ocak kaydırılamaz." | "Yalnız ertelenebilir cihazlar (çamaşır, bulaşık, şarj) kaydırılır; kaydırılabilir pay hanedir değişir ve bizde ölçülmedi." | Slayt/README'de "kaydırılabilir payı ölçmedik" cümlesi / problem sahibi / 3 dk |
+| 15 | **Ölçek etkisi** (herkes öğlene kaydırırsa yeni pik) | "Herkes aynı saati seçerse?" | "Evet, büyük ölçekte fark azalır; zaten talep dengelemesi hedefimiz. Bu bir pilot ve izleme konusu; modellemedik." | Cevabı ezberle, belgeye eklemek yeter / hepsi / 0 dk |
+| 16 | **TL değerleri enflasyonla eskir** | "TL rakamları güncel mi?" | "PTF 2024–2026 ortalamasıdır; tarife 4 Nisan 2026 tablosudur. Tarih etiketi ekranda." | Her TL rakamının yanına tarih yaz / tasarım / 5 dk |
+| 17 | **Sunum ve YZ kuralları** | "YZ çıktısını anlıyor musunuz?" | Herkes en az bir hesabı (CO₂ yoğunluğu formülü) ve doğrulamayı (MAE) açıklayabilmeli. | Her üye 1 dk'lık "kendi bölümüm" provası / hepsi / 15 dk |
+
+**Öncelik (toplam ~1,5 saat, paralel yapılırsa 30–40 dk):** 1, 7, 4, 6, 12, 13. Geri kalanlar metin işi.
 
 ## 3. Sunum stratejisi
 
@@ -37,7 +46,7 @@ Sunum 3 dk + 2 dk soru, ≤5 slayt PDF, salon bilgisayarı. Puan ağırlıkları
 |---|---|---|---|---|
 | 1. Problem | 30 sn | "Aynı 1 kWh aynı değil." Depolama sınırlı, akşam pikini fosil kapatıyor. COP31 35x35 + 2053 hedefi. | 2053, 35x35 | Ö1 |
 | 2. Veri ve bulgu | 40 sn | EPİAŞ 2024–2026 saatlik. Grafik: saate göre CO₂ + PTF. "Ucuz ve yeşil saat örtüşüyor." Yan not: Kaggle 2023'te tersiydi, lisanssız güneşi ekleyince düzeldi. | 12.00: ~323 g/kWh, 1.357 TL/MWh; 20.00: ~377, 3.118 | Ö2 |
-| 3. Prototip + 60 sn demo | 60 sn | Akış: bulgu cümlesi → grafik → 19.00→12.00 hesabı → sınır notu. | ~50 g CO₂, 1,73 TL (1 kWh) | Ö3, Ö5 |
+| 3. Prototip + 60 sn demo | 60 sn | Akış: bulgu cümlesi → grafik → 19.00→12.00 hesabı → sınır notu. | 52 g CO₂, 1,73 TL (1 kWh) | Ö3, Ö5 |
 | 4. Doğrulama ve dürüst sınırlar | 30 sn | Test ayrımı, MAE, kıyas. "Son 28 günde kıyastan kötü, yeşil saati yine daha iyi buluyor." Sınırlar: PTF toptan, ortalama faktör. | MAE 23,7/24,6 (365 gün), 30,4/26,5 (28 gün); isabet %84/%73 | Ö2, Ö7 |
 | 5. Etki, uygulanabilirlik, ekip | 20 sn + rol paylaşımı | Okul/mahalle pilotu, günlük otomatik güncelleme, maliyet ≈ 0, KVKK: kişisel veri yok. Sonraki adım: pilotta davranışı ölçmek, marjinal faktör. Roller. | — | Ö4, Ö6, Ö7 |
 
@@ -66,15 +75,23 @@ Aşağıdakilerin hepsinin sayfası açılıp özeti okundu (14.12.2026). Okunma
 **Türkiye'de çok zamanlı tarife**
 5. Aydem Perakende, *Day and Night Tariff / Peak Times*, 15.06.2026. Gündüz 06–17 (ortalama fiyat), puant 17–22 (en yüksek birim fiyat), gece 22–06 (en düşük); tek koşul dijital (akıllı) sayaç. Kış saatinde dilimler kayıyor. Sayfada TL fiyatı yok. https://www.aydemperakende.com.tr/en/blog/day-and-night-tariff-peak-times
 
-> Yorum: Tarifede öğle "ortalama", gece "en ucuz". Bizim bulgumuzda toptan fiyat öğlen en düşük, tarifede ise gece en ucuz. Yani "mevcut tarife öğle güneşini ödüllendirmiyor" çıkarımı **DOĞRULANACAK**: Aydem sayfasında TL fiyatı yok, tarife rakamları kaynaktan teyit edilmeden bu cümle slayta girmez. Bunu "politika önerisi" olarak sunabilirsiniz, ama yalnızca bu bulguya dayanarak değil: tarife rakamlarını doğrulamadan "fark şu kadar" demeyin.
+6. Karekod, *Elektrik Fiyatları 2026* (ikincil kaynak, son güncelleme 25.10.2026): mesken, alçak gerilim, çok zamanlı tarife, vergiler hariç, enerji + dağıtım toplamı, "EPDK tarife tablosu, 4 Nisan 2026" diye anılıyor. Gündüz 06–17: **4,3755**, puant 17–22: **6,1725**, gece 22–06: **2,9386** TL/kWh. https://www.karekod.org/blog/elektrik-fiyatlari/
+
+**"Tarife öğle güneşini ödüllendirmiyor" cümlesinin doğrulanması: kısmen yanlıştı, düzeltildi.**
+- Gündüz (06–17) puanttan **%29 ucuz** (4,3755 / 6,1725 = 0,71); 19.00→12.00 kaydırma 1 kWh'de **~1,80 TL** kazandırır (6,1725 − 4,3755). Yani tarife öğleyi puanta göre **ödüllendiriyor**.
+- Ama gece (22–06) gündüzden **%33 daha ucuz** (2,9386 / 4,3755 = 0,67). Gündüz dilimi tek bir fiyattır; 06–17 içinde öğle ile sabah arasında fark yok, güneş saatleri ayrı bir fiyat almıyor.
+- Doğru cümle: "Tarife akşam pikinden kaçmayı ödüllendiriyor (bizim bulgumuzla aynı yönde), ama öğle güneşini geceden fazla ödüllendirmiyor; en ucuz dilim gece." Gecenin CO₂ yoğunluğunu bu çalışmada hesaplamadık; "gece de yeşil mi" sorusu açık, sunumda iddia etmeyin.
+- **Doğrulama düzeyi (güncellendi 14.12, 13.15):** Üç ayrı sayfa aynı rakamları veriyor ve bunlar birbirini tutuyor. Çok Zamanlı Tarife (mesken), 4 Nisan 2026, vergiler hariç: aktif enerji gündüz 1,9506 / puant 3,7476 / gece 0,5137 TL/kWh + dağıtım bedeli 2,4249 TL/kWh (her dilimde aynı) = 4,3755 / 6,1725 / 2,9386. Toplamlar Karekod'daki rakamlarla birebir uyuyor (Akıllı Tarife de 4,38 / 6,17 / 2,94 yazıyor). Kaynak: [Çatı GES Atlası, mesken tarifesi](https://gesatlasi.com.tr/veri/elektrik-tarifeleri/mesken), EPDK Kurul Kararı 14461 (2 Nisan 2026), Resmî Gazete 4 Nisan 2026, sayı 33214 diye atıf yapıyor. **EPDK'nın kendi PDF'sini açamadım** (bu ortamda epdk.gov.tr erişimi engelli), bu yüzden kararın metnini bizzat görmedim. Üç bağımsız site aynı sayıyı veriyor ve toplamlar tutuyor; yine de sunumda "EPDK 4 Nisan 2026 tarife tablosu" derken tabloyu yarışma bilgisayarından bir kez açıp bakın: https://www.epdk.gov.tr/Detay/DownloadDocument?id=pI%2BXZjfJIU0%3D (Çatı GES Atlası'nın verdiği bağlantı). Dağıtım bölgesi ve vergiler (KDV vb.) fatura tutarını değiştirir.
+- **Önemli ayrıntı:** dağıtım bedeli dilimden bağımsız olduğu için kaydırmanın kazancı yalnızca aktif enerji farkıdır: puant→gündüz 1,80 TL/kWh (3,7476 − 1,9506), gündüz→gece 1,44 TL/kWh. Enerji bileşeni olarak gece gündüzün yalnızca ~%26'sı (0,5137 / 1,9506); toplam fatura bazında %67.
 
 **Davranış değişikliği ve dürtme (nudge)**
-6. Brandon, List, Metcalfe, Price, Rundhammer, *Testing for crowd out in social nudges: Evidence from a natural field experiment in the market for electricity*, PNAS, 2018. Güney Kaliforniya'da 42.100 hane: pik enerji raporu pik tüketimi ~%3,8, ev enerji raporu ~%2,1, ikisi birlikte ~%6,8 düşürdü. https://pmc.ncbi.nlm.nih.gov/articles/PMC6431171
-7. List, Pragidis, Price, *Toward an Understanding of the Economics of Prosumers: Evidence from a Natural Field Experiment*, NBER WP 32837, 2024. Çatı güneşi olan ~705 İsveç hanesinde raporlar haftalık tüketimi ~%9,8 düşürdü; etki bahar/yazda büyük, kışın küçük; kısmen yük kaydırma. https://nber.org/system/files/working_papers/w32837/w32837.pdf
+7. Brandon, List, Metcalfe, Price, Rundhammer, *Testing for crowd out in social nudges: Evidence from a natural field experiment in the market for electricity*, PNAS, 2018. Güney Kaliforniya'da 42.100 hane: pik enerji raporu pik tüketimi ~%3,8, ev enerji raporu ~%2,1, ikisi birlikte ~%6,8 düşürdü. https://pmc.ncbi.nlm.nih.gov/articles/PMC6431171
+8. List, Pragidis, Price, *Toward an Understanding of the Economics of Prosumers: Evidence from a Natural Field Experiment*, NBER WP 32837, 2024. Çatı güneşi olan ~705 İsveç hanesinde raporlar haftalık tüketimi ~%9,8 düşürdü; etki bahar/yazda büyük, kışın küçük; kısmen yük kaydırma. https://nber.org/system/files/working_papers/w32837/w32837.pdf
 
 > Yorum: Etkiler "birkaç yüzde" mertebesinde. Sunumda "devrim" yerine "ucuz ve ölçeklenir bir dürtme" çerçevesi daha inandırıcı. Bu çalışmalar ABD/İsveç; Türkiye için kanıt değil.
 
 ### Bulunamayan / doğrulanmayan
+- EPDK'nın kendi tarife PDF'si: bağlantı bulundu ama erişim engelli, içeriği okunamadı; fiyatlar üç ikincil siteden ve birbiriyle tutarlı.
 - Türkiye'de talep tarafı katılımı ve çok zamanlı tarife kullanım oranına dair akademik çalışma: aramada çıkan EMO/DergiPark PDF'lerinin içeriği açılıp okunmadı, bu yüzden kaynak olarak yazılmadı.
 - "Fazla yenilenebilir enerji boşa gidiyor" (Türkiye'de yük atma/kısıntı miktarı): kaynak bulunamadı. Sunuma girmesin.
 - IPCC AR5 katsayıları: bu çalışmada açılıp teyit edilmedi.
@@ -82,3 +99,44 @@ Aşağıdakilerin hepsinin sayfası açılıp özeti okundu (14.12.2026). Okunma
 
 ### Önemli not (sunum günü)
 Kaynak sayısı çok değil, ama jüri için yeterli: sunumda en çok 2 kaynak (Google carbon-aware computing + Brandon ve ark. nudge çalışması) anın. Yarışma kuralı gereği her kaynağı `docs/veri_kaynaklari.md`'ye de ekleyin (link + erişim tarihi).
+
+## 5. Yapılacaklar listesi (14.12, 13.05'ten itibaren; teslim hedefi 15.45, 15.00'ten sonra yalnız metin)
+
+Süreler tahmindir; roller takımın kararıdır.
+
+**A. Veri ve doğrulama**
+- [ ] Veriyi 2024, 2025, 2026 ve yaz/kış için ayrı hesapla; en düşük CO₂ saati her birinde 11–14 mü? Çıkmıyorsa dürüstçe yaz (20 dk)
+- [ ] IPCC Annex III katsayılarını koddakilerle karşılaştır, `veri_kaynaklari.md`'ye link + tarih yaz; yapılamazsa "doğrulanıyor" de (15 dk)
+- [ ] EPİAŞ Şeffaflık kullanım koşullarını oku, `veri_kaynaklari.md`'ye yaz (10 dk)
+- [ ] Cihaz kWh değerlerinin kaynağını/varsayımını `veri_kaynaklari.md`'ye yaz (10 dk)
+- [ ] Bu belgedeki literatür kaynaklarını `veri_kaynaklari.md`'ye ekle: link + erişim tarihi (10 dk)
+- [ ] EPDK tarife PDF'ini yarışma bilgisayarında bir kez aç ve §4 kaynak 6'daki rakamlarla karşılaştır (5 dk)
+
+**B. Prototip**
+- [ ] Arayüze üç zamanlı tarife satırı ekle (4,3755 / 6,1725 / 2,9386 TL/kWh, "4 Nis 2026, KDV hariç") (20 dk)
+- [ ] Arayüzde kıyas MAE'sini göster (10 dk)
+- [ ] Her TL rakamının yanına tarih etiketi koy (5 dk)
+- [ ] Demo profilinde "örnek/sentetik veri" etiketi ekranda mı? (5 dk)
+- [ ] GitHub Actions son koşusu yeşil mi? Değilse düzelt veya "elle güncelleme" de (5 dk)
+- [ ] Demoyu YZ'siz modda çalıştır ve 60 sn ekran kaydı al; ayrı dosya olsun (15 dk)
+
+**C. Metin ve slayt**
+- [ ] "Sancaktepe / rüzgâr türbini" gibi kaynaksız ifadeleri siteden ve slayttan sil (5 dk)
+- [ ] "Fazla enerji boşa gidiyor" cümlesini kullanma; "en çok bu saatlerde üretiliyor" de
+- [ ] README: ortalama-vs-marjinal sınırı, "günde 1 kWh kaydırma ≈ yılda 19 kg CO₂", 2 satırlık pilot ölçüm planı, "kaydırılabilir payı ölçmedik" (15 dk)
+- [ ] Slayt 5'e 3 adımlı plan: okul (pano + QR) → mahalle → şehir (10 dk)
+- [ ] 5 slaytı yaz, PDF'e çevir (≤5 slayt), salon bilgisayarında açılıp açılmadığını dene (40 dk)
+
+**D. Teslim**
+- [ ] README'deki `[DOLDURULACAK]` alanlarını doldur (rol tablosu)
+- [ ] Prompt Book (≥5 prompt) ve YZ Kullanım Beyanı güncel
+- [ ] Kodda anahtar/parola/kişisel veri yok (tara)
+- [ ] Repoyu public yap; temiz klonda README komutlarını dene
+- [ ] Kaptan 15.45'te teslim klasörüne yükler
+
+**E. Prova (14.30–15.30)**
+- [ ] 3 dk'lık sunumu zamanla; herkes kendi bölümünü söylesin (Ö6)
+- [ ] Her üye CO₂ formülünü ve MAE'yi açıklayabilsin (Ö7)
+- [ ] §2'deki 17 zor soruyu yüksek sesle cevaplayın
+
+**Öncelik:** A1, A2, A3, B1, B5, B6 (paralel ~40 dk).
