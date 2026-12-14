@@ -9,7 +9,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 
 | Üye | Dosya | Kayıt | ★ Önemli |
 |---|---|---|---|
-| Emir | [prompt_book/emir.md](prompt_book/emir.md) | 56 | 19 |
+| Emir | [prompt_book/emir.md](prompt_book/emir.md) | 79 | 25 |
 | Enes | [prompt_book/enes.md](prompt_book/enes.md) | 3 | 2 |
 | Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 29 | 13 |
 | Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 25 | 6 |
@@ -31,6 +31,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 | OpenRouter (ücretsiz modeller) | Faz 2b | Yalnızca model denemesi (`tools/yz_deneme.py`); prototipte kullanılmıyor |
 | Claude Code (Anthropic, Claude Opus 5.5) | Faz 2b | YZ deneme seti ve model sırası, `server/plan.mjs` ve Planlayıcı'daki YZ kutusu, sunucuya kurulum ve alan adı, kılavuz kontrolü. Kayıtlar: `prompt_book/eren.md` R12–R28 |
 | Claude (Anthropic), web araması | Faz 2a | Fikir araştırması (benzer ürünler, tarife, EPİAŞ API, TÜİK) ve yatırımcı anlatımı taslağı: `arastirma_yesil_saat.md`, `yatirimci_anlatimi.md` (proje dosyaları, repoda değil). Doğrulanmayan bilgiler dosyalarda etiketli |
+| Claude (Anthropic), web sitesi sohbeti (Claude Code, Emir'in bilgisayarı) | Faz 2a, Faz 2b | Web sitesinin (`web/`) içerik ve tasarım kodu, Enes'in verisinin kontrolü, `web/` birleştirmesi |
 | | | |
 
 ## Ortak kayıtlar (repoya iş üreten promptlar)
