@@ -420,3 +420,43 @@ Aşağıdaki cevaplar yukarıdaki promptların devamında, bilgisayardaki oturum
 > **2. madde başladı:** `main`'de mhdkr2012-ai'nin EPİAŞ 2024–2026 saatlik, lisanssız güneş dahil ve PTF'li verisini (commit `726fc71`) buldum. Bilgisayardaki oturum `main`'i dalımıza birleştirip analizi bununla çalıştıracak. Önce şu soruların cevabını raporlayacak: güneş dahil olunca öğlen CO₂ düşüyor mu, "ucuz saat ile yeşil saat aynı değil" bulgusu değişiyor mu, hangi yıl için. Bulgu değişirse ekran, README ve PROJE.md'yi yalnızca sonuçlara uyacak kadar güncelleyecek.
 >
 > Bir uyarı: ekip aynı dosyalara (`data.json`, grafikler, `veri_kaynaklari.md`) yazdığı için PR #1'de yine çakışma çıkabilir. Birleştirmeyi o oturum çözecek, `main`'e almadan önce takıma haber ver.
+
+## H19
+**Prompt (12.30, H18 ile aynı mesaj; analiz sonucu):**
+> 2.eklendi,5.yap(direkt copy paste yap hiçbir şeyi değiştirme)
+
+**Cevap:**
+> **Bulgu tersine döndü: lisanssız güneş dahil 2024–2026 verisinde en ucuz saat ile en yeşil saat örtüşüyor.** En ucuz saat 12.00, en düşük CO₂ saatleri 11.00–14.00.
+>
+> **Veri:** ekip arkadaşının indirdiği EPİAŞ verisi, 01.01.2024 – 31.10.2026, 24.840 saat. Gerçekleşen üretim (lisanslı gerçek zamanlı + lisanssız), PTF birimi TL/MWh. Ham CSV bu bilgisayarda yok; sayılar onun `data.json` dosyasından.
+>
+> | Veri | En düşük CO₂ saatleri | En ucuz saat | MAE model / kıyas | Yeşil saat isabeti model / kıyas |
+> |---|---|---|---|---|
+> | Kaggle 2018–2023 | 17–20 (yalnız 2023: 18, 19, 20, 22) | 12.00 (2023) | 35,5 / 32,2 | 0,375 / 0,321 |
+> | EPİAŞ 2019–2023 | 17–20 | hesaplanmadı | 35,4 / 31,4 | 0,42 / 0,375 |
+> | Mendeley 2015–2020 | 11, 17, 18, 19 | hesaplanmadı | 23,0 / 21,5 | 0,91 / 0,82 |
+> | **EPİAŞ 2024–2026, lisanssız dahil** | **11–14** | **12.00** | **39,8 / 26,5** | **0,839 / 0,732** |
+>
+> - **Öğlen CO₂:** 12.00'de 323 g/kWh; Kaggle 2023'te 438 idi. Yıllar da farklı olduğu için bu farkın ne kadarının güneşten geldiği ayrılamıyor.
+> - **Model:** hata bakımından kıyastan hâlâ kötü, yeşil saat isabeti daha iyi.
+>
+> Saatlik ortalamalar (CO₂ g/kWh, PTF TL/MWh):
+>
+> | Saat | CO₂ | PTF | Saat | CO₂ | PTF |
+> |---|---|---|---|---|---|
+> | 00 | 404 | 2.610 | 12 | 323 | 1.357 |
+> | 01 | 416 | 2.410 | 13 | 324 | 1.662 |
+> | 02 | 425 | 2.203 | 14 | 329 | 1.970 |
+> | 03 | 430 | 2.140 | 15 | 339 | 1.997 |
+> | 04 | 432 | 2.147 | 16 | 351 | 2.335 |
+> | 05 | 435 | 2.210 | 17 | 362 | 2.718 |
+> | 06 | 432 | 2.260 | 18 | 372 | 2.873 |
+> | 07 | 412 | 2.018 | 19 | 376 | 3.087 |
+> | 08 | 374 | 2.415 | 20 | 377 | 3.118 |
+> | 09 | 350 | 2.243 | 21 | 382 | 3.043 |
+> | 10 | 335 | 1.931 | 22 | 386 | 2.659 |
+> | 11 | 326 | 1.880 | 23 | 394 | 2.428 |
+>
+> **Değiştirdiklerim:** ekran, README ve PROJE.md yeni sonuca uyduruldu; 19.00 yerine 12.00 artık 52 g CO₂ daha az ve toptan fiyatla 1,73 TL daha ucuz. Testler ve `npm run build` geçti, ekranı tarayıcıda kontrol ettim. `main` dalımıza birleştirildi. Commit'ler: 5e72f40, 91be5c0, f50a1b7, 7790e89 ve bu kayıt; hepsi `claude/project-thread-5x2bh7` dalında. `main`'e birleştirmedim.
+>
+> **Yapamadıklarım:** yıl yıl (2024, 2025, 2026) ayrım, 12.00 güneş payı ve grafik PNG'lerinin yeniden üretimi ham CSV ister. TL değerleri üç yılın ortalaması, enflasyondan etkilenir. Yıl ayrımını istiyorsan mhdkr2012-ai'den `epias_2024-01-01_2026-10-31.csv` dosyasını alıp `ISU\data\ham` klasörüne koy.

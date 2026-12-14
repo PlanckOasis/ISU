@@ -204,3 +204,13 @@
 - **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h18](tam/hasan.md#h18)
 - **Doğrulama / değişiklik:** Yok (analiz sonucu bekleniyor).
 - **Commit:** `56c21aa`
+
+### H19 ★ · 14.12 12.35 · Faz 2a
+- **Araç:** Claude (Anthropic), Claude Code (bilgisayardaki oturum)
+- **Amaç:** H18'in devamı: EPİAŞ 2024–2026 (lisanssız güneş dahil) sonucunu rapor etmek ve ekranı, belgeleri buna uydurmak.
+- **Prompt:**
+> 2.eklendi,5.yap(direkt copy paste yap hiçbir şeyi değiştirme)
+- **Çıktı özeti:** En ucuz saat (12.00) ile en düşük CO₂ saatleri (11.00–14.00) örtüşüyor; önceki "örtüşmüyor" bulgusu tersine döndü. Ekran, README, PROJE.md güncellendi.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h19](tam/hasan.md#h19)
+- **Doğrulama / değişiklik:** `test_hesapla.py` ve `npm run build` geçti, ekran tarayıcıda kontrol edildi. Ham CSV olmadığı için sayılar ekip arkadaşının `data.json` dosyasından, yeniden hesaplanmadı.
+- **Commit:** `f50a1b7`, `7790e89`
