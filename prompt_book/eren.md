@@ -416,6 +416,14 @@
 - **Doğrulama / değişiklik:** Pages derlemesi ve sunum adresi kontrol edildi.
 - **Commit:** bu kayıtla aynı commit
 
+### R51 · 14.12 16.10 · Faz 3
+- **Amaç:** Sunumu kısaltmak.
+- **Prompt:**
+  > sunumlardan 12. ve 16 slaytı sunumdan çıkar
+- **Çıktı özeti:** Ekrandaki numaralamaya göre 12. slayt ("Doğrulama & MAE", id s11) ve 16. slayt ("Sınırlar & Ekip", id s15) `docs/sunum/animasyonlu/v1/index.html`'den çıkarıldı. Bölüm numaraları 01–15 olarak yeniden sıralandı; slayt sayacı, genel bakış başlığı ve kapanış notundaki slayt atıfları güncellendi. Bu iki slayta bağlı JS kodu yoktu. Sunucu ve GitHub Pages güncellendi.
+- **Doğrulama / değişiklik:** Canlı sunumda 15 slayt, demo düğmesi 10. slayta gidiyor, konsol hatası yok.
+- **Commit:** bu kayıtla aynı commit
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
 
 ### R32 · 14.12 · Faz 3 · ★ Yerel geliştirme
