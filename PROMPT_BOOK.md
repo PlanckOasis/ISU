@@ -10,7 +10,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 | Üye | Dosya | Kayıt | ★ Önemli |
 |---|---|---|---|
 | Emir | [prompt_book/emir.md](prompt_book/emir.md) | 41 | 13 |
-| Enes | [prompt_book/enes.md](prompt_book/enes.md) | 0 | 0 |
+| Enes | [prompt_book/enes.md](prompt_book/enes.md) | 3 | 2 |
 | Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 13 | 7 |
 | Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 0 | 0 |
 
