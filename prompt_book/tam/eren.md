@@ -15,3 +15,21 @@ Bunlar **sentetik senaryo sonuçları**. Ev başına aylık 200 kWh için [Enerj
 Araştırma bölümünde altı dosya var. Yeni metinleri `docs/arastirma/` klasörüne Markdown olarak eklediğinde sonraki derlemede listeye girer.
 
 Üretim derlemesi ve 288 enerji dengesi senaryosu geçti. Chrome’da beş ekran genişliğini, 1.000 ve 10.000 ev seçeneklerini kontrol ettim.
+
+## R33
+
+### Prompt
+
+tabirleri bilimsel kaynaklara değindir. repoyu publicliyeceğiz buna uygun hale getirebilir misin
+
+### Cevap
+
+[Açık paylaşım için hazırlanan kaynak paketini indir](C:/Users/yeren/Desktop/ISU_GPT/Yesil-Saat.zip)
+
+**Mevcut depoyu doğrudan herkese açmayın.** Git geçmişinde kişisel adlar ve üç farklı e-posta adresi var. ZIP’i mevcut deponun dışında açıp yeni, boş bir depoya aktarın. Yarışma geçmişini korudum. GitHub’a yükleme veya görünürlük değişikliği yapmadım.
+
+[Sunumu](C:/Users/yeren/Desktop/ISU_GPT/docs/sunum/Yesil_Saat_Sunum.pdf) ve [araştırma kaynaklarını](C:/Users/yeren/Desktop/ISU_GPT/docs/veri_kaynaklari.md) güncelledim. Depolama ve talep esnekliğini [IEA](https://www.iea.org/reports/electricity-2026/flexibility), emisyon katsayılarını [IPCC](https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf#page=7), gerçek azaltımla ortalama yoğunluk farkını [Siler-Evans ve arkadaşlarının çalışması](https://pubmed.ncbi.nlm.nih.gov/22486733/) üzerinden açıkladım. Doğrulanmamış mevsim ve fatura tasarrufu iddialarını sunumdan çıkardım.
+
+Paketin derlemesi, 288 simülasyon senaryosu ve altı bölümün tarayıcı kontrolü geçti. Anahtar taramasında bilinen biçimlerde bir sır bulmadım.
+
+**Açık kalan konu veri lisansı.** Pakette ham EPİAŞ verisi yok, türetilmiş özetler ve grafikler var. [EPİAŞ’ın açıklamasında](https://www.epias.com.tr/platform-hakkinda/) bunlar için açık yeniden dağıtım iznini doğrulayamadım. Yayımdan önce kullanım koşullarını teyit edin.

@@ -286,3 +286,12 @@
 - **Çıktı özeti:** Ana sayfa, araştırma dizini ve kasaba karşılaştırması. [Tam cevap](tam/eren.md#r32)
 - **Doğrulama / değişiklik:** Üretim derlemesi ve 288 senaryo geçti. Chrome testinde panel ile ayarın çakışan kimliği düzeltildi. Beş ekran genişliğinde 1.000 ve 10.000 ev için sonuç kontrol edildi.
 - **Commit:** 43fdf8d, ebe8e4c
+
+### R33 · 14.12 · Faz 3 · ★ Açık paylaşım hazırlığı
+- **Araç:** OpenAI Codex (GPT-6)
+- **Amaç:** Bilimsel dayanakları ve kamuya açık dağıtımı hazırlamak.
+- **Prompt:**
+  > tabirleri bilimsel kaynaklara değindir. repoyu publicliyeceğiz buna uygun hale getirebilir misin
+- **Çıktı özeti:** [Tam yanıt](tam/eren.md#r33). Kaynaklar, slaytlar, metinler ve paylaşım paketi güncellendi. Geçmiş korunarak ayrı ZIP üretildi.
+- **Doğrulama / değişiklik:** Python analiz testleri, kural tabanlı testler, Chrome, ZIP derlemesi, 288 senaryo ve PDF sayfa kontrolü geçti. EPİAŞ açık yeniden dağıtım izni doğrulanmadı. Yayın yapılmadı.
+- **Commit:** 577488b, 254b63c
