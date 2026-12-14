@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from dogrulama import donem_ozeti
 from hesapla import FAKTOR, dogrula, gostergeler, tahmin_et, yesil_saatler
 from temizle import oku, sutun_esle
 
@@ -85,6 +86,18 @@ def test_tahmin_ve_dogrulama():
     oz = dogrula(co2)
     assert oz["test_gun_sayisi"] == 28
     assert oz["model"]["yesil_saat_isabeti"] == 1.0 and oz["baseline"]["mae_g_kwh"] < 1
+
+
+def test_donem_ozeti():
+    """Yıl ve mevsim ayrı ayrı: öğlen güneşli, gece fiyatı ucuz sentetik iki yıl."""
+    idx = pd.date_range("2024-01-01", "2025-12-31 23:00", freq="h")
+    gunes = [100.0 if 11 <= t.hour <= 14 else 0.0 for t in idx]
+    fiyat = [1.0 if t.hour == 4 else 5.0 for t in idx]
+    df = pd.DataFrame({"gunes": gunes, "komur": 100.0, "fiyat": fiyat}, index=idx)
+    r = {(x["yil"], x["mevsim"]): x for x in donem_ozeti(df)}
+    assert set(r) == {(y, m) for y in (2024, 2025) for m in ("yıl", "yaz", "kış")}
+    x = r[(2025, "kış")]
+    assert x["en_yesil_saatler"] == [11, 12, 13, 14] and x["en_ucuz_saat"] == 4 and x["ogle_mi"]
 
 
 if __name__ == "__main__":

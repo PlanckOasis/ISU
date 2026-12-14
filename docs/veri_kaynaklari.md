@@ -68,6 +68,8 @@ Kaggle dosyasında tüketim − toplam üretim farkı, Ember'e göre eksik olan 
 | IPCC AR5 katsayıları | **doğrulanamadı** (ipcc.ch PDF'i 403 verdi) |
 | EPİAŞ 2024-2026: yıl/mevsim ayrımı, lisanslı-toplam kıyası, Ember TWh, PTF uçları, boş değer | **yapılmadı**, ham `epias_2024-01-01_2026-10-31.csv` gerekli |
 
+**Yıl ve mevsim ayrımı, EPİAŞ 2024-2026 (14.12, Faz 2b): yapılmadı.** Ham `epias_2024-01-01_2026-10-31.csv` bu bilgisayarda yok; `data.json` yalnız tüm dönemin ortalamasını içerdiği için 2024, 2025, 2026 ve yaz/kış ayrılamıyor. "Her yıl 11-14" **denmemeli**. Hesap hazır: dosya `data/ham/` içine konunca `python analysis/dogrulama.py` yazar (dosyayı indiren ekip arkadaşında var).
+
 ## Literatür ve bağlam kaynakları (sunum için; veri değil, 14.12.2026)
 
 Sayfaları açılıp özeti okundu; yalnızca metin ve atıf için kullanılır, lisans ayrıca kontrol edilmedi. Yorumlar: `docs/SUNUM_STRATEJISI.md` §4.
