@@ -100,3 +100,12 @@ Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden 
 - **Çıktı özeti:** Hackathon açılışından beri (11.08) proje için verilen istemler P3–P5 olarak eklendi. Sabahki hazırlık kurulumu proje işi olmadığı için eklenmedi. Bundan sonraki istemler de aynı biçimde eklenecek.
 - **Doğrulama / değişiklik:** İstem metinleri kullanıcının mesajlarından kelimesi kelimesine alındı (yazım hataları dahil). Saatler UTC+3.
 - **Commit:** bu kaydın commit'i (`git log` ile bakın)
+
+### P6 · 11.27 · Faz 2a
+- **Araç:** Claude (Claude Code, Sonnet 5.5)
+- **Amaç:** Veri çekmeye ve web sitesine başlamak; elektrik ihtiyacının hangi kaynaktan karşılandığını gösteren saatlik veriyi bulmak.
+- **Prompt:**
+  > şimdi websitesine ve veriere yavaştan başlamak istiyorum.verileri çekmeye başla ve bu projede bizi öne çıkaracak verileri fln eklememiz lazım epiaştan yada türkiyedeki herhangi bir konmdaki elektrik ihtiyacaının nereden karşılandığının bize verisi lazım,
+- **Çıktı özeti:** `web/` iskeleti (Vite, TypeScript, Chart.js): yeşil saat çipleri, saatlik CO₂ grafiği, cihaz tasarruf hesabı, doğrulama kartı; `data.json` yoksa "veri henüz yok" der. Veri **indirilemedi**: bu oturumun ağı EPİAŞ, Kaggle, Open-Meteo ve Ember adreslerine izin vermiyor (HTTP 403).
+- **Doğrulama / değişiklik:** `npm run build` geçti. `analysis/hesapla.py` ile geçici **sentetik** bir CSV'den üretilen JSON ile ekran açıldı, tasarruf cümlesi ve grafik hatasız çalıştı (konsolda hata yok). Bu test verisi ve çıktıları silindi, commit edilmedi; gerçek veriyle **henüz denenmedi**. Takımdan biri Kaggle CSV'yi indirince `python analysis/hesapla.py data/ham/<dosya>.csv` ile denenecek.
+- **Commit:** `7a5c2e7`
