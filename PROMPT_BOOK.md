@@ -118,3 +118,15 @@ Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden 
 - **Çıktı özeti:** 12 adrese erişim denendi. Yalnızca GitHub (raw.githubusercontent.com ve api.github.com) açıktı. OWID energy-data'dan Türkiye'nin 41 yıllık (1985–2025) yıllık verisi indirildi (`data/ham/owid_turkiye_yillik.csv`, git dışı). EPİAŞ, Kaggle, Open-Meteo, Ember, Electricity Maps, ENTSO-E, Mendeley, Dünya Bankası ve Global Solar Atlas ağ politikası yüzünden (HTTP 403) indirilemedi.
 - **Doğrulama / değişiklik:** İndirilen dosya pandas ile okundu, 41 satır, 2025 için karbon yoğunluğu 474,7 g/kWh görüldü. Bu veri yıllıktır, saatlik değildir; saatlik analiz için yeterli değil. Lisans README'sinden okundu (CC BY 4.0, üçüncü taraf bileşenleri ayrı).
 - **Commit:** `2bf1a29`
+
+### P8 · 11.55 · Faz 2a
+- **Araç:** Claude (Claude Code, Sonnet 5.5; ekip üyesinin bilgisayarında)
+- **Amaç:** Saatlik veriyi indirip analizden arayüze kadar gerçek veriyle çalıştırmak.
+- **Prompt:**
+  > 1.yolu uygula
+
+  > yaptığın commitleri bana da sunabilir misin
+- **Çıktı özeti:** Open-Meteo (5 il, 2023), Mendeley (2015-2020) ve Ember (Türkiye) indirildi; EPİAŞ ve Kaggle giriş istediği için alınmadı. `analysis/temizle.py` Mendeley sütunlarını yanlış okuyordu (ithal kömür ve hidro atlanıyor, YEKDEM sütunları ve üç para birimindeki fiyat toplanıyordu); eşleme düzeltildi, test eklendi. `data.json` ve iki grafik gerçek veriden üretildi.
+- **Doğrulama / değişiklik:** `python analysis/test_hesapla.py` geçti, `npm run build` geçti, arayüz tarayıcıda hatasız açıldı. Son 28 gün: model MAE 23,0 g/kWh, yeşil saat isabeti 0,911; "dünkü aynı saat" kıyası MAE 21,5, isabet 0,821. Model MAE'de kıyastan **iyi değil**. Veride güneş neredeyse yok (bkz. `docs/veri_kaynaklari.md` § Sınırlar).
+- **Commit:** `analiz` ve `veri` commit'leri (`git log` ile bakın)
+
