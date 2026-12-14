@@ -118,3 +118,14 @@ Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden 
 - **Çıktı özeti:** 12 adrese erişim denendi. Yalnızca GitHub (raw.githubusercontent.com ve api.github.com) açıktı. OWID energy-data'dan Türkiye'nin 41 yıllık (1985–2025) yıllık verisi indirildi (`data/ham/owid_turkiye_yillik.csv`, git dışı). EPİAŞ, Kaggle, Open-Meteo, Ember, Electricity Maps, ENTSO-E, Mendeley, Dünya Bankası ve Global Solar Atlas ağ politikası yüzünden (HTTP 403) indirilemedi.
 - **Doğrulama / değişiklik:** İndirilen dosya pandas ile okundu, 41 satır, 2025 için karbon yoğunluğu 474,7 g/kWh görüldü. Bu veri yıllıktır, saatlik değildir; saatlik analiz için yeterli değil. Lisans README'sinden okundu (CC BY 4.0, üçüncü taraf bileşenleri ayrı).
 - **Commit:** `2bf1a29`
+
+### P9 · 12.06 · Faz 2a
+- **Araç:** Claude (Claude Code, Sonnet 5.5; web araması ve sayfa okuma)
+- **Amaç:** Hesap gerektirmeyen, 2021 sonrası ve güneşli yılları içeren saatlik üretim verisini bulmak.
+- **Prompt:**
+  > daha fazla veri bulmamız lazım bazı yerlere hesapsız girmeye çalış.Derin araştırma yapmaya devam et,
+  >
+  > bu kaynak taraması bittiğinde repoya ekle
+- **Çıktı özeti:** `veriler.md` §9: GitHub'da herkese açık iki EPİAŞ derlemesi (2019–2023 saatlik, 2026 saatlik), bir yıllık TEİAŞ derlemesi, Kaggle ve MDPI makalesi. Lisansı olmayanlar işaretlendi.
+- **Doğrulama / değişiklik:** Yalnızca kaynak sayfaları okundu, dosyalar bu kayıtta **indirilip doğrulanmadı** (bilgisayardaki oturum yapıyor). Kimlik doğrulama aşılmadı. Lisansız verinin ham dosyası repoya konmaz.
+- **Commit:** `e43c13b`
