@@ -11,11 +11,12 @@
 
 <!-- Yeni kaydı bu şablonla en alta ekle. -->
 
-### N01 · [SAAT] · [FAZ]
+### ŞABLON (kayıt değil) · N?? · [SAAT] · [FAZ]
 - **Amaç:**
 - **Prompt:**
   > 
 - **Çıktı özeti:**
+- **Tam metin (prompt ve cevap birebir):** [tam/<isim>.md#<no>](tam/<isim>.md#<no>)
 - **Doğrulama / değişiklik:**
 - **Commit:**
 

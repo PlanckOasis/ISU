@@ -9,7 +9,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 
 | Üye | Dosya | Kayıt | ★ Önemli |
 |---|---|---|---|
-| Emir | [prompt_book/emir.md](prompt_book/emir.md) | 53 | 18 |
+| Emir | [prompt_book/emir.md](prompt_book/emir.md) | 56 | 19 |
 | Enes | [prompt_book/enes.md](prompt_book/enes.md) | 3 | 2 |
 | Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 16 | 9 |
 | Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 0 | 0 |
@@ -17,6 +17,8 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 - Emir'in 13 Aralık kayıtları (E01–E09) **açılış öncesi hazırlıktır**: MCP kurulumu, şartname okuma, takım tanıtımı. Kod, tasarım veya sunum üretilmedi.
 - Aşağıdaki **Ortak kayıtlar** (P0, P1…) repoya iş üreten önemli promptlardır ve commit kodlarıyla eşleşir. Kişi dosyalarında karşılığı vardır (ör. P0 = Emir E18, P0b = Emir E33).
 - Sayılar her güncellemede elle yenilenir.
+- **Tam metin:** her kişinin prompt ve YZ cevaplarının **birebir** metni `prompt_book/tam/<isim>.md` dosyasındadır (ör. [Emir](prompt_book/tam/emir.md)). Kayıttaki "Çıktı özeti" yalnız gezinme içindir; tam metin esastır.
+- **Numaralar kişi öneklidir ve benzersizdir:** E = Emir, N = Enes, R = Yağız Eren, H = Hasan Emir, P = ortak kayıt. Kurallar: [AGENTS.md](AGENTS.md) "Prompt Book kuralları".
 
 ## YZ Kullanım Beyanı
 
@@ -31,12 +33,13 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 
 <!-- Yeni kaydı bu şablonu kopyalayarak en alta ekle. -->
 
-### P1 · [SAAT] · [FAZ]
+### ŞABLON (kayıt değil) · P?? · [SAAT] · [FAZ]
 - **Araç:**
 - **Amaç:**
 - **Prompt:**
   > 
 - **Çıktı özeti:**
+- **Tam metin (prompt ve cevap birebir):** [tam/<isim>.md#<no>](tam/<isim>.md#<no>)
 - **Doğrulama / değişiklik:** (veriyle nasıl sınandı, kod çalıştı mı, neyi neden değiştirdik)
 - **Commit:** (bu işin commit kısa kodu, ör. `a1b2c3d`)
 
