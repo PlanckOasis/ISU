@@ -1,7 +1,7 @@
 import { fmt, sa, co2Renk } from "./ortak";
 
 export interface KadranDurum { co2: number[]; yesil: number[]; yesilSaatler: number[] }
-export function kadranCiz(el: HTMLElement, d: KadranDurum) {
+export function kadranCiz(el: HTMLElement, d: KadranDurum, secildi: (h:number)=>void) {
   const mn = Math.min(...d.co2), mx = Math.max(...d.co2);
   const ys = new Set(d.yesilSaatler);
   el.innerHTML = `<div class="gok"><div class="orta">
@@ -50,6 +50,7 @@ export function kadranCiz(el: HTMLElement, d: KadranDurum) {
   };
   const sec = (h:number, dokunma=false) => {
     if (dokunma && secim!==h && hareket()) navigator.vibrate?.(8);
+    if(son!==-1) secildi(h);
     secim = h;
     paths.forEach((p,i) => {
       p.setAttribute("aria-pressed", String(i===h));

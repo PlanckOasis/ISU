@@ -573,6 +573,35 @@ Aşağıdaki cevaplar yukarıdaki promptların devamında, bilgisayardaki oturum
 >
 > 2024–2026 sayıları ekip arkadaşının koşusu; ham CSV bende olmadığı için yeniden hesaplamadım. `main`'e birleştirmedim; o karar sende (PR #1).
 
+## H26
+
+**Prompt (kullanıcı, proje asistanının aktardığı biçimiyle):**
+
+> <!-- reply 1 -->
+> > A. Veri ve doğrulama
+> > 
+> > Veriyi 2024, 2025, 2026 ve yaz/kış için ayrı ayrı hesapla; en düşük CO₂ saati her biri için 11–14 mü? (veri sorumlusu, 20 dk). Çıkmıyorsa dürüstçe yaz.
+> > IPCC Annex III tablosunu aç, koddaki katsayılarla karşılaştır, veri_kaynaklari.md’ye link+tarih yaz. Yapamazsan “doğrulanıyor” de (15 dk).
+> > EPİAŞ Şeffaflık kullanım koşullarını oku, bulduğunu veri_kaynaklari.md’ye yaz (10 dk).
+> > Cihaz kWh değerlerinin kaynağını/varsayımını veri_kaynaklari.md’ye yaz (10 dk).
+> > Belgedeki 8 literatür kaynağını veri_kaynaklari.md’ye ekle: link + erişim tarihi (10 dk).
+> > B. Prototip
+>
+> bunları hallet
+
+**Cevap (Claude):**
+
+> Listenin A bölümünü (1–5) başlattım. Ham EPİAŞ verisi sende olduğu için bilgisayardaki oturum yapıyor. Güncel `main`'den yeni dalda çalışıp en sonda PR açacak.
+>
+> - **A1:** 2024, 2025, 2026 ve yaz/kış için ayrı ayrı: en düşük CO₂ saatleri 11–14 mü? Çıkmazsa dürüstçe yazılacak.
+> - **A2:** IPCC Annex III katsayıları koddakilerle karşılaştırılacak. Açılamazsa "doğrulanıyor" yazılacak.
+> - **A3:** EPİAŞ kullanım koşulları okunacak.
+> - **A4:** Cihaz kWh değerlerinin kaynağı veya varsayımı yazılacak.
+> - **A5:** Literatür kaynaklarını daha önce `veri_kaynaklari.md`'ye ekledim ([`e148f49`](https://github.com/PlanckOasis/ISU/commit/e148f49)). Belge "8 kaynak" diyor ama ben 7 eklemişim. Eksik olanı bulup ekleyecek, tekrar eklemeyecek.
+>
+> **Senden gereken:** `epias_2024-01-01_2026-10-31.csv` dosyası `ISU\data\ham\` içinde yoksa A1'in yıl ve mevsim ayrımı yapılamaz. Dosya yoksa oturum bunu sana söyleyecek.
+>
+> Bitince sonuçları ve commit kodlarını buraya yazacağım.
 ## H27
 
 **Prompt (kullanıcı):**
@@ -624,3 +653,574 @@ Aşağıdaki cevaplar yukarıdaki promptların devamında, bilgisayardaki oturum
 **Cevap (Antigravity):**
 
 > Sunum (`docs/sunum/sunum.html` ve `Yesil_Saat_Sunum.pdf`) tüm animasyon ve etkileşimleri korunarak sadeleştirildi (`232494c`), şartname uygunluk eksikleri (`docs/veri_kaynaklari.md`, `HACKATHON_BAGLAM.md`, `docs/SUNUM_STRATEJISI.md`, `README.md`) kapatıldı (`1a6bea5`), `PROMPT_BOOK.md` tablosuna `OpenAI Codex` ve 18+ mentör izni beyanı (Şartname 8.2f) eklendi ve `mbc` etiketi atılarak GitHub `main` dalına yüklendi.
+
+## H31
+
+**Prompt (kullanıcı):**
+
+> bu fikrin güçlü tarafları neler,zayıf tarafları neler,nasıl bir sunum strateji izlenmeli ve literatür taraması yap
+
+**Cevap (Claude Sonnet 5.5):**
+
+> Belge hazır: `docs/SUNUM_STRATEJISI.md`. Dal `claude/project-thread-ac39ms` (5x2bh7 üzerine kuruldu, ona push edemedim; PR'a dahil etmek için birleştirmeniz gerekir).
+>
+>
+>
+> **Güçlü yanlar:** gerçek EPİAŞ verisiyle çalışan prototip, test ayrımı + MAE + kıyas ile dürüst doğrulama, "lisanssız güneşi ekleyince bulgu tersine döndü" hikâyesi, ucuz ve yeşil saatin örtüşmesi, YZ'nin sayı üretmemesi.
+>
+>
+>
+> **En kritik zayıflıklar ve cevapları** (belgede 12 soru var):
+>
+> - PTF toptan fiyat: "Tek zamanlı tarifede ev kazanmaz, TL toptan maliyet farkıdır" deyin.
+>
+> - Ortalama vs marjinal faktör: bilimsel tartışma var (WattTime marjinali, Electricity Maps ortalamayı savunuyor). "Sıralama yapıyoruz, kesin kaçınılan emisyon iddiası yok" deyin.
+>
+> - Model son 28 günde kıyastan kötü: yeşil saat isabeti (%84 / %73) ve 365 gün sonucu (23,7 / 24,6) ile cevaplayın, kendiniz söyleyin.
+>
+> - "Fazla enerji boşa gidiyor" cümlesini kullanmayın, kaynak yok.
+>
+>
+>
+> **Sunum:** 5 slayt: 1 Problem (30 sn), 2 Veri ve bulgu (40 sn, 323 / 377 g/kWh ve 1.357 / 3.118 TL/MWh), 3 Demo 60 sn (52 g, 1,73 TL), 4 Doğrulama ve sınırlar (30 sn), 5 Etki ve roller (20 sn). Dört kişi de konuşsun (Ö6).
+>
+>
+>
+> **Literatür (7 kaynak, hepsi açılıp okundu):** Google carbon-aware computing makalesi ve blogu, WattTime ve Electricity Maps marjinal/ortalama yazıları, Aydem'in üç zamanlı tarife sayfası, Brandon ve ark. PNAS 2018 ile List ve ark. NBER 2024 nudge çalışmaları. Türkiye'deki talep tarafı katılımı için okuyup doğruladığım akademik kaynak bulamadım, uydurmadım. IPCC katsayıları da teyit edilmedi. Bir ilginç bulgu: tarifede gündüz "ortalama", gece "en ucuz", yani tarife öğle güneşini ödüllendirmiyor.
+>
+>
+>
+> Kaynakları `docs/veri_kaynaklari.md`'ye de eklemeyi unutmayın.
+
+## H32
+
+**Prompt (kullanıcı):**
+
+> githuba at bunları ve biraz daha geliştirelim bu eksikleri kapatma noktasını.daha fazla zayıf yan ve bunlara cevap geliştir,ve o bahsettiğin cümleyi doğrula
+
+**Cevap (Claude Sonnet 5.5):**
+
+> Belge genişletildi ve main'in güncel halinden yeni dalda [PR #2](https://github.com/PlanckOasis/ISU/pull/2) olarak açıldı (commit [4098ce8](https://github.com/PlanckOasis/ISU/commit/4098ce8)). Dal adı `claude/project-thread-ac39ms`; bu thread yalnızca bu dala push edebiliyor.
+>
+>
+>
+> **Tarife cümlesi doğrulandı ama yanlış çıktı, düzelttim.** "Tarife öğle güneşini ödüllendirmiyor" kısmen yanlıştı. Tek ikincil kaynağa göre (Karekod, "EPDK 4 Nisan 2026 tablosu" diyor): gündüz 06–17 4,3755, puant 17–22 6,1725, gece 22–06 2,9386 TL/kWh. Gündüz puanttan %29 ucuz, yani 19.00→12.00 kaydırmak 1 kWh'de ~1,80 TL kazandırır. Bu sizin toptan fiyat farkınızla (1,73 TL) neredeyse aynı. Ama gece gündüzden %33 daha ucuz, yani en ucuz dilim gece. Doğru cümle: "Tarife akşam pikinden kaçmayı ödüllendiriyor, öğle güneşini geceden fazla ödüllendirmiyor." Fiyatları EPDK'nın kendi tablosunda bulamadım. Sunumdan önce resmî tabloyla teyit edin, edilmezse "yaklaşık" deyin.
+>
+>
+>
+> **Zayıf yanlar 12'den 17'ye çıktı.** Her birinin yanında jüri sorusu, cevap ve bugün 16.00'a kadar yapılacak iş (ne, kim, kaç dakika) var. İlk yapılacaklar:
+>
+> 1. Veriyi 2024, 2025, 2026 ve yaz/kış için ayrı ayrı hesaplayıp "en düşük CO₂ her yıl 11–14" iddiasını sağlamlaştırın (20 dk).
+>
+> 2. Tarife satırını arayüze ekleyin ve resmî tabloyla teyit edin (30 dk).
+>
+> 3. IPCC katsayılarını Annex III ile karşılaştırın (15 dk).
+>
+> 4. EPİAŞ kullanım koşullarını okuyun (10 dk).
+>
+> 5. GitHub Actions'ın son koşusunu kontrol edin (5 dk).
+>
+> 6. Demoyu YZ'siz modda bir kez çalıştırın (5 dk).
+>
+>
+>
+> Rol adları PROJE.md'deki onaylanmamış öneriden geliyor. Süreler benim tahminim. 15.00'ten sonra yalnızca metin düzeltin.
+
+## H33
+
+**Prompt (kullanıcı):**
+
+> <!-- reply 1 -->
+> > Fiyatları EPDK’nın kendi tablosunda bulamadım. Sunumdan önce resmî tabloyla teyit edin, edilmezse “yaklaşık” deyi
+> 
+> araştır ve teyit et
+
+> yapılacak listesini buraya at eksiksiz bir şekilde
+
+**Cevap (Claude Sonnet 5.5):**
+
+> **Tarife teyidi:** Rakamlar doğrulandı ama EPDK'nın PDF'ini açamadım (epdk.gov.tr bu ortamda engelli). [Çatı GES Atlası](https://gesatlasi.com.tr/veri/elektrik-tarifeleri/mesken) tabloyu EPDK Kurul Kararı 14461 / Resmî Gazete 4 Nisan 2026 (33214) diye veriyor: aktif enerji gündüz 1,9506, puant 3,7476, gece 0,5137 TL/kWh, artı dilimden bağımsız dağıtım bedeli 2,4249. Toplam 4,3755 / 6,1725 / 2,9386, yani Karekod ve Akıllı Tarife ile birebir tutuyor. Kazanç yalnızca enerji farkı: puant→gündüz 1,80 TL/kWh. Güncellendi: [e73a046](https://github.com/PlanckOasis/ISU/commit/e73a046), PR #2.
+>
+>
+>
+> **YAPILACAKLAR LİSTESİ** (şimdi 13.05, hedef 15.45; 15.00'ten sonra yalnız metin)
+>
+>
+>
+> *A. Veri ve doğrulama*
+>
+> 1. Veriyi 2024, 2025, 2026 ve yaz/kış için ayrı ayrı hesapla; en düşük CO₂ saati her biri için 11–14 mü? (veri sorumlusu, 20 dk). Çıkmıyorsa dürüstçe yaz.
+>
+> 2. IPCC Annex III tablosunu aç, koddaki katsayılarla karşılaştır, `veri_kaynaklari.md`'ye link+tarih yaz. Yapamazsan "doğrulanıyor" de (15 dk).
+>
+> 3. EPİAŞ Şeffaflık kullanım koşullarını oku, bulduğunu `veri_kaynaklari.md`'ye yaz (10 dk).
+>
+> 4. Cihaz kWh değerlerinin kaynağını/varsayımını `veri_kaynaklari.md`'ye yaz (10 dk).
+>
+> 5. Belgedeki 8 literatür kaynağını `veri_kaynaklari.md`'ye ekle: link + erişim tarihi (10 dk).
+>
+>
+>
+> *B. Prototip*
+>
+> 6. Arayüze üç zamanlı tarife satırı ekle (4,3755 / 6,1725 / 2,9386, "4 Nis 2026, KDV hariç" etiketiyle) (yazılım, 20 dk).
+>
+> 7. Arayüzde kıyas MAE'sini göster (10 dk).
+>
+> 8. Her TL rakamının yanına tarih etiketi koy (5 dk).
+>
+> 9. Demo profilinde "örnek/sentetik veri" etiketi ekranda var mı kontrol et (5 dk).
+>
+> 10. GitHub Actions'ın son koşusu yeşil mi bak, değilse düzelt veya "elle güncelleme" de (5 dk).
+>
+> 11. Demoyu YZ'siz modda çalıştır ve 60 sn ekran kaydı al; slayta gömme, ayrı dosya olsun (15 dk).
+>
+>
+>
+> *C. Metin ve slayt*
+>
+> 12. "Sancaktepe / rüzgâr türbini" gibi kaynaksız ifadeleri siteden ve slayttan sil (5 dk).
+>
+> 13. "Fazla enerji boşa gidiyor" cümlesini kullanma, "en çok bu saatlerde üretiliyor" de.
+>
+> 14. README: sınırlar bölümüne ortalama-vs-marjinal cümlesi, "günde 1 kWh kaydırma ≈ yılda 19 kg CO₂", 2 satırlık pilot ölçüm planı, "kaydırılabilir payı ölçmedik" cümlesi (15 dk).
+>
+> 15. Slayt 5'e 3 adımlı plan: okul (pano + QR) → mahalle → şehir (10 dk).
+>
+> 16. 5 slaytı yaz, PDF'e çevir (≤5 slayt), salon bilgisayarında açılıp açılmadığını dene (40 dk).
+>
+>
+>
+> *D. Teslim*
+>
+> 17. `[DOLDURULACAK]` alanlarını (README rol tablosu) doldur.
+>
+> 18. Prompt Book (≥5 prompt) ve YZ Kullanım Beyanı'nı güncelle.
+>
+> 19. Kodda anahtar/parola yok mu tara.
+>
+> 20. Repoyu public yap, README komutlarını temiz klonda dene.
+>
+> 21. Kaptan 15.45'te teslim klasörüne yükler.
+>
+>
+>
+> *E. Prova (14.30–15.30)*
+>
+> 22. 3 dk'lık sunumu bir kez zamanla; herkes kendi bölümünü söylesin (Ö6).
+>
+> 23. Her üye CO₂ formülünü ve MAE'yi açıklayabilsin (Ö7).
+>
+> 24. Belgedeki 17 zor soruyu sırayla yüksek sesle cevaplayın.
+>
+>
+>
+> Paralel çalışırsanız ana işler (1, 2, 3, 6, 10, 11) ~40 dk sürer. Roller sizin kararınız. Süreleri ben tahmin ettim.
+
+## H34
+
+**Prompt (kullanıcı):**
+
+> bunlar githubda yüklü mü
+
+> kendin ekle
+
+**Cevap (Claude Sonnet 5.5):**
+
+> Evet, belge GitHub'da ama henüz main'de değil: [PR #2](https://github.com/PlanckOasis/ISU/pull/2) açık ve birleştirilmedi. Yapılacaklar listesi daha önce yalnızca burada yazılıydı, şimdi `docs/SUNUM_STRATEJISI.md` içine §5 olarak ekledim ([fa52ddd](https://github.com/PlanckOasis/ISU/commit/fa52ddd)).
+>
+>
+>
+> Takımın görmesi için PR #2'yi main'e birleştirmeniz gerekir. Birleştirmeyi ben yapmıyorum, siz onaylayın.
+>
+>
+>
+> PR #2 merge commit ile main'e birleşti, çakışma yoktu: [a4438e4](https://github.com/PlanckOasis/ISU/commit/a4438e43dcb41b6fb286f0e724f218989c71956f). `docs/SUNUM_STRATEJISI.md` artık main'de, yapılacaklar listesi §5'te.
+
+## H35
+
+**Prompt (kullanıcı):**
+
+> puanlama rubicine göre biz kaç puan alıyoruz ve neyi geliştirmeliyiz
+
+**Cevap (Claude Sonnet 5.5):**
+
+> Tahminim **toplam ~68–88 / 100, orta nokta ~78**. Bu kesin değil: sunum PDF'i henüz repoda yok, canlı demoyu ben açıp denemedim ve jüri puanları öznel. Main'i okudum (`web` derleniyor, Prompt Book dolu, README'de tek `[DOLDURULACAK]` kutusu kalmış).
+>
+>
+>
+> | Ölçüt | Ağırlık | Tahmin | Gerekçe | En çok puan getirecek iyileştirme |
+>
+> |---|---|---|---|---|
+>
+> | Ö1 Problem, COP31 | 15 | 12–15 | Problem net, 35x35 ve 2053 bağı var | Slayt 1'e COP31 kaynağı (Carbon Brief/ENB) ve tek net cümle |
+>
+> | Ö2 Veri, analiz | 20 | 16–18 | Gerçek EPİAŞ, test ayrımı, MAE, kıyas, 2 grafik | **Yıl/mevsim bazlı doğrulama** ve IPCC teyidi (bunlar A maddesinde, başka oturumda) |
+>
+> | Ö3 Çalışan prototip | 20 | 14–18 | `web` hatasız derleniyor, 3 sekme, canlı adres var; demo denenmedi | 60 sn demo kaydı, YZ'siz modda sorunsuz çalışsın, ekran etiketleri |
+>
+> | Ö4 Etki, uygulanabilirlik | 20 | 12–16 | Maliyet ≈ 0, günlük güncelleme var; ama davranış kanıtı ve kullanıcıya ulaşma planı zayıf | Slayt 5: okul → mahalle → şehir planı, "yılda ~19 kg CO₂/ev" ve tarife farkı (~1,80 TL/kWh) |
+>
+> | Ö5 Yaratıcılık | 10 | 6–8 | Kadran, planlayıcı, "lisanssız güneşi yakaladık" hikâyesi | Hikâyeyi slayt 2'de öne çıkar |
+>
+> | Ö6 Sunum | 10 | 4–8 | **Slayt PDF'i yok**, belirsizlik en büyük burada | 5 slayt + prova, herkes konuşsun |
+>
+> | Ö7 Sorumlu YZ | 5 | 4–5 | Prompt Book büyük, beyan var | Slayt 4'te tek satır, `veri_kaynaklari.md`'ye literatürü ekle |
+>
+>
+>
+> **Puan / süre sırası:**
+>
+> 1. **5 slayt PDF'i hazırlayıp salon bilgisayarında denemek** (Ö6, +3–4 puan riskini kapatır, ~40 dk).
+>
+> 2. **60 sn demo kaydı** (Ö3, ~15 dk).
+>
+> 3. **Yıl/mevsim doğrulaması ve IPCC teyidi** (Ö2, ~35 dk).
+>
+> 4. **Etki bölümünü rakamla güçlendirmek:** tarife satırı, 19 kg/yıl, 3 adımlı plan (Ö4, ~30 dk).
+>
+> 5. README'deki son `[DOLDURULACAK]` kutusunu ve kaynak listesini kapatmak (~10 dk).
+>
+>
+>
+> Eşitlikte Ö4 → Ö2 → Ö3 belirleyici olduğundan Ö4 çalışması puan kadar sıralama için de değerli. İsterseniz 5 slaytın metnini ben yazayım.
+
+## H36
+
+**Prompt (kullanıcı):**
+
+> <!-- reply 1 -->
+> > Etki bölümünü rakamla güçlendirmek: tarife farkı, yılda ~19 kg CO₂, okuldan şehre 3 adımlı plan (~30 dk). Eşitlikte ilk bu ölçüt belirleyici.
+> 
+> bu kısmı yapıp githuba yükle(yaptığımız bütün değişiklikleri ISU ya ekliyoruz bunu projeye kaydet9
+
+**Cevap (Claude Sonnet 5.5):**
+
+> Etki bölümü hazır: [PR #4](https://github.com/PlanckOasis/ISU/pull/4), commit [f1fba52](https://github.com/PlanckOasis/ISU/commit/f1fba52). README'ye "Etki ve uygulanabilirlik" tablosu, `docs/SUNUM_STRATEJISI.md`'ye Slayt 5 metni eklendi. Birleştirmeyi siz isteyince yaparım.
+>
+>
+>
+> - **CO₂:** 1 kWh'yi 19.00→12.00 kaydırmak 52 g (~%14), günde 1 kWh ile yılda ~19 kg (0,0523 × 365 = 19,1).
+>
+> - **Tarife:** puant ile gündüz arasında 1,80 TL/kWh, yılda ~656 TL. Yalnızca üç zamanlı tarifede ve akıllı sayaçta geçerli. Toptan fiyat farkı 1,73 TL ayrı tutuldu.
+>
+> - **Davranış kanıtı:** ABD'de 42.100 haneyle yapılan deneyde raporlar pik tüketimi %3,8–6,8 düşürdü (PNAS 2018). Türkiye'de ölçülmedi, bunu da yazdım.
+>
+> - **Plan:** okul (pano + QR, 2 haftalık pilot) → mahalle → şehir.
+>
+> - **1.000 hane ≈ 19 ton/yıl:** senaryo, ölçüm değil. Sunumda öyle söyleyin.
+>
+>
+>
+> Tarife rakamları EPDK'nın PDF'inden değil, üç tutarlı ikincil siteden. Sunum bilgisayarında EPDK tablosunu bir kez açıp bakın.
+>
+>
+>
+> Prompt Book'a (`hasan.md`) bu thread'in kayıtlarını eklemedim; o dosyayı bilgisayar oturumu da düzenliyor, çakışmasın diye. İsterseniz sonra eklerim.
+
+## H37
+
+**Prompt (kullanıcı):**
+
+> <!-- reply 2 -->
+> > Dikkat: main’e gelen yeni 3 sekmeli sitede “ucuz saat / yeşil saat” karşılaştırması ve son 365 gün satırı yok, eski ekran web/hasan-iskelet/ altına taşınmış. Sunumda göstereceksek takımın bunları yeni siteye taşıması gerekiyor. İstersen ben taşıyayım.
+> 
+> taşı
+> 
+> <!-- reply -->
+> > Alınamayan: yıl ve yaz/kış ayrımı. Ham dosya (epias_2024-01-01_2026-10-31.csv) bilgisayarında yok. mhdkr2012-ai’den alıp ISU\data\ham\ klasörüne koyarsan sonuç hemen çıkar. O zamana kadar sunumda “her yıl 11–14” deme.
+> 
+> sen koy
+
+> doluymuş
+
+**Cevap (Claude Sonnet 5.5):**
+
+> İki işi başlattım, sırayla yapılıyor.
+>
+>
+>
+> 1. **Ham veri ("sen koy"):** Bilgisayarında (Downloads, masaüstü, GitHub Desktop klonları, tüm git dalları) ve GitHub'da `epias_2024-01-01_2026-10-31.csv` aranıyor. Bulunursa `ISU\data\ham\` içine konacak ve yıl, yaz/kış hesabı çalışıp PR #3'e eklenecek. EPİAŞ girişi gerektiren bir indirmeyi senin adına yapmam ve senden kimlik bilgisi istemem. Dosya bulunamazsa sana tek satırda ne yapman gerektiğini yazacağım.
+>
+> 2. **Taşıma:** "Ucuz saat / yeşil saat" karşılaştırması ve son 365 gün satırı, Emir'in yeni 3 sekmeli sitesine ayrı küçük bir bölüm olarak eklenecek, takımın kodu bozulmadan. Site derlenip tarayıcıda denenecek, sonra ayrı PR açılacak.
+>
+>
+>
+> Bitince sonuçları ve commit kodlarını yazacağım.
+>
+>
+>
+> **Taşıma gerekmedi, ham veri bulunamadı.**
+>
+>
+>
+> 1. **Taşıma:** Emir ikisini de ana siteye zaten eklemiş: "Ucuz saat ile yeşil saat örtüşüyor" cümlesi ve "Son 365 gün" satırı. Siteyi derleyip tarayıcıda açtık, ikisi de görünüyor, konsolda hata yok. Aynı şeyi ikinci kez eklememek için yeni PR açmadım. Emir'in sonraki commitinde ([`df0ed48`](https://github.com/PlanckOasis/ISU/commit/df0ed48)) metinler kodda duruyor, ama ekranda tekrar bakmadık.
+>
+> 2. **Ham CSV (`epias_2024-01-01_2026-10-31.csv`):** bilgisayarında, git geçmişinde ve uzak dallarda yok. mhdkr2012-ai'nin görünen reposunda da yok. EPİAŞ'a giriş yapılmadı.
+>
+>
+>
+> **Senin yapman gereken (tek satır):** Enes dosyayı sana göndersin, sen de `ISU\data\ham\` içine koy (git'e ekleme). Ya da Enes kendi bilgisayarında `claude/veri-dogrulama-a` dalında `python analysis/dogrulama.py` çalıştırıp çıktıyı gönderebilir. O zamana kadar sunumda "her yıl 11–14" deme.
+>
+>
+>
+> **PR #3 hâlâ açık.** Yıl/mevsim betiği ve kaynak notları yalnız orada, `main`'de yok. Güncel `main` o dala son kez birleştirildi ([`073e9e5`](https://github.com/PlanckOasis/ISU/commit/073e9e5)). Merge commit ile birleştirebilirsin, squash kullanma.
+>
+>
+>
+> Güncel `main`'i taradım: **teslim belgelerinde doldurulmamış alan yok.** README "Ekip" tablosu dolu, dört üye ve roller yazılı. YZ Kullanım Beyanı tablosunda da boş satır yok, yalnızca sonda şablon amaçlı boş bir satır var.
+>
+>
+>
+> `[DOLDURULACAK]` yazısı yalnızca şu yerlerde kalmış, hiçbiri teslim edilen içerik değil:
+>
+> - `README.md:103`: teslim kontrol listesindeki kutu. Kutu hâlâ işaretsiz, yani "alan kalmadı" maddesini sen işaretleyeceksin.
+>
+> - `HACKATHON_BAGLAM.md:115`: eski bağlam dosyasında "Üye–rol eşleşmesi" satırı. Roller artık README'de dolu, bu satır eskimiş.
+>
+> - `PROJE.md:271`: "Kim neyi araştırıyor (doldurulacak)" tablosu boş. Bu da takım içi plan tablosu, teslimle ilgisi yok.
+>
+>
+>
+> İstersen bu üçünü kapatırım: README kutusunu işaretler, bağlam dosyasındaki satırı README'ye yönlendirir, PROJE.md tablosunu roller tablosuna göre doldururum. Şimdilik yeni PR açmadım, diğer işleri bölmemek için.
+
+## H38
+
+**Prompt (kullanıcı):**
+
+> sunum dosyası html olan çok karışık olmuş onu sadeleştir
+
+**Cevap (Claude Sonnet 5.5):**
+
+> Sunum 5 sade slayta indirildi: [PR #5](https://github.com/PlanckOasis/ISU/pull/5), commit [aec274c](https://github.com/PlanckOasis/ISU/commit/aec274c). Tarayıcıda 5 slaytı gezdim, konsol hatası yok; PDF'i de yeniden ürettim (5 sayfa).
+>
+>
+>
+> **Yeni sunum:**
+>
+> 1. Aynı 1 kWh aynı değil: öğle 323 / akşam 377 g, 1.357 / 3.118 TL/MWh.
+>
+> 2. Tek grafik: CO₂ çubukları + PTF çizgisi, "en ucuz ve en yeşil saat örtüşüyor" ("her yıl 11–14" demiyor).
+>
+> 3. Prototip: Evim, Yeşil saatler, Planlayıcı. "≈ 50 g CO₂ daha az".
+>
+> 4. Doğrulama tablosu ve dört sınır etiketi (PTF toptan, ortalama faktör, tek ulusal şebeke, tahmini tüketim).
+>
+> 5. 19 kg/yıl, 1,80 TL/kWh, %2–7 davranış kanıtı, okul → mahalle → şehir, ekip tek satırda.
+>
+>
+>
+> **Yedek:** eski ayrıntılı sürüm silinmedi: `sunum_ayrintili.html` ve `Yesil_Saat_Sunum_ayrintili.pdf`.
+>
+>
+>
+> **Çıkardıklarım:** "Yeşil Teşvik Primi" kamu/vatandaş TL rakamları (kaynaksızdı), "milyarlarca dolar" ve "~40.000 MWh" gibi iddialar. Doğrulama slaydındaki eski yöntem cümlesini ("son 4 haftanın aynı günü") da güncelledim, çünkü seçilen yöntem değişmişti.
+>
+>
+>
+> Kullanım: ok tuşları veya boşluk ile gezin, F tam ekran. Salon bilgisayarı için teslim klasörüne `Yesil_Saat_Sunum.pdf` konacak. İsterseniz önce PR'ı birleştireyim.
+>
+>
+>
+> Düzelttim ve [PR #5](https://github.com/PlanckOasis/ISU/pull/5)'e ekledim ([6c596aa](https://github.com/PlanckOasis/ISU/commit/6c596aa)), PDF yeniden üretildi.
+>
+>
+>
+> - Slayt 2 başlığı: "En ucuz **toptan fiyat** ile en yeşil saat örtüşüyor: öğle 12.00." Slayt 1'de fiyat zaten "toptan fiyat" diye yazılıydı.
+>
+> - Slayt 5 tarife kartına not: "Tarifede en ucuz dilim gece, ama gece CO₂ en yüksek." Bu veriyle tutarlı: 22.00–06.00 saatlerinin CO₂ ortalaması 386–435 g, öğlenin 323'ünden yüksek.
+
+## H39
+
+**Prompt (kullanıcı):**
+
+> eksik birşey kaldı mı
+
+**Cevap (Claude Sonnet 5.5):**
+
+> **Evet, birkaç şey kaldı.** Birleştirme dışında yapılabilecek hiçbir iş eksik değil.
+>
+>
+>
+> **1. PR #3'ü birleştir.** `main` hareket ettiği için çakışmıştı, ben çözdüm ([`29acc92`](https://github.com/PlanckOasis/ISU/commit/29acc92)) ve şu an **temiz**: https://github.com/PlanckOasis/ISU/pull/3 (merge commit). Birleşmezse IPCC karşılaştırması, EPİAŞ kullanım şartı, cihaz değerleri notu ve eksik kaynaklar teslimde olmaz. PR #4 de açık ve temiz, o da `main`'de değil.
+>
+>
+>
+> **2. Etiketler:** `mbc` etiketi yok (15.00 için), `teslim` etiketi de teslimden önce atılacak. Şu an yalnız `ara-hedef-1230` var.
+>
+>
+>
+> **3. Sunum PDF'i eskimiş olabilir.** 14.21'den kalma, site 14.33–14.42 arasında değişti. Slaytları siteyle bir kez karşılaştırın. Site "üç zamanlı tarifede en ucuz saat gece, karbonu en yüksek dilim" diyor. "Ucuz saat = yeşil saat" yalnız toptan fiyat (PTF) için doğru, slaytta "toptan" demeyi unutmayın.
+>
+>
+>
+> **4. Teslimden önce (15.45):**
+>
+> - Repo public yapılacak ve temiz klonda README komutları denenecek (kaptan). Şu an public değil.
+>
+> - 60 saniyelik demo kaydı repoda yok. İsteğe bağlı ama sunum kuralına göre canlı bağlanma 3 dakikaya dahil, kayıt daha güvenli.
+>
+> - 3 dakikalık prova yapılacak. Herkes CO₂ formülünü ve MAE'yi anlatabilmeli.
+>
+>
+>
+> **5. Açık veri işi:** yıl ve yaz/kış ayrımı için ham EPİAŞ dosyası Enes'ten gelmedi. Gelmezse "her mevsim 11–14" deme.
+>
+>
+>
+> **Sorun çıkmayanlar:** README'de doldurulmamış alan yok, repoda anahtar çıkmadı, "boşa gidiyor" ve "rüzgâr türbini" ifadeleri sitede ve HTML sunumda geçmiyor.
+>
+>
+>
+> HTML sunumu sadeleştirme işi başka iş parçacığında yürüyor, ben tekrarlamıyorum.
+
+## H40
+
+**Prompt (kullanıcı):**
+
+> <!-- reply 3 -->
+> > Açık veri işi: yıl ve yaz/kış ayrımı için ham EPİAŞ dosyası Enes’ten gelmedi. Gelmezse “her mevsim 11–14” deme.
+> 
+> kendin bul
+> 
+> <!-- reply -->
+> > 3. Sunum PDF’i eskimiş olabilir. 14.21’den kalma, site 14.33–14.42 arasında değişti. Slaytları siteyle bir kez karşılaştırın. Site “üç zamanlı tarifede en ucuz saat gece, karbonu en yüksek dilim” diyor. “Ucuz saat = yeşil saat” yalnız toptan fiyat (PTF) için doğru, slaytta “toptan” demeyi unutmayın.
+> 
+> sunumu html olarak yapacağız ve kontrol et
+> 
+> <!-- reply -->
+> > mbc etiketi yok (15.00 için), teslim etiketi de teslimden önce atılacak. Şu an yalnız ara-hedef-1230 var.
+> 
+> teslimi yapacağız
+
+**Cevap (Claude Sonnet 5.5):**
+
+> **Sunum kontrolü temiz. Ham veriyi kendim bulamadım.**
+>
+>
+>
+> **1. HTML sunum (PR #5, `claude/sunum-sade`):** sayıların hepsi siteyle ve `data.json` ile tutuyor, 5 slayt tarayıcıda açıldı, konsolda hata ve taşma yok.
+>
+> - 12.00'de 323 g/kWh ve 1.357 TL/MWh, 20.00'de 377 ve 3.118 doğru.
+>
+> - Doğrulama tablosu (23,7 / 24,6, %68 / %60 ve 30,4 / 26,5, %84 / %73) tam eşleşiyor.
+>
+> - "≈50 g CO₂" ve "19 kg/yıl" tutuyor (52,3 g × 365 ≈ 19 kg).
+>
+> - "1,80 TL" tarifedeki farktan geliyor: 6,1725 − 4,3755 = 1,797.
+>
+> - Fiyat her yerde "toptan" diye geçiyor. "Her mevsim 11–14" iddiası yok.
+>
+>
+>
+> **Tek sorun:** PR #5 şu an **çakışmalı**, çünkü PDF ikili dosya ve `main`'deki PDF ile çakışıyor. PDF'i ve HTML'i yazan iş parçacığının çözmesi gerek. Birleştirmeden önce PDF'in HTML'den yeniden üretildiğinden de emin olun.
+>
+>
+>
+> **2. Ham EPİAŞ CSV:** repoda yok. Veriyi yalnız günlük GitHub Action indiriyor, Enes'in EPİAŞ kimlik bilgileriyle ve repoya koymadan. Ben o kimlikle indirme yapmam, kimlik de istemem.
+>
+>
+>
+> Tek temiz yol: Action'a, ham veriyi repoya koymadan `dogrulama.py`'nin yıl ve yaz/kış çıktısını iş özetine yazan bir adım eklemek. Ama bu Enes'in gizli anahtarlarını kullanan bir iş akışını değiştirmek. **Enes onaylarsa yapayım, Enes'e sor.** Aksi hâlde Enes dosyayı sana göndersin.
+>
+>
+>
+> **3. Teslim etiketi:** şimdi atmadım. `teslim` geri alınamaz, PR #3, #4, #5 `main`'e girdikten sonra atarım. "Etiketi at" dediğinde atarım.
+>
+>
+>
+> **Ham dosya gerekmedi: yıl ve mevsim ayrımı başka bir kaynaktan yapıldı, sonuç iyi.**
+>
+>
+>
+> 2023–2026'da yıl, yaz ve kış ortalamalarının **12'sinde de en yeşil 4 saat 11–14** çıktı. Artık "her yıl, yazın da kışın da öğle en yeşil" diyebilirsin, ama saatlik **ortalama** olarak. Tek tek günler için söylemeyin.
+>
+> - **Kaynak:** EPİAŞ'tan türetilmiş iki açık veri paketi (CC BY 4.0, zenodo.org/records/25017402 ve 24711496). EPİAŞ'a giriş yapılmadı.
+>
+> - **Güvenilirlik:** lisanssız güneş tüketim–üretim farkından eklendi (çıkarım). Sağlama: 2024–2026 CO₂'si sitenin verisinden en çok 0,9 g/kWh farklı.
+>
+> - **Dikkat:** en ucuz saat her mevsimde öğle değil, kışın 03–04 olabiliyor. "Ucuz = yeşil" yalnız yıllık ortalamada geçerli.
+>
+> - Commit: [`fcad415`](https://github.com/PlanckOasis/ISU/commit/fcad415), PR #3 dalında.
+>
+>
+>
+> **Sunum için 4 düzeltme önerisi** (HTML ve PDF aynı sürüm, rakamlar veriyle tutuyor):
+>
+> 1. 2. slayt: "yıllık ortalamada en ucuz toptan fiyat ile en yeşil saat örtüşüyor" yaz, kışın örtüşmüyor.
+>
+> 2. 1. slayt: "Elektrik **büyük ölçüde** depolanamıyor" (mutlak söyleme).
+>
+> 3. 2. slayta ekle: "2023–2026'da her yıl, yazın da kışın da 11–14."
+>
+> 4. 3. slayt: adres büyük harfte "YESİLSAAT.CİTADEL3D.COM" çıkıyor, küçük harfle yaz.
+>
+>
+>
+> PDF'i de teslim edin, şartname salon bilgisayarından PDF istiyor. Jüri sitedeki "yarın" tarihini sorarsa: veri 31 Ekim'de bitiyor.
+>
+>
+>
+> **Birleştirme:** PR #3 için `main`'i son kez dala aldım ([`a58c955`](https://github.com/PlanckOasis/ISU/commit/a58c955)), GitHub temiz görünmeli. PR'ları ben birleştirmiyorum, "Merge pull request" düğmesi sende.
+>
+>
+>
+> **Karar sende:** 4 sunum düzeltmesini bilgisayardaki oturum mu yapsın? Sunum dosyasını başka bir iş parçacığı da düzenliyor (PR #5, şu an çakışmalı). İkisi aynı dosyada çalışırsa yine çakışır. Önerim: düzeltmeleri PR #5'i yapan iş parçacığına ver, bu yüzden ben dokunmuyorum.
+
+## H41
+
+**Prompt (kullanıcı):**
+
+> html olarak eklemedin mi
+
+**Cevap (Claude Sonnet 5.5):**
+
+> Evet, HTML eklendi: `docs/sunum/sunum.html` (5 slayt), yanında yeniden üretilmiş `Yesil_Saat_Sunum.pdf`. Ama bunlar [PR #5](https://github.com/PlanckOasis/ISU/pull/5)'te, PR henüz birleşmediği için main'de hâlâ eski karışık sürüm duruyor. Eski sürüm PR'da `sunum_ayrintili.html` adıyla yedeklendi.
+>
+>
+>
+> Birleştireyim mi? "Birleştir" yazmanız yeterli, hemen yaparım.
+
+## H42
+
+**Prompt (kullanıcı):**
+
+> sunum.html dosyası hala eski sürüm olarak görünüyor
+
+> (karar kartı: "Evet, birleştir")
+
+**Cevap (Claude Sonnet 5.5):**
+
+> Yeni sunum.html yalnızca PR #5'te, main'e girmediği için eski görünüyor. Birleştirmeyi denedim ama otomatik izin sistemi engelledi (ana dalı değiştiren bir adım olduğu için). Yapacağı iş: PR #5'i merge commit ile `main`'e birleştirmek. Yukarıdaki karttan onay verirseniz hemen yaparım. İsterseniz GitHub'da PR sayfasındaki "Merge pull request" düğmesine de siz basabilirsiniz: https://github.com/PlanckOasis/ISU/pull/5
+>
+>
+>
+> PR #5 main'e birleşti: [39512e5](https://github.com/PlanckOasis/ISU/commit/39512e53c2c869da47877ec62efa0e74e65167d6). Main'deki `docs/sunum/sunum.html` artık yeni 5 sade slayt (kontrol ettim), PDF de yeni. Eski sürümler `*_ayrintili` dosyalarında. Sayfayı yenileyin; hâlâ eski görünürse tarayıcı önbelleği olabilir (Ctrl+Shift+R).
+
+## H43
+
+**Prompt (kullanıcı):**
+
+> burada yaptığımız konuşmaları ve gelişmeleri sırasıla propmt book a ve githuba yükledin mi herşeyin şartnameye uygunluğunu kontrol et
+>
+> tamam herşeyin klavuza uygunluğunu kontrol et
+>
+> ne yaptıysak github reposuna yükleprompt book için de aynı şekilde
+>
+> (karar kartı: "Yalnız #3, #4 ve #7")
+
+**Cevap (Claude Sonnet 5.5):**
+
+> Prompt Book eksikleri (H31–H42) ve şartname/kılavuz uygunluk tablosu (`HACKATHON_BAGLAM.md` §12, 21 madde) PR #7 ile, ayrıca PR #3 ve #4 merge commit ile main'e birleşti (8b316b4, 02f4334, 7747e47). PR #6 (sunum) slayt işi arkadaşlarda olduğu için birleştirilmedi. Uyumsuz: repo private, `teslim` etiketi ve kaptan yüklemesi bekliyor, demo kaydı ve 3 dk prova yok.
+
+## H44
+
+**Prompt (kullanıcı):**
+
+> burada yaptığımız konuşmaları ve gelişmeleri sırasıla propmt book a ve githuba yükledin mi herşeyin şartnameye uygunluğunu kontrol et
+
+> ne yaptıysak github reposuna yükle,prompt book için de aynı şekilde
+
+**Cevap (Antigravity):**
+
+> Tüm çalışmaların ve konuşma kayıtlarının (`H27`–`H30` ve `H44`) sırasıyla Prompt Book'a ve GitHub `main` dalına yüklendiği doğrulandı. Şartname taramasında testler (`test_hesapla.py` 7/7, `server/yz/test.mjs` 4/4) geçti; `.env`, gizli anahtar ve `[DOLDURULACAK]` kalmadığı teyit edildi; yerel dal `origin/main` ile eşitlenip `H44` kaydı GitHub'a push edildi.

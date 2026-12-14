@@ -69,6 +69,49 @@ Kaggle dosyasında tüketim − toplam üretim farkı, Ember'e göre eksik olan 
 | IPCC AR5 katsayıları | İlk PDF isteği başarısız oldu. Son kontrolde A.III.2 tablosundaki sekiz teknoloji doğrulandı. |
 | EPİAŞ 2024-2026: yıl/mevsim ayrımı, lisanslı-toplam kıyası, Ember TWh, PTF uçları, boş değer | **yapılmadı**, ham `epias_2024-01-01_2026-10-31.csv` gerekli |
 
+**Yıl ve mevsim ayrımı (14.12, Faz 2b): yapıldı, açık veriyle.** Takımın ham `epias_*.csv` dosyası bu bilgisayarda yok; yerine EPİAŞ'tan türetilmiş iki açık paket kullanıldı. **2023, 2024, 2025 ve 2026'nın yıl, yaz (Haz-Ağu) ve kış (Oca, Şub, Ara) ortalamalarının 12'sinde de en düşük 4 CO₂ saati 11-14.** Yeniden çalıştırma: `python analysis/dogrulama.py`.
+
+| Paket (erişim 14.12.2026, CC BY 4.0) | Kapsam | Nasıl kullanıldı |
+|---|---|---|
+| https://zenodo.org/records/25017402 (`phf.zip`) | 16.11.2022 – 16.10.2026, saatlik tüketim, kaynak türüne göre üretim, PTF | Güneş sütunu yalnız lisanslı; tüketim - üretim farkı lisanssız üretim **varsayılıp** güneşe eklendi (çıkarım). IPCC katsayıları |
+| https://zenodo.org/records/24711496 (`s10.zip`) | 2022 – 2025, saatlik şebeke emisyon yoğunluğu, lisanssız YEKDEM dahil | Bağımsız kıyas; bakanlık katsayıları. 2023-2025 her yıl ve mevsim 11-14; 2022 yaz 11 ve 13-15, 2022 kış 10-13 |
+
+Sağlama: birinci paketten hesaplanan 2024-2026 saatlik CO₂ ortalaması `data.json` ile en çok 0,9 g/kWh, PTF en çok 25 TL/MWh ayrışıyor (bitiş tarihi 16.10 / 31.10).
+
+**En ucuz saat (PTF) her dönemde öğlen değil:** yıllık ortalamada 2023-2026'da 12; yaz 2023'te 07; kış 2023'te 03, kış 2024'te 04, kış 2026'da (yalnız Ocak-Şubat) 03. "Ucuz saat = yeşil saat" yalnız yıllık ortalama ve toptan fiyat için söylenmeli.
+
+## IPCC katsayı kıyası (14.12.2026)
+
+IPCC'nin PDF'i açılamadı (403). Aşağıdaki "kaynak" sütunu, Wikipedia'nın "IPCC 2014" diye atıf yaptığı tablodaki medyanlardır (ikincil kaynak, erişim 14.12.2026).
+
+| Kaynak türü | `hesapla.py` FAKTOR | Kaynak medyanı (g CO₂-eşd/kWh) | Fark |
+|---|---|---|---|
+| Kömür (PC) | 820 | 820 | 0 |
+| Doğal gaz (kombine çevrim) | 490 | 490 | 0 |
+| Biyokütle (özel) | 230 | 230 | 0 |
+| Güneş PV | 48 | 48 (santral ölçeği; çatı 41) | 0 (çatı için +7) |
+| Jeotermal | 38 | 38 | 0 |
+| Hidro | 24 | 24 | 0 |
+| Nükleer | 12 | 12 | 0 |
+| Rüzgâr (kara) | 11 | 11 (deniz 12) | 0 |
+| Petrol, diğer | 490 | tabloda yok | **varsayım**: doğal gaz katsayısı |
+
+## Cihaz tüketim değerleri
+
+`web/public/cihazlar.json` (ana site): **tipik değerler, varsayım; kaynağı yok, doğrulanmadı** (dosyanın kendi notu da böyle; PROJE.md A3 açık).
+
+| Cihaz | kW | Varsayılan süre (saat) |
+|---|---|---|
+| Çamaşır makinesi | 0,9 | 2 |
+| Bulaşık makinesi | 1,0 | 2 |
+| Ütü | 1,8 | 1 |
+| Fırın | 2,0 | 1 |
+| Klima | 1,2 | 3 |
+| Telefon ve tablet şarjı | 0,02 | 3 |
+| Elektrikli araç şarjı | 3,7 | 4 |
+
+`analysis/hesapla.py` etki hesabı (`etki_1_kwh`) ve `web/hasan-iskelet/` kutusundaki 1,0 kWh da örnek varsayımdır.
+
 ## Literatür ve bağlam kaynakları (sunum için; veri değil, 14.12.2026)
 
 Aşağıdaki yayınlar yöntem ve karşılaştırma için kullanıldı. Üçüncü tarafların metin ve verileri kendi lisanslarına tabidir.
@@ -80,7 +123,9 @@ Aşağıdaki yayınlar yöntem ve karşılaştırma için kullanıldı. Üçünc
 | WattTime, *Average vs. Marginal Emissions* | https://watttime.org/?p=1737 | 14.12.2026 | Ortalama ve marjinal faktör tartışması (sınır notu) |
 | Lavalley, Electricity Maps, 23.12.2024 | https://www.electricitymaps.com/blog/optimizing-electricity-consumption-with-a-marginal-signal-may-not-reduce-its-carbon-footprint | 14.12.2026 | Aynı tartışmanın karşı görüşü |
 | Aydem Perakende, *Day and Night Tariff / Peak Times*, 15.06.2026 | https://www.aydemperakende.com.tr/en/blog/day-and-night-tariff-peak-times | 14.12.2026 | Üç zamanlı tarife saatleri. **Sayfada TL fiyatı yok; tarife rakamları doğrulanacak** |
-| Brandon, List ve ark., PNAS, 2018 | https://doi.org/10.1073/pnas.1802874115 | 14.12.2026 | Dürtmenin pik tüketime etkisi (ABD) |
+| Karekod, *Elektrik Fiyatları 2026* (ikincil, son güncelleme 25.10.2026) | https://www.karekod.org/blog/elektrik-fiyatlari/ | 14.12.2026 | Üç zamanlı mesken tarifesi rakamları; **EPDK PDF'iyle doğrulanmadı** |
+| Çatı GES Atlası, mesken tarifesi (ikincil) | https://gesatlasi.com.tr/veri/elektrik-tarifeleri/mesken | 14.12.2026 | Aktif enerji + dağıtım ayrımı; EPDK Kurul Kararı 14461'e atıf |
+| Brandon, List ve ark., PNAS, 2018 | https://pmc.ncbi.nlm.nih.gov/articles/PMC6431171 | 14.12.2026 | Dürtmenin pik tüketime etkisi (ABD) |
 | List, Pragidis, Price, NBER WP 32837, 2024 | https://nber.org/system/files/working_papers/w32837/w32837.pdf | 14.12.2026 | Dürtme ve yük kaydırma (İsveç) |
 | Çatı GES Atlası & Karekod (EPDK Kurul Kararı 14461, RG 04.04.2026 sayı 33214 atfı) | https://gesatlasi.com.tr/veri/elektrik-tarifeleri/mesken , https://www.karekod.org/blog/elektrik-fiyatlari/ | 14.12.2026 | Çok zamanlı mesken elektrik tarifesi (4 Nisan 2026, KDV hariç: gündüz 4,3755 / puant 6,1725 / gece 2,9386 TL/kWh; EPDK PDF'i erişim engeli nedeniyle üç tutarlı ikincil kaynaktan çapraz doğrulandı) |
 | COP31 Antalya Eylem Gündemi (35x35) & 7552 sayılı İklim Kanunu (RG 09.07.2025, 32951) | https://iklim-hack-cop31.masterfabric.co , `docs/sartname/sartname-09112026.pdf` §2.3 | 14.12.2026 | Slayt 1 politika uyumu ve Türkiye 2053 net sıfır bağlamı |
@@ -90,8 +135,8 @@ Aşağıdaki yayınlar yöntem ve karşılaştırma için kullanıldı. Üçünc
 - İlk anonim EPİAŞ isteği kimlik doğrulaması gerektirdi. Ana seriyi ekip daha sonra hesapla indirdi.
 
 **EPİAŞ kullanım şartı (not)**
-- EPİAŞ, Şeffaflık Platformu'nu mevzuat gereği genel piyasa verilerini (fiyat, hacim vb.) kamuya açık yayımlamak için işletir ([Şeffaflık Platformu hakkında](https://www.epias.com.tr/platform-hakkinda/)). Veriye ücretsiz bir hesapla erişilir.
-- Platformda CC BY gibi açık bir veri lisansı metni **bulamadık**. EPİAŞ, veri paylaşan kurumlardan gelen verinin doğruluğundan sorumlu olmadığını belirtir.
+- EPİAŞ, Şeffaflık Platformu'nu mevzuat gereği genel piyasa verilerini (fiyat, hacim vb.) kamuya açık yayımlamak için işletir ([Şeffaflık Platformu hakkında](https://www.epias.com.tr/about-transparency-platform)). Veriye ücretsiz bir hesapla erişilir.
+- **Kullanım şartı (14.12.2026, https://seffaflik.epias.com.tr/home sayfasının alt bilgisi, tarayıcıda okundu):** "Sunulan tüm içerik ve veriler kaynak gösterilmek suretiyle çoğaltılabilir ve kullanılabilir." Aynı bölümde EPİAŞ verilerden doğabilecek zarardan sorumluluk kabul etmiyor. CC BY gibi adlandırılmış bir lisans ve ayrı bir koşullar sayfası **görülmedi**; web servis kılavuzu ve üyelik sözleşmesi okunmadı.
 - Bu yüzden: (1) kaynak her yerde "EPİAŞ Şeffaflık Platformu" olarak gösterilir, (2) ham veri repoya konmaz, yalnızca türetilmiş saatlik ortalamalar ve tahminler paylaşılır, (3) ticari kullanım yok (öğrenci projesi). Ember ve İSO raporları da EPİAŞ verisini aynı biçimde kaynak göstererek kullanır.
 
 ## Bilimsel dayanak ve hesapların kapsamı

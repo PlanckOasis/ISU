@@ -276,6 +276,15 @@
 - **Doğrulama / değişiklik:** Sayılar README ile elle karşılaştırıldı; betik çalıştırılmadı.
 - **Commit:** `e148f49`
 
+### H26 · 14.12 13.10 · Faz 2b
+- **Araç:** Claude (Anthropic), Claude Code (Sonnet 5.5)
+- **Amaç:** SUNUM_STRATEJISI §5 A bölümünü (veri doğrulama, IPCC, EPİAŞ koşulları, cihaz değerleri, literatür) yapmak.
+- **Prompt:**
+> bunları hallet
+- **Çıktı özeti:** Beş adım bilgisayardaki oturumla yapıldı; yıl ve yaz/kış sonucu ham CSV olmadığı için alınamadı, hesap koda eklendi.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h26](tam/hasan.md#h26)
+- **Doğrulama / değişiklik:** Sentetik testle geçti; gerçek veriyle çalıştırılmadı. IPCC birincil kaynağı doğrulanamadı.
+- **Commit:** `1464d31`, `976faad`, `9f866b9`, `704e51b`, `8a496b5`, `6ba2585`, `631fde1`, `74de773`
 *(Not: H26 kaydı `claude/veri-dogrulama-a` dalındadır; numara çakışmaması için H27'den devam edildi.)*
 
 ### H27 ★ · 14.12 13.38 · Faz 3
@@ -325,3 +334,186 @@
 - **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h30](tam/hasan.md#h30)
 - **Doğrulama / değişiklik:** Chrome Headless ile sadeleştirilmiş 5 sayfalık `Yesil_Saat_Sunum.pdf` (`VERIFIED_PAGES=5`) yeniden üretilip görsel olarak incelendi; `git grep` ile kalan `[DOLDURULACAK]` ve gizli anahtar taraması yapıldı.
 - **Commit:** `232494c`, `1a6bea5`
+
+### H31 ★ · 14.12 12.53 · Faz 3
+- **Araç:** Claude (Anthropic), Sonnet 5.5
+- **Amaç:** Sunum stratejisi, güçlü/zayıf yanlar ve literatür taraması.
+- **Prompt:**
+> bu fikrin güçlü tarafları neler,zayıf tarafları neler,nasıl bir sunum strateji izlenmeli ve literatür taraması yap
+- **Çıktı özeti:** `docs/SUNUM_STRATEJISI.md` yazıldı (güçlü/zayıf yanlar, sunum stratejisi, literatür).
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h31](tam/hasan.md#h31)
+- **Doğrulama / değişiklik:** Belgedeki sayılar `data.json` ile karşılaştırıldı; literatür kaynaklarının bir kısmı sonradan `docs/veri_kaynaklari.md`'ye işlendi.
+- **Commit:** PR #2
+
+### H32 · 14.12 13.00 · Faz 3
+- **Araç:** Claude (Anthropic), Sonnet 5.5
+- **Amaç:** Zayıf yanları genişletmek, cevaplar geliştirmek, 'o cümleyi' doğrulamak.
+- **Prompt:**
+> githuba at bunları ve biraz daha geliştirelim bu eksikleri kapatma noktasını.daha fazla zayıf yan ve bunlara cevap geliştir,ve o bahsettiğin cümleyi doğrula
+- **Çıktı özeti:** Belge genişletildi, PR #2 açıldı; zayıf yanlar ve cevapları çoğaltıldı, tarife cümlesi "doğrulanacak" diye işaretlendi.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h32](tam/hasan.md#h32)
+- **Doğrulama / değişiklik:** Cümledeki rakamlar `data.json`'dan yeniden hesaplandı; tarife EPDK'dan doğrulanamadı, belgede açıkça yazıldı.
+- **Commit:** 4098ce8
+
+### H33 · 14.12 13.04 · Faz 3
+- **Araç:** Claude (Anthropic), Sonnet 5.5
+- **Amaç:** Tarife teyidi ve eksiksiz yapılacaklar listesi.
+- **Prompt:**
+> <!-- reply 1 -->
+> > Fiyatları EPDK’nın kendi tablosunda bulamadım. Sunumdan önce resmî tabloyla teyit edin, edilmezse “yaklaşık” deyi
+> 
+> araştır ve teyit et
+>
+> yapılacak listesini buraya at eksiksiz bir şekilde
+- **Çıktı özeti:** Tarife rakamları ikincil kaynaklarla teyit edildi (EPDK PDF'i açılamadı); YAPILACAKLAR listesi verildi.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h33](tam/hasan.md#h33)
+- **Doğrulama / değişiklik:** Tarife: ikincil kaynaklar, birincil PDF doğrulanmadı.
+- **Commit:** —
+
+### H34 · 14.12 13.07 · Faz 3
+- **Araç:** Claude (Anthropic), Sonnet 5.5
+- **Amaç:** Belgelerin GitHub'da olup olmadığı ve main'e alınması.
+- **Prompt:**
+> bunlar githubda yüklü mü
+>
+> kendin ekle
+- **Çıktı özeti:** Belge PR #2'de duruyordu, main'de değildi; PR #2 merge commit ile main'e birleşti.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h34](tam/hasan.md#h34)
+- **Doğrulama / değişiklik:** GitHub API ile PR durumu ve birleşme commit'i kontrol edildi.
+- **Commit:** a4438e4
+
+### H35 ★ · 14.12 13.12 · Faz 3
+- **Araç:** Claude (Anthropic), Sonnet 5.5
+- **Amaç:** Puanlama rubriğine göre tahmini puan ve gelişim alanları.
+- **Prompt:**
+> puanlama rubicine göre biz kaç puan alıyoruz ve neyi geliştirmeliyiz
+- **Çıktı özeti:** Ölçüt ölçüt tahmini puan tablosu (~68–88/100) ve öncelikli iyileştirmeler.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h35](tam/hasan.md#h35)
+- **Doğrulama / değişiklik:** Tahmindir; canlı demo ve sunum PDF'i o anda doğrulanmamıştı, cevapta böyle yazıldı.
+- **Commit:** —
+
+### H36 ★ · 14.12 13.14 · Faz 3
+- **Araç:** Claude (Anthropic), Sonnet 5.5
+- **Amaç:** Etki bölümünü rakamla güçlendirmek.
+- **Prompt:**
+> <!-- reply 1 -->
+> > Etki bölümünü rakamla güçlendirmek: tarife farkı, yılda ~19 kg CO₂, okuldan şehre 3 adımlı plan (~30 dk). Eşitlikte ilk bu ölçüt belirleyici.
+> 
+> bu kısmı yapıp githuba yükle(yaptığımız bütün değişiklikleri ISU ya ekliyoruz bunu projeye kaydet9
+- **Çıktı özeti:** README'ye "Etki" bölümü, tarife farkı ve ~19 kg CO₂/yıl; PR #4 açıldı.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h36](tam/hasan.md#h36)
+- **Doğrulama / değişiklik:** Sayılar `data.json` ve `analysis/hesapla.py` çıktısıyla karşılaştırıldı.
+- **Commit:** f1fba52
+
+### H37 · 14.12 13.17 · Faz 3
+- **Araç:** Claude (Anthropic), Sonnet 5.5
+- **Amaç:** Eski ekranın taşınması ve ham veriyi bulma.
+- **Prompt:**
+> <!-- reply 2 -->
+> > Dikkat: main’e gelen yeni 3 sekmeli sitede “ucuz saat / yeşil saat” karşılaştırması ve son 365 gün satırı yok, eski ekran web/hasan-iskelet/ altına taşınmış. Sunumda göstereceksek takımın bunları yeni siteye taşıması gerekiyor. İstersen ben taşıyayım.
+> 
+> taşı
+> 
+> <!-- reply -->
+> > Alınamayan: yıl ve yaz/kış ayrımı. Ham dosya (epias_2024-01-01_2026-10-31.csv) bilgisayarında yok. mhdkr2012-ai’den alıp ISU\data\ham\ klasörüne koyarsan sonuç hemen çıkar. O zamana kadar sunumda “her yıl 11–14” deme.
+> 
+> sen koy
+>
+> doluymuş
+- **Çıktı özeti:** Taşıma ve ham veri arama başlatıldı (bilgisayar oturumu); teslim belgelerinde doldurulmamış alan olmadığı raporlandı.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h37](tam/hasan.md#h37)
+- **Doğrulama / değişiklik:** Güncel `main` taranıp `[DOLDURULACAK]` aranarak kontrol edildi.
+- **Commit:** —
+
+### H38 · 14.12 14.43 · Faz 3
+- **Araç:** Claude (Anthropic), Sonnet 5.5
+- **Amaç:** Sunumu sadeleştirmek.
+- **Prompt:**
+> sunum dosyası html olan çok karışık olmuş onu sadeleştir
+- **Çıktı özeti:** Sunum 5 sade slayta indirildi, PR #5 açıldı.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h38](tam/hasan.md#h38)
+- **Doğrulama / değişiklik:** Tarayıcıda sayfalar açılıp sayılar `data.json` ile karşılaştırıldı.
+- **Commit:** aec274c
+
+### H39 · 14.12 14.44 · Faz 3
+- **Araç:** Claude (Anthropic), Sonnet 5.5
+- **Amaç:** Eksik kalan iş kontrolü.
+- **Prompt:**
+> eksik birşey kaldı mı
+- **Çıktı özeti:** Kalan işler listelendi (PR birleştirmeleri, tag'ler vb.).
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h39](tam/hasan.md#h39)
+- **Doğrulama / değişiklik:** Repo durumu ve PR'lar GitHub API ile kontrol edildi.
+- **Commit:** —
+
+### H40 · 14.12 14.48 · Faz 3
+- **Araç:** Claude (Anthropic), Sonnet 5.5
+- **Amaç:** Ham veriyi bulma, sunum kontrolü, teslim.
+- **Prompt:**
+> <!-- reply 3 -->
+> > Açık veri işi: yıl ve yaz/kış ayrımı için ham EPİAŞ dosyası Enes’ten gelmedi. Gelmezse “her mevsim 11–14” deme.
+> 
+> kendin bul
+> 
+> <!-- reply -->
+> > 3. Sunum PDF’i eskimiş olabilir. 14.21’den kalma, site 14.33–14.42 arasında değişti. Slaytları siteyle bir kez karşılaştırın. Site “üç zamanlı tarifede en ucuz saat gece, karbonu en yüksek dilim” diyor. “Ucuz saat = yeşil saat” yalnız toptan fiyat (PTF) için doğru, slaytta “toptan” demeyi unutmayın.
+> 
+> sunumu html olarak yapacağız ve kontrol et
+> 
+> <!-- reply -->
+> > mbc etiketi yok (15.00 için), teslim etiketi de teslimden önce atılacak. Şu an yalnız ara-hedef-1230 var.
+> 
+> teslimi yapacağız
+- **Çıktı özeti:** Açık veriyle (Zenodo, CC BY 4.0) 2023–2026 yıl/yaz/kış ayrımı doğrulandı; sunum sayıları kontrol edildi.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h40](tam/hasan.md#h40)
+- **Doğrulama / değişiklik:** Zenodo verisiyle yeniden hesap; sitedeki CO₂ ile fark ≤0,9 g/kWh. Ham EPİAŞ dosyası bulunamadı.
+- **Commit:** PR #3
+
+### H41 · 14.12 14.48 · Faz 3
+- **Araç:** Claude (Anthropic), Sonnet 5.5
+- **Amaç:** HTML sunumun eklenip eklenmediği.
+- **Prompt:**
+> html olarak eklemedin mi
+- **Çıktı özeti:** HTML sunumun PR #5'te olduğu, main'de olmadığı bildirildi.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h41](tam/hasan.md#h41)
+- **Doğrulama / değişiklik:** PR durumu kontrol edildi.
+- **Commit:** —
+
+### H42 · 14.12 14.51 · Faz 3
+- **Araç:** Claude (Anthropic), Sonnet 5.5
+- **Amaç:** Eski sunum görünümü ve birleştirme.
+- **Prompt:**
+> sunum.html dosyası hala eski sürüm olarak görünüyor
+>
+> (karar kartı: "Evet, birleştir")
+- **Çıktı özeti:** PR #5 kullanıcı onayıyla birleşti (39512e5).
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h42](tam/hasan.md#h42)
+- **Doğrulama / değişiklik:** GitHub API ile birleşme doğrulandı.
+- **Commit:** 39512e5
+
+### H43 ★ · 14.12 14.56 · Faz 3
+- **Araç:** Claude (Anthropic), Sonnet 5.5
+- **Amaç:** Prompt Book ve GitHub yüklemelerini tamamlamak, şartname ve kılavuz uygunluğunu kontrol etmek.
+- **Prompt:**
+> burada yaptığımız konuşmaları ve gelişmeleri sırasıla propmt book a ve githuba yükledin mi herşeyin şartnameye uygunluğunu kontrol et
+>
+> tamam herşeyin klavuza uygunluğunu kontrol et
+>
+> ne yaptıysak github reposuna yükleprompt book için de aynı şekilde
+>
+> (karar kartı: "Yalnız #3, #4 ve #7")
+- **Çıktı özeti:** Prompt Book eksikleri (H31–H42) ve şartname/kılavuz uygunluk tablosu (`HACKATHON_BAGLAM.md` §12, 21 madde) PR #7 ile, ayrıca PR #3 ve #4 merge commit ile main'e birleşti (8b316b4, 02f4334, 7747e47). PR #6 (sunum) slayt işi arkadaşlarda olduğu için birleştirilmedi. Uyumsuz: repo private, `teslim` etiketi ve kaptan yüklemesi bekliyor, demo kaydı ve 3 dk prova yok.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h43](tam/hasan.md#h43)
+- **Doğrulama / değişiklik:** PR durumları GitHub API ile kontrol edildi; birleşme sonrası main'de H01–H43 ve Beyan satırı görüldü.
+- **Commit:** 7747e47
+
+### H44 · 14.12 15.07 · Faz 3
+- **Araç:** Antigravity (Google)
+- **Amaç:** Antigravity oturumundaki tüm konuşmaların ve geliştirmelerin Prompt Book'a ve GitHub'a eksiksiz yüklendiğini doğrulamak ve son şartname uygunluk taramasını kaydetmek.
+- **Prompt:**
+> burada yaptığımız konuşmaları ve gelişmeleri sırasıla propmt book a ve githuba yükledin mi herşeyin şartnameye uygunluğunu kontrol et
+>
+> ne yaptıysak github reposuna yükle,prompt book için de aynı şekilde
+- **Çıktı özeti:** Tüm Antigravity oturumu çıktılarının (`H27`–`H30`, sunum dosyaları, konuşma metni, şartname uygunluk güncellemeleri ve `mbc` etiketi) GitHub `main` dalında olduğu doğrulandı; `origin/main` (`390c14f`) ile eşitlenip bu son doğrulama kaydı (`H44`) eklendi.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h44](tam/hasan.md#h44)
+- **Doğrulama / değişiklik:** `python analysis/test_hesapla.py` (7/7 geçti), `node server/yz/test.mjs` (4/4 geçti), takip edilen `.env` 0, gizli anahtar eşleşmesi 0, doldurulmamış `[DOLDURULACAK]` 0, `git status -sb` temiz.
+- **Commit:** bu commit (ve önceki zincir: `918d6dd`, `ea3bf6f`, `4b2375e`, `86932cb`, `2defc26`, `ce52182`, `a68899f`, `232494c`, `1a6bea5`, `d050382`)

@@ -150,3 +150,31 @@ Esas belge: [docs/sartname/sartname-09112026.pdf](docs/sartname/sartname-0911202
   - Üçüncü kişilere ait yazılım, veri ya da görselin lisansına uyulur ve kaynağı gösterilir (11.1).
   - Hakları takımındır. Düzenleyen kurum işi ticari amaç gütmeden, takım ve okul adını vererek tanıtımda kullanabilir (11.1).
 - **MCP:** `su_an_ne_var` aracı kılavuzun saatlerini kullanır.
+
+## 12. Şartname ve kılavuz uygunluk kontrolü (14.12.2026 15.00, `main` + açık PR'lar)
+
+Kaynak: `docs/sartname/sartname-09112026.pdf` ve `docs/KILAVUZ.md` (Teslimat listesi, YZ kuralları, README istemi). Sunum/slayt dosyalarına bu kontrolde dokunulmadı; yalnız not düşüldü. Durum: **U** uyuyor · **K** kısmen · **H** uymuyor/eksik.
+
+| # | Madde (kaynak) | Durum | Not ve gereken eylem |
+|---|---|---|---|
+| 1 | Prototip + kısa README GitHub'da (Kılavuz Teslimat) | K | Kod ve README var. **Repo hâlâ private**; teslimden önce kaptan public yapmalı (README "Public yapmadan önce" listesi). |
+| 2 | README başlıkları: problem, çözüm, veri+lisans, teknoloji, kurulum, ekran görüntüsü, YZ kullanımı, sınırlar, ekip+lisans (Kılavuz README istemi) | U | Başlıklar var; `npm install`, `pip install -r requirements.txt`, `npm run dev` yazılı. |
+| 3 | README'de `[DOLDURULACAK]` kalmamalı | U | README'de yok. Başka dosyalarda geçmesi (PROJE.md tablo, SUNUM_STRATEJISI kontrol listeleri) teslimi etkilemez, istenirse temizlenir. |
+| 4 | Sunum ≤5 slayt, PDF (6.3) | U | `docs/sunum/Yesil_Saat_Sunum.pdf` 5 sayfa. `_ayrintili` yedek dosyaları AGENTS §1 "kopya açma" kuralına aykırı olabilir; sunum sahipleri karar versin. Slaytlar arkadaşlara devredildi, bu kontrolde değişmedi. |
+| 5 | Prompt Book ≥5 prompt, her kayıtta araç/amaç/prompt/çıktı/doğrulama (8.2b) | U | Emir, Enes, Eren, Hasan toplam yüzlerce kayıt; Hasan'ın kayıtları H01–H43 sırayla ve birebir (`prompt_book/tam/hasan.md`). |
+| 6 | YZ Kullanım Beyanı: her araç, aşama, amaç (8.2a) | U | `PROMPT_BOOK.md` tablosu; bu kontrolle **Claude Sonnet 5.5** satırı eklendi. Başka bir araç kullanıldıysa sahibi satır eklemeli. |
+| 7 | Araç yaş sınırı (8.2f) | U | 18+ mentör izni Beyan'da yazılı. Mentör adları belgede kalabilir; YZ promptlarına yazılmamalı. |
+| 8 | Veri Kaynakları Listesi: bağlantı, indirme tarihi, lisans (Kılavuz) | K | `docs/veri_kaynaklari.md` var. Literatür, IPCC ve EPİAŞ koşulları satırları **PR #3'te**, main'de değil; PR #3 birleşmeli. IPCC birincil PDF doğrulanamadı (403), ikincil tabloyla eşleşti, dosyada yazılı. |
+| 9 | Önceden hazırlanmış iş yasağı (8.2c) | U | 14.12'de ilk commit 10.34. Emir'in 13 Aralık E01–E09 kayıtları hazırlık olarak beyanlı (MCP kurulumu/okuma, kod yok). |
+| 10 | Kişisel veri yok (8.2ç, 11.3) | U | Sitede ad/adres/telefon/koordinat toplanmıyor; konum tarayıcıda ile çevriliyor. |
+| 11 | Sentetik veri etiketli (8.2d) | U | `web/src/sayfa1.ts`, `sayfa3.ts`, `simulasyon.ts` içinde "örnek/sentetik" etiketi var. |
+| 12 | Kodda parola/API anahtarı yok (Kılavuz Teslimat) | U | `main` taranıp anahtar/`.env`/`data/ham` bulunmadı (kontrol 14.12 ~15.00). Teslim öncesi son bir kez tekrar taranmalı. |
+| 13 | Lisans ve kaynak gösterimi (11.1) | U | `LICENSE` (MIT) var; veri lisansları listede. Zenodo (CC BY 4.0) anma PR #3'te. |
+| 14 | Veri dürüstlüğü: tahmin/sentetik gerçek ölçüm gibi sunulmaz (8.2d) | U | Doğrulama sonucu (model kıyasından kötü olduğu dönem dahil) README/PROJE'de dürüst yazılı. |
+| 15 | Git geçmişi: faz etiketleri, merge commit, force push yok (8.2c, AGENTS §4) | K | `ara-hedef-1230` ve `mbc` var. **`teslim` etiketi teslimden hemen önce** atılacak (geri alınamaz; PR'lar main'e girdikten sonra). `faz-1` etiketi yok, istenirse eklenir. |
+| 16 | İsteğe bağlı ≤60 sn demo kaydı | H | Yok, zorunlu değil. Sunum salonunda canlı demo bağlama süresi 3 dk içindedir; kayıt güvenlik için önerilir. |
+| 17 | Sunum 3 dk + 2 dk soru, roller paylaşılmış (6.3, Ö6) | K | Konuşma metni `docs/SUNUM_STRATEJISI.md`'de; 3 dk prova ve rol paylaşımı yapılmadı. |
+| 18 | Teslim saati (6.1) | K | Şartname 15.30, kılavuz/gün programı 16.00, takım hedefi 15.45. README/YARISMA_REHBERI'nde hâlâ 15.30 geçen satırlar var; çelişki §2'de kayıtlı. |
+| 19 | Kılavuz teslimat: Kaptan teslim klasörüne yükler | H | Henüz yapılmadı; kaptan (Enes) 16.00 öncesi yükleyecek. |
+| 20 | Slayt içeriği notları (düzeltme sunum sahiplerinde) | K | Adres başlığında `uppercase` ("YESİLSAAT.CİTADEL3D.COM"); "büyük ölçüde depolanamıyor" ifadesi; "ucuz = yeşil" yalnız toptan fiyat için; "her yıl/mevsim 11–14" yalnız 2023–2026 saatlik ortalama için. |
+| 21 | PR #3 ve #4 `main`'de mi? | H | Hayır; ikisi de açık. Kullanıcı merge commit ile birleştirmeli (squash yok). |

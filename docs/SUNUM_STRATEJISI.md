@@ -50,6 +50,19 @@ Sunum 3 dk + 2 dk soru, ≤5 slayt PDF, salon bilgisayarı. Puan ağırlıkları
 | 4. Doğrulama ve dürüst sınırlar | 30 sn | Test ayrımı, MAE, kıyas. "Son 28 günde kıyastan kötü, yeşil saati yine daha iyi buluyor." Sınırlar: PTF toptan, ortalama faktör. | MAE 23,7/24,6 (365 gün), 30,4/26,5 (28 gün); isabet %84/%73 | Ö2, Ö7 |
 | 5. Etki, uygulanabilirlik, ekip | 20 sn + rol paylaşımı | Okul/mahalle pilotu, günlük otomatik güncelleme, maliyet ≈ 0, KVKK: kişisel veri yok. Sonraki adım: pilotta davranışı ölçmek, marjinal faktör. Roller. | — | Ö4, Ö6, Ö7 |
 
+### Slayt 5 metni (taslak, ≈20 sn + roller)
+
+**Başlık:** Etki ve plan
+
+- Bir ev günde yalnızca 1 kWh'lik işini (çamaşır, bulaşık, şarj) akşamdan öğleye kaydırırsa: **52 g CO₂ daha az, yılda ~19 kg**. Üç zamanlı tarifedeki ev için **~1,80 TL/kWh, yılda ~656 TL** (4 Nisan 2026 tarifesi).
+- 1.000 hane için **senaryo** olarak ~19 ton CO₂/yıl (her hane her gün kaydırırsa; ölçüm değil).
+- Kanıt: yabancı alan deneylerinde bilgi raporları pik tüketimi %3,8–6,8 düşürdü (PNAS 2018). Türkiye'de biz pilotla ölçeceğiz.
+- Plan: **okul** (pano + QR, 2 hafta pilot) → **mahalle** → **şehir**. Maliyet ≈ 0, veri her gün otomatik güncelleniyor.
+- Veri kişisel değil: yalnızca kullanıcının girdiği cihaz ve saat.
+- Roller (4 üye, birer cümle).
+
+Her rakamın formülü README'deki "Etki ve uygulanabilirlik" tablosunda. Sunumda "toptan" ve "tarife" farkını karıştırmayın.
+
 **İpuçları**
 - Slayt 2'ye tek grafik koyun; ikinciyi demoda gösterin. Jüri "≥2 grafik" görsün.
 - Ö6 için dört kişi de konuşsun (slayt başına bir kişi: problem, veri, demo, doğrulama/etki).
@@ -105,11 +118,11 @@ Kaynak sayısı çok değil, ama jüri için yeterli: sunumda en çok 2 kaynak (
 Süreler tahmindir; roller takımın kararıdır.
 
 **A. Veri ve doğrulama**
-- [ ] Veriyi 2024, 2025, 2026 ve yaz/kış için ayrı hesapla; en düşük CO₂ saati her birinde 11–14 mü? Çıkmıyorsa dürüstçe yaz (20 dk)
-- [ ] IPCC Annex III katsayılarını koddakilerle karşılaştır, `veri_kaynaklari.md`'ye link + tarih yaz; yapılamazsa "doğrulanıyor" de (15 dk)
-- [ ] EPİAŞ Şeffaflık kullanım koşullarını oku, `veri_kaynaklari.md`'ye yaz (10 dk)
-- [ ] Cihaz kWh değerlerinin kaynağını/varsayımını `veri_kaynaklari.md`'ye yaz (10 dk)
-- [ ] Bu belgedeki literatür kaynaklarını `veri_kaynaklari.md`'ye ekle: link + erişim tarihi (10 dk)
+- [x] Veriyi 2024, 2025, 2026 ve yaz/kış için ayrı hesapla — 12 dönemin 12'sinde 11–14 (açık Zenodo verisi, `veri_kaynaklari.md`)
+- [x] IPCC Annex III katsayılarını koddakilerle karşılaştır — ikincil kaynakla uyuşuyor, birincil PDF "doğrulanıyor"
+- [x] EPİAŞ Şeffaflık kullanım koşullarını oku — alt bilgi: kaynak gösterilerek çoğaltılıp kullanılabilir
+- [x] Cihaz kWh değerlerinin kaynağını/varsayımını yaz — `cihazlar.json` tipik değerler, kaynaksız (varsayım)
+- [x] Bu belgedeki literatür kaynaklarını `veri_kaynaklari.md`'ye ekle: link + erişim tarihi
 - [ ] EPDK tarife PDF'ini yarışma bilgisayarında bir kez aç ve §4 kaynak 6'daki rakamlarla karşılaştır (5 dk)
 
 **B. Prototip**

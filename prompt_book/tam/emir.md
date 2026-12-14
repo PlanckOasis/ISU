@@ -1915,3 +1915,21 @@ hızlıı oll
 Saat şeridini kaydırınca en temiz saatle aradaki CO₂ farkını görebilirsin. Evim’de başlangıç saatini ve süreyi de kaydırarak ayarlayabilirsin.
 
 Derleme ve beş ekran genişliğindeki kontroller geçti. GitHub güncel. Instagram profillerine erişemediğim için gönderdiğin ekran görüntüsünü kullandım.
+
+## E82
+
+**Prompt**
+
+şunu unutuyorsun bizizm temel amaç projemizi juriye anlatmak değpil ki bir web sitesi yapıp halka sunmak yazı olayını azalt kolay kullabilir kolay anlaşılır şeyler yap çok cesur  ol instangramdan attığım ss gibi patlat herşeyi
+
+ilk ekran değil sorun
+
+instangramdan örnekk alll hızlı ollllllllll
+
+**Nihai yanıt**
+
+[**Evim’i aç**](http://localhost:5274/#evim)
+
+İlk ekranı korudum. Evim ve etki hesabında gönderdiğin Instagram örneğinden ilham aldım. Cihazı seçip saati ve süreyi kaydırınca önerilen saatle tahmini CO₂ farkı anında görünüyor. Liste boş başlıyor, teknik ayrıntılar kapalı geliyor.
+
+Derleme ve beş ekran genişliğindeki tarayıcı testleri geçti. Fiziksel telefonda denemedim.

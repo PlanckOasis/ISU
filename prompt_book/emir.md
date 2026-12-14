@@ -798,3 +798,16 @@ hızlıı oll
 - **Çıktı özeti:** P18, 6057bf7.
 - **Doğrulama:** Derleme, Chrome ekran ve etkileşim kontrolleri.
 - **Tam metin:** [E81](tam/emir.md#e81)
+
+### E82 · 14.12 15.05 · Faz 3 ★
+- **Araç:** OpenAI Codex (GPT-6)
+- **Amaç:** Evim ve etki hesabını sadeleştirme.
+- **Prompt:**
+şunu unutuyorsun bizizm temel amaç projemizi juriye anlatmak değpil ki bir web sitesi yapıp halka sunmak yazı olayını azalt kolay kullabilir kolay anlaşılır şeyler yap çok cesur  ol instangramdan attığım ss gibi patlat herşeyi
+
+ilk ekran değil sorun
+
+instangramdan örnekk alll hızlı ollllllllll
+- **Çıktı özeti:** P19, 6a13a06. Saat önerisi ve tahmini fark cihaz seçiminin altına taşındı.
+- **Doğrulama:** Derleme ve Chrome kontrolleri.
+- **Tam metin:** [E82](tam/emir.md#e82)

@@ -34,6 +34,27 @@ Veri: EPİAŞ Şeffaflık Platformu, 01.01.2024 – 31.10.2026 saatlik lisanslı
 
 > Kaynak kodun açık paylaşımı için çalışma geçmişinden ayrı bir dağıtım paketi kullanılır. Özel yarışma kayıtları, kişisel bilgiler ve ham veri dağıtıma dahil edilmez.
 
+## Etki ve uygulanabilirlik
+Her rakamın formülü ve kaynağı yanında. Hepsi **ortalama emisyon faktörüyle** ve ulusal veriyle hesaplandı; kesin "kaçınılan emisyon" değil, sıralama ve büyüklük göstergesidir.
+
+| Etki | Sayı | Formül ve kaynak |
+|---|---|---|
+| 1 kWh'yi 19.00'dan 12.00'ye kaydırmak, CO₂ | **52 g** (~%14) | `web/public/data.json` `etki_1_kwh`: EPİAŞ 2024–10.2026 saatlik ortalaması, 19.00 ≈ 376, 12.00 ≈ 323 g/kWh (yuvarlama farkı). IPCC katsayıları henüz tablodan doğrulanmadı |
+| Aynı kaydırma günde 1 kWh, bir yıl | **~19 kg CO₂ / ev** | 0,0523 kg × 365 = 19,1 kg (0,052 × 365 = 18,98). Varsayım: ev her gün 1 kWh'lik işini (çamaşır/bulaşık/şarj) kaydırıyor |
+| Toptan fiyat farkı, 1 kWh | **1,73 TL** | `etki_1_kwh.ptf_tl`: PTF farkı (TL/MWh ÷ 1000). **Evin faturası değil**, toptan piyasa maliyeti |
+| Üç zamanlı tarifede ev faturası, 1 kWh | **~1,80 TL** | Mesken çok zamanlı tarife, 4 Nisan 2026, vergiler hariç: puant 17–22 aktif enerji 3,7476, gündüz 06–17 1,9506 TL/kWh; fark 1,7970. Dağıtım bedeli (2,4249) dilimden bağımsız olduğu için fark yalnızca enerji kısmı. Kaynak: [Çatı GES Atlası](https://gesatlasi.com.tr/veri/elektrik-tarifeleri/mesken) (EPDK Kurul Kararı 14461, RG 33214 diye atıf yapıyor; EPDK'nın PDF'ine ulaşamadık). Toplam birim fiyatlar 6,1725 ve 4,3755 ile [Karekod](https://www.karekod.org/blog/elektrik-fiyatlari/) ve Akıllı Tarife'de de aynı |
+| Yıllık tarife kazancı, günde 1 kWh | **~656 TL / ev** | 1,797 × 365. Yalnızca **üç zamanlı tarifedeki, akıllı sayaçlı** abone için (tek zamanlı tarifede 0). Tarife Nisan 2026'dır, değişebilir |
+| Ölçek örneği: 1.000 hane | **~19 ton CO₂ / yıl** | 1.000 × 19 kg. **Senaryodur, ölçüm değil**: her hanenin her gün 1 kWh kaydırdığı varsayılır, gerçekte payı daha düşük olur |
+
+**Davranış değişikliği kanıtı (tek cümle):** ABD'de 42.100 haneyle yapılan alan deneyinde pik saat bilgi raporu pik tüketimi yaklaşık %3,8, ev enerji raporu %2,1, ikisi birlikte %6,8 düşürdü (Brandon ve ark., PNAS 2018, [bağlantı](https://pmc.ncbi.nlm.nih.gov/articles/PMC6431171)). Türkiye'de ölçmedik; pilotun amacı bunu ölçmek.
+
+**Üç adımlı plan** (maliyet ≈ 0: statik site + günlük otomatik veri güncelleme):
+1. **Okul (bu dönem):** okul panosuna ve sınıf gruplarına QR kod; öğrenci ve ailesi cihaz saatini siteden seçer. Başarı ölçütü: 2 haftada kaç kWh "yeşil saate kaydırıldı" (kullanıcının girdiği, kişisel veri yok).
+2. **Mahalle:** muhtarlık, kütüphane ve okul-aile birlikleri üzerinden; aynı site, ilçe bağlamı yalnızca seçim listesinde.
+3. **Şehir:** belediye/dağıtım şirketi duyuruları ve çok zamanlı tarife bilgilendirmesi; sayaç verisi entegrasyonu ancak kullanıcı izniyle ve ayrı bir çalışmayla (şu an yok).
+
+**Sınırlar:** tarife ve PTF farkı aynı şey değildir; CO₂ farkı orta büyüklüktedir; kaydırılabilir yük payı ölçülmedi; çok kişi aynı saate kaydırırsa fark azalır.
+
 ## Ekip
 | Sorumluluk | Kapsam |
 |---|---|

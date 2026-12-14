@@ -9,10 +9,10 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 
 | Üye | Dosya | Kayıt | ★ Önemli |
 |---|---|---|---|
-| Emir | [prompt_book/emir.md](prompt_book/emir.md) | 81 | 27 |
+| Emir | [prompt_book/emir.md](prompt_book/emir.md) | 82 | 28 |
 | Enes | [prompt_book/enes.md](prompt_book/enes.md) | 3 | 2 |
 | Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 34 | 15 |
-| Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 29 | 10 |
+| Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 44 | 14 |
 
 - Emir'in 13 Aralık kayıtları (E01–E09) **açılış öncesi hazırlıktır**: MCP kurulumu, şartname okuma, takım tanıtımı. Kod, tasarım veya sunum üretilmedi.
 - Aşağıdaki **Ortak kayıtlar** (P0, P1…) repoya iş üreten önemli promptlardır ve commit kodlarıyla eşleşir. Kişi dosyalarında karşılığı vardır (ör. P0 = Emir E18, P0b = Emir E33).
@@ -35,6 +35,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 | Claude Code (Anthropic, Claude Opus 5.5) | Faz 2b | YZ deneme seti ve model sırası, `server/plan.mjs` ve Planlayıcı'daki YZ kutusu, sunucuya kurulum ve alan adı, kılavuz kontrolü. Kayıtlar: `prompt_book/eren.md` R12–R28 |
 | Claude (Anthropic), web araması | Faz 2a | Fikir araştırması (benzer ürünler, tarife, EPİAŞ API, TÜİK) ve yatırımcı anlatımı taslağı: `arastirma_yesil_saat.md`, `yatirimci_anlatimi.md` (proje dosyaları, repoda değil). Doğrulanmayan bilgiler dosyalarda etiketli |
 | Claude (Anthropic), web sitesi sohbeti (Claude Code, Emir'in bilgisayarı) | Faz 2a, Faz 2b | Web sitesinin (`web/`) içerik ve tasarım kodu, Enes'in verisinin kontrolü, `web/` birleştirmesi |
+| Claude (Anthropic), Sonnet 5.5 (Hearth/Claude Code bulut oturumu, Hasan'ın hesabı) | Faz 2b, Faz 3 | Veri doğrulama (Zenodo/EPİAŞ kaynaklı açık veriyle yıl ve mevsim kontrolü, IPCC katsayıları), sunum stratejisi ve literatür, README/PROJE sayı güncellemeleri, Prompt Book ve şartname uygunluk kontrolü. Kayıtlar: `prompt_book/hasan.md` H21–H43 |
 | OpenAI Codex | Faz 2b | Planlayıcı kapalı saat dışlama düzeltmesi, YZ yokken elle çalışma akışı ve arayüz iyileştirmeleri (`b9fb92d`, Prompt Book P17 / E80) |
 | Antigravity (Google) | Faz 3 | 5 slaytlık etkileşimli HTML sunum (`docs/sunum/sunum.html`), 5 sayfalık teslim PDF'i (`docs/sunum/Yesil_Saat_Sunum.pdf`), 3 dakikalık kişi paylaşımlı konuşma metni (`docs/SUNUM_STRATEJISI.md` §6) ve şartname uygunluk belgeleri; tüm sayılar `web/public/data.json` ve `README.md`'den birebir alındı |
 | | | |
@@ -257,3 +258,11 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 - **Çıktı özeti:** Kaydırmalı saat, anlık karşılaştırma, Evim ve geçişler.
 - **Doğrulama:** npm run build, Chrome ekran denemeleri. Fiziksel cihaz testi yapılmadı.
 - **Commit:** 6057bf7
+
+### P19 · 15.05 · Faz 3
+- **Araç:** OpenAI Codex (GPT-6)
+- **Amaç:** Evim ve etki hesabı arayüzlerini sadeleştirmek.
+- **Prompt ve yanıt:** [E82](prompt_book/tam/emir.md#e82)
+- **Çıktı özeti:** Cihaz simgeleri, anlık öneri, açılır teknik ayrıntılar.
+- **Doğrulama:** npm run build ve Chrome ekran testleri. Fiziksel telefon testi yapılmadı.
+- **Commit:** 6a13a06
