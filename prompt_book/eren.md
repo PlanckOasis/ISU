@@ -171,4 +171,12 @@
 - **Doğrulama / değişiklik:** Günlük 50 istek sınırı nedeniyle OpenRouter ilk sıraya konmadı.
 - **Commit:** `227c19c`
 
+### R21 ★ · 14.12 13.10 · Faz 2a
+- **Amaç:** Modellerin YZ kısmında gerçekten istediğimiz gibi çalışıp çalışmadığını ölçmek.
+- **Prompt:**
+  > peki bu modeller düzgün sorgulama ve ai kısmında istediğimiz gibi çalışacak mı
+- **Çıktı özeti:** `tools/yz_deneme.py`: 7 vaka (ayrıştırma, eş anlamlılar, gece yarısı, kişisel veri sızıntısı, listede olmayan cihaz, talimat saldırısı, sayı uydurmadan açıklama), 6 model. nemotron-super ve gemini-3.1-flash-lite 7/7. Yeni sıra PROJE.md §16'da.
+- **Doğrulama / değişiklik:** Açıklama denetimi önce "20:00" saatini uydurma sayı saydı; denetim düzeltildi, kayıtlı çıktılar yeniden puanlandı. Hydrogen (30 sn zaman aşımı) ve OpenRouter lightning (3/7) sıradan çıkarıldı. Vakalardaki ad/adres/telefon kurgusaldır.
+- **Commit:** `1ade5f0`
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
