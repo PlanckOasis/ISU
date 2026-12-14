@@ -1,1 +1,2 @@
 @AGENTS.md
+@docs/HACKATHON_BAGLAM.md

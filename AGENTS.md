@@ -1,5 +1,7 @@
 # Yapay zekâ ajanları için kurallar (Claude Code, OpenCode, Codex…)
 
+> **Önce oku:** tüm bağlam (saatler, temalar, veri setleri, mimari, puanlama, YZ kuralları) [`docs/HACKATHON_BAGLAM.md`](docs/HACKATHON_BAGLAM.md).
+
 Bu repo "İklim Verisinden Akıllı Çözümlere" hackathonu (14.12.2026) için. Esas belge: `docs/sartname/sartname-09112026.pdf`. Kılavuz/MCP ile çelişirse **şartname geçerlidir**.
 
 ## Prompt kaydı (zorunlu)
@@ -14,10 +16,11 @@ Bu repo "İklim Verisinden Akıllı Çözümlere" hackathonu (14.12.2026) için.
 - 18 yaş altı kişilerin görüntü/ses/benzerliği ve telifli marka/karakter kullanılmaz.
 - Parola, API anahtarı, token repoya girmez.
 
-## Hedef ve süre (şartname 6.1–6.2, 7.3)
+## Hedef ve süre (güncel gün akışı: site + Etkinlik Günü Akış Programı v1)
+> Şartnamedeki eski akış 14.30 / 15.30 diyordu; etkinlik günü programı yarışmayı 10.00'da başlatıp teslimi **16.00** yaptı. Takım hedefi **15.45**.
 - 12.30: veri analizi + en az 2 grafik + prototip iskeleti.
-- 14.30: Minimum Başarı Çıktısı = temizlenmiş veri analizi, en az 2 grafik, basit kural/hesap mantığı, tek ekranlı prototip; gerçek veriyi okur, test edilmiş.
-- 15.30 kesin teslim: ≤5 slayt PDF, Prompt Book + YZ Beyanı, Veri Kaynakları Listesi, kısa README.
+- 15.00: Minimum Başarı Çıktısı = temizlenmiş veri analizi, en az 2 grafik, basit kural/hesap mantığı, tek ekranlı prototip; gerçek veriyi okur, test edilmiş.
+- 16.00 kesin teslim (kaptan teslim klasörüne yükler, proje GitHub'da): ≤5 slayt PDF, Prompt Book + YZ Beyanı, Veri Kaynakları Listesi, kısa README.
 - Diller: Python (analiz) ve TypeScript (arayüz).
 
 Hackathon bilgisi için `iklim-hackathon` MCP sunucusunu kullan (`tools/iklim-hackathon-mcp.mjs`).

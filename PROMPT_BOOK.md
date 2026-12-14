@@ -7,6 +7,7 @@ Ham kayıtların tamamı: [docs/prompt_gunlugu.md](docs/prompt_gunlugu.md)
 
 | Araç (model) | Hangi faz | Ne için kullanıldı |
 |---|---|---|
+| Claude (Claude Code) | Faz 1 | Şartname, kılavuz ve organizatör MCP'sini okuyup takım için bağlam dosyası (`docs/HACKATHON_BAGLAM.md`) hazırlama |
 | | | |
 
 ## Prompt kayıtları
@@ -20,3 +21,11 @@ Ham kayıtların tamamı: [docs/prompt_gunlugu.md](docs/prompt_gunlugu.md)
   > 
 - **Çıktı özeti:**
 - **Doğrulama / değişiklik:** (veriyle nasıl sınandı, kod çalıştı mı, neyi neden değiştirdik)
+
+### P0 · 10.55 · Faz 1
+- **Araç:** Claude (Claude Code)
+- **Amaç:** Hackathon kurallarını, saatleri, puanlamayı ve veri setlerini tek bir bağlam dosyasında toplamak; diğer üyelerin YZ asistanları da aynı bilgiyle çalışsın.
+- **Prompt:**
+  > Şu ana kadar kılavuzdan, web sitesinden ve şartnameden öğrendiğin, diğer Claude'ların da bilmesi gereken her şeyi, bugünkü görevimizi ve süreleri GitHub'a ekler misin?
+- **Çıktı özeti:** `docs/HACKATHON_BAGLAM.md` oluşturuldu; `AGENTS.md` saatleri güncel gün akışına (MBÇ 15.00, teslim 16.00) göre düzeltildi; `CLAUDE.md` bağlam dosyasını içe aktarıyor.
+- **Doğrulama / değişiklik:** Saatler sitedeki Gün akışı sayfası ve organizatör MCP'si (`su_an_ne_var`) ile karşılaştırıldı. Şartnamedeki eski 15.30 teslim ile çelişki dosyada not edildi; çelişkide şartname esas olduğu için takım 15.45'i hedefliyor.
