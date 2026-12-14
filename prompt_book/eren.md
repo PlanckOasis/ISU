@@ -131,4 +131,12 @@
 - **Doğrulama / değişiklik:** TL hesabının PTF ile yapılması yanlıştı (vatandaş PTF ödemez); konut üç zamanlı tarifeye çevrildi, tek zamanlı tarifede TL kazancı olmadığı yazıldı. "Bölgedeki kullanım" için il düzeyinde veri olmadığı belirtildi. Eski belirsiz maddelerin üstü çizildi.
 - **Commit:** `caea322`
 
+### R16 · 14.12 12.15 · Faz 2a
+- **Amaç:** İnşadan önce web sitesinin sayfa, arka plan ve alt adım planını netleştirmek; 5 sayfalık sunumu planlamak; eksik bilgileri sormak.
+- **Prompt:**
+  > tamam şimdi bir web sitesi planı oluştur hangi sayfada ne olacak arka planda hangi özellikler var o özellikleri eklemek için hangi alt adımları yapmamız lazım? bunları netleştir sonra inşaya başlayacağız. ama ne yaptığımızın net bir listesi lazım 2.5 dakika sunum yapacağız işte oyunlaştırdık ya da şu bu diye uzun uzadıya anlatamıyoruz 5 sayfa pdf sunumu hazırlayacağız. bu şekilde. şimdi bana bulamadığın öğrenmen gereken şeyleri sorarak ilerliyelim hangi verilere ihtiyacın var?
+- **Çıktı özeti:** PROJE.md §16: teknik iskelet (dosyalar), Adım 0–6 alt adımları, 5 sayfa sunum planı, bilinmeyenler (Claude araştıracak / takımdan gelecek).
+- **Doğrulama / değişiklik:** Görev Kartı'nın iptal edildiği takım commit'inden (`03f3488`) okundu, soru listesinden çıkarıldı.
+- **Commit:** `9b90217`
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
