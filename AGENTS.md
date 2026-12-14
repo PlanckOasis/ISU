@@ -1,6 +1,6 @@
 # Yapay zekâ ajanları için kurallar (Claude Code, OpenCode, Codex…)
 
-> **Önce oku:** tüm bağlam (saatler, temalar, veri setleri, mimari, puanlama, YZ kuralları) [`docs/HACKATHON_BAGLAM.md`](docs/HACKATHON_BAGLAM.md).
+> **Önce oku:** tüm bağlam (saatler, temalar, veri setleri, mimari, puanlama, YZ kuralları) [`HACKATHON_BAGLAM.md`](HACKATHON_BAGLAM.md).
 
 Bu repo "İklim Verisinden Akıllı Çözümlere" hackathonu (14.12.2026) için. Esas belge: `docs/sartname/sartname-09112026.pdf`. Kılavuz/MCP ile çelişirse **şartname geçerlidir**.
 

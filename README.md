@@ -1,5 +1,8 @@
 # ISU
 
+> 📌 **Hackathon bağlamı → [HACKATHON_BAGLAM.md](HACKATHON_BAGLAM.md)**  
+> Saatler, teslim (16.00), temalar, veri setleri, mimari, puanlama ve YZ kuralları tek dosyada. İşe başlamadan önce okuyun.
+
 Hackathon ürünü. **Repo şimdilik gizli; teslimden önce public yapılacak.**
 
 ## Ekip
@@ -16,7 +19,6 @@ Hackathon ürünü. **Repo şimdilik gizli; teslimden önce public yapılacak.**
 _Teknoloji seçilince doldurulacak._
 
 ## Klasörler
-- `docs/HACKATHON_BAGLAM.md` — **hackathon bağlamı: saatler, temalar, veri, mimari, puanlama, YZ kuralları (önce bunu okuyun)**
 - `docs/sartname/` — Uygulama Şartnamesi (09.11.2026); çelişkide esas belge
 - `docs/prompt_gunlugu.md` — tüm promptların ham kaydı (Claude Code'da otomatik)
 - `docs/veri_kaynaklari.md` — Veri Kaynakları Listesi (teslim)
