@@ -11,11 +11,12 @@
 ## Amaç
 Açık iklim verisini analiz edip yapay zekâyı sorumlu kullanarak, Görev Kartındaki probleme okul, mahalle ya da şehir ölçeğinde **çalışan, tek ekranlı bir prototip** geliştirmek. Net süre 300 dakika. Kesin teslim günün programında **16.00**, şartnamede **15.30**; **15.30'da hazır olun** (bkz. [HACKATHON_BAGLAM.md](HACKATHON_BAGLAM.md) §11).
 
-- Tematik alan: _[DOLDURULACAK: TA-1 / TA-2 / TA-3 / TA-4]_
+- Ürün: **Yeşil Saat / GreenHour** (ad kesinleşmedi). Ayrıntılar [PROJE.md](PROJE.md)'de.
+- Tematik alan: TA-1 Temiz Enerji Dönüşümü
 - Görev Kartı: _[DOLDURULACAK]_
-- Problem cümlesi: _[DOLDURULACAK]_
-- Hedef kullanıcı: _[DOLDURULACAK]_
-- Çözüm: _[DOLDURULACAK]_
+- Problem cümlesi: Evler ve okullar ertelenebilir elektrik işlerini en fosil yoğun akşam saatlerinde yapıyor, çünkü hangi saatin yeşil olduğunu bilmiyorlar (taslak, [PROJE.md §10](PROJE.md)).
+- Hedef kullanıcı: lise öğrencisi ve ailesi; ikinci kullanıcı okul yönetimi (taslak).
+- Çözüm: Türkiye'nin saatlik üretim verisinden her saatin yeşillik oranını ve CO₂ yoğunluğunu hesaplayan, kullanıcının alışkanlıklarını dinleyip ertelenebilir işleri yeşil saatlere kaydırmayı öneren tek ekranlı site.
 - Demoda gösterilecek akış: _[DOLDURULACAK]_
 
 > Repo şimdilik gizli; teslimden önce public yapılacak.
