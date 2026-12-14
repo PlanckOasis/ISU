@@ -12,7 +12,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 | Emir | [prompt_book/emir.md](prompt_book/emir.md) | 79 | 25 |
 | Enes | [prompt_book/enes.md](prompt_book/enes.md) | 3 | 2 |
 | Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 30 | 13 |
-| Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 25 | 6 |
+| Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 27 | 8 |
 
 - Emir'in 13 Aralık kayıtları (E01–E09) **açılış öncesi hazırlıktır**: MCP kurulumu, şartname okuma, takım tanıtımı. Kod, tasarım veya sunum üretilmedi.
 - Aşağıdaki **Ortak kayıtlar** (P0, P1…) repoya iş üreten önemli promptlardır ve commit kodlarıyla eşleşir. Kişi dosyalarında karşılığı vardır (ör. P0 = Emir E18, P0b = Emir E33).
@@ -32,6 +32,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 | Claude Code (Anthropic, Claude Opus 5.5) | Faz 2b | YZ deneme seti ve model sırası, `server/plan.mjs` ve Planlayıcı'daki YZ kutusu, sunucuya kurulum ve alan adı, kılavuz kontrolü. Kayıtlar: `prompt_book/eren.md` R12–R28 |
 | Claude (Anthropic), web araması | Faz 2a | Fikir araştırması (benzer ürünler, tarife, EPİAŞ API, TÜİK) ve yatırımcı anlatımı taslağı: `arastirma_yesil_saat.md`, `yatirimci_anlatimi.md` (proje dosyaları, repoda değil). Doğrulanmayan bilgiler dosyalarda etiketli |
 | Claude (Anthropic), web sitesi sohbeti (Claude Code, Emir'in bilgisayarı) | Faz 2a, Faz 2b | Web sitesinin (`web/`) içerik ve tasarım kodu, Enes'in verisinin kontrolü, `web/` birleştirmesi |
+| Antigravity (Google) | Faz 3 | 5 slaytlık etkileşimli HTML sunum (`docs/sunum/sunum.html`), 5 sayfalık teslim PDF'i (`docs/sunum/Yesil_Saat_Sunum.pdf`) ve 3 dakikalık kişi paylaşımlı konuşma metni (`docs/SUNUM_STRATEJISI.md` §6) hazırlama; tüm sayılar `web/public/data.json` ve `README.md`'den birebir alındı |
 | | | |
 
 ## Ortak kayıtlar (repoya iş üreten promptlar)
