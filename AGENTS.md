@@ -21,6 +21,8 @@ Yeni bir belge ya da betik açmadan önce aşağıdaki tabloya bak ve repoda ara
 | Prompt ve YZ cevabının birebir tam metni (kişi başına) | `prompt_book/tam/<isim>.md` |
 | Veri Kaynakları Listesi (teslim edilir) | `docs/veri_kaynaklari.md` |
 | Resmî şartname ve organizatör kılavuzu | `docs/sartname/`, `docs/KILAVUZ.md` (**değiştirilmez**, kaynak belge) |
+| Sunum stratejisi ve konuşma metni | `docs/SUNUM_STRATEJISI.md` |
+| Sunum slaytları (≤5 slayt teslim PDF'i ve HTML kaynağı) | `docs/sunum/Yesil_Saat_Sunum.pdf`, `docs/sunum/sunum.html` |
 | Python analizi ve TypeScript arayüzü | `HACKATHON_BAGLAM.md` §5'teki klasör yapısı |
 
 - Tabloda olmayan yeni bir konu çıkarsa dosyayı aç ve **bu tabloya satır ekle**.

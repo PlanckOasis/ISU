@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <title>Yeşil Saat · A-Eye Takımı Sunumu</title>
+  <style>
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+    :root {
+      --ana: #0C1411;
+      --panel: #15221C;
+      --panel-2: #111C17;
+      --yazi: #E6F0EA;
+      --soluk: #9DB0A6;
+      --yesil: #3DDC84;
+      --yesil-acik: rgba(61, 220, 132, 0.12);
+      --kehribar: #F2B544;
+      --kizil: #F0714B;
+      --menekse: #A8B8FF;
+      --cizgi: rgba(230, 240, 234, 0.13);
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 1280px;
+      background: var(--ana);
+      color: var(--yazi);
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono {
+      font-family: "Cascadia Mono", "Consolas", ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      padding: 36px 48px 28px 48px;
+      background: radial-gradient(circle at 88% 12%, rgba(61, 220, 132, 0.08), transparent 42%), var(--ana);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+      page-break-after: always;
+      break-after: page;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--cizgi);
+      padding-bottom: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--yesil-acik);
+      color: var(--yesil);
+      border: 1px solid rgba(61, 220, 132, 0.32);
+    }
+    .pill.amber {
+      background: rgba(242, 181, 68, 0.12);
+      color: var(--kehribar);
+      border-color: rgba(242, 181, 68, 0.32);
+    }
+    .pill.purple {
+      background: rgba(168, 184, 255, 0.12);
+      color: var(--menekse);
+      border-color: rgba(168, 184, 255, 0.32);
+    }
+    h1 {
+      margin: 0;
+      font-size: 36px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-weight: 750;
+    }
+    h2 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      font-weight: 700;
+    }
+    h3 {
+      margin: 0 0 6px 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--yazi);
+    }
+    p {
+      margin: 0;
+    }
+    .accent { color: var(--yesil); }
+    .amber-txt { color: var(--kehribar); }
+    .coral-txt { color: var(--kizil); }
+    .purple-txt { color: var(--menekse); }
+    .muted { color: var(--soluk); }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--cizgi);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .card.green-border {
+      border-color: rgba(61, 220, 132, 0.4);
+      background: linear-gradient(180deg, rgba(61, 220, 132, 0.08), rgba(21, 34, 28, 0.95));
+    }
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--cizgi);
+      padding-top: 10px;
+      font-size: 12px;
+      color: var(--soluk);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.06fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .stat-big {
+      font-size: 29px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--cizgi);
+    }
+    th {
+      color: var(--soluk);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    ul.clean {
+      margin: 6px 0 0 0;
+      padding-left: 18px;
+      color: var(--soluk);
+      font-size: 13.5px;
+      line-height: 1.48;
+    }
+    ul.clean li {
+      margin-bottom: 4px;
+    }
+    ul.clean li strong {
+      color: var(--yazi);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== SLAYT 1: PROBLEM VE COP31 UYUMU ==================== -->
+  <section class="slide">
+    <div class="topbar">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="#3DDC84" stroke-width="3.2" stroke-dasharray="58 24" stroke-linecap="round" transform="rotate(-90 16 16)"/><circle cx="16" cy="16" r="4" fill="#F0714B"/></svg>
+        <span>Yeşil Saat</span>
+        <span class="muted" style="font-weight:400; font-size:14px;">· A-Eye Takımı · İstanbul Atatürk Fen Lisesi</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <span class="pill">COP31 ANTALYA · TA-1 TEMİZ ENERJİ DÖNÜŞÜMÜ</span>
+        <span class="pill purple">Ö1 · PROBLEM &amp; UYUM</span>
+      </div>
+    </div>
+
+    <div style="margin: 6px 0 2px 0;">
+      <h1>Aynı <span class="accent">1 kWh elektrik</span>, günün her saatinde aynı değil.</h1>
+      <p class="muted" style="font-size:16.5px; margin-top:6px;">
+        Yenilenebilir enerji büyük ölçüde depolanamıyor ve şebekede arz-talep dengesi <strong style="color:var(--yazi)">her an</strong> sağlanmak zorunda.
+      </p>
+    </div>
+
+    <div class="grid-2" style="flex:1; margin: 10px 0;">
+      <div style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+        <div class="card">
+          <h3>1 · Görünmeyen Zamanlama Sorunu</h3>
+          <p class="muted" style="font-size:14px; line-height:1.48;">
+            Güneş ve yenilenebilir elektrik en çok <strong style="color:var(--yesil)">öğle saatlerinde (11.00–14.00)</strong> üretiliyor; fakat çamaşır, bulaşık ve şarj gibi ertelenebilir ev işleri alışkanlıkla <strong style="color:var(--kizil)">akşam pikine (17.00–22.00)</strong> kalıyor. Akşam açığını kömür ve doğal gaz kapatıyor; vatandaş bunu faturasında ya da prizde görmüyor.
+          </p>
+        </div>
+
+        <div class="card green-border">
+          <h3>2 · Çözümümüz: Yeşil Saat (<span class="mono">yesilsaat.citadel3d.com</span>)</h3>
+          <p class="muted" style="font-size:14px; line-height:1.48;">
+            Vatandaşa <strong style="color:var(--yazi)">"Elektriğini hangi saatte kullanırsan yenilenebilir enerjiden en çok yararlanırsın?"</strong> sorusunun cevabını gerçek Türkiye şebeke verisi, yarın tahmini ve sorumlu YZ planlayıcısıyla gösteren web uygulaması.
+          </p>
+        </div>
+
+        <div class="card" style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; padding:13px 16px;">
+          <div>
+            <div style="font-size:11.5px; font-weight:700; color:var(--yesil); text-transform:uppercase;">COP31 Antalya Eylem Gündemi</div>
+            <div class="muted" style="font-size:13px; margin-top:3px;"><strong style="color:var(--yazi)">35x35 Elektrifikasyon</strong> (2035'e kadar %35) &amp; talep tarafı esnekliği</div>
+          </div>
+          <div style="border-left:1px solid var(--cizgi); padding-left:12px;">
+            <div style="font-size:11.5px; font-weight:700; color:var(--menekse); text-transform:uppercase;">Türkiye Ulusal Hedefi</div>
+            <div class="muted" style="font-size:13px; margin-top:3px;"><strong style="color:var(--yazi)">2053 Net Sıfır</strong> hedefi &amp; <strong style="color:var(--yazi)">7552 sayılı İklim Kanunu</strong> (RG 09.07.2025)</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column;">
+        <svg viewBox="0 0 520 326" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="520" height="326" rx="14" fill="#111C17" stroke="rgba(230,240,234,0.12)"/>
+  <text x="20" y="23" fill="#E6F0EA" font-size="13" font-weight="600">Türkiye Saatlik Elektrik Üretiminde Yenilenebilir vs. Fosil Payı (2024–2026)</text>
+  <!-- Grid lines -->
+  <line x1="42" y1="34" x2="504" y2="34" stroke="rgba(230,240,234,0.08)" stroke-dasharray="3 3"/>
+  <text x="38" y="38" text-anchor="end" fill="#9DB0A6" font-size="10" font-family="Consolas, monospace">%100</text>
+  <line x1="42" y1="144" x2="504" y2="144" stroke="rgba(230,240,234,0.18)" stroke-dasharray="4 3"/>
+  <text x="38" y="148" text-anchor="end" fill="#E6F0EA" font-size="10" font-family="Consolas, monospace">%50</text>
+  <line x1="42" y1="254" x2="504" y2="254" stroke="rgba(230,240,234,0.18)"/>
+  <text x="38" y="258" text-anchor="end" fill="#9DB0A6" font-size="10" font-family="Consolas, monospace">%0</text>
+  <!-- Highlight band 11-14 -->
+  <rect x="255.0" y="30" width="76.0" height="228" rx="4" fill="rgba(61,220,132,0.08)" stroke="rgba(61,220,132,0.35)" stroke-dasharray="3 3"/>
+  <rect x="49.0" y="34" width="13" height="121.2" rx="2" fill="rgba(78,93,86,0.38)"/><rect x="49.0" y="155.2" width="13" height="98.8" rx="2" fill="#236B47"/><text x="55.5" y="272" text-anchor="middle" fill="#9DB0A6" font-size="11" font-weight="500" font-family="Consolas, monospace">00</text><rect x="68.0" y="34" width="13" height="124.1" rx="2" fill="rgba(78,93,86,0.38)"/><rect x="68.0" y="158.1" width="13" height="95.9" rx="2" fill="#236B47"/><rect x="87.0" y="34" width="13" height="126.3" rx="2" fill="rgba(78,93,86,0.38)"/><rect x="87.0" y="160.3" width="13" height="93.7" rx="2" fill="#236B47"/><rect x="106.0" y="34" width="13" height="127.2" rx="2" fill="rgba(78,93,86,0.38)"/><rect x="106.0" y="161.2" width="13" height="92.8" rx="2" fill="#236B47"/><text x="112.5" y="272" text-anchor="middle" fill="#9DB0A6" font-size="11" font-weight="500" font-family="Consolas, monospace">03</text><rect x="125.0" y="34" width="13" height="127.6" rx="2" fill="rgba(78,93,86,0.38)"/><rect x="125.0" y="161.6" width="13" height="92.4" rx="2" fill="#236B47"/><rect x="144.0" y="34" width="13" height="128.3" rx="2" fill="rgba(78,93,86,0.38)"/><rect x="144.0" y="162.3" width="13" height="91.7" rx="2" fill="#236B47"/><rect x="163.0" y="34" width="13" height="127.6" rx="2" fill="rgba(78,93,86,0.38)"/><rect x="163.0" y="161.6" width="13" height="92.4" rx="2" fill="#236B47"/><text x="169.5" y="272" text-anchor="middle" fill="#9DB0A6" font-size="11" font-weight="500" font-family="Consolas, monospace">06</text><rect x="182.0" y="34" width="13" height="121.0" rx="2" fill="rgba(78,93,86,0.38)"/><rect x="182.0" y="155.0" width="13" height="99.0" rx="2" fill="#236B47"/><rect x="201.0" y="34" width="13" height="109.8" rx="2" fill="rgba(78,93,86,0.38)"/><rect x="201.0" y="143.8" width="13" height="110.2" rx="2" fill="#2A8F5B"/><rect x="220.0" y="34" width="13" height="101.4" rx="2" fill="rgba(78,93,86,0.38)"/><rect x="220.0" y="135.4" width="13" height="118.6" rx="2" fill="#2A8F5B"/><text x="226.5" y="272" text-anchor="middle" fill="#9DB0A6" font-size="11" font-weight="500" font-family="Consolas, monospace">09</text><rect x="239.0" y="34" width="13" height="96.1" rx="2" fill="rgba(78,93,86,0.38)"/><rect x="239.0" y="130.1" width="13" height="123.9" rx="2" fill="#2A8F5B"/><rect x="258.0" y="34" width="13" height="92.8" rx="2" fill="rgba(78,93,86,0.38)"/><rect x="258.0" y="126.8" width="13" height="127.2" rx="2" fill="#3DDC84"/><rect x="277.0" y="34" width="13" height="91.5" rx="2" fill="rgba(78,93,86,0.38)"/><rect x="277.0" y="125.5" width="13" height="128.5" rx="2" fill="#3DDC84"/><text x="283.5" y="272" text-anchor="middle" fill="#3DDC84" font-size="11" font-weight="700" font-family="Consolas, monospace">12</text><rect x="296.0" y="34" width="13" height="92.2" rx="2" fill="rgba(78,93,86,0.38)"/><rect x="296.0" y="126.2" width="13" height="127.8" rx="2" fill="#3DDC84"/><rect x="315.0" y="34" width="13" height="94.4" rx="2" fill="rgba(78,93,86,0.38)"/><rect x="315.0" y="128.4" width="13" height="125.6" rx="2" fill="#3DDC84"/><rect x="334.0" y="34" width="13" height="98.6" rx="2" fill="rgba(78,93,86,0.38)"/><rect x="334.0" y="132.6" width="13" height="121.4" rx="2" fill="#2A8F5B"/><text x="340.5" y="272" text-anchor="middle" fill="#9DB0A6" font-size="11" font-weight="500" font-family="Consolas, monospace">15</text><rect x="353.0" y="34" width="13" height="104.3" rx="2" fill="rgba(78,93,86,0.38)"/><rect x="353.0" y="138.3" width="13" height="115.7" rx="2" fill="#2A8F5B"/><rect x="372.0" y="34" width="13" height="109.6" rx="2" fill="rgba(240,113,75,0.34)"/><rect x="372.0" y="143.6" width="13" height="110.4" rx="2" fill="#2A8F5B"/><rect x="391.0" y="34" width="13" height="113.7" rx="2" fill="rgba(240,113,75,0.34)"/><rect x="391.0" y="147.7" width="13" height="106.3" rx="2" fill="#236B47"/><text x="397.5" y="272" text-anchor="middle" fill="#9DB0A6" font-size="11" font-weight="500" font-family="Consolas, monospace">18</text><rect x="410.0" y="34" width="13" height="115.5" rx="2" fill="rgba(240,113,75,0.34)"/><rect x="410.0" y="149.5" width="13" height="104.5" rx="2" fill="#236B47"/><rect x="429.0" y="34" width="13" height="115.9" rx="2" fill="rgba(240,113,75,0.34)"/><rect x="429.0" y="149.9" width="13" height="104.1" rx="2" fill="#236B47"/><text x="435.5" y="272" text-anchor="middle" fill="#F0714B" font-size="11" font-weight="700" font-family="Consolas, monospace">20</text><rect x="448.0" y="34" width="13" height="117.0" rx="2" fill="rgba(240,113,75,0.34)"/><rect x="448.0" y="151.0" width="13" height="103.0" rx="2" fill="#236B47"/><text x="454.5" y="272" text-anchor="middle" fill="#9DB0A6" font-size="11" font-weight="500" font-family="Consolas, monospace">21</text><rect x="467.0" y="34" width="13" height="117.7" rx="2" fill="rgba(78,93,86,0.38)"/><rect x="467.0" y="151.7" width="13" height="102.3" rx="2" fill="#236B47"/><rect x="486.0" y="34" width="13" height="119.0" rx="2" fill="rgba(78,93,86,0.38)"/><rect x="486.0" y="153.0" width="13" height="101.0" rx="2" fill="#236B47"/>
+  <!-- Callouts -->
+  <rect x="198" y="88" width="146" height="34" rx="6" fill="#0C1411" stroke="#3DDC84" stroke-width="1.2"/>
+  <text x="271" y="103" text-anchor="middle" fill="#3DDC84" font-size="11" font-weight="700">12.00 · %58,4 Yenilenebilir</text>
+  <text x="271" y="116" text-anchor="middle" fill="#9DB0A6" font-size="9.5">Güneş + hidro + rüzgâr zirvede</text>
+
+  <rect x="348" y="44" width="150" height="34" rx="6" fill="#0C1411" stroke="#F0714B" stroke-width="1.2"/>
+  <text x="423" y="59" text-anchor="middle" fill="#F0714B" font-size="11" font-weight="700">17–22 Akşam Piki · %47</text>
+  <text x="423" y="72" text-anchor="middle" fill="#9DB0A6" font-size="9.5">Güneş sıfırlanır, fosil yük alır</text>
+
+  <!-- Legend -->
+  <rect x="20" y="294" width="11" height="11" rx="2" fill="#3DDC84"/>
+  <text x="36" y="304" fill="#E6F0EA" font-size="11">Öğle yeşil kuşak (11–14)</text>
+  <rect x="192" y="294" width="11" height="11" rx="2" fill="#236B47"/>
+  <text x="208" y="304" fill="#9DB0A6" font-size="11">Yenilenebilir pay</text>
+  <rect x="326" y="294" width="11" height="11" rx="2" fill="rgba(240,113,75,0.55)"/>
+  <text x="342" y="304" fill="#9DB0A6" font-size="11">Akşam fosil payı (kömür + gaz)</text>
+</svg>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>"İklim Verisinden Akıllı Çözümlere" Öğrenci Hackathonu · 14 Aralık 2026 · Hedef Kullanıcı: Evinde Elektrik Kullanan Vatandaşlar</span>
+      <span class="mono">Slayt 1 / 5</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLAYT 2: VERİ VE ANA BULGU ==================== -->
+  <section class="slide">
+    <div class="topbar">
+      <div class="brand">
+        <span class="accent">●</span>
+        <span>Gerçek Veri ve Ana Bulgu</span>
+        <span class="muted" style="font-weight:400; font-size:14px;">· EPİAŞ Şeffaflık Platformu (01.01.2024 – 31.10.2026 · 24.840 Saat) × IPCC AR5</span>
+      </div>
+      <span class="pill">Ö2 · VERİ KULLANIMI VE ANALİZ (%20)</span>
+    </div>
+
+    <div style="display:flex; align-items:baseline; justify-content:space-between; margin: 4px 0;">
+      <h2>Ucuz saat ile yeşil saat <span class="accent">örtüşüyor</span>: kullanıcıya "ya para ya iklim" dedirtmiyor.</h2>
+      <span class="mono muted" style="font-size:12.5px;">Formül: Σ(üretim_k × IPCC_k) ÷ toplam_üretim</span>
+    </div>
+
+    <div style="height:298px; margin: 4px 0;">
+      <svg viewBox="0 0 1168 296" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="1168" height="296" rx="14" fill="#111C17" stroke="rgba(230,240,234,0.12)"/>
+  <text x="22" y="22" fill="#9DB0A6" font-size="11.5" font-weight="600">SOL EKSEN: CO₂ Yoğunluğu (g CO₂/kWh · çubuk)</text>
+  <text x="1146" y="22" text-anchor="end" fill="#A8B8FF" font-size="11.5" font-weight="600">SAĞ EKSEN: Toptan Elektrik Fiyatı PTF (TL/MWh · çizgi)</text>
+  <line x1="72" y1="242.0" x2="1088" y2="242.0" stroke="rgba(230,240,234,0.10)" stroke-dasharray="4 4"/><text x="66" y="246.0" text-anchor="end" fill="#9DB0A6" font-size="11" font-family="Consolas, monospace">0 g</text><text x="1094" y="246.0" text-anchor="start" fill="#A8B8FF" font-size="11" font-family="Consolas, monospace">0 TL</text><line x1="72" y1="172.7" x2="1088" y2="172.7" stroke="rgba(230,240,234,0.10)" stroke-dasharray="4 4"/><text x="66" y="176.7" text-anchor="end" fill="#9DB0A6" font-size="11" font-family="Consolas, monospace">160 g</text><text x="1094" y="176.7" text-anchor="start" fill="#A8B8FF" font-size="11" font-family="Consolas, monospace">1200 TL</text><line x1="72" y1="103.3" x2="1088" y2="103.3" stroke="rgba(230,240,234,0.10)" stroke-dasharray="4 4"/><text x="66" y="107.3" text-anchor="end" fill="#9DB0A6" font-size="11" font-family="Consolas, monospace">320 g</text><text x="1094" y="107.3" text-anchor="start" fill="#A8B8FF" font-size="11" font-family="Consolas, monospace">2400 TL</text><line x1="72" y1="34.0" x2="1088" y2="34.0" stroke="rgba(230,240,234,0.10)" stroke-dasharray="4 4"/><text x="66" y="38.0" text-anchor="end" fill="#9DB0A6" font-size="11" font-family="Consolas, monospace">480 g</text><text x="1094" y="38.0" text-anchor="start" fill="#A8B8FF" font-size="11" font-family="Consolas, monospace">3600 TL</text>
+  <!-- Green window highlight 11-14 -->
+  <rect x="540" y="28" width="164" height="218" rx="6" fill="rgba(61,220,132,0.09)" stroke="#3DDC84" stroke-opacity="0.45" stroke-dasharray="4 3"/>
+  <rect x="84" y="66.7" width="26" height="175.3" rx="4" fill="#F0714B" fill-opacity="0.68"/><text x="97" y="260" text-anchor="middle" fill="#9DB0A6" font-size="11.5" font-weight="500" font-family="Consolas, monospace">00:00</text><rect x="126" y="61.6" width="26" height="180.4" rx="4" fill="#F0714B" fill-opacity="0.68"/><text x="139" y="260" text-anchor="middle" fill="#9DB0A6" font-size="11.5" font-weight="500" font-family="Consolas, monospace">01:00</text><rect x="168" y="57.7" width="26" height="184.3" rx="4" fill="#F0714B" fill-opacity="0.68"/><text x="181" y="260" text-anchor="middle" fill="#9DB0A6" font-size="11.5" font-weight="500" font-family="Consolas, monospace">02:00</text><rect x="210" y="55.7" width="26" height="186.3" rx="4" fill="#F0714B" fill-opacity="0.68"/><text x="223" y="260" text-anchor="middle" fill="#9DB0A6" font-size="11.5" font-weight="500" font-family="Consolas, monospace">03:00</text><rect x="252" y="54.8" width="26" height="187.2" rx="4" fill="#F0714B" fill-opacity="0.68"/><text x="265" y="260" text-anchor="middle" fill="#9DB0A6" font-size="11.5" font-weight="500" font-family="Consolas, monospace">04:00</text><rect x="294" y="53.7" width="26" height="188.3" rx="4" fill="#F0714B" fill-opacity="0.68"/><text x="307" y="260" text-anchor="middle" fill="#9DB0A6" font-size="11.5" font-weight="500" font-family="Consolas, monospace">05:00</text><rect x="336" y="54.8" width="26" height="187.2" rx="4" fill="#F0714B" fill-opacity="0.68"/><text x="349" y="260" text-anchor="middle" fill="#9DB0A6" font-size="11.5" font-weight="500" font-family="Consolas, monospace">06:00</text><rect x="378" y="63.7" width="26" height="178.3" rx="4" fill="#F0714B" fill-opacity="0.68"/><text x="391" y="260" text-anchor="middle" fill="#9DB0A6" font-size="11.5" font-weight="500" font-family="Consolas, monospace">07:00</text><rect x="420" y="79.7" width="26" height="162.3" rx="4" fill="#F2B544" fill-opacity="0.68"/><text x="433" y="260" text-anchor="middle" fill="#9DB0A6" font-size="11.5" font-weight="500" font-family="Consolas, monospace">08:00</text><rect x="462" y="90.4" width="26" height="151.6" rx="4" fill="#7BC96F" fill-opacity="0.68"/><text x="475" y="260" text-anchor="middle" fill="#9DB0A6" font-size="11.5" font-weight="500" font-family="Consolas, monospace">09:00</text><rect x="504" y="97.0" width="26" height="145.0" rx="4" fill="#7BC96F" fill-opacity="0.68"/><text x="517" y="260" text-anchor="middle" fill="#9DB0A6" font-size="11.5" font-weight="500" font-family="Consolas, monospace">10:00</text><rect x="546" y="100.8" width="26" height="141.2" rx="4" fill="#3DDC84" fill-opacity="0.95"/><text x="559" y="260" text-anchor="middle" fill="#3DDC84" font-size="11.5" font-weight="700" font-family="Consolas, monospace">11:00</text><rect x="588" y="101.9" width="26" height="140.1" rx="4" fill="#3DDC84" fill-opacity="0.95"/><text x="601" y="260" text-anchor="middle" fill="#3DDC84" font-size="11.5" font-weight="700" font-family="Consolas, monospace">12:00</text><rect x="630" y="101.5" width="26" height="140.5" rx="4" fill="#3DDC84" fill-opacity="0.95"/><text x="643" y="260" text-anchor="middle" fill="#3DDC84" font-size="11.5" font-weight="700" font-family="Consolas, monospace">13:00</text><rect x="672" y="99.5" width="26" height="142.5" rx="4" fill="#3DDC84" fill-opacity="0.95"/><text x="685" y="260" text-anchor="middle" fill="#3DDC84" font-size="11.5" font-weight="700" font-family="Consolas, monospace">14:00</text><rect x="714" y="95.1" width="26" height="146.9" rx="4" fill="#7BC96F" fill-opacity="0.68"/><text x="727" y="260" text-anchor="middle" fill="#9DB0A6" font-size="11.5" font-weight="500" font-family="Consolas, monospace">15:00</text><rect x="756" y="90.0" width="26" height="152.0" rx="4" fill="#7BC96F" fill-opacity="0.68"/><text x="769" y="260" text-anchor="middle" fill="#9DB0A6" font-size="11.5" font-weight="500" font-family="Consolas, monospace">16:00</text><rect x="798" y="85.0" width="26" height="157.0" rx="4" fill="#7BC96F" fill-opacity="0.68"/><text x="811" y="260" text-anchor="middle" fill="#9DB0A6" font-size="11.5" font-weight="500" font-family="Consolas, monospace">17:00</text><rect x="840" y="81.0" width="26" height="161.0" rx="4" fill="#F2B544" fill-opacity="0.68"/><text x="853" y="260" text-anchor="middle" fill="#9DB0A6" font-size="11.5" font-weight="500" font-family="Consolas, monospace">18:00</text><rect x="882" y="79.3" width="26" height="162.7" rx="4" fill="#F2B544" fill-opacity="0.95"/><text x="895" y="260" text-anchor="middle" fill="#F0714B" font-size="11.5" font-weight="700" font-family="Consolas, monospace">19:00</text><rect x="924" y="78.8" width="26" height="163.2" rx="4" fill="#F2B544" fill-opacity="0.95"/><text x="937" y="260" text-anchor="middle" fill="#F0714B" font-size="11.5" font-weight="700" font-family="Consolas, monospace">20:00</text><rect x="966" y="76.7" width="26" height="165.3" rx="4" fill="#F2B544" fill-opacity="0.68"/><text x="979" y="260" text-anchor="middle" fill="#9DB0A6" font-size="11.5" font-weight="500" font-family="Consolas, monospace">21:00</text><rect x="1008" y="74.6" width="26" height="167.4" rx="4" fill="#F2B544" fill-opacity="0.68"/><text x="1021" y="260" text-anchor="middle" fill="#9DB0A6" font-size="11.5" font-weight="500" font-family="Consolas, monospace">22:00</text><rect x="1050" y="71.4" width="26" height="170.6" rx="4" fill="#F2B544" fill-opacity="0.68"/><text x="1063" y="260" text-anchor="middle" fill="#9DB0A6" font-size="11.5" font-weight="500" font-family="Consolas, monospace">23:00</text>
+  <!-- PTF line -->
+  <polyline fill="none" stroke="#A8B8FF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="97,91.2 139,102.8 181,114.7 223,118.4 265,118.0 307,114.3 349,111.4 391,125.4 433,102.5 475,112.4 517,130.5 559,133.4 601,163.6 643,146.0 685,128.2 727,126.6 769,107.1 811,85.0 853,76.0 895,63.7 937,61.8 979,66.2 1021,88.4 1063,101.7"/>
+  <circle cx="97" cy="91.2" r="3.2" fill="#A8B8FF" stroke="#0C1411" stroke-width="1.5"/><circle cx="139" cy="102.8" r="3.2" fill="#A8B8FF" stroke="#0C1411" stroke-width="1.5"/><circle cx="181" cy="114.7" r="3.2" fill="#A8B8FF" stroke="#0C1411" stroke-width="1.5"/><circle cx="223" cy="118.4" r="3.2" fill="#A8B8FF" stroke="#0C1411" stroke-width="1.5"/><circle cx="265" cy="118.0" r="3.2" fill="#A8B8FF" stroke="#0C1411" stroke-width="1.5"/><circle cx="307" cy="114.3" r="3.2" fill="#A8B8FF" stroke="#0C1411" stroke-width="1.5"/><circle cx="349" cy="111.4" r="3.2" fill="#A8B8FF" stroke="#0C1411" stroke-width="1.5"/><circle cx="391" cy="125.4" r="3.2" fill="#A8B8FF" stroke="#0C1411" stroke-width="1.5"/><circle cx="433" cy="102.5" r="3.2" fill="#A8B8FF" stroke="#0C1411" stroke-width="1.5"/><circle cx="475" cy="112.4" r="3.2" fill="#A8B8FF" stroke="#0C1411" stroke-width="1.5"/><circle cx="517" cy="130.5" r="3.2" fill="#A8B8FF" stroke="#0C1411" stroke-width="1.5"/><circle cx="559" cy="133.4" r="3.2" fill="#A8B8FF" stroke="#0C1411" stroke-width="1.5"/><circle cx="601" cy="163.6" r="5" fill="#3DDC84" stroke="#0C1411" stroke-width="1.5"/><circle cx="643" cy="146.0" r="3.2" fill="#A8B8FF" stroke="#0C1411" stroke-width="1.5"/><circle cx="685" cy="128.2" r="3.2" fill="#A8B8FF" stroke="#0C1411" stroke-width="1.5"/><circle cx="727" cy="126.6" r="3.2" fill="#A8B8FF" stroke="#0C1411" stroke-width="1.5"/><circle cx="769" cy="107.1" r="3.2" fill="#A8B8FF" stroke="#0C1411" stroke-width="1.5"/><circle cx="811" cy="85.0" r="3.2" fill="#A8B8FF" stroke="#0C1411" stroke-width="1.5"/><circle cx="853" cy="76.0" r="3.2" fill="#A8B8FF" stroke="#0C1411" stroke-width="1.5"/><circle cx="895" cy="63.7" r="3.2" fill="#A8B8FF" stroke="#0C1411" stroke-width="1.5"/><circle cx="937" cy="61.8" r="5" fill="#F0714B" stroke="#0C1411" stroke-width="1.5"/><circle cx="979" cy="66.2" r="3.2" fill="#A8B8FF" stroke="#0C1411" stroke-width="1.5"/><circle cx="1021" cy="88.4" r="3.2" fill="#A8B8FF" stroke="#0C1411" stroke-width="1.5"/><circle cx="1063" cy="101.7" r="3.2" fill="#A8B8FF" stroke="#0C1411" stroke-width="1.5"/>
+
+  <!-- Callout 12:00 -->
+  <line x1="601" y1="164" x2="601" y2="196" stroke="#3DDC84" stroke-width="1.8"/>
+  <rect x="479" y="196" width="244" height="40" rx="7" fill="#08120E" stroke="#3DDC84" stroke-width="1.5"/>
+  <text x="601" y="213" text-anchor="middle" fill="#3DDC84" font-size="12.5" font-weight="700">12.00 · EN YEŞİL &amp; EN UCUZ</text>
+  <text x="601" y="229" text-anchor="middle" fill="#E6F0EA" font-size="11.5" font-family="Consolas, monospace">323,2 g/kWh · 1.357 TL/MWh</text>
+
+  <!-- Callout 20:00 -->
+  <rect x="802" y="32" width="246" height="40" rx="7" fill="#08120E" stroke="#F0714B" stroke-width="1.5"/>
+  <text x="925" y="49" text-anchor="middle" fill="#F0714B" font-size="12.5" font-weight="700">20.00 · AKŞAM PİKİ (PAHALI &amp; KİRLİ)</text>
+  <text x="925" y="65" text-anchor="middle" fill="#E6F0EA" font-size="11.5" font-family="Consolas, monospace">376,6 g/kWh · 3.118 TL/MWh</text>
+
+  <!-- Legend bottom -->
+  <rect x="76" y="275" width="12" height="12" rx="3" fill="#3DDC84"/>
+  <text x="94" y="285" fill="#E6F0EA" font-size="11.5">En yeşil 4 saat (11.00–14.00)</text>
+  <rect x="286" y="275" width="12" height="12" rx="3" fill="#F2B544"/>
+  <text x="304" y="285" fill="#9DB0A6" font-size="11.5">Orta yoğunluk (akşam geçişi)</text>
+  <rect x="492" y="275" width="12" height="12" rx="3" fill="#F0714B"/>
+  <text x="510" y="285" fill="#9DB0A6" font-size="11.5">Yüksek karbon (gece baz yükü)</text>
+  <line x1="712" y1="281" x2="738" y2="281" stroke="#A8B8FF" stroke-width="3"/>
+  <circle cx="725" cy="281" r="4" fill="#A8B8FF"/>
+  <text x="746" y="285" fill="#A8B8FF" font-size="11.5" font-weight="600">Toptan fiyat PTF (TL/MWh, 2024–10.2026 ort.)</text>
+</svg>
+    </div>
+
+    <div class="grid-3" style="margin-top:4px;">
+      <div class="card green-border" style="padding:13px 16px;">
+        <div style="font-size:12px; font-weight:700; color:var(--yesil); text-transform:uppercase;">Yıl ve Mevsim Sağlamlık Kontrolü</div>
+        <ul class="clean" style="font-size:13px;">
+          <li><strong>2024, 2025 ve 2026</strong> yıllarının üçünde de tek başına en temiz saat <strong>12.00</strong>.</li>
+          <li><strong>4 mevsimin tamamında</strong> en yeşil 4 saat sabit: <strong>11.00–14.00</strong>.</li>
+          <li><strong>1.035 günün %87,5'inde</strong> günün en temiz saati <strong>10.00–15.00</strong> aralığında.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="padding:13px 16px; border-color: rgba(242,181,68,0.38);">
+        <div style="font-size:12px; font-weight:700; color:var(--kehribar); text-transform:uppercase;">Veriyi Sorguladık: Yakaladığımız Hata</div>
+        <ul class="clean" style="font-size:13px;">
+          <li>İlk denediğimiz <strong>Kaggle 2018–2023</strong> verisinde en yeşil saat <strong>akşam (18–20)</strong> çıkıyordu.</li>
+          <li>Ember yıllık toplamlarıyla çapraz doğrulayınca <strong>lisanssız güneşin eksik olduğunu</strong> (3,8 / 18,4 TWh) yakaladık.</li>
+          <li>EPİAŞ <strong>lisanslı + lisanssız</strong> üretim birleşince bulgu 11.00–14.00 olarak düzeldi.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="padding:13px 16px;">
+        <div style="font-size:12px; font-weight:700; color:var(--menekse); text-transform:uppercase;">Öğle vs. Akşam Farkı (24.840 Saat Ort.)</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+          <div style="background:#0C1411; padding:8px 10px; border-radius:9px; border:1px solid rgba(61,220,132,0.3);">
+            <div class="mono accent" style="font-size:18px; font-weight:800;">323,2 g</div>
+            <div class="muted" style="font-size:11.5px;">12.00 CO₂/kWh · <strong style="color:var(--yazi)">1.357 TL</strong>/MWh</div>
+          </div>
+          <div style="background:#0C1411; padding:8px 10px; border-radius:9px; border:1px solid rgba(240,113,75,0.3);">
+            <div class="mono coral-txt" style="font-size:18px; font-weight:800;">376,6 g</div>
+            <div class="muted" style="font-size:11.5px;">20.00 CO₂/kWh · <strong style="color:var(--yazi)">3.118 TL</strong>/MWh</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:11.5px; margin-top:7px;">Akşam pikinde toptan elektrik <strong>2,3 kat</strong> pahalı ve <strong>~%16,5</strong> daha karbon yoğun.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Kaynaklar: EPİAŞ Şeffaflık Platformu (lisanslı + lisanssız saatlik üretim ve PTF), IPCC AR5 WG3 Annex III medyan katsayıları (docs/veri_kaynaklari.md)</span>
+      <span class="mono">Slayt 2 / 5</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLAYT 3: ÇALIŞAN PROTOTİP VE SORUMLU YZ MİMARİSİ ==================== -->
+  <section class="slide">
+    <div class="topbar">
+      <div class="brand">
+        <span class="accent">●</span>
+        <span>Çalışan Prototip: <span class="mono accent">https://yesilsaat.citadel3d.com</span></span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <span class="pill">Ö3 · ÇALIŞAN PROTOTİP (%20)</span>
+        <span class="pill amber">Ö5 · YARATICILIK (%10)</span>
+      </div>
+    </div>
+
+    <div>
+      <h2>Gerçek veriyi okuyan 3 sekmeli tek ekran + <span class="accent">sayı uydurmayan</span> YZ planlayıcı</h2>
+      <p class="muted" style="font-size:14.5px; margin-top:4px;">
+        Mimari: <span class="mono" style="color:var(--yazi)">Python (pandas, matplotlib)</span> → <span class="mono" style="color:var(--yesil)">web/public/data.json</span> → <span class="mono" style="color:var(--yazi)">TypeScript + Vite + Chart.js</span> + <span class="mono" style="color:var(--menekse)">Node 22 (/api/plan, Caddy HTTPS)</span>
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="pill">SEKME 1 · EVİM</span>
+            <span class="mono muted" style="font-size:11.5px;">cihazlar.json</span>
+          </div>
+          <h3>Alışkanlıktan Yük Profili</h3>
+          <ul class="clean">
+            <li>Çamaşır, bulaşık, ütü, şarj gibi esnek işlerin saat ve süresi seçilir.</li>
+            <li><strong>Kişisel veri yok:</strong> Ad, adres, konum koordinatı toplanmaz; hane profili <em>kullanıcı beyanı tahmindir</em> (örnek profil <strong>"sentetik veri"</strong> etiketlidir).</li>
+            <li><strong>Üç zamanlı tarife kartı:</strong> 4 Nisan 2026 mesken tarifesiyle gerçek fatura farkını gösterir.</li>
+          </ul>
+        </div>
+        <div style="margin-top:10px; padding:8px 10px; border-radius:8px; background:#0C1411; font-size:12px; color:var(--soluk);">
+          Puan &amp; rozetler yalnızca tarayıcıda (<span class="mono">localStorage</span>) tutulur.
+        </div>
+      </div>
+
+      <div class="card green-border" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="pill">SEKME 2 · YEŞİL SAATLER</span>
+            <span class="mono accent" style="font-size:11.5px;">gerçek data.json</span>
+          </div>
+          <h3>24 Saatlik CO₂ Kadranı &amp; Tahmin</h3>
+          <ul class="clean">
+            <li><strong>Yeşil–kehribar–kızıl</strong> CO₂ renk ölçeğinde 24 saatlik şebeke kadranı.</li>
+            <li>2024–2026 saatlik ortalama, son gün ve <strong>yarının saatlik CO₂ tahmini</strong> (10.00–13.00 yeşil kuşak).</li>
+            <li>Kullanıcı önceliğini seçer: <strong>En Düşük CO₂</strong> veya <strong>En Düşük Toptan Fiyat (PTF)</strong>.</li>
+          </ul>
+        </div>
+        <div style="margin-top:10px; padding:8px 10px; border-radius:8px; background:#0C1411; font-size:12px; color:var(--yesil);">
+          ✓ Doğrulama kartı (MAE) ve sınır notları doğrudan ekranda açık.
+        </div>
+      </div>
+
+      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; border-color:rgba(168,184,255,0.35);">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="pill purple">SEKME 3 · PLANLAYICI (YZ)</span>
+            <span class="mono purple-txt" style="font-size:11.5px;">server/yz/yz.mjs</span>
+          </div>
+          <h3>8 Basamaklı Sorumlu YZ Zinciri</h3>
+          <ul class="clean">
+            <li>Kullanıcı doğal dille yazar: <em>"Akşam çamaşır, 2 saat bulaşık, 9–17 okuldayım."</em></li>
+            <li><strong>NIM (Nemotron) → Gemini Flash-Lite → Kural tabanlı yedek:</strong> YZ metni yalnızca şemalı JSON'a ayrıştırır.</li>
+            <li><strong>YZ sayı üretmez:</strong> Tüm CO₂ ve TL hesabı <span class="mono">hesap.ts</span> kodundadır; açıklamada farklı sayı üreten model reddedilir.</li>
+          </ul>
+        </div>
+        <div style="margin-top:10px; padding:8px 10px; border-radius:8px; background:#0C1411; font-size:12px; color:var(--menekse);">
+          ✓ İnternet/API kesilse bile <strong>YZ'siz modda %100 çalışır</strong>.
+        </div>
+      </div>
+    </div>
+
+    <!-- Concrete Demo Example Banner -->
+    <div class="card" style="background:#101B16; border-color:rgba(61,220,132,0.45); padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:18px;">
+      <div>
+        <div style="font-size:12px; font-weight:700; color:var(--yesil); text-transform:uppercase;">Demodaki Somut Hesap Örneği (<span class="mono" style="text-transform:none;">data.json → etki_1_kwh</span>)</div>
+        <div style="font-size:17px; font-weight:700; margin-top:2px;">1 kWh esnek işi <span class="coral-txt mono">19.00</span> yerine <span class="accent mono">12.00</span>'ye kaydırmak:</div>
+      </div>
+      <div style="display:flex; gap:16px;">
+        <div style="background:#0C1411; padding:8px 14px; border-radius:10px; border:1px solid var(--cizgi);">
+          <div class="stat-big accent mono">−52,3 g CO₂</div>
+          <div class="muted" style="font-size:11.5px;">~%14 daha düşük yoğunluk (375,5 → 323,2)</div>
+        </div>
+        <div style="background:#0C1411; padding:8px 14px; border-radius:10px; border:1px solid var(--cizgi);">
+          <div class="stat-big purple-txt mono">1,73 TL/kWh</div>
+          <div class="muted" style="font-size:11.5px;">Toptan PTF farkı (2024–2026 ort., fatura değil)</div>
+        </div>
+        <div style="background:#0C1411; padding:8px 14px; border-radius:10px; border:1px solid var(--cizgi);">
+          <div class="stat-big amber-txt mono">~1,80 TL/kWh</div>
+          <div class="muted" style="font-size:11.5px;">Üç zamanlı mesken faturası (4 Nis 2026, KDV hariç)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Güvenlik: API anahtarları yalnızca sunucu ortam değişkeninde (.env repoda yok) · IP başına hız sınırı · İstek metni kaydedilmez</span>
+      <span class="mono">Slayt 3 / 5</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLAYT 4: DOĞRULAMA VE DÜRÜST SINIRLAR ==================== -->
+  <section class="slide">
+    <div class="topbar">
+      <div class="brand">
+        <span class="accent">●</span>
+        <span>Model Doğrulaması ve Dürüst Bilimsel Sınırlar</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <span class="pill">Ö2 · DOĞRULAMA (%20)</span>
+        <span class="pill amber">Ö7 · SORUMLU YZ &amp; VERİ DÜRÜSTLÜĞÜ (%5)</span>
+      </div>
+    </div>
+
+    <div>
+      <h2>Modelimizin nerede güçlü, nerede basit kıyastan geride olduğunu <span class="amber-txt">açıkça raporluyoruz</span>.</h2>
+      <p class="muted" style="font-size:14.5px; margin-top:4px;">
+        Yöntem: Son 4 haftanın aynı gün ve saat ortalaması · Kıyas (Baseline): <em>"Dünkü aynı saat"</em> · Yöntem test penceresine bakılmadan seçildi.
+      </p>
+    </div>
+
+    <div class="grid-2" style="flex:1; margin: 8px 0;">
+      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <h3>Geçmiş Veri Üzerinde Test Sonuçları (<span class="mono">data.json</span>)</h3>
+          <table style="margin-top:10px;">
+            <thead>
+              <tr>
+                <th>Test Penceresi</th>
+                <th>Model MAE</th>
+                <th>Kıyas MAE</th>
+                <th>En Yeşil 4 Saat İsabeti</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Son 365 Gün</strong><br/><span class="muted" style="font-size:11.5px;">Uzun dönem kararlılık</span></td>
+                <td class="mono accent" style="font-weight:700;">23,7 g/kWh</td>
+                <td class="mono muted">24,6 g/kWh</td>
+                <td class="mono"><strong class="accent">%68,2</strong> <span class="muted">vs %59,8</span></td>
+              </tr>
+              <tr>
+                <td><strong>Son 28 Gün</strong><br/><span class="muted" style="font-size:11.5px;">Kısa dönem geçişi</span></td>
+                <td class="mono amber-txt" style="font-weight:700;">30,4 g/kWh</td>
+                <td class="mono" style="font-weight:700;">26,5 g/kWh</td>
+                <td class="mono"><strong class="accent">%83,9</strong> <span class="muted">vs %73,2</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top:14px; padding:12px 14px; border-radius:10px; background:#0C1411; border:1px solid rgba(242,181,68,0.35);">
+            <div style="font-size:12.5px; font-weight:700; color:var(--kehribar);">Neden Bu Modeli Tutuyoruz?</div>
+            <p class="muted" style="font-size:13px; line-height:1.45; margin-top:4px;">
+              Son 28 günde mutlak hata (MAE) "dünkü aynı saat" kıyasından yüksektir (<strong>30,4 vs 26,5</strong>). Ancak ürünün asıl görevi mutlak gram tahmini değil, <strong>günün en yeşil 4 saatini doğru sıralamaktır</strong> — yeşil saat isabetinde modelimiz her iki pencerede de kıyastan belirgin biçimde üstündür (<strong>%83,9 vs %73,2</strong> ve <strong>%68,2 vs %59,8</strong>).
+            </p>
+          </div>
+        </div>
+
+        <div class="muted" style="font-size:12px;">
+          Birim testi: <span class="mono" style="color:var(--yazi)">python analysis/test_hesapla.py</span> + 7 vakalık YZ şema/saldırı testi (<span class="mono" style="color:var(--yazi)">server/yz/test.mjs</span>).
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; justify-content:space-between; gap:11px;">
+        <div class="card" style="padding:13px 16px;">
+          <h3 style="font-size:15px;"><span class="amber-txt">1 ·</span> Ortalama vs. Marjinal Emisyon Faktörü</h3>
+          <p class="muted" style="font-size:13px; line-height:1.44;">
+            Saatlik <strong>ortalama şebeke yoğunluğu</strong> kullandık. Literatürde yük kaydırma için marjinal vs. ortalama sinyal tartışması sürmektedir (WattTime vs. Electricity Maps, 2024). Bu yüzden kesin <em>"X g kaçınıldı"</em> yerine <strong>"bu saat daha düşük karbon yoğunluklu"</strong> diyoruz.
+          </p>
+        </div>
+
+        <div class="card" style="padding:13px 16px;">
+          <h3 style="font-size:15px;"><span class="purple-txt">2 ·</span> Perakende Tarife × Karbon Yoğunluğu Çelişkisi</h3>
+          <p class="muted" style="font-size:13px; line-height:1.44;">
+            <strong>Tek zamanlı tarifede ev faturası değişmez (0 TL).</strong> Üç zamanlı tarifede ise en ucuz dilim <strong>gece (22–06: 2,94 TL/kWh)</strong> olmasına rağmen, 2024–2026 verisinde gece <strong>416 g/kWh</strong> ile en kirli dilimdir (gündüz <strong>354</strong>, puant <strong>374 g/kWh</strong>). Politika önerisi olarak <em>"öğle güneş saati dilimi"</em> tartışmaya değerdir.
+          </p>
+        </div>
+
+        <div class="card" style="padding:13px 16px;">
+          <h3 style="font-size:15px;"><span class="accent">3 ·</span> Coğrafi Kapsam ve Esnek Yük Sınırı</h3>
+          <p class="muted" style="font-size:13px; line-height:1.44;">
+            EPİAŞ verisi <strong>Türkiye ulusal şebeke ortalamasıdır</strong> (il/ilçe kırılımı yoktur). Yalnızca ertelenebilir cihazlar kaydırılabilir; hanelerde kaydırılabilir payı henüz ölçmedik — pilotun hedefi bunu ölçmektir.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Tüm veri kaynakları, erişim tarihleri, lisans koşulları ve literatür: docs/veri_kaynaklari.md</span>
+      <span class="mono">Slayt 4 / 5</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLAYT 5: ETKİ, UYGULAMA PLANI, SORUMLU YZ VE EKİP ==================== -->
+  <section class="slide">
+    <div class="topbar">
+      <div class="brand">
+        <span class="accent">●</span>
+        <span>Etki, 3 Adımlı Uygulama Planı ve A-Eye Ekibi</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <span class="pill">Ö4 · ETKİ &amp; UYGULANABİLİRLİK (%20)</span>
+        <span class="pill purple">Ö6 · ROL PAYLAŞIMI (%10)</span>
+        <span class="pill amber">Ö7 · SORUMLU YZ (%5)</span>
+      </div>
+    </div>
+
+    <!-- Top Row: Quantified Impact Cards -->
+    <div class="grid-3" style="margin-top:4px;">
+      <div class="card green-border" style="padding:13px 16px;">
+        <div style="font-size:11.5px; font-weight:700; color:var(--yesil); text-transform:uppercase;">1 Hane · Günde 1 kWh (19.00 → 12.00)</div>
+        <div class="stat-big accent mono" style="margin-top:4px;">~19 kg CO₂ / yıl</div>
+        <p class="muted" style="font-size:12.5px; margin-top:4px;">0,0523 kg × 365 gün · Üç zamanlı tarifedeki akıllı sayaçlı abone için yılda <strong style="color:var(--yazi)">~656 TL</strong> (1,80 TL × 365, Nis 2026, KDV hariç).</p>
+      </div>
+
+      <div class="card" style="padding:13px 16px;">
+        <div style="font-size:11.5px; font-weight:700; color:var(--kehribar); text-transform:uppercase;">Ölçek Senaryosu · 1.000 Hane</div>
+        <div class="stat-big amber-txt mono" style="margin-top:4px;">~19 ton CO₂ / yıl</div>
+        <p class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Senaryodur, ölçüm değil</strong> (her hanenin günde 1 kWh kaydırdığı varsayımı). Çok kişi aynı saate kayarsa fark azalacağı için pilotla izlenir.</p>
+      </div>
+
+      <div class="card" style="padding:13px 16px;">
+        <div style="font-size:11.5px; font-weight:700; color:var(--menekse); text-transform:uppercase;">Davranışsal İktisat Dayanağı</div>
+        <div class="stat-big purple-txt mono" style="margin-top:4px;">%3,8 – %6,8 düşüş</div>
+        <p class="muted" style="font-size:12.5px; margin-top:4px;">42.100 haneli alan deneyinde pik saat bilgi raporlarının pik tüketimi düşürme etkisi (<em>Brandon ve ark., PNAS 2018</em>; Google Carbon-Aware 2021).</p>
+      </div>
+    </div>
+
+    <!-- Middle Row: 3-Step Rollout Plan -->
+    <div class="card" style="padding:14px 18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0;">Sıfır Maliyetli 3 Adımlı Yayılım ve Yaşatma Planı</h3>
+        <span class="mono accent" style="font-size:12px;">Maliyet ≈ 0 TL · GitHub Actions her gün 07.00 otomatik EPİAŞ güncellemesi · KVKK: sıfır kişisel veri</span>
+      </div>
+      <div class="grid-3">
+        <div style="background:#0C1411; padding:10px 13px; border-radius:10px; border-left:3px solid var(--yesil);">
+          <div style="font-size:13px; font-weight:700; color:var(--yesil);">Adım 1 · Okul Pilotu (2 Hafta)</div>
+          <p class="muted" style="font-size:12.5px; margin-top:3px;">Okul panoları ve sınıf gruplarında QR kod. Başarı ölçütü: anonim <em>"yeşil saate kaydırılan kWh"</em> sayacı ile Türkiye'de gerçek davranış değişimini ölçmek.</p>
+        </div>
+        <div style="background:#0C1411; padding:10px 13px; border-radius:10px; border-left:3px solid var(--kehribar);">
+          <div style="font-size:13px; font-weight:700; color:var(--kehribar);">Adım 2 · Mahalle Ölçeği</div>
+          <p class="muted" style="font-size:12.5px; margin-top:3px;">Okul-aile birlikleri, muhtarlıklar ve ilçe kütüphaneleriyle yaygınlaştırma; ek sunucu maliyeti olmadan aynı canlı altyapı.</p>
+        </div>
+        <div style="background:#0C1411; padding:10px 13px; border-radius:10px; border-left:3px solid var(--menekse);">
+          <div style="font-size:13px; font-weight:700; color:var(--menekse);">Adım 3 · Şehir &amp; Gelecek Adım</div>
+          <p class="muted" style="font-size:12.5px; margin-top:3px;">Belediye/dağıtım şirketi çok zamanlı tarife bilgilendirmesi; ileride kullanıcı izniyle akıllı sayaç API'si ve bölgesel şebeke verisi.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Row: Team Roles & Responsible AI -->
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <div style="font-size:13px; font-weight:700;">A-Eye Takımı · İstanbul Atatürk Fen Lisesi (Paylaşılmış Roller)</div>
+        <div class="muted" style="font-size:12px;"><strong style="color:var(--kehribar)">Sorumlu YZ (Ö7):</strong> <span class="mono">PROMPT_BOOK.md</span> (110+ birebir kayıt + YZ Kullanım Beyanı, mentör onaylı API kullanımı)</div>
+      </div>
+      <div class="grid-4">
+        <div class="card" style="padding:11px 13px;">
+          <div style="font-weight:700; font-size:14px; color:var(--yesil);">Muhammed Enes</div>
+          <div style="font-size:11.5px; font-weight:600; color:var(--yazi); margin:2px 0;">Takım Kaptanı · YZ &amp; Yazılım</div>
+          <div class="muted" style="font-size:11.5px;">EPİAŞ veri hattı, analiz, tahmin modeli, günlük otomatik güncelleme</div>
+        </div>
+        <div class="card" style="padding:11px 13px;">
+          <div style="font-weight:700; font-size:14px; color:var(--yesil);">Hasan Emir</div>
+          <div style="font-size:11.5px; font-weight:600; color:var(--yazi); margin:2px 0;">Veri Sorumlusu</div>
+          <div class="muted" style="font-size:11.5px;">Veri setlerinin çapraz doğrulaması, sağlamlık kontrolü, sunum &amp; entegrasyon</div>
+        </div>
+        <div class="card" style="padding:11px 13px;">
+          <div style="font-weight:700; font-size:14px; color:var(--yesil);">Emir Selahattin</div>
+          <div style="font-size:11.5px; font-weight:600; color:var(--yazi); margin:2px 0;">Tasarım ve Anlatım</div>
+          <div class="muted" style="font-size:11.5px;">3 sekmeli web arayüzü, CO₂ kadranı, görsel tasarım ve kullanıcı deneyimi</div>
+        </div>
+        <div class="card" style="padding:11px 13px;">
+          <div style="font-weight:700; font-size:14px; color:var(--yesil);">Yağız Eren</div>
+          <div style="font-size:11.5px; font-weight:600; color:var(--yazi); margin:2px 0;">Yayın ve Altyapı</div>
+          <div class="muted" style="font-size:11.5px;">8 basamaklı sorumlu YZ sunucusu, konteyner mimarisi ve HTTPS canlı yayın</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Canlı Prototip: https://yesilsaat.citadel3d.com · GitHub: github.com/PlanckOasis/ISU · MIT Lisansı © 2026 A-Eye</span>
+      <span class="mono">Slayt 5 / 5</span>
+    </div>
+  </section>
+
+</body>
+</html>
