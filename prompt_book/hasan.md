@@ -214,3 +214,15 @@
 - **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h19](tam/hasan.md#h19)
 - **Doğrulama / değişiklik:** `test_hesapla.py` ve `npm run build` geçti, ekran tarayıcıda kontrol edildi. Ham CSV olmadığı için sayılar ekip arkadaşının `data.json` dosyasından, yeniden hesaplanmadı.
 - **Commit:** `f50a1b7`, `7790e89`
+
+### H20 ★ · 14.12 12.45 · Faz 2a
+- **Araç:** Claude (Anthropic), Claude Code (bilgisayardaki oturum)
+- **Amaç:** Çelişen iki sonucu (Kaggle 2018-2023 ile EPİAŞ 2024-2026) doğrulamak.
+- **Prompt:** (proje asistanının aktardığı biçimiyle)
+> doğrulama yapabilir miyiz
+>
+> bahsettiğimiz çelişen veriler için doğrulama
+- **Çıktı özeti:** Fark lisanssız güneşten geliyor; 2021-2023'te güneş eklenince en yeşil saatler 11-14 oluyor. "Ucuz = yeşil" her yıl geçerli değil.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h20](tam/hasan.md#h20)
+- **Doğrulama / değişiklik:** `analysis/dogrulama.py` çalıştırıldı, testler geçti. Farkın lisanssız üretim olduğu çıkarımdır. IPCC katsayıları doğrulanamadı; EPİAŞ 2024-2026 ham CSV olmadığı için ayrıştırılamadı.
+- **Commit:** `565c738`, `997c04b`

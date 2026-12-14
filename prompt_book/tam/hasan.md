@@ -460,3 +460,38 @@ Aşağıdaki cevaplar yukarıdaki promptların devamında, bilgisayardaki oturum
 > **Değiştirdiklerim:** ekran, README ve PROJE.md yeni sonuca uyduruldu; 19.00 yerine 12.00 artık 52 g CO₂ daha az ve toptan fiyatla 1,73 TL daha ucuz. Testler ve `npm run build` geçti, ekranı tarayıcıda kontrol ettim. `main` dalımıza birleştirildi. Commit'ler: 5e72f40, 91be5c0, f50a1b7, 7790e89 ve bu kayıt; hepsi `claude/project-thread-5x2bh7` dalında. `main`'e birleştirmedim.
 >
 > **Yapamadıklarım:** yıl yıl (2024, 2025, 2026) ayrım, 12.00 güneş payı ve grafik PNG'lerinin yeniden üretimi ham CSV ister. TL değerleri üç yılın ortalaması, enflasyondan etkilenir. Yıl ayrımını istiyorsan mhdkr2012-ai'den `epias_2024-01-01_2026-10-31.csv` dosyasını alıp `ISU\data\ham` klasörüne koy.
+
+## H20
+**Prompt (iki mesaj; proje asistanının aktardığı biçimiyle):**
+> doğrulama yapabilir miyiz
+>
+> bahsettiğimiz çelişen veriler için doğrulama
+
+**Cevap:**
+> **Doğrulandı: çelişki lisanssız güneşten geliyor.** Aynı yıl ve aynı dosyada yalnız bu güneşi ekleyince en düşük CO₂ saatleri akşamdan 11.00–14.00'e geçiyor.
+>
+> **Nasıl sınadım:** Kaggle dosyasında tüketim ile lisanslı üretim arasındaki fark, eksik güneşe neredeyse eşit (2023: 14,71 / 14,58 TWh) ve yalnız gündüz büyüyor. Farkın lisanssız üretim olduğu **benim çıkarımım**, ayrı bir ölçüm sütunu değil.
+>
+> | Yıl | En düşük CO₂, yalnız lisanslı | Güneş eklenince | En ucuz saat | Örtüşüyor mu |
+> |---|---|---|---|---|
+> | 2021 | 17–20 | 11–14 | 04.00 | hayır |
+> | 2022 | 18–21 | 11–14 | 04.00 | hayır |
+> | 2023 | 18, 19, 20, 22 | 11–14 | 12.00 | evet |
+>
+> **Sunum için önemli:** "en ucuz saat en yeşil saattir" her yıl doğru değil. 2018–2022'de en ucuz saat gece. Örtüşme 2023 ve 2024–2026 yıllık ortalamalarında var; 2023'ü yaz ve kış diye ayırınca yok. Güvenle söylenebilecek olan: "güneş hesaba katılınca öğlen en yeşil saat".
+>
+> | Kontrol | Sonuç |
+> |---|---|
+> | Kaggle 2023 yıllık toplamlar / Ember | rüzgâr, hidro, gaz, kömür tutuyor; güneş 3,84 / 18,40 TWh |
+> | Kaggle ile Poyraz14, 2023 saatlik CO₂ | aynı |
+> | 2026 Ocak–Ekim lisanslı güneş / Ember | 7,47 / 36,66 TWh |
+> | Eksik saat | Kaggle ve Poyraz14'te yok, Mendeley'de 4; 2024–2026 saat sayısı tam |
+> | Katsayı ±%20 (2023, güneş eklenmiş) | en yeşil saatler değişmedi |
+> | Model, Kaggle (yeniden çalıştırdım) | MAE 35,5, kıyas 32,2 |
+> | Fiyat (2018–2023) | negatif yok; tavan fiyat doğrulanmadı |
+> | IPCC katsayıları | **doğrulanamadı**, ipcc.ch erişimi reddetti (403) |
+> | Mendeley `_resm` notu | 2018–2020 alt küme, 2015–2017 belirsiz; iki çelişen notu tek nota indirdim |
+>
+> **Yapılamayanlar:** 2024–2026 için yıl yıl ve yaz/kış ayrımı, lisanslı-toplam kıyası, yıllık TWh ve fiyat uç değerleri. `epias_2024-01-01_2026-10-31.csv` gerekiyor: mhdkr2012-ai'den alıp `ISU\data\ham` klasörüne koyabilirsen bunları da yaparım.
+>
+> **Repoda:** `analysis/dogrulama.py` (tekrar çalıştırılabilir), `docs/veri_kaynaklari.md` ve `PROJE.md` §5 ve §12 güncellendi. Commit'ler 565c738 (betik) ve 997c04b (belgeler), `claude/project-thread-5x2bh7` dalında, push edildi. `main`'e birleştirmedim.
