@@ -1682,3 +1682,206 @@ E56'nın sonuç cevabı önceki güncellemeden sonra yayımlandığı için bura
 >
 > Yapı, kaydırma ve içerik aynı. Planlayıcıdaki "YZ ile doldur" düğmesini bir ekip arkadaşın eklemiş, ona dokunmadım.
 
+
+## E80
+
+**Prompt** (mesaj sırası, ekler son.md, Anticore rehberi ve Instagram ekran görüntüsü)
+
+bu sana bir prompt yani oku ve görev olarak al web sitesi tasarlama ile alakalı
+
+bundan da öğreneceğin şeyler varsa
+
+internetten ve özellikle sosyal medyadan ai slop olmayan web tasarımlarının nasıl yapılığını da çok araştır
+
+görüntüler bana fazla flat gözüktü arka plana doku yada gerçek göreselllerle falan iyileştirilebilir renk dışında bu iyi tasarım özelliklerini taşıyor mesela attığım görsel
+
+ai görsel olmasın aslaaa
+
+çember şeklindeki kısmı beğenmedim başka yollar olabilir
+
+planla kısmını beğenmemiştim claudun yaptığı onu da eklemiyoprsundur umarım çünkü olaydan sapıyoruz yani
+
+arkaya resim koyunca iyiydi ya
+
+bide sayfalar arasına çok iyi geçişler bğde sekmeler için olan yerlere liquid glasss
+
+telefon uyumluluğu çok önemli
+
+saatli kısmı tam böyle click click geçen şeyler fena olur
+
+volume up gibi
+
+mouse gelince de olsun
+
+instangram ss i çok iyiydi unutma onu
+
+ayrıca hadi bitir yani
+
+locaL HOST VERCEN HA
+
+HADİ
+
+**Görev metni — son.md**
+
+# Codex için Yeşil Saat web sitesi prompt'u (kendi kendine yeten sürüm)
+
+Bu metin repoya erişmeden çalışmak içindir. Gereken her şey aşağıda. Repoda olmayan şeyin yanında "yok" yazar. Bu metinde olmayan bir bilgiyi uydurma, ekibe sor.
+
+## 1. Rol ve ürün
+Sen Yeşil Saat web sitesini geliştiren mühendissin. Önce oku, sonra kodla.
+Yeşil Saat, Türkiye elektrik şebekesinin saat saat ne kadar temiz olduğunu gösterir. Kullanıcı elektrik kullanımını yeşil saate kaydırır. Bu bir tanıtım sitesi değildir. Halkın her gün kullanacağı bir araçtır. Her ekran bir iş yapar: gör, hesapla, planla.
+Hackathon: "İklim Verisinden Akıllı Çözümlere" (COP31 temalı, İstanbul İl MEM, 14.12.2026). Tema TA-1 Temiz Enerji. Takım A-Eye. Kesin teslim hedefi 15.45, 15.00'ten sonra yeni özellik yok. Repo: https://github.com/PlanckOasis/ISU, dal `main`.
+
+## 2. Takım kuralları (şartnameden, ihlalde puan kaybı)
+- Kişisel veri yok: ad, adres, telefon, konum koordinatı toplanmaz. Kullanıcı hesabı yok.
+- Sentetik ya da örnek veri açıkça "örnek/sentetik" diye etiketlenir. Tahmin, ölçüm gibi sunulmaz.
+- API anahtarı koda ve repoya girmez. Yalnız sunucuda `.env` içinde durur. `.env` git'e girmez.
+- Doğrulanmamış bilgi "doğrulanmadı" diye etiketlenir.
+- Açılıştan önce yazılmış kod kullanılamaz. Açık kütüphane serbest.
+- YZ ile yapılan her önemli iş Prompt Book'a yazılır (§9).
+- Her sayının kaynağı `docs/veri_kaynaklari.md` içinde olmalı.
+
+## 3. Mevcut dosya ağacı (`web/` ana sitedir; ikinci iskelet yazma)
+```
+analysis/hesapla.py        Python: EPİAŞ CSV → web/public/data.json (günlük GitHub Action `veri-guncelle.yml` yeniler)
+web/index.html             üst çubuk, <main id="icerik">, alt bilgi (gizlilik ve kaynak notu)
+web/package.json           vite, typescript, chart.js, gsap, @fontsource-variable/jetbrains-mono, @fontsource-variable/schibsted-grotesk
+web/vite.config.ts         base: "./"
+web/public/data.json       tek veri dosyası (şema §4)
+web/public/cihazlar.json   cihaz güçleri (§6)
+web/public/grafik1_saatlik_kaynak.png   saat başına kaynak dağılımı (PNG; JSON'da kaynak bazında saatlik yok)
+web/src/main.ts            sekme yönlendirici (#evim, #yesil, #plan), veri yükleme
+web/src/veri.ts            tipler (Veri, Saat, Dogrulama, Cihaz) + yukle()
+web/src/hesap.ts           saatlikKwh, toplamKwh, ozet, isCo2, puan (saf fonksiyonlar)
+web/src/planla.ts          kural tabanlı yerleştirici: engelsiz ardışık saatlerden en düşük CO₂'li başlangıç
+web/src/durum.ts           ortak durum, iki "örnek/sentetik" ev profili
+web/src/tarife.ts          üç zamanlı tarife sabitleri (§7)
+web/src/sinirlar.ts        "Bu sonuçların sınırları" listesi (data.json'dan hesaplanır)
+web/src/kadran.ts          24 dilimli SVG kadran; renk CO₂'ye göre yeşil→kehribar→kızıl
+web/src/kaydirma.ts        kaydırma modeli (bir hareket bir ekran, ~0,8 sn bekleme, telefonda kapalı)
+web/src/hikaye.ts, hikaye.css   Yeşil saatler anlatı bölümleri (kayan bant, kelime kelime yanan metin, tarife ile karbon çelişkisi)
+web/src/simulasyon.ts      kasaba simülasyonu (PROJE.md §14; "örnek/sentetik" etiketli)
+web/src/sayfa1.ts, sayfa2.ts, sayfa3.ts   üç sayfa (§5)
+web/src/ortak.ts           Chart.js kurulumu, renk ve biçim yardımcıları (fmt, sa, co2Renk)
+web/src/hareket.ts         GSAP: yalnız giriş animasyonu
+web/src/style.css          tasarım
+web/hasan-iskelet/         Hasan'ın ilk iskeleti, saklanıyor, silme
+server/plan.mjs            Node 22, bağımlılıksız: POST /api/plan {metin} ve POST /api/acikla {plan}
+server/yz/yz.mjs           YZ model zinciri, doğrulama, kural tabanlı son basamak
+deploy/Caddyfile, deploy/Containerfile   yayın (Oracle ARM + myRouter, tek kapsayıcı Caddy + Node)
+```
+`web/hasan-iskelet/src/main.ts`'te `fiyat_ozeti` okuyan bir gösterim var; ama güncel `data.json`'da `fiyat_ozeti` alanı yok (null). O alana bağlı kod yazma.
+
+## 4. `data.json` şeması (alan adları gerçek)
+Üst düzey alanlar: `kaynak_dosya, olusturma, veri_araligi, saat_sayisi, co2_faktorleri_g_kwh, ortalama_saatlik, ortalama_yesil_saatler, son_gun, yarin_tahmini, dogrulama, dogrulama_son_365_gun, etki_1_kwh`.
+- `veri_araligi`: ["2024-01-01 00:00:00", "2026-10-31 23:00:00"]; `saat_sayisi`: 24840.
+- `co2_faktorleri_g_kwh` (IPCC AR5 yaşam döngüsü medyanları): {"komur": 820, "dogalgaz": 490, "biyokutle": 230, "gunes": 48, "jeotermal": 38, "hidro": 24, "nukleer": 12, "ruzgar": 11, "petrol": 490, "diger": 490}. IPCC Annex III ile karşılaştırması takımda yapılmadı: "doğrulanıyor" de.
+- `ortalama_yesil_saatler`: [11, 12, 13, 14] (günün en düşük CO₂'li 4 saati, genel ortalama).
+- `ortalama_saatlik`: 24 satır; `saat` 0–23, `co2` g CO₂/kWh, `yesil_oran` 0–1 (yenilenebilir pay), `fiyat` PTF TL/MWh (toptan fiyat, evin faturası değil). Tamamı:
+
+| saat | co2 | yesil_oran | fiyat |
+|---|---|---|---|
+| 00 | 404.5 | 0.449 | 2609.83 |
+| 01 | 416.3 | 0.436 | 2409.51 |
+| 02 | 425.4 | 0.426 | 2203.11 |
+| 03 | 429.9 | 0.422 | 2139.52 |
+| 04 | 432.1 | 0.42 | 2146.67 |
+| 05 | 434.6 | 0.417 | 2209.79 |
+| 06 | 432.1 | 0.42 | 2260.09 |
+| 07 | 411.5 | 0.45 | 2017.72 |
+| 08 | 374.5 | 0.501 | 2415.2 |
+| 09 | 349.9 | 0.539 | 2243.07 |
+| 10 | 334.7 | 0.563 | 1930.65 |
+| 11 | 325.9 | 0.578 | 1879.77 |
+| 12 | 323.2 | 0.584 | 1357.12 |
+| 13 | 324.2 | 0.581 | 1661.61 |
+| 14 | 328.9 | 0.571 | 1970.4 |
+| 15 | 338.9 | 0.552 | 1996.76 |
+| 16 | 350.8 | 0.526 | 2334.66 |
+| 17 | 362.2 | 0.502 | 2717.65 |
+| 18 | 371.5 | 0.483 | 2873.02 |
+| 19 | 375.5 | 0.475 | 3086.66 |
+| 20 | 376.6 | 0.473 | 3118.45 |
+| 21 | 381.5 | 0.468 | 3042.92 |
+| 22 | 386.3 | 0.465 | 2658.93 |
+| 23 | 393.7 | 0.459 | 2427.97 |
+
+- `son_gun`: {"tarih": "2026-10-31", "co2": [24 sayı]} (gerçekleşen).
+- `yarin_tahmini`: {"tarih": "2026-11-01", "co2": [24 sayı], "yesil_saatler": [10, 11, 12, 13]}. Not: "yarın" veri kesim gününden sonraki gündür (2026-11-01); lisanssız üretim gecikmeli yayınlandığı için bugünün tarihi değildir. Ekranda tarihi yaz.
+- `dogrulama` (son 28 gün): {"test_gun_sayisi": 28, "yesil_saat_sayisi": 4, "model": {"mae_g_kwh": 30.4, "yesil_saat_isabeti": 0.839}, "baseline": {"mae_g_kwh": 26.5, "yesil_saat_isabeti": 0.732}}
+- `dogrulama_son_365_gun`: {"test_gun_sayisi": 365, "yesil_saat_sayisi": 4, "model": {"mae_g_kwh": 23.7, "yesil_saat_isabeti": 0.682}, "baseline": {"mae_g_kwh": 24.6, "yesil_saat_isabeti": 0.598}}
+- `etki_1_kwh`: {"kwh": 1.0, "eski_saat": 19, "yeni_saat": 12, "co2_g": 52.3, "ptf_tl": 1.73}
+Dürüstlük: son 28 günde modelin MAE'si kıyastan (dünkü aynı saat) KÖTÜ (30,4 karşı 26,5), yeşil saat isabeti iyi (%84 karşı %73). Son 365 günde ikisi de modelde iyi (MAE 23,7 karşı 24,6; isabet %68 karşı %60). İkisini birlikte göster, kötü olanı saklama. Yeşil saat isabeti: önerilen 4 saatin gerçekten en yeşil 4 saat arasında olma oranı.
+Veri kaynağı: EPİAŞ Şeffaflık Platformu, lisanslı + lisanssız üretim ve PTF. Ham veri repoda yok (yeniden dağıtılmaz). EPİAŞ kullanım koşulları okunmadı: "lisans belirtilmemiş" yaz.
+Hesap: yeşillik = (güneş+rüzgâr+hidro+jeotermal+biyokütle) ÷ toplam üretim; CO₂ yoğunluğu = Σ(üretim × katsayı) ÷ toplam üretim. Ortalama faktördür, marjinal değil.
+
+## 5. Üç sayfa ve amaçları (bugünkü hali; sayfa yapısını koru)
+**Yeşil saatler (`sayfa2.ts`)**: Bulgu cümlesi (en yeşil saatler, en ucuz ve en pahalı saat, örtüşme) `data.json`'dan hesaplanır. "1 kWh'yi kaydırırsan" aracı: kWh, şu anki saat, ölçüt (en düşük CO₂ / en ucuz PTF), iki ölçüt çelişirse uyarı. 24 saatlik kadran (yarın tahmini / genel ortalama). Saat saat CO₂ + PTF grafiği, yarın tahmini ve son gün, yenilenebilir pay. Doğrulama tablosu (28 ve 365 gün). Sınırlar listesi: model 28 günde kıyastan kötü; ortalama faktör; PTF toptan fiyat; veri Türkiye geneli, il verisi yok; kaydırılabilir payı ölçmedik; veri dönemi ~2,8 yıl.
+**Evim (`sayfa1.ts`)**: cihaz seç, başlangıç saati ve süre gir, ekle/sil; iki hazır "örnek/sentetik" profil. Günlük kWh, yeşil pay, CO₂; haftalık ×7, aylık ×30. Üç zamanlı tarifede mevcut ve kaydırılmış günlük TL. Saat saat ev kWh çubuğu + şebeke yenilenebilir payı çizgisi.
+**Planlayıcı (`sayfa3.ts`)**: Kullanıcı o günün işlerini kendisi girer (cihaz + düşündüğü saat; "Evim'deki işleri al" düğmesi de var). Müsait olmadığı saatleri işaretler. Plan tablosu: iş, eski saat, önerilen saat, kaçınılan CO₂ (g), [Yaptım]. YZ kutusu serbest metni iş listesine çevirir (§8). Puan, seri, rozet `localStorage` anahtarı `yesilsaat.kayit.v1`. Sıfırla düğmesi var.
+Puan kuralı: kaçınılan CO₂ (g) ÷ 10, en yakın tam sayıya yuvarlanır, en az 1. Kaçınılan CO₂ = cihaz kWh × (eski saat CO₂ − yeni saat CO₂). Bir iş günde bir kez puan verir; işareti geri almak puanı siler. Rozetler: İlk Yeşil Saat (ilk işaret), Yeşil Hafta (7 gün üst üste), 1 kg CO₂ (toplam ≥ 1000 g), 10 kg CO₂ (≥ 10000 g). Rozet "kullanıcının kendi beyanı"dır, doğrulanmış değil; sayfada yaz.
+Kapsam dışı (yok): hesap sistemi, okul panosu, sayaç bağlantısı, il bazlı üretim. İl seçimi, "Konumumu bul", Open-Meteo hava ve 81 il karşılaştırması PROJE.md'de "eklenecek (E)" ama kodda YOK.
+
+## 6. `cihazlar.json` (tam içerik; sürüm bu)
+```json
+{
+  "not": "TİPİK DEĞERLER. Kaynaklı cihaz gücü tablosu (PROJE.md A3) gelince değiştirilecek. Sitede 'tahmini değer' diye yazar.",
+  "cihazlar": [
+    { "id": "camasir", "ad": "Çamaşır makinesi", "kw": 0.9, "sure_saat": 2, "ertelenebilir": true },
+    { "id": "bulasik", "ad": "Bulaşık makinesi", "kw": 1.0, "sure_saat": 2, "ertelenebilir": true },
+    { "id": "utu", "ad": "Ütü", "kw": 1.8, "sure_saat": 1, "ertelenebilir": true },
+    { "id": "firin", "ad": "Fırın", "kw": 2.0, "sure_saat": 1, "ertelenebilir": false },
+    { "id": "klima", "ad": "Klima", "kw": 1.2, "sure_saat": 3, "ertelenebilir": false },
+    { "id": "sarj", "ad": "Telefon ve tablet şarjı", "kw": 0.02, "sure_saat": 3, "ertelenebilir": true },
+    { "id": "arac", "ad": "Elektrikli araç şarjı", "kw": 3.7, "sure_saat": 4, "ertelenebilir": true }
+  ]
+}
+```
+Güçler tipik değerlerdir. Kaynaklı tablo (PROJE.md A3) repoda YOK. Ekranda etiket: "kaynak: takım notu, doğrulanmadı".
+
+## 7. Tarife (`tarife.ts`; değerleri koda gömme, tek yerde tut)
+Konut (mesken, alçak gerilim) çok zamanlı tarife, vergiler hariç, "EPDK tarife tablosu, 4 Nisan 2026":
+- Gündüz 06–17: aktif enerji 1,9506 TL/kWh; Puant 17–22: 3,7476; Gece 22–06: 0,5137. Dağıtım bedeli her dilimde aynı: 2,4249. Toplamlar: 4,3755 / 6,1725 / 2,9386 TL/kWh.
+- Kaynaklar (hepsi ikincil; EPDK PDF'i erişim engelli, açılamadı): https://gesatlasi.com.tr/veri/elektrik-tarifeleri/mesken · https://www.karekod.org/blog/elektrik-fiyatlari/ · Akıllı Tarife. Üçü birbirini tutuyor. EPDK PDF: https://www.epdk.gov.tr/Detay/DownloadDocument?id=pI%2BXZjfJIU0%3D
+- Ekranda şu not kalır: "Rakamlar doğrudan EPDK PDF'inden okunmadı, resmî kaynakla doğrulanmadı." Her TL değerinin yanında tarih etiketi olsun.
+- Kazanç yalnızca aktif enerji farkıdır (puant→gündüz 1,80 TL/kWh; gündüz→gece 1,44). Gece gündüzden ucuzdur, yeşil saat öğlendir: kaydırma bazen daha pahalıya çıkabilir, ekran bunu söyler. Tek zamanlı tarifede saat kaydırmak TL kazandırmaz. PTF evin fiyatı değildir.
+- Bulgu, "ucuz saat ile yeşil saat örtüşüyor" yalnız EPİAŞ 2024–2026 verisi için geçerli (en ucuz PTF saati 12:00, en düşük CO₂ saatleri 11–14). Eski Kaggle 2018–2023 verisinde (lisanssız güneş eksik) tersiydi.
+
+## 8. Sunucu ve YZ (`server/`, varsa kullan; yoksa kutu kapalı)
+- `POST /api/plan` gövde {"metin": "..."} (en çok 500 karakter, 4000 bayt) → {gorevler, musait_degil, model}. `POST /api/acikla` gövde {"plan": {"plan": [...]}} → {metin, model}. Sunucu istek içeriğini kaydetmez. Dakikada 30 istek sınırı, tüm site için tek sayaç. Dinler: 127.0.0.1:3000 (PORT ortam değişkeni).
+- Model zinciri (PROJE.md §16): 1) NVIDIA NIM `nvidia/nemotron-3.5-super-vl-120b-a12b`, 2) Google `gemini-3.1-flash-lite`, 3) `gemini-3.5-flash-lite`, 4) NIM `minimaxai/minimax-m3.1-flash`, son: kural tabanlı. Model adı ve sunucu adresi değiştirme; ekip onaylı.
+- Anahtarlar: `NVIDIA_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`; yalnız sunucuda `.env`. İstemciye ve repoya koyma.
+- YZ yalnız metni cihaz/saat tablosuna çevirir ve planı açıklar. CO₂ ve plan sayıları tarayıcıdaki koddan gelir (`hesap.ts`, `planla.ts`). Sahte yanıt gösterme: sunucu yoksa ya da kota doluysa YZ kutusu kapalı görünür ve kural tabanlı plan çalışır.
+- Yayın: tek kapsayıcı (Caddy :443 → statik `web/dist`, `/api/*` → Node :3000). Adres: https://yesilsaat.citadel3d.com. Sunucu IP'sini repoya yazma. GitHub Pages yedek (YZ yalnız kural tabanlı).
+
+## 9. Komutlar ve commit kuralları
+README'de şu komutlar çalışmalı: `pip install -r requirements.txt` · `npm install` · `npm run dev` (web için `cd web`). Ek: `npm run build` (= `tsc --noEmit && vite build`).
+- Commit mesajı: `[Faz 2b] alan: ne yapıldı` (alanlar: problem, veri, analiz, grafik, prototip, arayuz, test, sunum, belge, duzeltme). YZ kullandıysan gövdeye `YZ: <araç> · Prompt Book P<n>` satırı. Küçük commit, hemen push. `git pull --rebase` önce. Force push, push edilmiş commit'i amend, `rebase -i` yasak.
+- Prompt Book (`PROMPT_BOOK.md` + `prompt_book/<isim>.md` + `prompt_book/tam/<isim>.md`): prompt ve YZ cevabı birebir yazılır, kişi önekli numara (E Emir, N Enes, R Yağız Eren, H Hasan Emir, P ortak), eski kayıt değişmez, kişisel veri `[ad-soyad gizlendi]`, doğrulama gerçek ("Yok" yazılabilir). Yeni aracı YZ Kullanım Beyanı tablosuna ekle.
+- Her konunun tek dosyası var (AGENTS.md tablosu): yeni belge açmadan önce var olana ekle. `_v2`, `_final` gibi kopya açma.
+
+## 10. Teknik kurallar
+Vite + TypeScript, Chart.js ya da SVG, statik build. `tsc` temiz çıkmalı. Bağımlılığı az tut. Masaüstü 1440 px ve telefon 375 px, yana taşma yok. Klavye ile kullanılabilir, kontrast WCAG AA, `prefers-reduced-motion` açıksa hareket yok. Yazı tipi Türkçe harfleri (ı, İ, ş, ğ, ü) tam desteklemeli. Inter, Roboto, Space Grotesk seçme. Şu an: Clash Display + General Sans (Fontshare) ve JetBrains Mono; Schibsted Grotesk paketi package.json'da duruyor.
+
+## 11. Tasarım yönü
+- Sayıları koda gömme; hepsi `data.json`'dan. Veri yoksa "veri yok".
+- Renkler verinin kendisidir: temiz saat yeşil, orta kehribar, kirli saat kızıl (`co2Renk` ve kadran bunu yapar). Eylem düğmesi için tek vurgu rengi. İnce gren ya da saat çizgisi dokusu; düz tek renk zemin yok.
+- Güncel palet (başka üye 14.12'de değiştirdi): bej zemin `#F3ECDF`, koyu petrol yazı `#1F2D2B`, turkuaz düğme `#17786B`; veri renkleri `#2A9D8F`, `#D8A657`, `#D26A5E`. Emir'in önceki deneme tasarımı koyu "gece şebekesi" idi ve beğenilmedi. Tasarım rehberi (Emir'in dosyası) varsa o kazanır; rehber Anticore projesi içindir, palet ve logo Yeşil Saat'e taşınmaz, yöntem taşınır: 3 renk (60/30/10), vurgu rengi yalnız eylem ve etkileşimde, hap biçimli düğme, dokulu zemin, bir hareket bir durak kaydırma (~0,8 sn bekleme, telefonda kapalı), AI slop yasak (kart yığını, her yerde aynı belirme animasyonu, sayı sayma, başlık üstü etiket, mor-mavi gradyan, her yerde glow).
+- Her bölüm masaüstünde tek ekran ve tek mesaj; içerik ekranın ~%70–85'ini doldurur.
+- Yazım dili Türkçe, cümle en çok 20 kelime, bir cümlede bir fikir, etken fiil, jargon yok.
+
+## 12. Bitince rapor
+Ne değişti, neyi test ettin (`tsc`, `npm run build`, 1440 ve 375 px ekran görüntüsü), neyi doğrulayamadın. Çalıştırmadığın şeyi "çalışıyor" diye yazma.
+
+
+**Görsel denemesi — ImageGen, projeye alınmadı**
+
+A very wide panoramic 3:1 editorial photographic landscape for a website footer, edge to edge. Entire sky is flat uniform very pale warm ivory #F3ECDF overexposed haze blending into paper, completely empty. Bottom portion: beautifully layered lush rolling green hills of the Turkish Aegean countryside, deep forest teal pine copses, golden grasses, natural rich sage meadows bathed in raking late afternoon sun, atmospheric perspective with misty distant ridges. A group of three slender elegant realistic white wind turbines with three blades each stands off-center LEFT on the hills, main turbine centred at 24% of image width, smaller turbines at 34% and 42% width. The turbines have a clear darker shaded side, visibly dimensional with sunlight on the edges. The tallest blade tip reaches 32% down from the top. Hills occupy bottom third only, undulating horizon lowest in the middle-right and higher at both edges. Tactile fine grain analog photography, very detailed natural terrain, cinematic sunlight, warm faded print, a subtle vintage magazine photographic aesthetic. No text, graphics, buildings, people, logos, no sun disk, no sky colors, no clouds. Ultra wide horizontal composition.
+
+**Nihai yanıt**
+
+[**Yeşil Saat’i aç — localhost:5274**](http://localhost:5274/)
+
+Saat grafiği, cam sekmeler ve gerçek fotoğraf hazır. Planlayıcı’yı arayüzden gizledim. Kod GitHub’a gönderildi.
+
+Derleme ve 320–1440 px arasındaki beş ekran testi geçti. Fiziksel telefon titreşimini ve canlı yayını doğrulamadım.

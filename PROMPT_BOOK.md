@@ -9,7 +9,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 
 | Üye | Dosya | Kayıt | ★ Önemli |
 |---|---|---|---|
-| Emir | [prompt_book/emir.md](prompt_book/emir.md) | 79 | 25 |
+| Emir | [prompt_book/emir.md](prompt_book/emir.md) | 80 | 26 |
 | Enes | [prompt_book/enes.md](prompt_book/enes.md) | 3 | 2 |
 | Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 31 | 13 |
 | Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 28 | 9 |
@@ -24,6 +24,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 
 | Araç (model) | Hangi faz | Ne için kullanıldı |
 |---|---|---|
+| OpenAI Codex (GPT-6) | Faz 2b | Web arayüzü ve tarayıcı testleri, E80. OpenAI ImageGen ile denenen görsel kullanılmadı. |
 | Claude (Claude Code) | Faz 1, Faz 2a | Şartname, kılavuz ve organizatör MCP'sini okuyup takım için bağlam dosyası (`HACKATHON_BAGLAM.md`) ve proje bağlamı (`PROJE.md`) hazırlama |
 | Claude Code (Anthropic, Claude Opus 5.5) | Faz 1, Faz 2a | Repo düzeni ve git kuralları, şartname okuma, fikrin belgelenmesi, Python analiz kodu (`analysis/`) ve testlerinin yazılması |
 | NVIDIA NIM (build.nvidia.com, ücretsiz katalog modeli) | Faz 2b | YZ planlayıcı: kullanıcının yazdığı günlük rutini cihaz/saat/süre tablosuna çevirir (`server/plan.mjs`, sitede "YZ ile doldur"); sayıları ve planı üretmez, hesap kural tabanlıdır. **Yaş koşulu:** NVIDIA koşulları reşit olma yaşını istediği için (şartname 8.2f) kullanım, 14.12.2026 öğle arasında mentörler **Yağız Öztürk** ve **Beyazıt Bestami Yüksel**'den alınan izinle, organizatörün belirlediği yöntemle yapıldı. Anahtar yalnızca sunucuda, repoda değil |
@@ -234,3 +235,12 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 - **Çıktı özeti:** `origin/main` dala birleştirildi; çakışmalarda iki tarafın içeriği korundu, Prompt Book numaraları P6-P15'e kaydırıldı, `data.json` ve grafikler Kaggle verisinden yeniden üretildi.
 - **Doğrulama / değişiklik:** `python analysis/test_hesapla.py` geçti, `npm run build` geçti. Mendeley `_resm` sütunlarının üretime eklenip eklenmeyeceği konusunda iki not çelişiyor; takım kararı bekliyor (`docs/veri_kaynaklari.md`).
 - **Commit:** birleştirme commit'i (`git log` ile bakın)
+
+### P17 · 14.26 · Faz 2b
+
+- **Araç:** OpenAI Codex (GPT-6)
+- **Amaç:** Yeşil Saat mobil tasarımı ve saat seçimi.
+- **Prompt ve yanıt:** [E80](prompt_book/tam/emir.md#e80)
+- **Çıktı özeti:** Fotoğraf, cam sekmeler, etkileşimli saat grafiği ve Evim. Planlayıcı arayüzden kaldırıldı.
+- **Doğrulama:** TypeScript, Vite ve Chrome ekran testleri geçti. Gerçek telefon titreşimi doğrulanmadı.
+- **Commit:** df0ed48, b9fb92d, ef04e5f, c418c29
