@@ -101,6 +101,8 @@ Sayfaları açılıp özeti okundu; yalnızca metin ve atıf için kullanılır,
 | WattTime, *Average vs. Marginal Emissions* | https://watttime.org/?p=1737 | 14.12.2026 | Ortalama ve marjinal faktör tartışması (sınır notu) |
 | Lavalley, Electricity Maps, 23.12.2024 | https://www.electricitymaps.com/blog/optimizing-electricity-consumption-with-a-marginal-signal-may-not-reduce-its-carbon-footprint | 14.12.2026 | Aynı tartışmanın karşı görüşü |
 | Aydem Perakende, *Day and Night Tariff / Peak Times*, 15.06.2026 | https://www.aydemperakende.com.tr/en/blog/day-and-night-tariff-peak-times | 14.12.2026 | Üç zamanlı tarife saatleri. **Sayfada TL fiyatı yok; tarife rakamları doğrulanacak** |
+| Karekod, *Elektrik Fiyatları 2026* (ikincil, son güncelleme 25.10.2026) | https://www.karekod.org/blog/elektrik-fiyatlari/ | 14.12.2026 | Üç zamanlı mesken tarifesi rakamları; **EPDK PDF'iyle doğrulanmadı** |
+| Çatı GES Atlası, mesken tarifesi (ikincil) | https://gesatlasi.com.tr/veri/elektrik-tarifeleri/mesken | 14.12.2026 | Aktif enerji + dağıtım ayrımı; EPDK Kurul Kararı 14461'e atıf |
 | Brandon, List ve ark., PNAS, 2018 | https://pmc.ncbi.nlm.nih.gov/articles/PMC6431171 | 14.12.2026 | Dürtmenin pik tüketime etkisi (ABD) |
 | List, Pragidis, Price, NBER WP 32837, 2024 | https://nber.org/system/files/working_papers/w32837/w32837.pdf | 14.12.2026 | Dürtme ve yük kaydırma (İsveç) |
 
