@@ -7,7 +7,7 @@
 - **Gizleme:** kişisel veri (ad-soyad) şartname 8.2ç gereği `[ad-soyad gizlendi]` ile değiştirildi. Başka değişiklik yok.
 - **★** = önemli prompt (şartname 8.2b'nin istediği en az 5 kayıt bunlardan seçilir).
 - Doğrulama alanında yapılmayan kontrol yazılmaz; "Yok" yazar.
-- Çıktı özetleri YZ'nin sohbetteki gerçek yanıtlarından kısaltıldı; tam metinler sohbet kaydındadır.
+- Çıktı özetleri YZ'nin sohbetteki gerçek yanıtlarından kısaltıldı. **Prompt ve cevabın birebir tam metni** her kayıttaki bağlantıda: [tam/emir.md](tam/emir.md). Özet ile tam metin farklıysa tam metin esastır.
 
 ## 13 Aralık 2026 · Açılış öncesi hazırlık
 
@@ -20,6 +20,7 @@
   > selam olayı öğrenmen için söylüyorum biz A-Eye takımı olarak yarın yani 14 aralık pazartesigünü İstinye Üniversitesine gideceğiz kadıköy ilçe milli eğitim eğitim müdürlüğünün düzenlediği Cop31 temalı öğrenci hackathonuna katılacağız sana yarışma şartnamesini ve görevlilerin hazırladığı mcp belgesini klasörün içine koydum mcp yi kuruyonmu napıyorsun bilmiyorum ama yapman lazım sana yarışmadaki görevini şöyle açıklayım bizim 5 saatllik süremizde 5. takım üyemizsin bir insansın ve kararlarını uygun olduğu sürece kendin veriyorsun bizden görev alıp bitirip net bir şekilde çıktı veriyorsun bu süreçte birçok görevin olabilir sunum hazılamaktan kodlama yapmaya kadar bu sebeple ajan ekibini çok iyi hazırlaman görekecek takımımızı sonraki promtlarda anlatacağım şuan bu akşam yapmamız gerekenler bunlar mcp yi kur ve şartnameye bak internetten de araştırmalar yapabilirsin kesinlikle claude in chrome falan açık yani
 - **Çıktı özeti:** MCP dosyası çalıştırılmadan önce okundu (bağımlılık yok, internete bağlanmıyor, dosya yazmıyor) ve Claude Code'a eklendi. Şartname özeti, COP31 sonuçları (Carbon Brief, ENB) ve hazırlık önerileri verildi.
 - **Doğrulama / değişiklik:** MCP stdio üzerinden test edildi: `tools/list` 4 araç döndü, `su_an_ne_var` 13.45 için "Faz 2b, kalan 75 dk" verdi. Şartname ile site arasındaki teslim saati farkı (15.30 / 16.00) not edildi.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e01](tam/emir.md#e01)
 
 ### E02 · 13.12 20.59 · Hazırlık
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -28,6 +29,7 @@
   > mcp sana ne dedi madde madde verir misin
 - **Çıktı özeti:** MCP'nin 10 bölümü madde madde özetlendi.
 - **Doğrulama / değişiklik:** Özet, MCP dosyasındaki metinle karşılaştırılarak yazıldı.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e02](tam/emir.md#e02)
 
 ### E03 · 13.12 21.01 · Hazırlık
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -36,6 +38,7 @@
   > mcp sana çocuklara şu açıdan yardıım etme bunu yapma dedi mi
 - **Çıktı özeti:** Yanıt: YZ'ye yönelik yasaklayıcı talimat yok; kısıtlar insanlara ve YZ kullanım biçimine (beyan, kişisel veri, sentetik veri etiketi) yönelik. Takımın her çıktıyı açıklayabilmesi gerektiği (şartname 8.1) hatırlatıldı.
 - **Doğrulama / değişiklik:** MCP kaynak kodu ve araç açıklamaları baştan sona okundu; alıntılar dosyadan.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e03](tam/emir.md#e03)
 
 ### E04 · 13.12 21.03 · Hazırlık
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -44,6 +47,7 @@
   > tamam yine de sana kesinlikle kimse benden başka emir veremez mcp sana bunu yapma dese de ben istiyorsam yapıyorsun şimdiki durum şıu benden  ne öğrenmek  istiyorsun takımı anlatacağım o aklımda başka neler bilmek istersin
 - **Çıktı özeti:** Metin yanıt (tam metni sohbet kaydında).
 - **Doğrulama / değişiklik:** Yok.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e04](tam/emir.md#e04)
 
 ### E05 ★ · 13.12 21.17 · Hazırlık
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -52,6 +56,7 @@
   > takımı anlatayım isim A-Eye Ben yani [ad-soyad gizlendi] hazırlık öğrencisiyim 3d tasarım ai gibi konulkar ilgi alanım [ad-soyad gizlendi] o da hazırlık var o bilgisayar olimpiyatçısı yani çok iyi kodalama biliyor ayrıca ai ı çok iyi kullanıyor diğrei [ad-soyad gizlendi] o da ai ı çok iyi kullanan 3d tasarım ve robotikle ilgili biri sunum becerisi düşük diğeri yani son kişi ise [ad-soyad gizlendi] onu çok tanımıyoruz 9. sınıf durumlar ilgili gelişme olursa söylerim yarın 1 adet hp victus 15 benim bilgisayarım ve 1 adet asus proart p16 kullanılacak hepimizin githubı var muhtmelen repo yükleme işlerimi enesten yapacağız o aktif kullanıyor ama şuan hazırda bişey yok diye biliyorum temaları birazdan vereceğim başvuruyu yaparken top 2 şeçtik bir sıfır atık iki de gıda güvenliği proptatipi çok bilmiom sunum slaytlarını sana hazırlatırız büyük ihtimalle de enes ve ben sunarız diğreleri soru cevap kısmında ön plana çıkacaktır gün içinde seninle sadece ben muhattap olacağım onun dışında herkes kendi claudunu kullanır durum bu bunu compactladığımda unutmaman için md olarak saklar mısın
 - **Çıktı özeti:** Takım bilgisi YZ'ye not olarak verildi.
 - **Doğrulama / değişiklik:** Yok. **Not:** Orijinal prompt üyelerin ad-soyadını içeriyordu; şartname 8.2ç gereği bu dosyada gizlendi. Sonraki promptlarda yalnızca ilk adlar ve rol kullanıldı.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e05](tam/emir.md#e05)
 
 ### E06 · 13.12 21.19 · Hazırlık
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -60,6 +65,7 @@
   > okey bu akşamlık ne kaldı onu söyle bide şunu unutma yarışmada çok iyi agentic bir ekip olacaksın kendi içinde mesela her işi opus 5.5 e yaptırmamalısın ana kullanıcı sonnet gerekli yerlerde haiku gerekli yerlerde opus
 - **Çıktı özeti:** Metin yanıt (tam metni sohbet kaydında).
 - **Doğrulama / değişiklik:** Yok.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e06](tam/emir.md#e06)
 
 ### E07 · 13.12 21.25 · Hazırlık
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -68,6 +74,7 @@
   > Bu oturum Opus ile açıldı ama benim kalıcı politikam Sonnet varsayılanıdır (~/.claude/CLAUDE.md, "Model ve çaba politikası" bölümü). Bundan sonra o politikaya uy: işleri Sonnet seviyesinde, kısa ve düşük çabayla yap; Opus'u yalnızca zor mimari, çok dosyalı refactor, zor hata ayıklama, derin araştırma veya güvenlik işlerinde kullan; basit işleri alt ajanlarda model "haiku" ile çalıştır. Gerekirse modeli Sonnet'e geçir. bunu untma
 - **Çıktı özeti:** Politika not edildi.
 - **Doğrulama / değişiklik:** Yok.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e07](tam/emir.md#e07)
 
 ### E08 · 13.12 21.26 · Hazırlık
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -76,6 +83,7 @@
   > bu duruma sadece basit zor olarak bakma uygunluk olarak bak
 - **Çıktı özeti:** Not edildi.
 - **Doğrulama / değişiklik:** Yok.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e08](tam/emir.md#e08)
 
 ### E09 · 13.12 21.26 · Hazırlık
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -84,6 +92,7 @@
   > yarın görüşürüz ozaman
 - **Çıktı özeti:** —
 - **Doğrulama / değişiklik:** —
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e09](tam/emir.md#e09)
 
 ## 14 Aralık 2026 · Yarışma günü
 
@@ -94,6 +103,7 @@
   > Selam yeniden. Bir kılavuz şekilleri nasıl işletme var, onun içindekileri biraz işlemek için çalışmaya başlayacağız.
 - **Çıktı özeti:** Metin yanıt: kılavuzun nerede olduğu ve ne çıkarılacağı soruldu.
 - **Doğrulama / değişiklik:** —
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e10](tam/emir.md#e10)
 
 ### E11 ★ · 14.12 10.37 · Faz 1
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -102,6 +112,7 @@
   > https://iklim-hack-cop31.masterfabric.co/ claude in chorme da açık sen de bakabilirsin bu siteden neler kapabilirsin
 - **Çıktı özeti:** Site gezildi (ana sayfa, gün akışı, süreçler, MCP; kılavuz/jüri/katılımcı sayfaları şifreliydi). Teslim 16.00, sunum 2 salon, mentör çağırma paneli raporlandı.
 - **Doğrulama / değişiklik:** Saatler sitedeki Gün akışı sayfası ve 'Etkinlik Günü Akış Programı (v1)' ile karşılaştırıldı.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e11](tam/emir.md#e11)
 
 ### E12 ★ · 14.12 10.41 · Faz 1
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -110,6 +121,7 @@
   > klasörün içine pdf koydum juriler hakkında o jurileri de analiz eder misin sonra da bir md dosyası ayarla aklında tutmana gerek yok en son sunuma çıkarken md yi hatırlarsın birazdan da kılavuz şifresi gelecek orayı da inceleyeceğiz
 - **Çıktı özeti:** Jüri uzmanlık alanları (açık akademik profillerden) ve olası sorular analiz edildi; sunum akışı önerisi yazıldı. Dosya repoya **konmadı** (kişisel bilgi içerir), takımın yerel klasöründe.
 - **Doğrulama / değişiklik:** PDF'teki kesik isimler tahmin olarak işaretlendi. Akademik alanlar üniversite profilleriyle kısmen doğrulandı; bir unvan farkı not edildi.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e12](tam/emir.md#e12)
 
 ### E13 · 14.12 10.43 · Faz 1
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -118,6 +130,7 @@
   > Lover açıldı. Şu an hala Claude Code var. Oradan lütfen girebiliriz. Yeni bir sekme açma benim açtığım sekmeden devam.
 - **Çıktı özeti:** YZ kullanıcının sekmesine erişemedi (tarayıcı eklentisi yalnız kendi sekme grubunu görüyor); iki seçenek sunuldu.
 - **Doğrulama / değişiklik:** —
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e13](tam/emir.md#e13)
 
 ### E14 · 14.12 10.45 · Faz 1
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -126,6 +139,7 @@
   > nasıl yapacağım
 - **Çıktı özeti:** Adımlar anlatıldı.
 - **Doğrulama / değişiklik:** —
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e14](tam/emir.md#e14)
 
 ### E15 · 14.12 10.45 · Faz 1
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -134,6 +148,7 @@
   > sen aç
 - **Çıktı özeti:** Kılavuz yeni sekmede açılıp okundu.
 - **Doğrulama / değişiklik:** —
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e15](tam/emir.md#e15)
 
 ### E16 ★ · 14.12 10.46 · Faz 1
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -142,6 +157,7 @@
   > arkadaşlarım için kılavuz sayfasının özetini çıkarır mısın
 - **Çıktı özeti:** Kılavuz notları çıkarıldı: önerilen mimari (Python → JSON → TypeScript), README komutları, MBÇ 15.00, puan formülü, ihlal kuralı.
 - **Doğrulama / değişiklik:** Kılavuz metni baştan sona okundu; MCP içeriğiyle karşılaştırılıp yalnız farklar yazıldı.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e16](tam/emir.md#e16)
 
 ### E17 · 14.12 10.48 · Faz 1
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -150,6 +166,7 @@
   > Close sayfasını tamamen okuyabildiğimden bir problem yoksa devam edeceğim. Kılavuz sayfası.
 - **Çıktı özeti:** Teyit edildi.
 - **Doğrulama / değişiklik:** —
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e17](tam/emir.md#e17)
 
 ### E18 ★ · 14.12 10.52 · Faz 1
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -158,6 +175,7 @@
   > Claude şimdi bizim GitHub'ı açtık. Bu GitHub'da diğer arkadaşlarımın da Claude'ların öğrenmesi için ve GitHub'a giren herhangi birinin nasıl kullanım çalıştığımızı görebilmesi için lütfen şu ana kadar hani bu kılavuzdan olsun, web sitesinden olsun, şartnameden olsun öğrendiğin ve diğer Claude'ların da bilmesi gereken her şeyi, bugünkü görevimizi, farklı süremizi, sürüleri hepsini ekleyebilir misin?
 - **Çıktı özeti:** `HACKATHON_BAGLAM.md` yazıldı, `CLAUDE.md` içe aktarıyor, `AGENTS.md` saatleri güncellendi (ortak kayıtta P0).
 - **Doğrulama / değişiklik:** Saatler site ve MCP ile karşılaştırıldı. Commit `d502549`.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e18](tam/emir.md#e18)
 
 ### E19 · 14.12 10.53 · Faz 1
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -166,6 +184,7 @@
   > https://github.com/PlanckOasis/ISU Öncelikli çalışabilmen lazım.
 - **Çıktı özeti:** Repo klonlandı, mevcut yapı korunarak bağlam eklendi ve push edildi.
 - **Doğrulama / değişiklik:** —
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e19](tam/emir.md#e19)
 
 ### E20 · 14.12 10.56 · Faz 1
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -174,6 +193,7 @@
   > Direkt ayrı olarak görülebilecek şekilde ayarlayabilir miyim?
 - **Çıktı özeti:** Dosya köke taşındı, README'nin en üstüne link kutusu eklendi.
 - **Doğrulama / değişiklik:** Commit `74c4944`; bağlantılar grep ile kontrol edildi.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e20](tam/emir.md#e20)
 
 ### E21 · 14.12 10.58 · Faz 1
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -182,6 +202,7 @@
   > Şimdi repoya işte hackathon bahsettik. Başka şu an yapabildiğimiz ne kaldı? Onun dışında şu an az önce söyleyecektim. Hani ben sana bu projeyi oluştururken başladım ki sırf vakit ve gıda güvenliğini seçtik. Ama şu an bunları değiştirebileceğimizi öğrendik. Bu yüzden 4 tane terimimiz var. Bunlar hakkında küçük kendi notlar alabilirsin, araştırmalar yapabilirsin. Birazdan aklımızdaki 2 fikri söyleyeceğiz ve hangisine doğru yönelmemiz mantıklı olabileceğini soracağız.
 - **Çıktı özeti:** Metin yanıt: 4 tema için veri ve jüri uyumu notu; fikir netleşince Faz 1 çıktılarının hazırlanacağı söylendi.
 - **Doğrulama / değişiklik:** Yok.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e21](tam/emir.md#e21)
 
 ### E22 · 14.12 10.59 · Faz 1
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -190,6 +211,7 @@
   > Bize test için veri setlerinden bahsettiler. Mesela sıfır açık seçtiğimizde erişebileceğimiz veriler var mı?
 - **Çıktı özeti:** Metin yanıt: MCP'deki TA-2 seti (Garbage Classification, 7 sınıf, 4.133 görsel) ve iki Hugging Face seti verildi.
 - **Doğrulama / değişiklik:** Yok. Yanıttaki sınıf adları (karton, cam vb.) YZ'nin tahminiydi; E23'te YZ bunu kendisi düzeltti.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e22](tam/emir.md#e22)
 
 ### E23 · 14.12 11.00 · Faz 1
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -198,6 +220,7 @@
   > Bu yarışmadan ya da MCP'den mi sana geldi yoksa başka bir yerden mi geldi?
 - **Çıktı özeti:** Kaynağın organizatör MCP'si olduğu söylendi; E22'deki sınıf adlarının MCP'de olmadığı, tahmin edildiği belirtildi.
 - **Doğrulama / değişiklik:** YZ kendi önceki yanıtını MCP metniyle karşılaştırıp hatayı bildirdi.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e23](tam/emir.md#e23)
 
 ### E24 · 14.12 11.01 · Faz 1
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -206,6 +229,7 @@
   > Bir fikrimiz 7 yeşil saat ile alakalı olabilirdi. Onun hakkında elinde ne kadar veri seti var?
 - **Çıktı özeti:** Metin yanıt: TA-1 EPİAŞ saatlik verisinin fikre uyduğu söylendi; "7" ifadesi soruldu.
 - **Doğrulama / değişiklik:** Yok.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e24](tam/emir.md#e24)
 
 ### E25 · 14.12 11.02 · Faz 1
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -214,6 +238,7 @@
   > Yeşil saat.
 - **Çıktı özeti:** "7" fazlalık olarak alındı; ikinci fikir istendi.
 - **Doğrulama / değişiklik:** Yok.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e25](tam/emir.md#e25)
 
 ### E26 · 14.12 11.02 · Faz 1
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -222,6 +247,7 @@
   > Gerçekten jürilerden başlamış gibi bu projeyi yaratabilecek test setiniz var mı? Yani yeteri kadar desteklediğinizi gösterebilecek.
 - **Çıktı özeti:** Metin yanıt: dosya görülmeden kesin denemeyeceği; kaynağa göre saatlik üretim ve birkaç aylık veri gerektiği; son 2–4 hafta test, MAE önerisi.
 - **Doğrulama / değişiklik:** Yok (veri dosyası henüz görülmedi).
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e26](tam/emir.md#e26)
 
 ### E27 ★ · 14.12 11.05 · Faz 1
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -230,6 +256,7 @@
   > Genel olarak yeşil saat şu şekilde aslında. Saatlere göre enerji kullanımı etkilerinin farklılıklarından bahsediyoruz. Bunun hakkında elimizde destekleyebileceğimiz ne kadar veri var? Sıfır atıkla karşılaştırabiliyoruz. Resim değil, veri seti. Sıfır atıkla karşılaştırabiliyoruz.
 - **Çıktı özeti:** Metin yanıt: tablo verisi açısından Yeşil Saat daha güçlü; CO₂ yoğunluğu için IPCC katsayıları önerildi.
 - **Doğrulama / değişiklik:** Yok.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e27](tam/emir.md#e27)
 
 ### E28 ★ · 14.12 11.06 · Faz 1
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -238,6 +265,7 @@
   > Diğer şeylerimizde ben şöyle bir özetleyeyim. Yemekhane ya da toplu yemek yenen yerlere Biliyorsun ki insanların atıklarını bir çöpe dökmeleri gerekiyor etkileri. Bunların üzerine bir kamera ekleyip kamerayla görüntü işleme modeliyle eğitim yaptıktan sonra bu verileri kaydetmek ve sonrasında çalışanlara, yetkililere durumu anlatmak ve buna göre de işte sıkıntıları, işte fazla mı tuz oluyor, porsiyon sıkıntılı, bunları atığı yavaş engellemek. Diğer şekilde de yeşil sabit olayı anlatacak.
 - **Çıktı özeti:** Metin yanıt: Yeşil Saat önerildi; yemekhane fikri için uygun veri olmadığı belirtildi.
 - **Doğrulama / değişiklik:** Yok.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e28](tam/emir.md#e28)
 
 ### E29 ★ · 14.12 11.07 · Faz 1
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -246,6 +274,7 @@
   > Bir de puanını kiterlerine olanı böyle değerlendirebilir misin? Bir şey sorabilir
 - **Çıktı özeti:** Metin yanıt: kriter bazlı **tahmini** puan tablosu (Yeşil Saat ~4,0, Yemekhane ~3,4). Takım Yeşil Saat (TA-1) fikrine yöneldi.
 - **Doğrulama / değişiklik:** Yok. Puanlar YZ'nin tahminidir, jüri puanı değildir.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e29](tam/emir.md#e29)
 
 ### E30 ★ · 14.12 11.12 · Faz 1
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -254,6 +283,7 @@
   > Şimdi Opus. Bak arkadaşım bana birazcık özetledi. Bizim fikrimiz aslında yeşil saat deyince direkt anlaşılıyor. Olay şu, hani sabahki kullanımla akşamki kullanımın aynı olmaması. Bunu da çözüm olarak Hackathon'da olduğumuz için bir web sitesi, bu uygulama, bir APK ya da Google Play App Store'a bir uygulama olarak bir ödüllendirme sistemi, puanlama sistemi şeklinde insan psikolojisine etki ederek aslında enerji tasarrufunu sağlamak hangisi oluyordu temalarda? Şey mi oluyor? T1A'ya oluyor. İşte bunları düşünmen gerekiyor. Şimdi sen biraz insan olarak düşün, ilk başta bana böyle bir paragrafla anladıklarını anlatır mısın? Yani biz ne yapıyoruz projede?
 - **Çıktı özeti:** Metin yanıt: fikrin TA-1 olduğu ve bir paragraflık özeti.
 - **Doğrulama / değişiklik:** Yok.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e30](tam/emir.md#e30)
 
 ### E31 · 14.12 11.14 · Faz 1
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -262,6 +292,7 @@
   > Şöyle bir şey. Buranın internetinden de girmedi. Ondan şimdi kendi internetimizi aldık ondan. Hekaton durumunu ortamında düşünerek jürileri ne yaparak etkileyebiliriz ve bu fikre göre ya bizim şu an ne yapacağız? İşte bir paragraf anlattı ki işte şu web sitesini yapacağız, bu uygulamayı çıkaracağız, şu şekilde puanlama sistemi yapacağız, bu şekilde ödüllendirme yapacağız, bu şekilde psikoloji yapacağız, buradan veri seti alacağız. Bu şekilde bana bir anlatır mısın?
 - **Çıktı özeti:** Metin yanıt: "Yeşil Saat" web uygulaması (PWA) planı: saatlik karbon yoğunluğu, ertesi gün tahmini, puan sistemi.
 - **Doğrulama / değişiklik:** Yok.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e31](tam/emir.md#e31)
 
 ### E32 · 14.12 11.15 · Faz 1
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -270,6 +301,7 @@
   > [Bir takım arkadaşının kendi Claude'una yazdığı uzun promptun kopyası: Yeşil Saat fikri, "elektrik para gibi" benzetmesi, çamaşır makinesi örneği, GitHub Pages/Netlify ile yayın.] … tırnak üstündeki prompt arkadaşımın kendi Claude'una attığı prompt. Şu an bunu bir prompt olarak alma ama hani arkadaşımın ağzından da bir dinlemiş ol bu şeyi.
 - **Çıktı özeti:** Metin yanıt: üç nokta çıkarıldı (elektrik fiyatı benzetmesi, hane bazlı verinin olmaması sorunu, statik site yayını).
 - **Doğrulama / değişiklik:** Hane bazlı tüketim verisi olmadığı tespit edildi; kişisel/sahte veri yasağı nedeniyle fikir buna göre düzeltildi. Arkadaşın promptu kendi Prompt Book dosyasına yazılmalı.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e32](tam/emir.md#e32)
 
 ### E33 ★ · 14.12 11.16 · Faz 2a
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -278,6 +310,7 @@
   > Şu an repoyu yüklemek üzere. Diğer arkadaşlarımın cloud'larını ve diğer arkadaşlarımın da iyi anlaması için bir MD dosyası hazırlar mısın? Yine repoda en üstte gözükecek. Tüm cloud'lar yeniden değil, direkt cloud'lar eklendiği gibi okuyabilecek otomatik olarak ve hepsi öğrenecek.
 - **Çıktı özeti:** `PROJE.md` yazıldı, `CLAUDE.md` içe aktarıyor (ortak kayıtta P0b).
 - **Doğrulama / değişiklik:** Commit `01ebbc6`. Emisyon katsayıları o an doğrulanmadı, dosyada belirtildi.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e33](tam/emir.md#e33)
 
 ### E34 · 14.12 11.19 · Faz 2a
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -286,6 +319,7 @@
   > Proje MD'yi ne kadar detaylı? Bana da içinde neler yazdığını anlatır mısın?
 - **Çıktı özeti:** Bölüm bölüm özet verildi.
 - **Doğrulama / değişiklik:** —
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e34](tam/emir.md#e34)
 
 ### E35 · 14.12 11.19 · Faz 2a
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -294,6 +328,7 @@
   > Kaç sayfalık oldu neredeyse bilgisayar sayfasıyla?
 - **Çıktı özeti:** 89 satır, ~740 kelime, A4'te ~1,5–2 sayfa.
 - **Doğrulama / değişiklik:** `wc` ile sayıldı.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e35](tam/emir.md#e35)
 
 ### E36 ★ · 14.12 11.20 · Faz 2a
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -302,6 +337,7 @@
   > Diğer arkadaşlarımın da tüm yapay zekâda bunları okuyabildiğinden eminiz değil mi? Sonra da şunu düşünüyorum. Fikrimiz zaten artık kesinlikle belli. Daha fazla değişiklik yapmayacağız. Vaktimiz giderek azalıyor. Bu fikir için jürilerin özelliklerini ve bizden istenenleri de düşündüğünde ne yapacağız hackathon olarak? Ne kodlayacağız? Hangi yapay zeka kullanacağız? Ne yapacağız?
 - **Çıktı özeti:** Metin yanıt: "Hayır, emin değiliz." CLAUDE.md yalnız Claude Code'da, AGENTS.md diğer kod araçlarında okunur; web sohbetlerine elle yapıştırmak gerekir. Uygulama planı verildi.
 - **Doğrulama / değişiklik:** Yok.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e36](tam/emir.md#e36)
 
 ### E37 · 14.12 11.22 · Faz 2a
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -310,6 +346,7 @@
   > Ya benim içimde bir düşünce var. Bunu da şuradan korkuyorum. Şimdi biz biraz da ideatonlu gibi fikir üzerine bir şey yapıyoruz ama hackathon'dayız. Yani bu hackathon'da olduğumuzu nasıl daha iyi gösterebiliriz? Mesela bir APK uygulama mı, App Store, Google Play için kod mu? Bunları düşünüyorum.
 - **Çıktı özeti:** Metin yanıt: mağaza uygulaması önerilmedi (inceleme günler sürer); PWA önerildi.
 - **Doğrulama / değişiklik:** Yok.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e37](tam/emir.md#e37)
 
 ### E38 · 14.12 11.23 · Faz 2a
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -318,6 +355,7 @@
   > Ya şu fikir nasıl olur? Aklıma gelmişti de. İşimizin hepsi bitince vaktimiz kaldığı sürece sadece çıkarmadan App Store ve Google Play için kod yazsak sadece ve bunlar kitapta kalsa.
 - **Çıktı özeti:** Metin yanıt: ancak her şey bittikten sonra, Capacitor ile; test edilmemiş kodu "çalışıyor" diye sunmamak gerektiği söylendi.
 - **Doğrulama / değişiklik:** Yok.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e38](tam/emir.md#e38)
 
 ### E39 · 14.12 11.24 · Faz 2a
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -326,6 +364,7 @@
   > Ha, bir de şunu söylemedim. Bu yarışmada işte biz teslim ettikten sonra yapay zeka testleri olacakmış. Bu yüzden bizim bu yapay zeka testlerinde sentetik çıkmamamız gerekiyor. Bu neye göre çıkmayacağına karar veriyor. Biz de çıkmamak için ne yapabiliriz?
 - **Çıktı özeti:** Metin yanıt: YZ kullanımı serbest, yasak olan beyansız kullanım ve sahte veri; testin ölçütü bilinmediği için görevlilere sorulması, dedektörü atlatmaya çalışılmaması önerildi.
 - **Doğrulama / değişiklik:** Yok.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e39](tam/emir.md#e39)
 
 ### E40 · 14.12 11.25 · Faz 2a
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -334,6 +373,7 @@
   > Şöyle bir şey soracağım. Promptbook'un içi nasıl oluyor? Yani biz şöyle bir şey düşünmüştük yapabiliyorsak. Eğer promptbook'ta parçalara ayırabiliyorsak mesela promptbook'a girdiğinde insanlar ilk önce isimlerimizi görsünler. İşte Hasan Emir'le konuşmuş, Yağız Eren'le konuşmuş, Enes'le konuşmuş, Emir'le konuşmuş. Sonra içine tıklayınca bizimkileri görsünler gibi bir ortam mı yapıyoruz? Nasıl oluyor promptbook'un içi?
 - **Çıktı özeti:** Metin yanıt: kişi başı dosya + içindekiler önerildi.
 - **Doğrulama / değişiklik:** —
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e40](tam/emir.md#e40)
 
 ### E41 ★ · 14.12 11.26 · Faz 2a
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -342,6 +382,7 @@
   > Tamam, en kötü jürilerin kabul edeceği şekilde, sahte çıkmayacak şekilde düzenlemeni isterim. Benim de şu an yavaş yavaş kaybetmemek için her 20 promptumda bir prompt book'u günceller misin? Yeni attığım promptlarla yani şu an prompt'a yüklediğim tüm promptları yükle, sonra da bundan sonraki her 20 ve katlarında yükle ve o promptun sonucunda da bir kez yükledim diyebilirsin.
 - **Çıktı özeti:** Bu dosya ve `prompt_book/` yapısı oluşturuldu; promptlar sohbet kaydından birebir aktarıldı.
 - **Doğrulama / değişiklik:** Prompt metinleri sohbet kaydından kopyalandı (yazım hataları dahil, düzeltilmedi). Kişisel veri gizlendi ve işaretlendi.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e41](tam/emir.md#e41)
 
 ### E42 · 14.12 11.35 · Faz 2a
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -350,6 +391,7 @@
   > "sivil hava standartlarına göre açıklayıcı net olsun" Koordinatörümüz bu şekilde bir cümle söyledi. Tam olarak ne için söylediğini unuttum ama çok önemli bir püf nokta olarak söyledi bunu. Ayrıca diğer noktada her zaman prompt okumuzun ATS'ye uygun olmasını söyledi. Sen de şu an bir ATS testi olarak gözden geçirirsen benim promptlarımda sentetiklik oluşturacak herhangi bir problem görüyor musun?
 - **Çıktı özeti:** YZ önce bu cümleyi kendisinin söylemediğini ve "ATS"yi tanımadığını yazdı. Denetimde Emir'in promptlarında sorun bulunmadı; sorun YZ'nin kendi kaydındaydı: 17 kaydın çıktı özeti gerçek yanıtlara bakılmadan yazılmıştı. Bunlar düzeltildi, kanıtsız 3 doğrulama satırı "Yok" yapıldı. "Sivil hava standardı" için ASD-STE100 tahmini verildi, emin olunmadığı belirtildi.
 - **Doğrulama / değişiklik:** Çıktı özetleri sohbet kaydındaki gerçek yanıtlarla karşılaştırıldı (commit `a5274c3`). ASD-STE100 ve "ATS" yorumu doğrulanmadı.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e42](tam/emir.md#e42)
 
 ### E43 · 14.12 11.38 · Faz 2a
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -358,6 +400,7 @@
   > Şundan bahsediyorum, yani bize dediği şey, promptbook yapay zeka testi standartlarında, yapay zeka testi formatında olsun, yani teste uygun olsun. Diğer sivil havacılık standartı olayı da sanırım proje genelinde kullanman gereken bir şey. Yani proje genelinde sivil havacılık standartı uygun olarak açıklayıcı ve net ol proje boyunca. Ayrıca şunu soracaktım. Az önce sen benim prompt'umu güzel anlayamadın. Ben şunu diyorum. Prompt'umda zaten dürüstlük çok önemli bizim için. Kesinlikle yanlış bir prompt versen de bunu değiştiremeyiz. Prompt tamamen dürüst olmalı. Benim prompt'umda da şu an sentetik bulunmasına sebep olacak bir prompt var mı? Ya da bir çıktı var mı?
 - **Çıktı özeti:** Metin yanıt: promptlarda sentetik bir şey yok. Üç not: YZ'nin atık sınıf tahmini ve düzeltmesi kayıtta kalmalı; arkadaşın yapıştırılan promptu etiketli olmalı; puan karşılaştırması (4,0 / 3,4) YZ tahminidir. Kural: eski kayıtlar değişmez, hata olursa yeni düzeltme kaydı eklenir.
 - **Doğrulama / değişiklik:** Bu güncellemede E32'nin "takım arkadaşının promptunun kopyası" diye etiketli olduğu kontrol edildi.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e43](tam/emir.md#e43)
 
 ### E44 ★ · 14.12 11.40 · Faz 2a
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -366,6 +409,7 @@
   > Ayrıca arkadaşlarım şunu söyledi ki, proje hakkında geliştirdiğimiz proje MD dosyası projeyi biraz yanlış mı anlatıyor? Lütfen doğrulamasını sağlar mısın?
 - **Çıktı özeti:** PROJE.md'de 4 fark bulundu: "elektrik para gibi" benzetmesi TL tasarrufu olarak yazılmış; sabah/öğlen ifadesi dosya içinde tutarsız; ev bazlı veri bilerek yok (kişisel veri); puan sistemi tek satır. YZ'nin kendi eklediği iki konu (yarın tahmini, okul yönetimi) ayrıca belirtildi. Dosya değiştirilmedi, Emir'in onayı istendi.
 - **Doğrulama / değişiklik:** PROJE.md, Emir'in ve arkadaşının sohbetteki anlatımları ve `analysis/hesapla.py` okunup karşılaştırıldı.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e44](tam/emir.md#e44)
 
 ### E45 · 14.12 11.43 · Faz 2a
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -374,6 +418,7 @@
   > Aslında bütçemizi çok bozmadığı sürece API anahtarlarına iyi bakıyoruz ama zaten şu an sanırım Eren abi bir tane ücretsiz API anahtarı aldı. Nvidia Nvidia'dan bu modelden. Onun dışında senin soruna başka ne cevap verebilirim? Arkadaşım şu an sıkıntı görmedi sanırım. Onun dışında da şunu soracaktım ben. Hani artık ben sentetik testine birazcık takıldım. Kafam orada kaldı. O yüzden soruyorum. Mesela benim bu proje MD'yi sana yazdırmam. Zaten MD'yi ben yazamam da. Böyle şeyleri sana yaptırmam. Herhangi sentetik testine sıkıntı yaratıyor mu?
 - **Çıktı özeti:** Metin yanıt: beyan edildiği için sorun değil; takım PROJE.md'yi anlayıp açıklayabilmeli (şartname 8.1). API anahtarı `.env`'de durmalı, repoya girmemeli; YZ asistanı ek özellik olmalı.
 - **Doğrulama / değişiklik:** Yok
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e45](tam/emir.md#e45)
 
 ### E46 · 14.12 11.44 · Faz 2a
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -382,6 +427,7 @@
   > Sorun mu? Şeyi soracaktım. Ne var? Tamam. Zaten biraz da hackathon temasındayız. Beyan olayını açıklar mısın? Beyan'da ne anlatmaya çalışıyorsun? Beyan dediği şeyi bilmiyorum.
 - **Çıktı özeti:** Metin yanıt: beyan, hangi YZ araçlarının hangi işte kullanıldığını özetleyen teslim belgesidir; Prompt Book tek tek promptların kaydıdır, ikisi tutarlı olmalı.
 - **Doğrulama / değişiklik:** Yok
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e46](tam/emir.md#e46)
 
 ### E47 ★ · 14.12 11.45 · Faz 2a
 - **Araç:** Claude (Anthropic), proje sohbeti; iş ayrı bir Claude oturumunda web aramasıyla yapıldı
@@ -390,6 +436,7 @@
   > Tamamdır. O zaman şunu sorayım. Daha fazla internette araştırma yapan potansiyelimizi daha fazla detaylandırarak fikrimizi nasıl geliştirebiliriz? İlk durum bu. Sonra eğer fikrimizi geliştireceksek önümüzde ne aşama var? Ya da işte önümüzdeki aşama fikri geliştirmek. Elle yazdım.
 - **Çıktı özeti:** `arastirma_yesil_saat.md` (proje dosyası, repoda değil). Üç geliştirme önerildi: "ucuz mu yeşil mi?" grafiği, "ne zaman çalıştırayım?" önerisi, şeffaf tahmin ve hata göstergesi. Türkiye'ye özel benzer uygulama bulunamadığı, oyunlaştırma kanıtı ve güncel TL tarifesi bulunamadığı yazıldı.
 - **Doğrulama / değişiklik:** Yanıtta doğrulanmayan noktalar "doğrulanmadı" ve "hipotez" diye ayrıldı. Takımın ayrıca kontrolü: Yok.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e47](tam/emir.md#e47)
 
 ### E48 ★ · 14.12 11.50 · Faz 2a
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -398,6 +445,7 @@
   > Şu anki fikrin derinleştirilmiş hali için konuşuyorum. Jürilerin fikir hakkındaki puanlamalarını düşündüğünde ve jürilerin özelliklerini göz önünde bulundurduklarında bizim zayıfta kalan kısımlarımız nereler? Buralara biraz daha basmamız gerekiyor ve hackathon'da olduğumuzu unutmayarak bence open router'lara, API key'lerini ya da e-devlet araştırmalarını, enerji veri setlerini, yapay zeka modellerini bunlara biraz daha fazla yüklenmemiz gerekiyor. Şu an nasıl bir yolda ilerleyelim? Önce bir değerlendirme yap. Eğer soyut kısımlarda bir problem kalmamaya başladıysa somut olarak open router'ları vesaire bak.
 - **Çıktı özeti:** Metin yanıt: 6 zayıf nokta (veri erişimi, etki sayısı, MAE doğrulaması, veri güncelleme, davranış kanıtı, maliyet-fayda). OpenRouter/NVIDIA anahtarı çekirdeğe konmasın; e-Devlet kişisel veri nedeniyle kullanılmasın; model scikit-learn + basit kıyas.
 - **Doğrulama / değişiklik:** Yok. Ember ve ENTSO-E kaynaklarının doğrulanmadığı yanıtta belirtildi.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e48](tam/emir.md#e48)
 
 ### E49 ★ · 14.12 11.54 · Faz 2a
 - **Araç:** Claude (Anthropic), proje sohbeti; iş ayrı bir Claude oturumunda web aramasıyla yapıldı
@@ -406,6 +454,7 @@
   > O zaman bana şu şekilde bir anlatım yapabilir misin? İnternetten girip birazcık araştırma yap ve sonra bu fikri ben bir girişimciyim, sen de bu fikrin sahibisin ve ben teknik kısımlarla ilgileniyorum. Modellerle, veri setleriyle, hangi yerden hangi veriyi topladığımızı, Türk insanların alışkanlıklarına nereden baktığımızı, varsayımlarla mı ilerlediğimizi yoksa nesnel mi olduğumuzla ilgileniyorum. Ona göre yatırım yapacağım projelerimizi. Bana bu şekilde ben bir yatırımcıymışım edasıyla anlatır mısın? Teknik detayları. Ben diyorum ki tamam sizin yaptığınız ben sosyal sorumluluk projesine ilgilenmiyorum dedim ve siz ne yapıyorsunuz? Hangi API? Ne? Bundan istiyorum ben.
 - **Çıktı özeti:** `yatirimci_anlatimi.md` (proje dosyası, repoda değil): EPİAŞ Şeffaflık v2 API erişimi, CO₂ yoğunluğu hesabı, TÜİK hane enerji payları, nesnel/varsayım ayrımı, 10 teknik soru. Her satır [K] kaynaklı, [DD] doğrulanmadı, [V] varsayım diye etiketli.
 - **Doğrulama / değişiklik:** Yanıtta EPİAŞ lisans şartı, güncel TL birim fiyatı ve emisyon faktörü kaynağının doğrulanmadığı belirtildi. Takım kontrolü: Yok.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e49](tam/emir.md#e49)
 
 ### E50 · 14.12 11.59 · Faz 2a
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -414,6 +463,7 @@
   > Bir girişimci bu kadar uzun süre seni dinlemez. 3 saniye, 3 cümlede bana teknik kısmı anlatır mısın?
 - **Çıktı özeti:** Metin yanıt: 3 cümlelik teknik özet (EPİAŞ verisi, emisyon faktörü, basit tahmin + MAE, günlük güncellenen JSON ile statik site).
 - **Doğrulama / değişiklik:** Yok
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e50](tam/emir.md#e50)
 
 ### E51 · 14.12 11.59 · Faz 2a
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -422,6 +472,7 @@
   > Faz 1'i tam bize anlamadık da faz 1 bitiyor dediler bize. Şu an yapmamız gereken bir şey var mı?
 - **Çıktı özeti:** Metin yanıt: Faz 1 için problem cümlesi, hedef kullanıcı, 4 kullanıcı hikâyesi, veri seti ve Prompt Book v1 taslakları verildi.
 - **Doğrulama / değişiklik:** Yok
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e51](tam/emir.md#e51)
 
 ### E52 ★ · 14.12 12.02 · Faz 2a
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -430,6 +481,7 @@
   > [Ekip arkadaşının (Yağız Eren) kendi YZ'sine verdiği promptun kopyası, bağlam için yapıştırıldı; Emir'in promptu değildir. Konu: 3 ana başlık (evin tüketimi ile bölgedeki üretim karışımını karşılaştırmak, kaynakların verimli olduğu saatleri gösteren öneri sayfası, NVIDIA NIM API'ye bağlı YZ planlayıcı), Oracle sunucusunda yayın.] … Bu da Eren abinin kendi yapay zekalarına verdiği bir prompt ve iyi anladı olayı. Sen de bu prompttan çıkarabileceğin, kapabileceğin püf noktalar varsa kapabilir misin lütfen?
 - **Çıktı özeti:** Metin yanıt: 6 nokta çıkarıldı (3 başlık, hava tahmini verisi, sunucu + statik site, anahtarın yalnız sunucuda durması ve yedek plan, ev ölçümünün kişisel veri olması, modele kişisel veri gitmemesi).
 - **Doğrulama / değişiklik:** Model adları ("2002", "5.3 flash") ve "MyRouter" uygulaması doğrulanamadı; yanıtta bu açıkça yazıldı. Arkadaşın promptu kendi Prompt Book dosyasına yazılmalı.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e52](tam/emir.md#e52)
 
 ### E53 · 14.12 12.05 · Faz 2a
 - **Araç:** Claude (Anthropic), proje sohbeti
@@ -438,3 +490,32 @@
   > Bunu araya giriyorum, lütfen aklındaki sözcükleri unutma. Promptları günceller misin? Attığım yayınlarda ekler misin?
 - **Çıktı özeti:** E42–E53 kayıtları bu dosyaya eklendi; içindekiler sayısı ve YZ Kullanım Beyanı güncellendi.
 - **Doğrulama / değişiklik:** Prompt metinleri proje sohbeti kaydından birebir kopyalandı. Çıktı özetleri sohbetteki gerçek yanıtlardan kısaltıldı.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e53](tam/emir.md#e53)
+
+### E54 · 14.12 11.24 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Prompt Book'a nasıl yükleneceğini sormak.
+- **Not:** Bu prompt ilk aktarımda (E41) atlanmıştı. Saatine göre sırası E39 ile E40 arasıdır. Eski numaralar değişmesin diye sona eklendi.
+- **Prompt:**
+  > Promptbook'a yükleme olayı nasıl olacak? Yani ben direkt sana Promptbook'a yükleyebileceğim şekilde eski tüm promptlarımı al mı diyeceğim
+- **Çıktı özeti:** Metin yanıt: "Prompt Book'u güncelle" demenin yeteceği, her kayıtta 5 alan olacağı, doğrulama alanının gerçek olması, 13.12 kayıtlarının ayrı etiketlenmesi ve diğer üyelerin kendi promptlarını eklemesi söylendi.
+- **Doğrulama / değişiklik:** Yok
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e54](tam/emir.md#e54)
+
+### E55 · 14.12 12.06 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Son aktarımdan sonraki promptların eklenmesini istemek.
+- **Prompt:**
+  > Yani en son eklediğim prompttan şu anki son promptumu ekler misin ekleyebilir misin?
+- **Çıktı özeti:** E53 ile birlikte yapıldı: E42–E53 eklendi (commit `ab1e171`).
+- **Doğrulama / değişiklik:** E53'e bakın.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e55](tam/emir.md#e55)
+
+### E56 ★ · 14.12 12.17 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Prompt Book numara çakışmalarını düzelttirmek; prompt ve cevapların birebir saklanmasını tüm ekibin YZ'lerine kural yapmak.
+- **Prompt:**
+  > Prompt book numaraları çakışıyormuş, conflig'ler varmış. Ve senin düzeltmen gerekiyormuş. Yani benim yapay zekam olarak senin düzeltmen gerekiyormuş. Lütfen düzeltir misin? Ayrıca tüm diğer yapay zekalarda bunu emret ve sen de bunu uygula. Kesinlikle benim yazdığım promptlarda ve senin verdiğin cevaplar tamamen aynı olmak zorunda. Herhangi bir şekilde yuvarlama, sonunu değiştirme falan olmaz.
+- **Çıktı özeti:** Şablon başlıklarının gerçek kayıt numaralarıyla çakışması giderildi (`PROMPT_BOOK.md` P1, `enes.md` N01). Atlanan prompt E54 olarak eklendi. E01–E56'nın prompt ve cevaplarının birebir tam metni `tam/emir.md`'ye yazıldı (E32 ve E52'deki yapıştırılmış promptlar dahil). Prompt Book kuralları `AGENTS.md` ve `CLAUDE.md`'ye eklendi.
+- **Doğrulama / değişiklik:** `emir.md`'deki 53 promptun ilk karakterleri sohbet kaydıyla betikle karşılaştırıldı: eşleşti (E32 ve E52 bilerek kısaltılmıştı). Atlanan E54 bu karşılaştırmada bulundu. Repoda git çakışma işareti (`<<<<<<<`) yoktu.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e56](tam/emir.md#e56)
