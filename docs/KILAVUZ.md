@@ -1,7 +1,7 @@
 # Hackathon Kılavuzu (organizatörün kılavuzu, MCP v1.3.4)
 
 > Kaynak: https://iklim-hack-cop31.masterfabric.co/kilavuz · `tools/iklim-hackathon-mcp.mjs` içinden otomatik çıkarıldı.
-> **Şartname ile çelişen yerlerde şartname geçerlidir:** bkz. [YARISMA_REHBERI.md](YARISMA_REHBERI.md) → "Şartname ile kılavuz arasındaki farklar".
+> **Şartname ile çelişen yerlerde şartname geçerlidir:** bkz. [HACKATHON_BAGLAM.md](../HACKATHON_BAGLAM.md) §11.
 
 ---
 

@@ -123,3 +123,30 @@ Takım: **A-Eye**. Önerilen roller (kılavuz):
 - Sır (API anahtarı, `.env`) ve kişisel veri commit etme.
 - Kapsamı küçük tut: önce MBÇ, sonra süsleme. 15.00'ten sonra yeni özellik ekleme.
 - Organizatör MCP sunucusu (`tools/iklim-hackathon-mcp.mjs`, `.mcp.json` ile otomatik açılır) kural sorularında kullanılabilir: `ara`, `bolum_oku`, `su_an_ne_var`.
+
+## 11. Şartname ayrıntıları (madde numaralarıyla)
+
+Esas belge: [docs/sartname/sartname-09112026.pdf](docs/sartname/sartname-09112026.pdf). Organizatörün kılavuzunun tam metni: [docs/KILAVUZ.md](docs/KILAVUZ.md).
+
+**Şartname, kılavuz ve gün programı arasındaki farklar.** Kurallarda şartname esastır. Saatleri Yürütme Kurulu değiştirebilir (12).
+
+| Konu | Şartname | Kılavuz / gün programı |
+|---|---|---|
+| Kesin teslim | 15.30 (6.1) | 16.00 |
+| Yarışma başlangıcı | 09.30 | 10.00 |
+| Faz 2 bölünmesi | 120 + 60 dk (6.2) | 90 + 90 dk |
+| Kontenjan | 12 takım (4.3) | 15 takım |
+| Jüri | en az 3: iklim/veri, yazılım, eğitimci (8.4) | 6 |
+| Takım | 3–6 öğrenci (4.2); tanımlar bölümünde 2–4 (iç çelişki) | 3–6 |
+
+- **Değerlendirme ölçütleri** şartnamede yok, "yarışma günü bildirilecek" diyor (8.4). §6'daki tablo kılavuzdan alındı.
+- **Sunum (6.3):**
+  - Salon bilgisayarından, teslim klasöründeki PDF ile yapılır.
+  - Kendi bilgisayarınızla canlı demo yaparsanız bağlama süresi 3 dakikaya dahildir. Bu yüzden 60 saniyelik demo kaydı daha güvenli.
+- **Görev Kartı (7.1c):** Çözüm Görev Kartındaki **özel kısıta göre** geliştirilir.
+- **Diğer kurallar (10.1, 11):**
+  - Başka takımların işine erişmek ya da kopyalamak yasak.
+  - Prototipte ve testlerde gerçek kişilere ait veri toplanmaz (11.3).
+  - Üçüncü kişilere ait yazılım, veri ya da görselin lisansına uyulur ve kaynağı gösterilir (11.1).
+  - Hakları takımındır. Düzenleyen kurum işi ticari amaç gütmeden, takım ve okul adını vererek tanıtımda kullanabilir (11.1).
+- **MCP:** `su_an_ne_var` aracı kılavuzun saatlerini kullanır.

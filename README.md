@@ -6,12 +6,14 @@
 **A-Eye** takımının **"İklim Verisinden Akıllı Çözümlere" Öğrenci Hackathonu** reposu (COP31 Antalya Eylem Gündemi temalı, İstanbul İl MEM, 14 Aralık 2026).
 
 ## Amaç
-Açık iklim verisini analiz edip yapay zekâyı sorumlu kullanarak, Görev Kartındaki probleme okul, mahalle ya da şehir ölçeğinde **çalışan, tek ekranlı bir prototip** geliştirmek. Net süre 300 dakika. Kesin teslim günün programında **16.00**, şartnamede **15.30**; **15.30'da hazır olun** (bkz. [rehber §9](docs/YARISMA_REHBERI.md)).
+Açık iklim verisini analiz edip yapay zekâyı sorumlu kullanarak, Görev Kartındaki probleme okul, mahalle ya da şehir ölçeğinde **çalışan, tek ekranlı bir prototip** geliştirmek. Net süre 300 dakika. Kesin teslim günün programında **16.00**, şartnamede **15.30**; **15.30'da hazır olun** (bkz. [HACKATHON_BAGLAM.md](HACKATHON_BAGLAM.md) §11).
 
 - Tematik alan: _[DOLDURULACAK: TA-1 / TA-2 / TA-3 / TA-4]_
 - Görev Kartı: _[DOLDURULACAK]_
 - Problem cümlesi: _[DOLDURULACAK]_
 - Hedef kullanıcı: _[DOLDURULACAK]_
+- Çözüm: _[DOLDURULACAK]_
+- Demoda gösterilecek akış: _[DOLDURULACAK]_
 
 > Repo şimdilik gizli; teslimden önce public yapılacak.
 
@@ -27,9 +29,8 @@ Roller: **Problem sahibi** (problemi tanımlar) · **Veri sorumlusu** (veriyi te
 
 ## Önce bunları oku
 1. **[HACKATHON_BAGLAM.md](HACKATHON_BAGLAM.md):** günün saatleri, veri, mimari, takım kararları.
-2. [docs/YARISMA_REHBERI.md](docs/YARISMA_REHBERI.md): şartname maddeleriyle kurallar, teslim listesi, şartname–kılavuz farkları.
-3. [docs/sartname/sartname-09112026.pdf](docs/sartname/sartname-09112026.pdf): resmî şartname. Esas belge budur.
-4. [docs/KILAVUZ.md](docs/KILAVUZ.md): organizatörün web kılavuzu (veri setleri, README istemi).
+2. [docs/sartname/sartname-09112026.pdf](docs/sartname/sartname-09112026.pdf): resmî şartname. Esas belge budur.
+3. [docs/KILAVUZ.md](docs/KILAVUZ.md): organizatörün web kılavuzu (veri setleri, README istemi).
 
 ## Teslim edilecekler (15.30)
 - [ ] Prototip ve bu README
@@ -51,7 +52,6 @@ _[DOLDURULACAK]_ (örnek: `pip install -r requirements.txt`, `npm install`, `npm
 | Yol | İçerik |
 |---|---|
 | `HACKATHON_BAGLAM.md` | Takımın ortak bağlam dosyası (YZ asistanları da okur) |
-| `docs/YARISMA_REHBERI.md` | Şartnameye göre bilmemiz gereken her şey |
 | `docs/sartname/` | Uygulama Şartnamesi (09.11.2026) |
 | `docs/KILAVUZ.md` | Organizatörün kılavuzu (MCP'den çıkarıldı) |
 | `docs/prompt_gunlugu.md` | Tüm promptların ham kaydı |
