@@ -2,6 +2,7 @@
 
 | Veri seti | Bağlantı | İndirme tarihi | Lisans | Nerede kullanıldı |
 |---|---|---|---|---|
+| Türkiye mesken tüketimi, ETKB 18.12.2025 açıklaması, yaklaşık 190–200 kWh/ay | https://www.enerji.gov.tr/haber-detay?id=31679 ve [TBMM yazılı cevap, s. 2](https://cdn.tbmm.gov.tr/KKBSPublicFile/D28/Y3/T7/WebOnergeMetni/b30c053d-514b-454e-85eb-19683736c81a.pdf#page=2) | 14.12.2026 erişim | Açık lisans teyit edilmedi, yalnızca sayısal referans | Kasaba simülasyonunda 200 × 12 / 365 kWh/ev/gün. 1.000 ve 10.000 ev, 18–23 arası %30 esnek yük, %60 katılım, 0,45 kW güneş ve 0,20 kW rüzgâr/ev, 06–18 güneş eğrisi, saatlik rüzgâr ve talep ağırlıkları sentetik senaryo girdileri. Tam diziler ve hesap web/src/sebeke.ts içinde. |
 | EPİAŞ Şeffaflık Platformu: gerçek zamanlı üretim (`v1/generation/data/realtime-generation`) + lisanssız üretim (`v1/renewables/data/unlicensed-generation-amount`) + PTF (`v1/markets/dam/data/mcp`). Saatlik, 01.01.2024–31.10.2026, 24.840 saat. Takımın EPİAŞ hesabıyla `analysis/epias_indir.py` ile indirildi | https://seffaflik.epias.com.tr | 14.12.2026 | Açık lisans metni bulunamadı (bkz. not). Kaynak gösterilerek kullanılıyor; ham veri yeniden dağıtılmıyor | **Ana veri.** `analysis/hesapla.py` → grafik 1, grafik 2, `web/public/data.json` |
 | Our World in Data energy-data, Türkiye satırları (yıllık üretim, kaynak payı, elektrik karbon yoğunluğu, 1985-2025) | https://github.com/owid/energy-data | 14.12.2026 | CC BY 4.0 (OWID). Üçüncü taraf bileşenlerinin (Ember, Energy Institute) kendi koşulları var, kullanmadan önce kontrol edilecek | Saatlik hesabın yıllık ortalamayla çapraz kontrolü (planlı, henüz kullanılmadı) |
 | Turkish electricity data (Kurucu, G.; EPİAŞ kaynaklı), saatlik üretim, talep, PTF, 2015-2020, 52.604 satır | https://data.mendeley.com/datasets/7z3fndwnjv/1 (DOI 10.17632/7z3fndwnjv.1) | 14.12.2026 | CC BY 4.0 | İlk analiz (yerini 2019-2023 verisi aldı); karşılaştırma için (§ Sınırlar) |
@@ -14,7 +15,7 @@
 | Güneş santrali evirici üretimi, 10 dakikalık, 2021 ve 2022 (09.12.2022'ye kadar); santralin yeri sayfada yazmıyor (kurum: İTÜ) | https://data.mendeley.com/datasets/2tpv28kr83 | 14.12.2026 | CC BY 4.0 | İndirildi, kullanılmadı |
 | Türkiye yıllık elektrik verisi 1975-2022, 48 satır | https://github.com/Deniz2030/turkiye-electricity-forecasting | 14.12.2026 | CC BY 4.0 | İndirildi, kullanılmadı |
 | **Hourly energy data, Türkiye 2018-2023** (atıf: Ahmet Zamanis, Kaggle; EPİAŞ kaynaklı): saatlik tüketim, kaynağa göre üretim, PTF (TRY, USD, EUR / MWh), 52.584 saat. 2018-2023 kıyası (artık ana veri değil) | https://www.kaggle.com/datasets/ahmetzamanis/energy-consumption-and-pricing-trkiye-2018-2023 | 14.12.2026 | CC BY-SA 4.0 (sayfa bilgisi); türetilen çıktılarda aynı lisans ve atıf gerekir | 2018-2023 analizi (README, PROJE.md §12) |
-| IPCC AR5 WG3 Annex III yaşam döngüsü emisyon katsayıları (medyan) | https://www.ipcc.ch/report/ar5/wg3/ | İndirilmedi | Katsayılar tablodan **doğrulanmadı** | `analysis/hesapla.py` CO₂ hesabı |
+| IPCC AR5 WGIII, Ek III, Tablo A.III.2 | https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf#page=7 | 14.12.2026 erişim | Sayısal atıf, tablo yeniden dağıtılmıyor | Yaşam döngüsü medyanları, kapsam aşağıda |
 
 ## Güncel veri (2019-2023) doğrulaması ve sınırı
 
@@ -29,7 +30,7 @@ Kaggle 2018-2023 dosyasında da aynı tablo çıktı (2018 güneş 0,06 / 7,80; 
 
 **Notlar (EPİAŞ)**
 - Kasım 2026 lisanssız üretim henüz yayınlanmadığı (0 geliyor) için veri 31.10.2026'da kesildi.
-- Lisanssız üretim gerçek zamanlı üretime eklenir; eklenmezse öğlen güneşi (~12.000 MWh ortalama) görünmez.
+- Lisanssız üretim gerçek zamanlı üretime eklenir; eklenmezse öğlen güneşi (kapsam eksikliği) görünmez.
 
 **Mendeley `_resm` notu (14.12 yeniden kontrol, Ember yıllık toplamlarıyla):** 2018-2020'de `_resm` (YEKDEM) sütunları `_market`in alt kümesi gibi davranıyor: yalnız `_market` rüzgârı Ember'e yakın (2020: 24,0 / 24,6 TWh), üstüne eklemek iki katına çıkarıyor (44,7). 2015-2017 **belirsiz**: 2015'te eklemek Ember'e yaklaştırıyor (10,8 / 11,65), 2016-2017'de iki yorum da tutmuyor. `temizle.py` güneş dışındaki `_resm` sütunlarını eklemiyor. `data.json` artık Mendeley verisinden üretilmiyor.
 
@@ -65,12 +66,12 @@ Kaggle dosyasında tüketim − toplam üretim farkı, Ember'e göre eksik olan 
 | Kaggle tüketim − üretim (ithalat/ihracat üretim toplamının içinde) | ortalama +768 MWh; saatlerin %25'inde %1'den büyük (yukarıdaki gündüz farkı) |
 | Kaggle PTF (TL/MWh) | negatif yok; sıfır saat: 2018-2023'te toplam 105; en yüksek 2023'te 4.200, 2022'de 4.800. Tavan fiyat mevzuatı **doğrulanmadı** |
 | Model, Kaggle son 28 gün (yeniden çalıştırıldı) | eski yöntem: MAE 35,5 / kıyas 32,2; isabet 0,375 / 0,321. Yeni yöntem: MAE 29,9 / 32,2; isabet 0,384 / 0,321 |
-| IPCC AR5 katsayıları | **doğrulanamadı** (ipcc.ch PDF'i 403 verdi) |
+| IPCC AR5 katsayıları | İlk PDF isteği başarısız oldu. Son kontrolde A.III.2 tablosundaki sekiz teknoloji doğrulandı. |
 | EPİAŞ 2024-2026: yıl/mevsim ayrımı, lisanslı-toplam kıyası, Ember TWh, PTF uçları, boş değer | **yapılmadı**, ham `epias_2024-01-01_2026-10-31.csv` gerekli |
 
 ## Literatür ve bağlam kaynakları (sunum için; veri değil, 14.12.2026)
 
-Sayfaları açılıp özeti okundu; yalnızca metin ve atıf için kullanılır, lisans ayrıca kontrol edilmedi. Yorumlar: `docs/SUNUM_STRATEJISI.md` §4.
+Aşağıdaki yayınlar yöntem ve karşılaştırma için kullanıldı. Üçüncü tarafların metin ve verileri kendi lisanslarına tabidir.
 
 | Kaynak | Bağlantı | Erişim tarihi | Ne için |
 |---|---|---|---|
@@ -79,19 +80,36 @@ Sayfaları açılıp özeti okundu; yalnızca metin ve atıf için kullanılır,
 | WattTime, *Average vs. Marginal Emissions* | https://watttime.org/?p=1737 | 14.12.2026 | Ortalama ve marjinal faktör tartışması (sınır notu) |
 | Lavalley, Electricity Maps, 23.12.2024 | https://www.electricitymaps.com/blog/optimizing-electricity-consumption-with-a-marginal-signal-may-not-reduce-its-carbon-footprint | 14.12.2026 | Aynı tartışmanın karşı görüşü |
 | Aydem Perakende, *Day and Night Tariff / Peak Times*, 15.06.2026 | https://www.aydemperakende.com.tr/en/blog/day-and-night-tariff-peak-times | 14.12.2026 | Üç zamanlı tarife saatleri. **Sayfada TL fiyatı yok; tarife rakamları doğrulanacak** |
-| Brandon, List ve ark., PNAS, 2018 | https://pmc.ncbi.nlm.nih.gov/articles/PMC6431171 | 14.12.2026 | Dürtmenin pik tüketime etkisi (ABD) |
+| Brandon, List ve ark., PNAS, 2018 | https://doi.org/10.1073/pnas.1802874115 | 14.12.2026 | Dürtmenin pik tüketime etkisi (ABD) |
 | List, Pragidis, Price, NBER WP 32837, 2024 | https://nber.org/system/files/working_papers/w32837/w32837.pdf | 14.12.2026 | Dürtme ve yük kaydırma (İsveç) |
 | Çatı GES Atlası & Karekod (EPDK Kurul Kararı 14461, RG 04.04.2026 sayı 33214 atfı) | https://gesatlasi.com.tr/veri/elektrik-tarifeleri/mesken , https://www.karekod.org/blog/elektrik-fiyatlari/ | 14.12.2026 | Çok zamanlı mesken elektrik tarifesi (4 Nisan 2026, KDV hariç: gündüz 4,3755 / puant 6,1725 / gece 2,9386 TL/kWh; EPDK PDF'i erişim engeli nedeniyle üç tutarlı ikincil kaynaktan çapraz doğrulandı) |
 | COP31 Antalya Eylem Gündemi (35x35) & 7552 sayılı İklim Kanunu (RG 09.07.2025, 32951) | https://iklim-hack-cop31.masterfabric.co , `docs/sartname/sartname-09112026.pdf` §2.3 | 14.12.2026 | Slayt 1 politika uyumu ve Türkiye 2053 net sıfır bağlamı |
 
 ## Denenip alınamayanlar (14.12.2026)
 
-- EPİAŞ Şeffaflık API: PTF, gerçek zamanlı üretim ve tüketim uçları giriş (TGT) istiyor, veri çekilmedi.
+- İlk anonim EPİAŞ isteği kimlik doğrulaması gerektirdi. Ana seriyi ekip daha sonra hesapla indirdi.
 
 **EPİAŞ kullanım şartı (not)**
-- EPİAŞ, Şeffaflık Platformu'nu mevzuat gereği genel piyasa verilerini (fiyat, hacim vb.) kamuya açık yayımlamak için işletir ([Şeffaflık Platformu hakkında](https://www.epias.com.tr/about-transparency-platform)). Veriye ücretsiz bir hesapla erişilir.
+- EPİAŞ, Şeffaflık Platformu'nu mevzuat gereği genel piyasa verilerini (fiyat, hacim vb.) kamuya açık yayımlamak için işletir ([Şeffaflık Platformu hakkında](https://www.epias.com.tr/platform-hakkinda/)). Veriye ücretsiz bir hesapla erişilir.
 - Platformda CC BY gibi açık bir veri lisansı metni **bulamadık**. EPİAŞ, veri paylaşan kurumlardan gelen verinin doğruluğundan sorumlu olmadığını belirtir.
 - Bu yüzden: (1) kaynak her yerde "EPİAŞ Şeffaflık Platformu" olarak gösterilir, (2) ham veri repoya konmaz, yalnızca türetilmiş saatlik ortalamalar ve tahminler paylaşılır, (3) ticari kullanım yok (öğrenci projesi). Ember ve İSO raporları da EPİAŞ verisini aynı biçimde kaynak göstererek kullanır.
+
+## Bilimsel dayanak ve hesapların kapsamı
+
+14.12.2026 tarihinde kontrol edilen kaynaklar
+
+- [IEA, Electricity 2026, Flexibility](https://www.iea.org/reports/electricity-2026/flexibility) talep esnekliğini, depolamayı ve üretim kısıntısını ele alır. Talep kaydırma, aynı işi başka bir saatte yapmaktır. Kısıntı, teknik olarak mümkün üretimin bir bölümünden vazgeçilmesidir. Türkiye'deki kısıntı miktarını bu çalışmada ölçmedik.
+- [IPCC, AR5 WGIII, Ek III, Tablo A.III.2](https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf#page=7) yaşam döngüsü medyanları (g CO₂e/kWh) kömür (pulverize) 820, doğal gaz (kombine çevrim) 490, özel biyokütle tesisi 230, büyük ölçekli fotovoltaik 48, jeotermal 38, hidroelektrik 24, nükleer 12, kara rüzgârı 11. Çatı güneşi medyanı 41 olsa da birleşik güneş grubuna 48 uygulandı. Petrol ve diğer için 490 doğal gazdan ödünç alınmış varsayımdır. Bu değerler Türkiye santral ölçümleri değildir.
+- [Siler-Evans ve ark., 2012](https://pubmed.ncbi.nlm.nih.gov/22486733/) ABD'de ortalama ile marjinal emisyon katsayılarının farklı sonuç verebildiğini gösterir. Bir saat için üretimle ağırlıklı ortalama, talep değiştiğinde hangi santralin tepki vereceğini söylemez.
+- [TÜİK, İstatistiklerle Aile 2025](https://veriportali.tuik.gov.tr/Bulten/Index?dil=1&p=Istatistiklerle-Aile-2025-58137) toplam 26.977.795 hane. 40 evlik ayrı örneğin ülke ölçeğine doğrusal genişletilmesinde kullanılır. Haftalık cihaz kullanım sayıları, güçler, %75 sahiplik ve kullanıcı katılımı örnek varsayımlardır.
+- Üç zamanlı fiyat örneğinin ikincil kaynakları [Çatı GES Atlası](https://gesatlasi.com.tr/veri/elektrik-tarifeleri/mesken) ve [Karekod](https://www.karekod.org/blog/elektrik-fiyatlari/). web/src/tarife.ts içindeki gündüz 1,9506, puant 3,7476, gece 0,5137 ve dağıtım 2,4249 TL/kWh girdileri resmî tarife üzerinden doğrulanmadı. Vergisiz örnek senaryodur.
+
+### Sunum hesapları
+
+- web/public/data.json içindeki ortalama_saatlik, 01.01.2024–31.10.2026 döneminde 24.840 saatin Türkiye üretim karışımından türetilmiştir. Saat 12, 19 ve 20 yoğunlukları sırasıyla 323,2 / 375,5 / 376,6 g CO₂e/kWh. 20 ve 12 için PTF oranı 3118,45 / 1357,12 ≈ 2,30 ve göreli yoğunluk farkı 376,6 / 323,2 − 1 ≈ %16,5. Saat 12 ve 20 yenilenebilir payları %58,4 ve %47,3.
+- Saat 19 yerine 12 için 1 kWh başına fark 375,5 − 323,2 = 52,3 g CO₂e (yaklaşık %14) ve (3086,66 − 1357,12) / 1000 ≈ 1,73 TL toptan fiyat farkı. Her gün aynı fark varsayılırsa 52,3 × 365 / 1000 ≈ 19,1 kg/ev, bin evde 19,1 ton. Bunlar ortalamalara dayalı karşılaştırmalardır. Gerçek emisyon azaltımı, tüketici kazancı veya kamu bütçesi tasarrufu ölçülmedi.
+- Tahmin, MAE ve en düşük dört saatin kesişimi için analysis/hesapla.py ile data.json alanları dogrulama ve dogrulama_son_365_gun kullanıldı. Son 28 günlük ve 365 günlük pencereler örtüşür. Ham saatlik seri dağıtılmadığı için hesaplar bu sürümde baştan üretilmedi.
+- Üç kaynaklı kasabada varsayılan 1.000 ev için 414,9 kWh, %16,1 ve 6,3 puan web/src/sebeke.ts içindeki hesapla(1000,60,30,0.45,0.2) sonucudur. İki haftalık pilot ve teşvik planı ekip önerisidir. API hız sınırı server/plan.mjs içinde belirlenir.
 
 ## Web arayüzünde kullanılan sayılar ve varsayımlar · 14.12.2026
 

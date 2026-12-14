@@ -24,6 +24,8 @@ Yeni bir belge ya da betik açmadan önce aşağıdaki tabloya bak ve repoda ara
 | Sunum stratejisi ve konuşma metni | `docs/SUNUM_STRATEJISI.md` |
 | Sunum slaytları (≤5 slayt teslim PDF'i ve HTML kaynağı) | `docs/sunum/Yesil_Saat_Sunum.pdf`, `docs/sunum/sunum.html` |
 | Python analizi ve TypeScript arayüzü | `HACKATHON_BAGLAM.md` §5'teki klasör yapısı |
+| Araştırma ekranındaki ek okuma dosyaları (yalnız yayımlanabilir içerik) | `docs/arastirma/<konu>.md` |
+| Kasaba enerji dengesi testleri | `web/sebeke.test.mjs` |
 
 - Tabloda olmayan yeni bir konu çıkarsa dosyayı aç ve **bu tabloya satır ekle**.
 - Aynı bilgiyi iki dosyaya yazma. Gerekirse öbür dosyadan bağlantı ver ("bkz. X §N").

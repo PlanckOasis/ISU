@@ -1,5 +1,5 @@
-/** Konut çok zamanlı tarife (mesken, alçak gerilim, vergiler hariç). EPDK tarife tablosu, 4 Nisan 2026.
- *  Rakamlar üç ikincil sayfada birbirini tutuyor; EPDK PDF'inin kendisi açılıp doğrulanmadı (docs/SUNUM_STRATEJISI.md §4). */
+/** Vergisiz örnek mesken fiyatları. Güncel bir tarife teklifi değildir.
+ * İkincil kaynaklar ve doğrulama sınırı docs/veri_kaynaklari.md içinde. */
 export const TARIFE_TARIHI = "4 Nisan 2026, vergiler hariç";
 export const DAGITIM = 2.4249; // TL/kWh, her dilimde aynı
 export const DILIMLER = [

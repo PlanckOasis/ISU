@@ -18,7 +18,7 @@ export function hikayeHtml(v: Veri): string {
 
   const ogeler = [
     `${aralik} en yeşil saatler`,
-    `20:00'de %${aksamFark} daha fazla CO₂`,
+    `20:00'de %${aksamFark} daha yüksek yoğunluk`,
     `en ucuz toptan saat ${sa(ucuz.saat)}`,
     `${sa(pahali.saat)}'de ${fmt(pahali.fiyat / ucuz.fiyat, 1)}× daha pahalı`,
     `${fmt(v.saat_sayisi)} saat EPİAŞ verisi`,
@@ -27,7 +27,7 @@ export function hikayeHtml(v: Veri): string {
     `<div class="bant ${yon}" aria-hidden="true"><div class="bant-ray">${[0, 1].map(() => `<span>${ogeler.map((o) => `${o}${gunes}`).join("")}</span>`).join("")}</div></div>`;
 
   // Kelime kelime yanan metin. *kelime* yeşil vurgulanır.
-  const metin = `Aynı priz, aynı makine, aynı bir kilovatsaat. Ama ${sa(kirli.saat)}'te o kilovatsaat *${fmt(kirli.co2)} gram* CO₂ taşıyor, ${sa(temiz.saat)}'de *${fmt(temiz.co2)} gram.* Aradaki tek fark saat. Saati de *sen seçiyorsun.*`;
+  const metin = `Aynı makine, aynı 1 kWh. Saat ${sa(kirli.saat)} için ortalama *${fmt(kirli.co2)} gram* CO₂e, ${sa(temiz.saat)} için *${fmt(temiz.co2)} gram.* Zamanlamayı değiştirebilir misin?`;
   let i = 0;
   const kelimeler = metin.split(/(\*[^*]+\*)/).flatMap((parca) => {
     const vurgu = parca.startsWith("*");
@@ -48,7 +48,7 @@ export function hikayeHtml(v: Veri): string {
       <div class="dilim-tl"><span class="mono r">${fmt(d.tl, 2)}</span><span class="birim">TL/kWh${j === 0 ? " · en ucuz" : ""}<br>${TARIFE_TARIHI.split(",")[0]}</span></div>
       <div class="dilim-co2">
         <div class="cubuk"><i style="--w:${(d.co2 / olcekMax) * 100}%;--r:${co2Renk(d.co2, mn, mx)}"></i></div>
-        <span class="mono r">${fmt(d.co2)}</span><span class="birim">g CO₂/kWh${d === enKirliDilim ? " · en kirli" : ""}</span>
+        <span class="mono r">${fmt(d.co2)}</span><span class="birim">g CO₂e/kWh${d === enKirliDilim ? " · en kirli" : ""}</span>
       </div>
     </div>`).join("");
 
@@ -58,10 +58,10 @@ export function hikayeHtml(v: Veri): string {
     </div></section>
 
     <section class="ekran tarife-celiski"><div class="ic">
-      <h2>Gece daha ucuz. Peki daha temiz mi?</h2>
-      <p class="buyuk">Üç zamanlı tarifede en ucuz dilim gece. Şebekenin saatlik verisine göre ise gece, günün en çok karbon salan dilimi.</p>
+      <h2>Tarife geceyi ödüllendiriyor. Oysa en kirli saatler gecede.</h2>
+      <p class="buyuk">Örnek üç zamanlı fiyatlarda gece en ucuz dilim. İncelenen dönemde bu dilimin ortalama üretim yoğunluğu daha yüksek.</p>
       <div class="dilimler">${satirlar}</div>
-      <p class="not">CO₂: ${v.veri_araligi[0].slice(0, 4)}–${v.veri_araligi[1].slice(0, 4)} saatlik ortalama yoğunluk (EPİAŞ). Üç zamanlı mesken tarifesi · ${TARIFE_TARIHI}. Rakamlar doğrudan EPDK PDF'inden okunmadı, resmî kaynakla doğrulanmadı. Tek zamanlı tarifede saat değişikliği faturayı etkilemez.</p>
+      <p class="not">Üretim yoğunluğu geçmiş EPİAŞ ortalamalarından hesaplanır. Örnek fiyatlar (${TARIFE_TARIHI}) resmî tarifeyle doğrulanmadı. Ek talebin hangi santralden karşılanacağını bilmiyoruz.</p>
     </div></section>`;
 }
 

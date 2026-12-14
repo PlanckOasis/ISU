@@ -16,8 +16,8 @@ KOK = Path(__file__).resolve().parent.parent
 CIKTI = KOK / "analysis" / "cikti"
 JSON = KOK / "web" / "public" / "data.json"
 
-# Yaşam döngüsü emisyon katsayıları, g CO2-eşd/kWh, IPCC AR5 WG3 Annex III medyanları (PROJE.md §3).
-# Kaynak tablodan doğrulanınca docs/veri_kaynaklari.md'ye yazılacak.
+# Sekiz teknoloji IPCC AR5 WGIII A.III.2 ile karşılaştırıldı. Yaklaşımlar docs/veri_kaynaklari.md içinde.
+# Birim g CO2e/kWh. Petrol ve diğer için doğal gaz varsayımı kullanılıyor.
 FAKTOR = {
     "komur": 820, "dogalgaz": 490, "biyokutle": 230, "gunes": 48, "jeotermal": 38,
     "hidro": 24, "nukleer": 12, "ruzgar": 11,

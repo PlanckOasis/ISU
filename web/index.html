@@ -1,20 +1,24 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-type="software">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Yeşil Saat</title>
-  <meta name="theme-color" content="#f8f7f1" />
+  <meta name="theme-color" content="#F3ECDF" />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
   <header class="ust">
-    <a href="#yesil" class="marka"><svg viewBox="0 0 42 42" aria-hidden="true">
+    <a href="#ana" class="marka"><svg viewBox="0 0 42 42" aria-hidden="true">
       <path d="M36 18A16 16 0 1 1 21 5M21 12v10l7 4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
       <path d="M24 16Q21 3 40 2Q39 18 26 17L35 7Z" fill="currentColor"/></svg><span>Yeşil Saat</span></a>
     <nav id="sekmeler" role="tablist" aria-label="Sayfalar">
+      <button role="tab" data-s="ana"><svg viewBox="0 0 24 24"><path d="M3 10l9-8 9 8v11h-7v-7h-4v7H3Z"/></svg>Ana sayfa</button>
+      <button role="tab" data-s="evim"><svg viewBox="0 0 24 24"><path d="M4 20V9h16v11M8 9V5h8v4M9 14h6"/></svg>Evim</button>
       <button role="tab" data-s="yesil"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>Yeşil saatler</button>
-      <button role="tab" data-s="evim"><svg viewBox="0 0 24 24"><path d="M3 10l9-8 9 8v11h-7v-7h-4v7H3Z"/></svg>Evim</button>
+      <button role="tab" data-s="plan"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4m6-4v4"/></svg>Planlayıcı</button>
+      <button role="tab" data-s="simulasyon"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 20V10l4-3v13m4 0V8l4 3v9"/></svg>Simülasyon</button>
+      <button role="tab" data-s="arastirma"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>Araştırma</button>
     </nav>
     <button class="bilgi" id="bilgi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3v.1"/></svg>Nasıl çalışır?</button>
   </header>
@@ -27,7 +31,7 @@
   </dialog>
   <main id="icerik"></main>
   <footer class="alt">
-    <p><strong>Gizlilik.</strong> Site ad, adres, telefon, e-posta ya da konum koordinatı toplamaz.</p>
+    <p><strong>Gizlilik.</strong> Metne kişisel bilgi yazma. İsteğe bağlı YZ özelliği metni harici sağlayıcılara gönderebilir. Puan ve rozetler yalnızca bu cihazın tarayıcısında durur.</p>
     <p id="kaynak-notu"></p>
     <p>Temsili fotoğraf · <a href="https://commons.wikimedia.org/wiki/File:Panorama-_Pencader_wind_farm,_Wales.jpg">Pencader Rüzgâr Çiftliği, Galler</a> · Takver, 2015.
       <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. WebP sürümünde boyut, görünür alan ve renk tonu değişti. Aynı lisans geçerlidir.</p>

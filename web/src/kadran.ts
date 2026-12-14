@@ -11,13 +11,13 @@ export function kadranCiz(el: HTMLElement, d: KadranDurum) {
       <b id="okunan-saat" aria-live="polite"></b>
       <button class="adim" data-adim="1" aria-label="Sonraki saat">+</button>
     </div>
-    <div class="okuma"><span><strong id="yogunluk"></strong> g CO₂/kWh</span>
+    <div class="okuma"><span><strong id="yogunluk"></strong> g CO₂e/kWh</span>
     ${d.yesil.length ? '<span class="pay"><strong id="pay"></strong> yenilenebilir</span>' : ""}</div>
     </div></div>`;
   const yer = el.parentElement!.querySelector<HTMLElement>("#serit-yeri")!;
   yer.innerHTML = `<div class="egri" role="group" aria-label="Saatlik karbon yoğunluğu. Saat seçmek için kaydır.">
     ${d.co2.map((c,h) => `<button class="dilim" data-h="${h}" style="--renk:${co2Renk(c,mn,mx)};--guce:${(c-mn)/(mx-mn||1)}"
-      aria-label="${sa(h)}, ${fmt(c,1)} g CO₂/kWh${ys.has(h) ? ", yeşil saat" : ""}${d.yesil.length ? ", yüzde "+fmt(d.yesil[h]*100,1)+" yenilenebilir" : ""}">
+      aria-label="${sa(h)}, ${fmt(c,1)} g CO₂e/kWh${ys.has(h) ? ", yeşil saat" : ""}${d.yesil.length ? ", yüzde "+fmt(d.yesil[h]*100,1)+" yenilenebilir" : ""}">
       <i></i><span>${sa(h).slice(0,2)}</span></button>`).join("")}
     </div>`;
   const orta = el.querySelector<HTMLElement>(".orta")!;
@@ -34,7 +34,7 @@ export function kadranCiz(el: HTMLElement, d: KadranDurum) {
     const fark = d.co2[h]-mn;
     const en = sa(d.co2.indexOf(mn));
     el.parentElement!.querySelector("#aciklama")!.textContent = fark>0
-      ? `1 kWh için ${sa(h)} yerine ${en} seçersen ${fmt(fark,1)} g daha az CO₂.`
+      ? `1 kWh için ${sa(h)} yerine ${en} seçersen ${fmt(fark,1)} g daha az CO₂e.`
       : "Elektrik en temiz bu saatte. Karşılaştırmak için şeritte gezin.";
     const gok=el.querySelector<HTMLElement>(".gok")!;
     gok.dataset.isik=h<6||h>=20?"gece":h<9||h>=17?"aksam":"gunduz";

@@ -7,7 +7,7 @@ export function sinirlarHtml(v: Veri): string {
   const mae = (d: typeof d28) => `MAE ${fmt(d.model.mae_g_kwh, 1)} karşı ${fmt(d.baseline.mae_g_kwh, 1)} g/kWh`;
   return `<ul class="sinirlar">
     <li><strong>Tahmin modeli:</strong> Son ${d28.test_gun_sayisi} günde ${mae(d28)}, yani "dünkü aynı saat" kıyasından <strong>daha iyi değil</strong>. ${d365 ? `Son ${d365.test_gun_sayisi} günde ${mae(d365)}, biraz daha iyi.` : ""} Yeşil saati bulmada model iki pencerede de önde.</li>
-    <li><strong>Ortalama faktör:</strong> Saatin ortalama CO₂ yoğunluğunu kullanıyoruz, marjinal değil. Bu yüzden "kesin şu kadar CO₂ kaçındın" demiyoruz, "bu saat daha yeşil" diyoruz.</li>
+    <li><strong>Ortalama faktör:</strong> Saatin ortalama CO₂e yoğunluğunu kullanıyoruz, marjinal değil. Bu yüzden "kesin şu kadar CO₂e kaçındın" demiyoruz, "bu saat daha yeşil" diyoruz.</li>
     <li><strong>Fiyat (PTF)</strong> toptan piyasa fiyatıdır, evin faturası değildir. Tek zamanlı tarifedeki ev saat kaydırarak TL kazanmaz.</li>
     <li><strong>Veri Türkiye geneli.</strong> İl veya ilçe düzeyinde saatlik üretim verisi yok. Ev kullanımı sayaç ölçümü değil, senin anlattığın alışkanlıktan tahmindir.</li>
     <li><strong>Kaydırılabilir payı ölçmedik.</strong> Klima, ocak gibi işler kaydırılamaz. Herkes aynı saate kaydırırsa fark azalır; bu bir pilotta izlenmeli.</li>

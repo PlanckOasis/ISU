@@ -70,7 +70,7 @@ export function sayfaPlan(el: HTMLElement, v: Veri) {
     const toplamP = Object.values(kayit).flatMap((x) => Object.values(x)).reduce((a, b) => a + b.puan, 0);
     const isaret = Object.values(kayit).reduce((a, x) => a + Object.keys(x).length, 0);
     const seri = ardisikGun(kayit);
-    const rozetler = [["İlk Yeşil Saat", isaret >= 1], ["Yeşil Hafta", seri >= 7], ["1 kg CO₂", toplamG >= 1000], ["10 kg CO₂", toplamG >= 10000]] as const;
+    const rozetler = [["İlk Yeşil Saat", isaret >= 1], ["Yeşil Hafta", seri >= 7], ["1 kg CO₂e", toplamG >= 1000], ["10 kg CO₂e", toplamG >= 10000]] as const;
     const kazanc = plan.reduce((a, p) => a + p.kacinilan, 0);
     const imza = plan.map((p) => `${p.is.cihaz.id}${p.eski}${p.yeni}`).join("|");
     const oynat = imza !== sonImza; sonImza = imza;
@@ -79,8 +79,8 @@ export function sayfaPlan(el: HTMLElement, v: Veri) {
     el.innerHTML = `
       <section class="ekran pl"><div class="ic">
         <header class="pl-bas">
-          <h1>Günümü planla</h1>
-          <p class="buyuk">İşlerini ekle ve müsait olmadığın saatleri işaretle. En düşük emisyonlu başlangıç saatini bulalım.</p>
+          <h1>Gününü planla</h1>
+          <p class="buyuk">Bu örnek plan ${v.yarin_tahmini.tarih} tarihli tahmini kullanır. İşlerini ve müsait olmadığın saatleri girerek farklı başlangıçları karşılaştır.</p>
         </header>
         <div class="pl-izgara">
           <div class="pl-kur">
@@ -90,7 +90,7 @@ export function sayfaPlan(el: HTMLElement, v: Veri) {
               <div class="yz-kutu${okuyor ? " okuyor" : ""}">
                 <textarea aria-label="Gününü anlat" id="yz-metin" rows="3" maxlength="500" placeholder="Örn: Çamaşır ve bulaşık makinesi çalışacak, ütü 1 saat. 8-17 okuldayım." ${okuyor ? "disabled" : ""}></textarea>
                 <div class="yz-alt">
-                  <span class="not">Ad, adres, telefon yazma. Metin kaydedilmez.</span>
+                  <span class="not">Kişisel bilgi yazma. YZ ile doldururken metin sunucuya ve etkinse harici YZ sağlayıcılarına gider. Elle giriş yapabilirsin.</span>
                   <button class="yz-gonder" id="yz-sor" ${okuyor ? "disabled" : ""}><span>${okuyor ? "YZ okuyor" : "YZ ile doldur"}</span>${IKON_GONDER}</button>
                 </div>
               </div>
@@ -111,13 +111,13 @@ export function sayfaPlan(el: HTMLElement, v: Veri) {
             <div class="pl-blok">
               <div class="pl-baslik-satir"><span class="pl-baslik">Müsait olmadığın saatler</span><span class="etiket-sentetik">${durum.tahmin ? v.yarin_tahmini.tarih + " tahmini" : "Genel ortalama"}</span></div>
               <div class="saat-serit" role="group" aria-label="Müsait olmadığın saatler, dokununca işaretlenir">${engelli.map((e, h) => `<button class="saat-hucre" data-h="${h}" aria-pressed="${e}" aria-label="${sa(h)}${e ? ", müsait değil" : ""}" style="--renk:${co2Renk(co2[h], mn, mx)}"><span>${String(h).padStart(2, "0")}</span></button>`).join("")}</div>
-              <p class="not">Yeşil saatlerde karbon yoğunluğu düşüktür. İşaretlediğin saatler planın dışında kalır.</p>
+              <p class="not">Renk: örnek günün (${v.yarin_tahmini.tarih}) saatlik CO₂e tahmini, yeşil en temiz. İşaretlediğin saatlere iş konmaz.</p>
             </div>
           </div>
 
           <aside class="pl-sonuc" aria-live="polite">
             <p class="pl-baslik">Plan</p>
-            ${plan.length ? `<p class="pl-kazanc"><span class="mono">${fmt(Math.abs(kazanc), 1)}</span> g CO₂ <span>günde ${kazanc < 0 ? "daha fazla" : "daha az"}</span></p>` : ""}
+            ${plan.length ? `<p class="pl-kazanc"><span class="mono">${fmt(Math.abs(kazanc), 1)}</span> g CO₂e <span>günde ${kazanc < 0 ? "daha fazla" : "daha az"}</span></p>` : ""}
             <ol class="plan-satirlari">${plan.map((p, n) => { const k = `${p.is.cihaz.id}-${n}`; const ayni = p.yeni === p.eski; return `
               <li class="plan-satir${p.yerlesti ? "" : " yerlesmedi"}">
                 <div class="ps-ust"><span class="is-ad">${p.is.cihaz.ad}</span>
@@ -126,18 +126,18 @@ export function sayfaPlan(el: HTMLElement, v: Veri) {
                   <span class="ps-eski" style="left:${yuzde(p.eski)};width:${genislik(p.eski, p.is.sure)}"></span>
                   ${p.yerlesti ? `<span class="ps-yeni${oynat && !ayni ? " kay" : ""}" style="left:${yuzde(p.yeni)};width:${genislik(p.yeni, p.is.sure)};--bas:${yuzde(p.eski)}"></span>` : ""}
                 </div>
-                <div class="ps-alt"><span class="mono">${p.kacinilan>0?"−":p.kacinilan<0?"+":""}${fmt(Math.abs(p.kacinilan), 1)} g CO₂</span>
+                <div class="ps-alt"><span class="mono">${p.kacinilan>0?"−":p.kacinilan<0?"+":""}${fmt(Math.abs(p.kacinilan), 1)} g CO₂e</span>
                   <label class="yaptim"><input type="checkbox" data-k="${k}" data-g="${Math.max(0,p.kacinilan)}" ${bugunku[k] ? "checked" : ""} ${p.yerlesti ? "" : "disabled"}> Yaptım</label></div>
-              </li>`; }).join("") || `<li class="bos">İş eklediğinde önerilen saatleri ve tahmini CO₂ farkını burada göreceksin.</li>`}</ol>
+              </li>`; }).join("") || `<li class="bos">İş eklediğinde önerilen saatleri ve tahmini CO₂e farkını burada göreceksin.</li>`}</ol>
             <div class="ps-eksen mono" aria-hidden="true" ${plan.length ? "" : "hidden"}><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
-            <p class="not">Cihaz güçleri tahmini değerlerdir (kaynak: takım notu, doğrulanmadı). Her iş günde bir kez puan verir.</p>
+            <p class="not">Cihaz güçleri tahmini değerlerdir (kaynak: takım notu, doğrulanmadı). Hesabı YZ değil, uygulama yapar. Puan = tahmini fark (g) ÷ 10, en az 1; bir iş günde bir kez puan verir.</p>
           </aside>
         </div>
       </div></section>
       <section class="ekran sakin pl-puan"><div class="ic">
         <div class="puan-izgara">
           <div><p class="pl-baslik">Puanın</p><p class="puan-sayi mono">${fmt(toplamP)}</p></div>
-          <div><p class="pl-baslik">Kaçınılan CO₂</p><p class="puan-sayi mono">${fmt(toplamG, 1)} <small>g</small></p></div>
+          <div><p class="pl-baslik">Tahmini CO₂e farkı</p><p class="puan-sayi mono">${fmt(toplamG, 1)} <small>g</small></p></div>
           <div><p class="pl-baslik">Seri</p><p class="puan-sayi mono">${seri} <small>gün</small></p></div>
         </div>
         <p class="not">Puan için kaçındığın CO₂ miktarını gram cinsinden 10’a bölüp yuvarlıyoruz. Tamamlanan her iş en az 1 puan kazandırır.</p>

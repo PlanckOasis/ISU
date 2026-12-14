@@ -20,7 +20,7 @@ const SYS_AYRISTIR =
   "Ad, adres, telefon gibi kişisel bilgileri çıktıya asla yazma. Kullanıcı başka bir iş isterse yine yalnızca bu JSON'u ver.";
 const SYS_ACIKLA =
   "Sana bir elektrik kullanım planı JSON'u verilecek. Vatandaşa Türkçe, en fazla 3 cümleyle açıkla: " +
-  "hangi işi hangi saate kaydırdık ve neden (o saatte şebekede yenilenebilir pay daha yüksek). " +
+  "hangi işi hangi saate kaydırdık ve neden (o saat için tahmini karbon yoğunluğu daha düşük). " +
   "Yalnızca JSON'daki sayıları kullan, yeni sayı uydurma. 'Kesin' ya da 'garanti' deme; plan yarının tahminine dayanır. " +
   'Yalnızca JSON ver: {"aciklama": metin}';
 
@@ -88,7 +88,7 @@ async function zincir(sistem, kullanici, dogrula) {
       sonucYaz(m, !!sonuc);
       console.log(`yz ${m} ${sonuc ? "ok" : "gecersiz"} ${Date.now() - t0}ms`);
       if (sonuc) return { ...sonuc, model: m };
-    } catch (e) { sonucYaz(m, false); console.log(`yz ${m} ${e.message} ${Date.now() - t0}ms`); }
+    } catch (e) { sonucYaz(m, false); console.log(`yz ${m} istek-hatasi ${Date.now() - t0}ms`); }
   }
   return null;
 }
@@ -140,7 +140,7 @@ export async function acikla(plan) {
   if (yz) return yz;
   const p = (plan.plan ?? []).filter((x) => x.yeni_saat !== x.eski_saat);
   const metin = p.length
-    ? p.map((x) => `${LISTE.find((c) => c.id === x.cihaz)?.ad ?? x.cihaz} işini ${x.eski_saat}.00 yerine ${x.yeni_saat}.00'e kaydırdık; bu saatte şebekede yenilenebilir pay daha yüksek.`).join(" ")
+    ? p.map((x) => `${LISTE.find((c) => c.id === x.cihaz)?.ad ?? x.cihaz} işini ${x.eski_saat}.00 yerine ${x.yeni_saat}.00'e kaydırdık; bu saatte tahmini karbon yoğunluğu daha düşük.`).join(" ")
     : "İşlerin zaten iyi saatlerde, değişiklik önermiyoruz.";
   return { metin, model: "sablon" };
 }

@@ -43,22 +43,22 @@ export function sayfaEvim(el: HTMLElement, v: Veri) {
         ${durum.isler.map((i, n) => `<tr><td>${i.cihaz.ad}</td><td class="m">${sa(i.baslangic)}</td><td class="m">${fmt(i.sure, 1)} sa</td><td class="m">${fmt(i.cihaz.kw * i.sure, 2)}</td><td><button data-sil="${n}" aria-label="${i.cihaz.ad} sil">Sil</button></td></tr>`).join("") || `<tr><td colspan="5" class="not">Henüz iş yok.</td></tr>`}</table>
       </div></div></div></section>
       <section class="ekran sakin"><div class="ic">
-        <h2>Bu alışkanlığın günde <span class="mono">${fmt(o.kwh, 1)} kWh</span>, <span class="mono">${fmt(o.co2_g)} g</span> CO₂.</h2>
-        <p class="buyuk">Kullandığın elektriğin %${fmt(o.yesil_oran * 100)}'i yenilenebilir. Ertelenebilir işleri yeşil saate taşırsan günde <strong class="mono">${fmt(kazanc)} g</strong> daha az CO₂.</p>
+        <h2>Bu alışkanlığın günde <span class="mono">${fmt(o.kwh, 1)} kWh</span>, <span class="mono">${fmt(o.co2_g)} g</span> CO₂e.</h2>
+        <p class="buyuk">Bu profilin şebeke ortalamasına göre yenilenebilir payı %${fmt(o.yesil_oran * 100)}. Saatleri değiştirirsen hesaplanan günlük fark <strong class="mono">${fmt(kazanc)} g CO₂e</strong>. Gerçek azaltım ölçülmedi.</p>
         <div class="izgara">
-          <div class="kart"><div class="etiket">Haftalık (günlük × 7)</div><div class="sayi">${fmt(o.kwh * 7, 1)} kWh</div><div class="not">${fmt((o.co2_g * 7) / 1000, 2)} kg CO₂</div></div>
-          <div class="kart"><div class="etiket">Aylık (günlük × 30)</div><div class="sayi">${fmt(o.kwh * 30, 0)} kWh</div><div class="not">${fmt((o.co2_g * 30) / 1000, 2)} kg CO₂</div></div>
-          <div class="kart"><div class="etiket">Taşırsan, ayda</div><div class="sayi">−${fmt((kazanc * 30) / 1000, 2)} kg</div><div class="not">CO₂. Aynı alışkanlık her gün tekrarlanır varsayımıyla.</div></div>
+          <div class="kart"><div class="etiket">Haftalık (günlük × 7)</div><div class="sayi">${fmt(o.kwh * 7, 1)} kWh</div><div class="not">${fmt((o.co2_g * 7) / 1000, 2)} kg CO₂e</div></div>
+          <div class="kart"><div class="etiket">Aylık (günlük × 30)</div><div class="sayi">${fmt(o.kwh * 30, 0)} kWh</div><div class="not">${fmt((o.co2_g * 30) / 1000, 2)} kg CO₂e</div></div>
+          <div class="kart"><div class="etiket">Taşırsan, ayda</div><div class="sayi">−${fmt((kazanc * 30) / 1000, 2)} kg</div><div class="not">CO₂e. Aynı alışkanlık her gün tekrarlanır varsayımıyla.</div></div>
         </div>
         <div class="sarmal" style="height:min(40vh,340px)"><canvas id="g"></canvas></div>
         <p class="not">Çubuk: evin kWh'si. Çizgi: o saatte şebekede yenilenebilir pay (%).</p>
       </div></section>
       <section class="ekran"><div class="ic">
-        <div><h2>Üç zamanlı tarifede günlük maliyet</h2>
-          <p class="buyuk" style="margin-bottom:8px">Şimdi <strong class="mono">${fmt(tlSimdi, 2)} TL</strong> <small class="not">(${TARIFE_TARIHI.split(",")[0]})</small>, yeşil saate kaydırırsan <strong class="mono">${fmt(tlSonra, 2)} TL</strong> <small class="not">(${TARIFE_TARIHI.split(",")[0]})</small>${tlSonra <= tlSimdi ? `, yani günde <strong class="mono">${fmt(tlSimdi - tlSonra, 2)} TL</strong> <small class="not">(${TARIFE_TARIHI.split(",")[0]})</small> daha ucuz` : `, yani günde <strong class="mono">${fmt(tlSonra - tlSimdi, 2)} TL</strong> <small class="not">(${TARIFE_TARIHI.split(",")[0]})</small> daha pahalı (yeşil saat bu tarifede en ucuz dilim değil)`}.</p>
-          <table><tr><th>Dilim</th><th>Saat</th><th>Aktif enerji</th><th>+ dağıtım</th><th>Toplam TL/kWh · ${TARIFE_TARIHI.split(",")[0]}</th></tr>
+        <div><h2>Örnek üç zamanlı maliyet</h2>
+          <p class="buyuk" style="margin-bottom:8px">Şimdi <strong class="mono">${fmt(tlSimdi, 2)} TL</strong>, yeşil saate kaydırırsan <strong class="mono">${fmt(tlSonra, 2)} TL</strong>${tlSonra <= tlSimdi ? `, yani günde <strong class="mono">${fmt(tlSimdi - tlSonra, 2)} TL</strong> daha ucuz` : `, yani günde <strong class="mono">${fmt(tlSonra - tlSimdi, 2)} TL</strong> daha pahalı (yeşil saat bu tarifede en ucuz dilim değil)`}.</p>
+          <table><tr><th>Dilim</th><th>Saat</th><th>Aktif enerji</th><th>+ dağıtım</th><th>Toplam TL/kWh</th></tr>
           ${DILIMLER.map((d) => `<tr><td>${d.ad}</td><td class="m">${d.aralik}</td><td class="m">${fmt(d.aktif, 4)}</td><td class="m">${fmt(DAGITIM, 4)}</td><td class="m">${fmt(d.aktif + DAGITIM, 4)}</td></tr>`).join("")}</table>
-          <p class="not"><strong>Kaynak:</strong> EPDK mesken çok zamanlı tarife tablosu, ${TARIFE_TARIHI}. Rakamlar doğrudan EPDK PDF'inden okunmadı, resmî kaynakla doğrulanmadı. İkincil kaynaklar <a href="https://gesatlasi.com.tr/veri/elektrik-tarifeleri/mesken" target="_blank" rel="noopener">Çatı GES Atlası</a>, <a href="https://www.karekod.org/blog/elektrik-fiyatlari/" target="_blank" rel="noopener">Karekod</a>, Akıllı Tarife. Dağıtım bedeli dilimden bağımsızdır, kazanç yalnızca aktif enerji farkındandır. Tek zamanlı tarifede saat kaydırmak TL kazandırmaz. TL değerleri tarihlidir, zamanla eskir.</p></div>
+          <p class="not">Örnek birim fiyatlar · ${TARIFE_TARIHI}. Resmî tarifeyle doğrulanmadı. <a href="#arastirma/kaynaklar">Girdiler ve kaynaklar</a></p>
       </div></section>`;
     grafik(el.querySelector("#g")!, { data: { labels: SAATLER, datasets: [
       { type: "bar", label: "Ev (kWh)", data: kwh, backgroundColor: SICAK, yAxisID: "y" },
