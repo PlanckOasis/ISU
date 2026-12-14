@@ -376,6 +376,14 @@
 - **Doğrulama / değişiklik:** Canlı sitede 9. slaytta video yüklendi (52,5 sn, 1920 px) ve oynadı; son slayttaki demo düğmesi 10. slayta (canlı deneme) gidiyor; konsol hatası yok.
 - **Commit:** bu kayıtla aynı commit
 
+### R46 · 14.12 16.25 · Faz 3
+- **Amaç:** Repoyu herkese açık yapmak.
+- **Prompt:**
+  > repoyu publis et
+- **Çıktı özeti:** Açmadan önce tüm git geçmişi (bütün dallar) tarandı: API anahtarı, token, özel anahtar dosyası, `.env`, sunucu IP'si ve SSH bilgisi bulunmadı; `.env.example` yalnız boş alanlar içeriyor. Ardından `gh repo edit --visibility public` ile PlanckOasis/ISU herkese açık yapıldı.
+- **Doğrulama / değişiklik:** `gh repo view` PUBLIC döndü.
+- **Commit:** bu kayıtla aynı commit
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
 
 ### R32 · 14.12 · Faz 3 · ★ Yerel geliştirme
