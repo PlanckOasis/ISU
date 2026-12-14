@@ -179,4 +179,12 @@
 - **Doğrulama / değişiklik:** Açıklama denetimi önce "20:00" saatini uydurma sayı saydı; denetim düzeltildi, kayıtlı çıktılar yeniden puanlandı. Hydrogen (30 sn zaman aşımı) ve OpenRouter lightning (3/7) sıradan çıkarıldı. Vakalardaki ad/adres/telefon kurgusaldır.
 - **Commit:** `1ade5f0`
 
+### R22 · 14.12 13.20 · Faz 2a
+- **Amaç:** Siteyi başka bir takım üyesi yapacak; bütün ayrıntıların GitHub'da olduğunu doğrulamak.
+- **Prompt:**
+  > şuan site oluşturmaya başlıyalım mı · onu başka biri yapacak bütün detayları ile githuba yükledin m
+- **Çıktı özeti:** origin/main kontrol edildi: §13–§16, model sırası, puan kuralları, deneme seti GitHub'da. Eksik olan devir bilgisi eklendi: PROJE.md §16 başına "buradan başla" notu, `.env.example`.
+- **Doğrulama / değişiklik:** API anahtarları bilerek GitHub'a konmadı; özel mesajla paylaşılacak.
+- **Commit:** `3155089`
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
