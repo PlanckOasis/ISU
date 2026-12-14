@@ -88,10 +88,10 @@ export function simHtml(): string {
           <div class="kasabalar">${kasaba("yok", "Yeşil Saat yok")}${kasaba("var", "Yeşil Saat var")}</div>
           <div class="turkiye-kart">
             <div class="turkiye-ust">
-              <span>81 İL ŞEBEKE DALGASI</span>
+              <span>TÜRKİYE · TEMSİLİ GÖRSEL</span>
               <span class="mono" id="tr-durum">00:00 · BEKLEMEDE</span>
             </div>
-            <canvas id="tr-harita" aria-label="81 ilde Yeşil Saat benimseme dalgası"></canvas>
+            <canvas id="tr-harita" aria-label="Temsili görsel: Yeşil Saat benimseme dalgası, il bazında veri değildir"></canvas>
             <label class="benimseme">
               <span>Katılım oranı</span>
               <input type="range" min="1" max="100" step="1" value="10" data-imlec="ORAN">
