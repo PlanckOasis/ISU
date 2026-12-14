@@ -981,7 +981,7 @@
   })();
 
   // ==================== SLAYT 16 KISAYOLLAR ====================
-  if ($("#s16-demo-git")) $("#s16-demo-git").onclick = () => git(9);
+  if ($("#s16-demo-git")) $("#s16-demo-git").onclick = () => git(7);
   if ($("#s16-bas")) $("#s16-bas").onclick = () => git(0);
 
   // Başlat

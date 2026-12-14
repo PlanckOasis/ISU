@@ -434,6 +434,14 @@
 - **Doğrulama / değişiklik:** Sunucu ve Pages güncellendi; yeni metin canlıda kontrol edildi.
 - **Commit:** bu kayıtla aynı commit
 
+### R53 · 14.12 16.20 · Faz 3
+- **Amaç:** Sunumu kısaltmak.
+- **Prompt:**
+  > 8 ve 4. slaytları da çıkar
+- **Çıktı özeti:** 15 slaytlık numaralamaya göre 4. ("Veri Doğrulaması · Lisanssız Güneş", id s4) ve 8. ("Canlı Prototip", id s8) slaytlar çıkarıldı; sunum 13 slayt. İkisinin JS kodu öğe yoksa kendini atlıyor. Bölüm numaraları 01–13, sayaç ve genel bakış başlığı, kapanıştaki "Demoya Dön" düğmesi (Slayt 08, `git(7)`) ve not içindeki slayt atıfları güncellendi.
+- **Doğrulama / değişiklik:** Canlıda 13 slayt; demo düğmesi canlı denemeye gidiyor; konsol hatası yok.
+- **Commit:** bu kayıtla aynı commit
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
 
 ### R32 · 14.12 · Faz 3 · ★ Yerel geliştirme
