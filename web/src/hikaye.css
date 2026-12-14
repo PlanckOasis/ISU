@@ -11,7 +11,7 @@
 .hikaye { flex-direction: column; justify-content: center; gap: clamp(40px, 8vh, 96px); overflow: hidden; }
 .bantlar { position: relative; width: 100vw; height: clamp(110px, 16vh, 150px); margin-inline: calc(-1 * clamp(16px, 4vw, 48px)); }
 .bant { position: absolute; left: -4%; width: 108%; top: 50%; overflow: hidden; padding: 12px 0; }
-.bant.ileri { background: var(--yesil); color: var(--vurgu-yazi); transform: translateY(-50%) rotate(-2.2deg); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .7); }
+.bant.ileri { background: var(--yesil); color: var(--vurgu-yazi); transform: translateY(-50%) rotate(-2.2deg); box-shadow: 0 18px 40px -18px rgba(70, 52, 30, .25); }
 .bant.geri { background: var(--panel); color: var(--soluk); transform: translateY(-50%) rotate(1.6deg); }
 .bant-ray { display: flex; width: max-content; animation: bant 38s linear infinite; }
 .bant.geri .bant-ray { animation-direction: reverse; animation-duration: 52s; }

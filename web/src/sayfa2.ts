@@ -84,7 +84,7 @@ export function sayfaYesil(el: HTMLElement, v: Veri) {
 
   grafik(el.querySelector("#g1")!, { data: { labels: SAATLER, datasets: [
       { type: "bar", label: "CO₂ (g/kWh)", data: ort.map((s) => s.co2), yAxisID: "y", backgroundColor: ort.map((s) => co2Renk(s.co2, Math.min(...ort.map((x) => x.co2)), Math.max(...ort.map((x) => x.co2)))), borderRadius: 4 },
-      { type: "line", label: "PTF (TL/MWh)", data: ort.map((s) => s.fiyat), yAxisID: "y1", borderColor: "#C9D6CF", backgroundColor: "#C9D6CF", borderDash: [4, 4], pointRadius: 2, tension: .3 }] },
+      { type: "line", label: "PTF (TL/MWh)", data: ort.map((s) => s.fiyat), yAxisID: "y1", borderColor: "#5B6662", backgroundColor: "#5B6662", borderDash: [4, 4], pointRadius: 2, tension: .3 }] },
     options: { scales: { y: { beginAtZero: true, title: { display: true, text: "g CO₂/kWh" } }, y1: { beginAtZero: true, position: "right", grid: { drawOnChartArea: false }, title: { display: true, text: "TL/MWh" } }, x: { ticks: { maxTicksLimit: 12 } } } } });
   grafik(el.querySelector("#g2")!, { type: "line",
     data: { labels: SAATLER, datasets: [{ label: "Yenilenebilir pay (%)", data: ort.map((s) => +(s.yesil_oran * 100).toFixed(1)), borderColor: YESIL, backgroundColor: "oklch(52% 0.14 152 / 14%)", fill: true, tension: .3 }] },
