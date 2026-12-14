@@ -99,3 +99,44 @@ Aşağıdakilerin hepsinin sayfası açılıp özeti okundu (14.12.2026). Okunma
 
 ### Önemli not (sunum günü)
 Kaynak sayısı çok değil, ama jüri için yeterli: sunumda en çok 2 kaynak (Google carbon-aware computing + Brandon ve ark. nudge çalışması) anın. Yarışma kuralı gereği her kaynağı `docs/veri_kaynaklari.md`'ye de ekleyin (link + erişim tarihi).
+
+## 5. Yapılacaklar listesi (14.12, 13.05'ten itibaren; teslim hedefi 15.45, 15.00'ten sonra yalnız metin)
+
+Süreler tahmindir; roller takımın kararıdır.
+
+**A. Veri ve doğrulama**
+- [ ] Veriyi 2024, 2025, 2026 ve yaz/kış için ayrı hesapla; en düşük CO₂ saati her birinde 11–14 mü? Çıkmıyorsa dürüstçe yaz (20 dk)
+- [ ] IPCC Annex III katsayılarını koddakilerle karşılaştır, `veri_kaynaklari.md`'ye link + tarih yaz; yapılamazsa "doğrulanıyor" de (15 dk)
+- [ ] EPİAŞ Şeffaflık kullanım koşullarını oku, `veri_kaynaklari.md`'ye yaz (10 dk)
+- [ ] Cihaz kWh değerlerinin kaynağını/varsayımını `veri_kaynaklari.md`'ye yaz (10 dk)
+- [ ] Bu belgedeki literatür kaynaklarını `veri_kaynaklari.md`'ye ekle: link + erişim tarihi (10 dk)
+- [ ] EPDK tarife PDF'ini yarışma bilgisayarında bir kez aç ve §4 kaynak 6'daki rakamlarla karşılaştır (5 dk)
+
+**B. Prototip**
+- [ ] Arayüze üç zamanlı tarife satırı ekle (4,3755 / 6,1725 / 2,9386 TL/kWh, "4 Nis 2026, KDV hariç") (20 dk)
+- [ ] Arayüzde kıyas MAE'sini göster (10 dk)
+- [ ] Her TL rakamının yanına tarih etiketi koy (5 dk)
+- [ ] Demo profilinde "örnek/sentetik veri" etiketi ekranda mı? (5 dk)
+- [ ] GitHub Actions son koşusu yeşil mi? Değilse düzelt veya "elle güncelleme" de (5 dk)
+- [ ] Demoyu YZ'siz modda çalıştır ve 60 sn ekran kaydı al; ayrı dosya olsun (15 dk)
+
+**C. Metin ve slayt**
+- [ ] "Sancaktepe / rüzgâr türbini" gibi kaynaksız ifadeleri siteden ve slayttan sil (5 dk)
+- [ ] "Fazla enerji boşa gidiyor" cümlesini kullanma; "en çok bu saatlerde üretiliyor" de
+- [ ] README: ortalama-vs-marjinal sınırı, "günde 1 kWh kaydırma ≈ yılda 19 kg CO₂", 2 satırlık pilot ölçüm planı, "kaydırılabilir payı ölçmedik" (15 dk)
+- [ ] Slayt 5'e 3 adımlı plan: okul (pano + QR) → mahalle → şehir (10 dk)
+- [ ] 5 slaytı yaz, PDF'e çevir (≤5 slayt), salon bilgisayarında açılıp açılmadığını dene (40 dk)
+
+**D. Teslim**
+- [ ] README'deki `[DOLDURULACAK]` alanlarını doldur (rol tablosu)
+- [ ] Prompt Book (≥5 prompt) ve YZ Kullanım Beyanı güncel
+- [ ] Kodda anahtar/parola/kişisel veri yok (tara)
+- [ ] Repoyu public yap; temiz klonda README komutlarını dene
+- [ ] Kaptan 15.45'te teslim klasörüne yükler
+
+**E. Prova (14.30–15.30)**
+- [ ] 3 dk'lık sunumu zamanla; herkes kendi bölümünü söylesin (Ö6)
+- [ ] Her üye CO₂ formülünü ve MAE'yi açıklayabilsin (Ö7)
+- [ ] §2'deki 17 zor soruyu yüksek sesle cevaplayın
+
+**Öncelik:** A1, A2, A3, B1, B5, B6 (paralel ~40 dk).
