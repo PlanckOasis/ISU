@@ -668,3 +668,8 @@ button.saat-hucre[aria-pressed="true"] span { text-decoration: line-through; }
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
   #giris, .imlec { display: none !important; }
 }
+
+/* Evim · elektriğin nereden geldiği (14.12) */
+.kaynak-cubuk {display:flex;height:22px;border-radius:6px;overflow:hidden;margin-bottom:14px;background:var(--cizgi)}
+.kaynak-cubuk span {display:block;height:100%}
+.kaynak-renk {display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:middle}

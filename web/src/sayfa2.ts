@@ -1,8 +1,7 @@
 import type { Veri } from "./veri";
 import { SAATLER, YESIL, SICAK, MENEKSE, fmt, grafik, sa, co2Renk } from "./ortak";
 import { kadranCiz } from "./kadran";
-import { hikayeHtml } from "./hikaye";
-import { simHtml, simKur } from "./simulasyon";
+import { kaynakListesi, saatPayi } from "./hesap";
 import { durum } from "./durum";
 
 export function sayfaYesil(el: HTMLElement, v: Veri, gitFn?: (s: string) => void) {
@@ -32,7 +31,7 @@ export function sayfaYesil(el: HTMLElement, v: Veri, gitFn?: (s: string) => void
             <div class="hero-kpis">
               <div class="kpi-kutu">
                 <div class="kpi-etiket mono">EN YEŞİL PENCERE</div>
-                <div class="kpi-deger iyi mono" id="kpi-pencere" data-karis>${aralik(y.yesil_saatler)}</div>
+                <div class="kpi-deger iyi mono" id="kpi-pencere">${aralik(y.yesil_saatler)}</div>
               </div>
               <div class="kpi-kutu">
                 <div class="kpi-etiket mono">EN DÜŞÜK CO₂</div>
@@ -55,7 +54,7 @@ export function sayfaYesil(el: HTMLElement, v: Veri, gitFn?: (s: string) => void
 
             <div class="eylemler">
               <button class="eylem" id="hero-plan" data-imlec="PLANLA">Günümü planla</button>
-              <button class="eylem ikincil" id="hero-sim" data-imlec="İZLE">Simülasyonu izle</button>
+              <button class="eylem ikincil" id="hero-kaynak" data-imlec="BAK">Elektrik nereden geliyor?</button>
             </div>
           </div>
 
@@ -66,8 +65,32 @@ export function sayfaYesil(el: HTMLElement, v: Veri, gitFn?: (s: string) => void
       </div>
     </section>
 
-    ${hikayeHtml(v)}
-    ${simHtml()}
+    <section class="ekran zemin-acik dalga-ust" id="kaynaklar" data-tema="acik" data-ad="Kaynaklar" data-dalga-renk="#0A0F0D" style="min-height:auto;padding-block:clamp(48px,7vh,84px)">
+      <div class="doku-nokta" aria-hidden="true"></div>
+      <div class="ic">
+        <div class="grafik-bas">
+          <div>
+            <div class="hud-satir" data-karis>04 // ÜRETİM KAYNAKLARI</div>
+            <h2 class="esnek">Saat saat elektrik nereden geliyor?</h2>
+          </div>
+          <span class="sentetik-etiket">EPİAŞ ${v.veri_araligi[0].slice(0, 4)}–${v.veri_araligi[1].slice(0, 4)} · SAATLİK ORTALAMA</span>
+        </div>
+        <div class="grafik-izgara">
+          <div class="grafik-kart">
+            <div class="grafik-kart-bas"><h3>Üretimin kaynaklara göre payı (%)</h3><span class="sentetik-etiket">BİR SAATE DOKUN</span></div>
+            <div class="sarmal buyuk-grafik"><canvas id="g4"></canvas></div>
+          </div>
+          <div class="yan-grafik">
+            <div class="grafik-kart" id="saat-kaynak" aria-live="polite"></div>
+            <div class="grafik-kart">
+              <div class="grafik-kart-bas"><h3>Yüksek tüketimli işler için</h3></div>
+              <p class="buyuk" style="margin:0">Çamaşır, bulaşık, ütü ve araç şarjını <strong class="mono" style="color:var(--yesil-koyu)">${aralik(v.ortalama_yesil_saatler)}</strong> arasına al. Bu saatlerde güneş üretimi en yüksek, karbon yoğunluğu en düşük.</p>
+              <p class="not">En kirli saatler: ${[...ort].sort((a, b) => b.co2 - a.co2).slice(0, 3).map((x) => sa(x.saat)).sort().join(", ")}. Türkiye tek şebeke; il bazında saatlik üretim yayımlanmıyor.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="ekran zemin-acik grafikler dalga-ust" id="analiz" data-tema="acik" data-ad="Grafikler" data-dalga-renk="#0A0F0D">
       <div class="doku-nokta" aria-hidden="true"></div>
@@ -93,17 +116,9 @@ export function sayfaYesil(el: HTMLElement, v: Veri, gitFn?: (s: string) => void
               <div class="grafik-kart-bas"><h3>Yarın Tahmini vs Son Gün</h3><span class="sentetik-etiket">${y.tarih}</span></div>
               <div class="sarmal kucuk-grafik"><canvas id="g3"></canvas></div>
             </div>
-            <div class="grafik-kart">
-              <div class="grafik-kart-bas"><h3>Yenilenebilir Pay (%)</h3><span class="sentetik-etiket">GÜNEŞ + RÜZGAR + HİDRO</span></div>
-              <div class="sarmal kucuk-grafik"><canvas id="g2"></canvas></div>
-            </div>
           </div>
         </div>
 
-        <details class="kaynak-detay">
-          <summary>Kaynak Dağılımı Grafiği (Python Analiz Çıktısı)</summary>
-          <img class="grafik" src="./grafik1_saatlik_kaynak.png" alt="Saatlik kaynak dağılımı" />
-        </details>
       </div>
     </section>`;
 
@@ -142,11 +157,25 @@ export function sayfaYesil(el: HTMLElement, v: Veri, gitFn?: (s: string) => void
   hesapla();
 
   el.querySelector<HTMLButtonElement>("#hero-plan")?.addEventListener("click", () => gitFn?.("plan"));
-  el.querySelector<HTMLButtonElement>("#hero-sim")?.addEventListener("click", () => {
-    document.getElementById("simulasyon")?.scrollIntoView({ behavior: "smooth" });
+  el.querySelector<HTMLButtonElement>("#hero-kaynak")?.addEventListener("click", () => {
+    document.getElementById("kaynaklar")?.scrollIntoView({ behavior: "smooth" });
   });
 
-  simKur(el, v, durum.cihazlar);
+  const kaynak = kaynakListesi(v);
+  const saatYaz = (h: number) => {
+    const p = saatPayi(v, h);
+    el.querySelector("#saat-kaynak")!.innerHTML = `<div class="grafik-kart-bas"><h3>${sa(h)} · ${fmt(ort[h].co2)} g CO₂/kWh</h3>${ys.has(h) || v.ortalama_yesil_saatler.includes(h) ? '<span class="sentetik-etiket">YEŞİL SAAT</span>' : ""}</div>
+      <table>${kaynak.map((k) => `<tr><td><i class="kaynak-renk" style="background:${k.renk}"></i>${k.ad}</td><td class="m">%${fmt((p[k.id] ?? 0) * 100, 1)}</td></tr>`).join("")}</table>`;
+  };
+  saatYaz(v.ortalama_yesil_saatler[Math.floor(v.ortalama_yesil_saatler.length / 2)] ?? 12);
+  grafik(el.querySelector("#g4")!, {
+    type: "bar",
+    data: { labels: SAATLER, datasets: kaynak.map((k) => ({ label: k.ad, data: ort.map((_, h) => +((saatPayi(v, h)[k.id] ?? 0) * 100).toFixed(1)), backgroundColor: k.renk, stack: "p" })) },
+    options: {
+      onClick: (_: unknown, n: { index: number }[]) => n.length && saatYaz(n[0].index),
+      scales: { x: { stacked: true, ticks: { maxTicksLimit: 12 } }, y: { stacked: true, min: 0, max: 100, title: { display: true, text: "%" } } },
+    },
+  });
 
   grafik(el.querySelector("#g1")!, {
     data: {
@@ -179,27 +208,6 @@ export function sayfaYesil(el: HTMLElement, v: Veri, gitFn?: (s: string) => void
         y1: { beginAtZero: true, position: "right", grid: { drawOnChartArea: false }, title: { display: true, text: "TL/MWh" } },
         x: { ticks: { maxTicksLimit: 12 } },
       },
-    },
-  });
-
-  grafik(el.querySelector("#g2")!, {
-    type: "line",
-    data: {
-      labels: SAATLER,
-      datasets: [
-        {
-          label: "Yenilenebilir pay (%)",
-          data: ort.map((s) => +(s.yesil_oran * 100).toFixed(1)),
-          borderColor: "#058C5A",
-          backgroundColor: "rgba(5, 140, 90, 0.14)",
-          fill: true,
-          tension: 0.3,
-        },
-      ],
-    },
-    options: {
-      scales: { y: { min: 0, suggestedMax: 100 }, x: { ticks: { maxTicksLimit: 8 } } },
-      plugins: { legend: { display: false } },
     },
   });
 

@@ -300,6 +300,14 @@
 - **Doğrulama / değişiklik:** Canlı site 200, yüklenen JS yerel derlemeyle aynı. Canlı `/api/plan`: "Çamaşır ve bulaşık makinesi çalışacak, ütü 1 saat. 8-17 okuldayım." 3 iş ve 8-17 kapalı saat; araç şarjı 4 saat ve 18-20 doğru; ad, adres ve talimat sızdırma denemesi boş döndü. Tarayıcıda Planlayıcı'da "YZ ile doldur" 3 işi listeye ekledi, plan günde 58,9 g CO₂ daha az gösterdi, konsolda hata yok.
 - **Commit:** bu kayıtla aynı commit
 
+### R37 ★ · 14.12 15.40 · Faz 3
+- **Amaç:** Siteyi kullanıcının sabah anlattığı üç ana başlığa (Evim, Yeşil saatler, YZ planlayıcı) bağlamak; tasarım dili v2 kalacak.
+- **Prompt:**
+  > Bak sitede o kısımları söyleyeceğim sana. Yeşil saat kısmında günün hangi saatlerinde şey olduğunu gösteriyor. Şu an halihazırda bir site var ama bu yani çok fazla yani. Hani mesela evin kısmında ekleme kısmı yoktu. Yani hadi ekleme kısmı olsun da benim olduğum konuma göre benim kaç şey yaptığımı göstermesi lazım. Biz onu eklemiştik. Yani burada o yok mesela. Sen benim söylediklerime baktın mı? Sana attığım 2 tane uzun mesaj var. Sesten dikte yaptırdım. O mesajları okur musun? Orada ben bunlardan bahsetmedim bile. Bunları direkt şunu kaldırtamıyorum. Müzeye kaldırmış ama benim dediklerimi eklememişsin. Sen benim dediklerime bağlı kalman lazım. Şu an karşında bir tane proje var mı? Lütfen bunu şey yapar mısın? Yani toparlar mısın? Son bir tane daha gelecek tasarım dili bu olsun. Bak, tasarım güzel şu an ama yani projenin kendisinde sıkıntısı var. Toparla ve çalıştır yani.
+- **Çıktı özeti:** Kullanıcının 11.45 ve 11.55 tarihli dikte mesajları yeniden okundu (evin saatlik kullanımı ve o saatte elektriğin hangi kaynaktan geldiği; kaynakların en verimli saatleri; YZ planlayıcı). `analysis/hesapla.py` data.json'a saatlik kaynak paylarını (güneş, rüzgâr, hidro, jeotermal+biyokütle, doğal gaz, kömür, diğer) ekliyor, testi yazıldı, veri güncelleme Action'ı elle başlatıldı. Evim'e "Elektriğin nereden geldi" bölümü eklendi: kaynak payları, günlük/haftalık/aylık kWh ve CO₂, kaydırılabilir kWh, yeşil saate taşınınca yenilenebilir pay. Yeşil saatler'den hikâye ve simülasyon bölümleri çıkarıldı (sayfa 7.277 pikselden 2.546 piksele indi); yerine "Saat saat elektrik nereden geliyor?" grafiği, saat seçince kaynak tablosu ve yüksek tüketimli işler için önerilen aralık kondu. "10:00-881/2" diye bozulan en yeşil pencere yazısı düzeltildi. Konum: EPİAŞ il bazında saatlik üretim yayımlamadığı için sitede bunun notu var, sahte il verisi eklenmedi.
+- **Doğrulama / değişiklik:** Testler geçti; derleme temiz; masaüstü ve telefon genişliğinde iki sayfa gezildi, yatay taşma ve konsol hatası yok.
+- **Commit:** bu kayıtla aynı commit
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
 
 ### R32 · 14.12 · Faz 3 · ★ Yerel geliştirme

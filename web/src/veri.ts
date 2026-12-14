@@ -1,4 +1,4 @@
-export interface Saat { saat: number; co2: number; yesil_oran: number; fiyat: number }
+export interface Saat { saat: number; co2: number; yesil_oran: number; fiyat: number; pay?: Record<string, number> }
 export interface Dogrulama {
   test_gun_sayisi: number; yesil_saat_sayisi: number;
   model: { mae_g_kwh: number; yesil_saat_isabeti: number };

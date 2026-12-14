@@ -1,11 +1,12 @@
 import type { Veri } from "./veri";
 import { durum, profilYukle, PROFILLER } from "./durum";
-import { toplamKwh, ozet } from "./hesap";
+import { toplamKwh, ozet, kaynakDagilimi, kaynakListesi } from "./hesap";
 import { planla } from "./planla";
 import { DILIMLER, DAGITIM, gunlukTl } from "./tarife";
 import { SAATLER, YESIL, SICAK, fmt, grafik, sa, temizleGrafikler } from "./ortak";
 
 export function sayfaEvim(el: HTMLElement, v: Veri) {
+  let donem = 1; // 1 gün, 7 hafta, 30 ay
   if (!durum.profil) profilYukle("aile");
   const ciz = () => {
     temizleGrafikler();
@@ -18,6 +19,10 @@ export function sayfaEvim(el: HTMLElement, v: Veri) {
       ...oneri.map((p) => ({ ...p.is, baslangic: p.yeni })),
     ]);
     const tlSimdi = gunlukTl(kwh), tlSonra = gunlukTl(kaydirilmis);
+    const kaynak = kaynakListesi(v), dag = kaynakDagilimi(kwh, v), dagSonra = kaynakDagilimi(kaydirilmis, v);
+    const yenPay = (d: Record<string, number>) => o.kwh ? kaynak.filter((k) => k.yen).reduce((a, k) => a + (d[k.id] ?? 0), 0) / o.kwh : 0;
+    const ertelenebilirKwh = durum.isler.filter((i) => i.cihaz.ertelenebilir).reduce((a, i) => a + i.cihaz.kw * i.sure, 0);
+    const donemAd = donem === 1 ? "günde" : donem === 7 ? "haftada" : "ayda";
     const y0 = scrollY;
 
     el.innerHTML = `
@@ -71,6 +76,34 @@ export function sayfaEvim(el: HTMLElement, v: Veri) {
               </div>
               <div class="sarmal" style="height:260px;margin-top:10px"><canvas id="g"></canvas></div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ekran zemin-acik dalga-ust" id="ev-kaynak" data-tema="acik" data-ad="Kaynak" data-dalga-renk="#070A09" style="min-height:auto;padding-block:clamp(48px,7vh,84px)">
+        <div class="doku-nokta" aria-hidden="true"></div>
+        <div class="ic">
+          <div class="grafik-bas">
+            <div>
+              <div class="hud-satir" data-karis>02.1 // ELEKTRİĞİN NEREDEN GELDİ</div>
+              <h2 class="esnek">Kullandığın elektriğin yenilenebilir payı <span class="mono" style="color:var(--yesil-koyu)">%${fmt(yenPay(dag) * 100)}</span>.</h2>
+            </div>
+            <div class="mod" role="group" aria-label="Dönem">${[[1, "Günlük"], [7, "Haftalık"], [30, "Aylık"]].map(([d, ad]) => `<button data-donem="${d}" aria-pressed="${donem === d}">${ad}</button>`).join("")}</div>
+          </div>
+
+          <div class="terminal-kart">
+            <div class="kaynak-cubuk" role="img" aria-label="Kaynaklara göre dağılım">${kaynak.map((k) => { const p = o.kwh ? (dag[k.id] ?? 0) / o.kwh : 0; return p > 0.004 ? `<span style="width:${p * 100}%;background:${k.renk}" title="${k.ad} %${fmt(p * 100, 1)}"></span>` : ""; }).join("")}</div>
+            <table>
+              <tr><th>Kaynak</th><th>Pay</th><th>${donem === 1 ? "Günlük" : donem === 7 ? "Haftalık" : "Aylık"} kWh</th></tr>
+              ${kaynak.map((k) => `<tr><td><i class="kaynak-renk" style="background:${k.renk}"></i>${k.ad}</td><td class="m">%${fmt(o.kwh ? ((dag[k.id] ?? 0) / o.kwh) * 100 : 0, 1)}</td><td class="m">${fmt((dag[k.id] ?? 0) * donem, 1)}</td></tr>`).join("")}
+            </table>
+            <div class="izgara">
+              <div class="kart"><div class="etiket">Tüketim · ${donemAd}</div><div class="sayi">${fmt(o.kwh * donem, 1)} <small style="font-size:.5em">kWh</small></div></div>
+              <div class="kart"><div class="etiket">CO₂ · ${donemAd}</div><div class="sayi">${fmt((o.co2_g * donem) / 1000, 1)} <small style="font-size:.5em">kg</small></div></div>
+              <div class="kart"><div class="etiket">Kaydırılabilir · ${donemAd}</div><div class="sayi">${fmt(ertelenebilirKwh * donem, 1)} <small style="font-size:.5em">kWh</small></div></div>
+              <div class="kart"><div class="etiket">Yeşil saate taşırsan</div><div class="sayi iyi">%${fmt(yenPay(dag) * 100)} → %${fmt(yenPay(dagSonra) * 100)}</div></div>
+            </div>
+            <p class="not" style="margin-top:14px">Saat saat Türkiye üretim karışımı, EPİAŞ ${v.veri_araligi[0].slice(0, 4)}–${v.veri_araligi[1].slice(0, 4)} ortalaması. EPİAŞ il bazında saatlik üretim yayımlamıyor; Türkiye tek şebeke olduğu için her il aynı karışımı kullanır. Cihaz güçleri tahmini değerdir. Haftalık ve aylık değerler aynı günün 7 ve 30 katıdır. Kaydırılabilir: ertelenebilir cihazların (çamaşır, bulaşık, ütü, şarj) tüketimi.</p>
           </div>
         </div>
       </section>
@@ -145,6 +178,7 @@ export function sayfaEvim(el: HTMLElement, v: Veri) {
       durum.isler.push({ cihaz: c, baslangic: b, sure: s });
       ciz();
     };
+    el.querySelectorAll<HTMLButtonElement>("[data-donem]").forEach((b) => (b.onclick = () => { donem = +b.dataset.donem!; ciz(); }));
     scrollTo({ top: y0, behavior: "instant" as ScrollBehavior });
     el.querySelectorAll<HTMLButtonElement>("[data-sil]").forEach(
       (b) =>

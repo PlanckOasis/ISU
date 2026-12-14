@@ -34,3 +34,31 @@ export function isCo2(is: Is, baslangic: number, co2: number[]): number {
 }
 
 export const puan = (kacinilanG: number) => Math.max(1, Math.round(kacinilanG / 10));
+
+/** Kaynak grupları (analysis/hesapla.py KAYNAK_GRUP ile aynı anahtarlar). */
+export const KAYNAKLAR = [
+  { id: "gunes", ad: "Güneş", renk: "#F5B83D", yen: true },
+  { id: "ruzgar", ad: "Rüzgâr", renk: "#7DD3FC", yen: true },
+  { id: "hidro", ad: "Hidro", renk: "#3B82F6", yen: true },
+  { id: "diger_yenilenebilir", ad: "Jeotermal + biyokütle", renk: "#00E58F", yen: true },
+  { id: "dogalgaz", ad: "Doğal gaz", renk: "#EF5347", yen: false },
+  { id: "komur", ad: "Kömür", renk: "#8A8F8C", yen: false },
+  { id: "diger", ad: "Diğer (nükleer, petrol...)", renk: "#B794F4", yen: false },
+] as const;
+/** Veride kaynak payı yoksa yalnız yenilenebilir / fosil ayrımı gösterilir. */
+const IKILI = [
+  { id: "yenilenebilir", ad: "Yenilenebilir", renk: "#00E58F", yen: true },
+  { id: "fosil", ad: "Fosil ve diğer", renk: "#EF5347", yen: false },
+];
+export const kaynakListesi = (v: Veri) => (v.ortalama_saatlik[0].pay ? KAYNAKLAR : IKILI);
+/** Saat h'de elektriğin hangi gruptan geldiği (0-1). */
+export function saatPayi(v: Veri, h: number): Record<string, number> {
+  const s = v.ortalama_saatlik[h];
+  return s.pay ?? { yenilenebilir: s.yesil_oran, fosil: 1 - s.yesil_oran };
+}
+/** Evin saatlik kWh'inin kaynaklara göre dağılımı (kWh). */
+export function kaynakDagilimi(kwh: number[], v: Veri): Record<string, number> {
+  const d: Record<string, number> = {};
+  kwh.forEach((k, h) => { for (const [g, p] of Object.entries(saatPayi(v, h))) d[g] = (d[g] ?? 0) + k * p; });
+  return d;
+}
