@@ -450,6 +450,15 @@
 - **Doğrulama / değişiklik:** Sunucu ve Pages güncellendi, yeni metin canlıda kontrol edildi.
 - **Commit:** bu kayıtla aynı commit
 
+### R55 · 14.12 16.30 · Faz 3
+- **Amaç:** 5. slaytta bulgunun sabitliğinden alışkanlığa geçişi vurgulamak; değişen günlerde nasıl tahmin yaptığımızı dürüstçe yazmak.
+- **Prompt:**
+  > (ekran görüntüsü: 5. slayt "Sağlamlık") bu safyada hem sabit oluşundan bir alışkanlığa dönüşebileceğini vurgulasın olan değişiklik durumlarında ise hava durumu verileri ile bizim güncel verileri yorumlayarak yaptığımızı belirtsin. bunu sayfayı aşırı doldurmadan yap. tasarımı bana sun onay verince uygula
+  > tasarla ve o slaytı değiştir
+- **Çıktı özeti:** Kod incelendi: tahmin (`analysis/hesapla.py` `tahmin_et`) hava durumu kullanmıyor, her sabah 07.00'de güncellenen EPİAŞ verisiyle (şekil son 7 gün, seviye dün) yapılıyor. Kullanıcıya bu söylendi; slayta "hava durumuyla yorumluyoruz" yazmak yerine gerçek yöntem ve "sıradaki adım: hava durumu tahmini" yazıldı. Tasarım önerildi, onaydan sonra uygulandı: başlığın altına "Sabit olduğu için bir kez öğrenilir, alışkanlığa dönüşür." ve kartların altına tek satır not ("Değişen günler için: tahmin her sabah 07.00'de güncel EPİAŞ verisiyle yeniden hesaplanır · Sıradaki adım: hava durumu tahmini"). Konuşmacı notu da buna göre güncellendi.
+- **Doğrulama / değişiklik:** Canlıda öğelerin konumu ölçüldü; üst üste binme yok, not kontrol çubuğunun üstünde.
+- **Commit:** bu kayıtla aynı commit
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
 
 ### R32 · 14.12 · Faz 3 · ★ Yerel geliştirme
