@@ -103,7 +103,7 @@ Kesin eşleşme README "Ekip" tablosuna yazılır.
 
 ## 9. Açık sorular
 
-- [ ] Görev Kartı'ndaki hedef kullanıcı ve özel kısıt bu fikre uyuyor mu?
+- [x] Görev Kartı: İSÜ tarafından iptal edildi (14.12.2026 son güncelleme). Özel kısıt yok; hedef kullanıcı takımın kararı (vatandaşlar).
 - [ ] Ortak klasördeki veri paketi hangisi? Fiyat (PTF) sütunu var mı?
 - [x] Ürün adı: **Yeşil Saat** (karar 14.12.2026; GreenHour kullanılmıyor).
 - [ ] YZ asistanı için hangi ücretsiz model ve anahtar? Kullananların yaşı aracın koşullarına uyuyor mu (şartname 8.2f)? (§11)

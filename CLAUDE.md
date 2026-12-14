@@ -1,6 +1,7 @@
 @AGENTS.md
 @HACKATHON_BAGLAM.md
 @PROJE.md
+@veriler.md
 
 ## Git geçmişi (kısa özet, tam metin: AGENTS.md §4)
 - Her anlamlı adımı ayrı commit'le ve hemen push et. Mesaj biçimi: `[Faz X] alan: ne yapıldı`. YZ kullanıldıysa gövdeye `YZ: <araç> · Prompt Book P<n>` yaz.
