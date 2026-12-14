@@ -11,15 +11,15 @@ import pandas as pd
 
 # Sıra önemli: "biogas" önce biyokütleye, "natural gas" sonra doğal gaza düşmeli.
 KURALLAR = [
-    ("komur", ["importedcoal", "imported coal", "importcoal"]),  # "import" (ithalat) kuralından önce
+    ("komur", ["importedcoal", "imported coal", "importcoal", "coal_imported"]),  # "import" (ithalat) kuralından önce
     ("hidro", ["rsh_", "ror_"]),  # Mendeley: barajlı (rsh) ve akarsu (ror)
     ("_atla", ["toplam", "total", "uluslararasi", "international", "ithalat", "ihracat", "import", "export"]),
     ("tuketim", ["tuketim", "consumption", "demand", "talep", "load"]),
-    ("fiyat", ["fiyat", "price", "ptf", "mcp", "smf"]),
+    ("fiyat", ["fiyat", "price", "ptf", "mcp", "smf", "try/mwh", "usd/mwh", "eur/mwh"]),
     ("biyokutle", ["biyokutle", "biomass", "biyogaz", "biogas"]),
     ("dogalgaz", ["dogalgaz", "dogal gaz", "natural gas", "lng", "gas"]),
     ("komur", ["komur", "coal", "linyit", "lignite", "asfaltit", "asphaltite"]),
-    ("petrol", ["fuel", "nafta", "naphta", "motorin", "oil"]),
+    ("petrol", ["fuel", "nafta", "naphta", "naphtha", "motorin", "oil"]),
     ("ruzgar", ["ruzgar", "wind"]),
     ("gunes", ["gunes", "solar"]),
     ("jeotermal", ["jeotermal", "geothermal"]),
@@ -57,7 +57,7 @@ def sutun_esle(sutunlar):
     # Aynı fiyat birkaç para biriminde verilmişse toplanmaz: TL olan (yoksa ilki) kalır.
     fiyatlar = [s for s, h in esleme.items() if h == "fiyat"]
     if len(fiyatlar) > 1:
-        kalan = next((s for s in fiyatlar if "tl" in sade(s).replace("_", " ").split()), fiyatlar[0])
+        kalan = next((s for s in fiyatlar if {"tl", "try"} & set(sade(s).replace("_", " ").replace("/", " ").split())), fiyatlar[0])
         for s in fiyatlar:
             if s != kalan:
                 del esleme[s]
@@ -85,6 +85,9 @@ def zaman_bul(df):
     if saat is not None and saat != tarih:
         metin = metin + " " + df[saat].astype(str)
     # "2023-01-05" (ISO, Kaggle) yıl başta; "05.01.2023" (EPİAŞ) gün başta.
+    # Kaggle 2018-2023: "gg:aa:yyyy:ss:dd".
+    if metin.str.match(r"^\d{2}:\d{2}:\d{4}:\d{2}:\d{2}$").all():
+        return pd.to_datetime(metin, format="%d:%m:%Y:%H:%M", errors="coerce")
     gun_basta = not metin.str.match(r"^\s*\d{4}-").all()
     zaman = pd.to_datetime(metin, dayfirst=gun_basta, errors="coerce", format="mixed")
     return zaman.dt.tz_localize(None) if zaman.dt.tz is not None else zaman
