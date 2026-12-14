@@ -1212,3 +1212,15 @@ Aşağıdaki cevaplar yukarıdaki promptların devamında, bilgisayardaki oturum
 **Cevap (Claude Sonnet 5.5):**
 
 > Prompt Book eksikleri (H31–H42) ve şartname/kılavuz uygunluk tablosu (`HACKATHON_BAGLAM.md` §12, 21 madde) PR #7 ile, ayrıca PR #3 ve #4 merge commit ile main'e birleşti (8b316b4, 02f4334, 7747e47). PR #6 (sunum) slayt işi arkadaşlarda olduğu için birleştirilmedi. Uyumsuz: repo private, `teslim` etiketi ve kaptan yüklemesi bekliyor, demo kaydı ve 3 dk prova yok.
+
+## H44
+
+**Prompt (kullanıcı):**
+
+> burada yaptığımız konuşmaları ve gelişmeleri sırasıla propmt book a ve githuba yükledin mi herşeyin şartnameye uygunluğunu kontrol et
+
+> ne yaptıysak github reposuna yükle,prompt book için de aynı şekilde
+
+**Cevap (Antigravity):**
+
+> Tüm çalışmaların ve konuşma kayıtlarının (`H27`–`H30` ve `H44`) sırasıyla Prompt Book'a ve GitHub `main` dalına yüklendiği doğrulandı. Şartname taramasında testler (`test_hesapla.py` 7/7, `server/yz/test.mjs` 4/4) geçti; `.env`, gizli anahtar ve `[DOLDURULACAK]` kalmadığı teyit edildi; yerel dal `origin/main` ile eşitlenip `H44` kaydı GitHub'a push edildi.
