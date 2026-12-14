@@ -124,8 +124,8 @@ Süreler tahmindir; roller takımın kararıdır.
 - [ ] "Sancaktepe / rüzgâr türbini" gibi kaynaksız ifadeleri siteden ve slayttan sil (5 dk)
 - [ ] "Fazla enerji boşa gidiyor" cümlesini kullanma; "en çok bu saatlerde üretiliyor" de
 - [ ] README: ortalama-vs-marjinal sınırı, "günde 1 kWh kaydırma ≈ yılda 19 kg CO₂", 2 satırlık pilot ölçüm planı, "kaydırılabilir payı ölçmedik" (15 dk)
-- [ ] Slayt 5'e 3 adımlı plan: okul (pano + QR) → mahalle → şehir (10 dk)
-- [ ] 5 slaytı yaz, PDF'e çevir (≤5 slayt), salon bilgisayarında açılıp açılmadığını dene (40 dk)
+- [x] Slayt 5'e 3 adımlı plan: okul (pano + QR) → mahalle → şehir (`docs/sunum/Yesil_Saat_Sunum.pdf` Slayt 5)
+- [x] 5 slaytı yaz, PDF'e çevir (≤5 slayt): `docs/sunum/Yesil_Saat_Sunum.pdf` (kaynak: `docs/sunum/sunum.html`, 5 sayfa 16:9); salon bilgisayarında açılıp açılmadığı teslimden önce denenecek
 
 **D. Teslim**
 - [ ] README'deki `[DOLDURULACAK]` alanlarını doldur (rol tablosu)
@@ -146,13 +146,13 @@ Faz çıktıları
 - [x] Faz 2 (12.30): veri analizi, ≥2 grafik (`analysis/cikti/`), prototip iskeleti, etiket `ara-hedef-1230`
 - [x] Faz 2 (15.00): gerçek veriyi okuyan prototip yayında: https://yesilsaat.citadel3d.com (`web/`, `server/plan.mjs`, `deploy/`)
 - [x] YZ planlayıcı kodda ve sitede çalışıyor (NIM, düşerse Gemini; şema doğrulama; YZ'siz de çalışır). Canlı sitede denendi.
-- [ ] Faz 3: en fazla 5 slayt, PDF (iskelet PROJE.md §16 "Sunum"; salon bilgisayarında açılıyor mu denenmeli)
+- [x] Faz 3: en fazla 5 slayt, PDF (`docs/sunum/Yesil_Saat_Sunum.pdf`, kaynak `docs/sunum/sunum.html`; salon bilgisayarında açılıyor mu denenmeli)
 
 Teslim paketi (kaptan yükler)
 - [x] Prototip + README (kılavuz başlıkları: Teknolojiler, Örnek çıktı, Gelecek adımlar eklendi)
-- [ ] 5 slayt PDF
+- [x] 5 slayt PDF (`docs/sunum/Yesil_Saat_Sunum.pdf`)
 - [x] Prompt Book ≥5 önemli prompt
-- [x] YZ Kullanım Beyanı: Gemini, OpenRouter, Claude Code Faz 2b satırları eklendi. **Kalan:** Antigravity ve Codex'i kullanan üyeler kendi satırını (faz + amaç) yazsın; Gemini için yaş izni teyidi.
+- [x] YZ Kullanım Beyanı: Gemini, OpenRouter, Claude Code Faz 2b ve Antigravity Faz 3 satırları eklendi. **Kalan:** Codex'i kullanan üye varsa kendi satırını yazsın; Gemini için yaş izni teyidi.
 - [x] Veri Kaynakları Listesi (`docs/veri_kaynaklari.md`)
 - [ ] İsteğe bağlı 60 sn demo kaydı (B6)
 - [ ] README'de `[DOLDURULACAK]` yok, kodda anahtar/kişisel veri yok: son tarama teslimden hemen önce
@@ -165,3 +165,27 @@ Sunum (Ö6, Ö7)
 Kayıt masası (repoda değil, kaptan kontrol eder): müdürlük onaylı başvuru, veli izni, KVKK açık rıza, danışman öğretmen yazısı.
 
 **Öncelik:** A1, A2, A3, B1, B5, B6 (paralel ~40 dk).
+
+## 6. 3 Dakikalık Konuşma Metni (4 Üye Paylaşımlı — Ö6)
+
+> **Dosya:** `docs/sunum/Yesil_Saat_Sunum.pdf` (5 slayt, 16:9). Toplam konuşma hedefi: **2 dk 50 sn** (3 dakikalık üst sınır için 10 sn güvenlik payı). Kişi dağılımı takım provasında değiştirilebilir; önemli olan **4 üyenin de konuşmasıdır (Ö6)**.
+
+### Slayt 1 · Problem ve COP31 Uyumu (0.00 – 0.30 · 30 sn) — *Konuşmacı 1 (Emir Selahattin · Tasarım ve Anlatım)*
+> "Merhaba, biz İstanbul Atatürk Fen Lisesi'nden **A-Eye** takımıyız. Projemiz **Yeşil Saat** tek bir gerçeğe dayanıyor: **aynı 1 kilovatsaat elektrik, günün her saatinde aynı değil.** Yenilenebilir enerji büyük ölçüde depolanamıyor ve şebekede üretimle tüketim her an dengelenmek zorunda. Güneş ve yenilenebilir üretim en çok öğle saatlerinde gerçekleşirken, çamaşır, bulaşık ve şarj gibi esnek ev işleri alışkanlıkla akşam pikine kalıyor ve bu açığı kömür ile doğal gaz kapatıyor. **COP31 Antalya 35x35 elektrifikasyon** gündemi ve Türkiye'nin **2053 net sıfır** hedefiyle uyumlu olarak, vatandaşa elektriğini hangi saatte kullanırsa yenilenebilir enerjiden en yüksek verimle yararlanacağını gösteriyoruz."
+
+### Slayt 2 · Gerçek Veri ve Ana Bulgu (0.30 – 1.10 · 40 sn) — *Konuşmacı 2 (Hasan Emir · Veri Sorumlusu)*
+> "EPİAŞ Şeffaflık Platformu'ndan **2024–2026 dönemine ait 24 bin 840 saatlik** lisanslı ve lisanssız gerçek üretim verisiyle toptan fiyatları analiz ettik ve IPCC yaşam döngüsü katsayılarıyla saatlik karbon yoğunluğunu hesapladık. Ana bulgumuz çok net: **en ucuz saat ile en yeşil saat örtüşüyor.** Saat **12.00** hem **323 gram CO₂/kWh** ile en temiz hem de **1.357 TL/MWh** ile toptanda en ucuz saatken; akşam **20.00**'de karbon yoğunluğu **377 grama**, toptan fiyat ise **2,3 katına** çıkıyor. Üstelik bu bulgu üç yılın tamamında ve dört mevsimin hepsinde sabit. İlk incelediğimiz Kaggle setinde lisanssız güneş eksik olduğu için akşam yeşil görünüyordu; Ember toplamlarıyla çapraz doğrulayıp bu hatayı yakaladık ve lisanssız güneşi ekleyerek gerçek tabloyu ortaya çıkardık."
+
+### Slayt 3 · Çalışan Prototip ve Sorumlu YZ (1.10 – 2.00 · 50 sn) — *Konuşmacı 3 (Yağız Eren · Yayın ve Altyapı)*
+> "Canlı yayındaki **yesilsaat.citadel3d.com** sitemiz doğrudan bu `data.json` çıktısını okuyor ve üç sekmeden oluşuyor. **Evim** sekmesinde hiçbir kişisel veri ya da adres toplamadan kullanıcının esnek cihaz profilini çıkarıyoruz. **Yeşil saatler** sekmesinde 24 saatlik CO₂ renk kadranını ve yarının tahminini sunuyoruz. **Planlayıcı** sekmesinde ise 8 basamaklı sorumlu yapay zekâ zincirimiz var: kullanıcı günlük rutinini doğal dille yazıyor; NIM ve Gemini modelleri metni yalnızca şemalı JSON'a çeviriyor. **Hiçbir sayıyı yapay zekâ üretmiyor**; tüm CO₂ ve fiyat hesabını kural tabanlı kodumuz yapıyor ve sistem yapay zekâ kapalıyken de yüzde yüz çalışıyor. Örneğin yalnızca **1 kWh'lik** bir işi akşam **19.00'dan öğle 12.00'ye** kaydırmak **52 gram daha düşük karbon yoğunluğu**, toptan piyasada **1,73 TL**, üç zamanlı mesken tarifesinde ise **yaklaşık 1,80 TL** fark sağlıyor."
+
+### Slayt 4 · Doğrulama ve Dürüst Sınırlar (2.00 – 2.30 · 30 sn) — *Konuşmacı 4 (Muhammed Enes · Takım Kaptanı, YZ & Yazılım)*
+> "Tahmin modelimizi geçmiş veri üzerinde 'dünkü aynı saat' kıyasıyla sınadık ve sonucu dürüstçe raporluyoruz: **son 365 günde** modelimiz MAE'de kıyastan daha iyi (**23,7'ye karşı 24,6**); **son 28 günde** ise mutlak hatası kıyastan yüksek (**30,4'e karşı 26,5**). Ancak ürünümüzün asıl görevi günün **en yeşil 4 saatini doğru sıralamak** ve modelimiz yeşil saat isabetinde her iki pencerede de belirgin biçimde üstün (**yüzde 84'e karşı yüzde 73**). Bilimsel sınırlarımızı da açıkça koyuyoruz: ortalama şebeke yoğunluğu kullandığımız için kesin 'kaçınılan emisyon' yerine 'daha yeşil saat' diyoruz; ayrıca üç zamanlı tarifede en ucuz dilim olan gecenin **416 gramla** aslında en karbon yoğun dilim olduğunu göstererek öğle güneş saati dilimi tartışmasına veri sunuyoruz."
+
+### Slayt 5 · Etki, 3 Adımlı Plan ve Kapanış (2.30 – 2.50 · 20 sn) — *Konuşmacı 4 (Muhammed Enes · Kaptan)*
+> "Günde yalnızca 1 kWh kaydıran bir ev yılda **yaklaşık 19 kilogram CO₂**, üç zamanlı tarifedeyse **yaklaşık 656 TL** avantaj sağlıyor. Verimiz GitHub Actions ile her sabah 07.00'de sıfır maliyetle otomatik güncelleniyor. İki haftalık **okul QR kod pilotuyla** Türkiye'deki gerçek davranış değişimini anonim olarak ölçüp ardından **mahalle ve şehir** ölçeğine yaymaya hazırız. Tüm istem ve doğrulama kayıtlarımız Prompt Book'ta birebir mevcuttur. Dinlediğiniz için teşekkür ederiz, sorularınızı bekliyoruz."
+
+### Jüri Soruları İçin Her Üyenin Bilmesi Gereken 3 Kısa Kart (Ö7)
+1. **CO₂ Yoğunluğu Formülü:** `Saatlik g CO₂/kWh = Σ(kaynak üretimi MWh × IPCC yaşam döngüsü katsayısı) ÷ toplam üretim MWh`.
+2. **MAE ve Yeşil Saat İsabeti:** MAE saatlik tahmin ile gerçekleşen değer arasındaki ortalama mutlak farktır (g/kWh). Yeşil saat isabeti ise modelin önerdiği en temiz 4 saatin gerçekleşen en temiz 4 saatle yüzde kaç örtüştüğüdür (son 28 günde **%83,9**).
+3. **Sorumlu YZ Sınırı:** YZ hiçbir aritmetik ya da tahmin yapmaz; yalnızca serbest Türkçe cümleyi doğrulanmış cihaz/saat JSON'ına çevirir ve kodun hesapladığı tabloyu özetler (farklı sayı uyduran model otomatik reddedilir).
