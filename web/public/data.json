@@ -1,6 +1,6 @@
 {
  "kaynak_dosya": "kaggle_full_data.csv",
- "olusturma": "2026-12-14T12:14:54",
+ "olusturma": "2026-12-14T12:22:55",
  "veri_araligi": [
   "2018-01-01 00:00:00",
   "2023-12-31 23:00:00"
@@ -170,6 +170,143 @@
   19,
   20
  ],
+ "fiyat_ozeti": {
+  "yil": 2023,
+  "saatlik": [
+   {
+    "saat": 0,
+    "co2": 437.3,
+    "ptf_tl_mwh": 2246.8
+   },
+   {
+    "saat": 1,
+    "co2": 450.7,
+    "ptf_tl_mwh": 2110.3
+   },
+   {
+    "saat": 2,
+    "co2": 461.1,
+    "ptf_tl_mwh": 1936.2
+   },
+   {
+    "saat": 3,
+    "co2": 466.1,
+    "ptf_tl_mwh": 1846.1
+   },
+   {
+    "saat": 4,
+    "co2": 468.8,
+    "ptf_tl_mwh": 1860.3
+   },
+   {
+    "saat": 5,
+    "co2": 473.5,
+    "ptf_tl_mwh": 1917.2
+   },
+   {
+    "saat": 6,
+    "co2": 476.8,
+    "ptf_tl_mwh": 1972.6
+   },
+   {
+    "saat": 7,
+    "co2": 469.0,
+    "ptf_tl_mwh": 1918.3
+   },
+   {
+    "saat": 8,
+    "co2": 449.9,
+    "ptf_tl_mwh": 2391.5
+   },
+   {
+    "saat": 9,
+    "co2": 440.2,
+    "ptf_tl_mwh": 2425.4
+   },
+   {
+    "saat": 10,
+    "co2": 437.8,
+    "ptf_tl_mwh": 2225.1
+   },
+   {
+    "saat": 11,
+    "co2": 433.8,
+    "ptf_tl_mwh": 2164.2
+   },
+   {
+    "saat": 12,
+    "co2": 437.9,
+    "ptf_tl_mwh": 1730.6
+   },
+   {
+    "saat": 13,
+    "co2": 434.7,
+    "ptf_tl_mwh": 1873.0
+   },
+   {
+    "saat": 14,
+    "co2": 430.1,
+    "ptf_tl_mwh": 2105.3
+   },
+   {
+    "saat": 15,
+    "co2": 429.3,
+    "ptf_tl_mwh": 2162.4
+   },
+   {
+    "saat": 16,
+    "co2": 425.1,
+    "ptf_tl_mwh": 2288.3
+   },
+   {
+    "saat": 17,
+    "co2": 419.7,
+    "ptf_tl_mwh": 2491.8
+   },
+   {
+    "saat": 18,
+    "co2": 417.6,
+    "ptf_tl_mwh": 2634.0
+   },
+   {
+    "saat": 19,
+    "co2": 416.9,
+    "ptf_tl_mwh": 2678.0
+   },
+   {
+    "saat": 20,
+    "co2": 416.9,
+    "ptf_tl_mwh": 2680.9
+   },
+   {
+    "saat": 21,
+    "co2": 419.8,
+    "ptf_tl_mwh": 2603.8
+   },
+   {
+    "saat": 22,
+    "co2": 419.2,
+    "ptf_tl_mwh": 2262.3
+   },
+   {
+    "saat": 23,
+    "co2": 425.2,
+    "ptf_tl_mwh": 2019.0
+   }
+  ],
+  "en_ucuz_saat": 12,
+  "en_pahali_saat": 20,
+  "en_yesil_saat": 20,
+  "en_yesil_saatler": [
+   18,
+   19,
+   20,
+   22
+  ],
+  "ucuz_saat_yesil_mi": false,
+  "gunes_twh": 3.84,
+  "ember_gunes_twh": 18.4
+ },
  "son_gun": {
   "tarih": "2023-12-31",
   "co2": [

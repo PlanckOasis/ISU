@@ -28,6 +28,8 @@ FAKTOR = {
 YENILENEBILIR = ["gunes", "ruzgar", "hidro", "jeotermal", "biyokutle"]
 YESIL_SAAT_SAYISI = 4
 TEST_GUN = 28
+# Ember yıllık Türkiye güneş üretimi (TWh), lisanssız/çatı güneşi dahil. Kıyas için; docs/veri_kaynaklari.md.
+EMBER_GUNES_TWH = {2018: 7.80, 2019: 9.57, 2020: 11.20, 2021: 13.28, 2022: 15.16, 2023: 18.40}
 
 
 def gostergeler(df):
@@ -81,6 +83,28 @@ def dogrula(co2):
     return ozet
 
 
+def fiyat_ozeti(df):
+    """Verideki son yıl için saat bazında ortalama CO2 ve PTF (TL/MWh); en ucuz ve en yeşil saat.
+    Tek yıl: enflasyon yüzünden yılların TL fiyatları birlikte ortalanmaz. Fiyat yoksa None."""
+    if "fiyat" not in df:
+        return None
+    yil = int(df.index.max().year)
+    y = df[df.index.year == yil]
+    s = y.groupby(y.index.hour)[["co2", "fiyat"]].mean()
+    ucuz, yesil = int(s["fiyat"].idxmin()), yesil_saatler(s["co2"])
+    return {
+        "yil": yil,
+        "saatlik": [{"saat": int(h), "co2": round(r.co2, 1), "ptf_tl_mwh": round(r.fiyat, 1)} for h, r in s.iterrows()],
+        "en_ucuz_saat": ucuz,
+        "en_pahali_saat": int(s["fiyat"].idxmax()),
+        "en_yesil_saat": int(s["co2"].idxmin()),
+        "en_yesil_saatler": yesil,
+        "ucuz_saat_yesil_mi": ucuz in yesil,
+        "gunes_twh": round(float(y["gunes"].sum()) / 1e6, 2) if "gunes" in y else None,
+        "ember_gunes_twh": EMBER_GUNES_TWH.get(yil),
+    }
+
+
 def grafikler(df):
     import matplotlib
     matplotlib.use("Agg")
@@ -99,11 +123,18 @@ def grafikler(df):
     fig.savefig(CIKTI / "grafik1_saatlik_kaynak.png", dpi=150)
     plt.close(fig)
 
-    yesil = yesil_saatler(saatlik["co2"])
+    ozet = fiyat_ozeti(df)
+    co2 = saatlik["co2"] if ozet is None else pd.Series([x["co2"] for x in ozet["saatlik"]], index=[x["saat"] for x in ozet["saatlik"]])
+    yesil = yesil_saatler(co2)
     fig, ax = plt.subplots(figsize=(10, 5))
-    ax.bar(saatlik.index, saatlik["co2"], color=["#2e7d32" if h in yesil else "#9e9e9e" for h in saatlik.index])
+    ax.bar(co2.index, co2, color=["#2e7d32" if h in yesil else "#9e9e9e" for h in co2.index])
     ax.set(title=f"Saate göre ortalama CO₂ yoğunluğu (yeşil: en düşük {YESIL_SAAT_SAYISI} saat)",
            xlabel="Saat", ylabel="g CO₂/kWh", xticks=range(0, 24, 2))
+    if ozet:
+        ax.set_title(f"{ozet['yil']}: saate göre CO₂ yoğunluğu (çubuk, yeşil: en düşük {YESIL_SAAT_SAYISI}) ve PTF (çizgi)")
+        ax2 = ax.twinx()
+        ax2.plot(co2.index, [x["ptf_tl_mwh"] for x in ozet["saatlik"]], color="#e65100", marker="o", linewidth=2)
+        ax2.set(ylabel="PTF, toptan fiyat (TL/MWh)", ylim=0)
     fig.tight_layout()
     fig.savefig(CIKTI / "grafik2_saatlik_co2.png", dpi=150)
     plt.close(fig)
@@ -130,6 +161,7 @@ def calistir(yol):
             for h, r in saatlik.iterrows()
         ],
         "ortalama_yesil_saatler": yesil_saatler(saatlik["co2"]),
+        "fiyat_ozeti": fiyat_ozeti(df),
         "son_gun": {
             "tarih": str(son_gun.date()),
             "co2": [round(v, 1) for v in df.loc[str(son_gun.date()), "co2"]],
