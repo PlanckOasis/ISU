@@ -220,8 +220,8 @@ D. Yayın: Oracle ARM sunucu + myRouter + ücretsiz adres (yedek: GitHub Pages)
 **YZ'nin göreceği tek şey:** B'nin tablosu (saat, yeşillik, CO₂) ve kullanıcının metni. Ham veriye, sunucuya ya da başka kaynağa erişimi yoktur. Sayıları YZ uydurmaz; yalnızca yerleştirir ve açıklar (§11).
 
 **Gereken araştırma ve veri:**
-- [ ] C1. NIM uç noktası ve kimlik doğrulama (OpenAI uyumlu API), ücretsiz kota ve istek sınırı. Kota aşılırsa ne olur, para çekilir mi: kaynaktan doğrulanacak.
-- [ ] C2. Model seçimi: Türkçe anlayan, hızlı, ücretsiz bir model. 3 örnek iş listesiyle denenecek, sonuç Prompt Book'a.
+- [x] C1. (Uç nokta `https://integrate.api.nvidia.com/v1/chat/completions`, OpenAI uyumlu; anahtar takımda, yalnızca `.env`'de. Kota sınırı hâlâ doğrulanmadı.) NIM uç noktası ve kimlik doğrulama (OpenAI uyumlu API), ücretsiz kota ve istek sınırı. Kota aşılırsa ne olur, para çekilir mi: kaynaktan doğrulanacak.
+- [x] C2. (Sıra aşağıda, §16 "Model sırası".) Model seçimi: Türkçe anlayan, hızlı, ücretsiz bir model. 3 örnek iş listesiyle denenecek, sonuç Prompt Book'a.
 - [ ] C3. NVIDIA hesabının kullanım koşullarındaki yaş sınırı (şartname 8.2f).
 - [ ] C4. Sistem promptu: yalnızca verilen tabloya dayan, sayı uydurma, kişisel bilgi isteme. Prompt Book'a yazılır.
 - [ ] C5. Çıktı biçimi: JSON plan (iş, saat, gerekçe). Site bunu tabloya ve grafiğe çevirir.
@@ -411,6 +411,20 @@ server/plan.mjs        Node, bağımlılıksız: web/dist'i sunar + POST /api/pl
 - [ ] 4.2 Sistem promptu: metni JSON görev listesine çevir (cihaz, süre, müsait olmayan saatler); saat ve sayı üretme. Prompt Book'a yazılır.
 - [ ] 4.3 Site: YZ'nin listesi → `planla.ts` → aynı tablo; YZ açıklaması tablonun üstünde.
 
+**Model sırası (14.12 12.35'te ölçüldü, aynı Türkçe görev metniyle, düşünme modu kapalı):**
+
+| Sıra | Model kimliği | Süre | Sonuç |
+|---|---|---|---|
+| 1 | `nvidia/nemotron-3.5-super-vl-120b-a12b` | 1,2–1,5 sn | Geçerli JSON, müsait olmayan saatler doğru |
+| 2 | `minimaxai/minimax-m3.1-flash` | 1,5–6,6 sn | Geçerli JSON, doğru |
+| 3 | `nvidia/nemotron-3.5-bolt-e4b` | — | Küçük ve hızlı model, ama test anında NVIDIA tarafında "DEGRADED" hatası |
+| 4 | `z-ai/glm-5.3-flash` | >60 sn | Test anında zaman aşımı |
+| son | Kural tabanlı plan (`planla.ts`) | anında | YZ'siz, her zaman çalışır |
+
+Kullanılmayanlar: `mistral-large-4` (katalogda "1 gün içinde kaldırılacak"), `kimi-k3.1-pro` (aşırı yük, 503), `step-5-preview` ve `inkling-2-small` (zaman aşımı), `inkling-2-mini` (düşünme kapatılamadı, cevap üretmedi).
+
+**Geçiş kuralı (`server/plan.mjs`):** Her model için 8 sn zaman aşımı. HTTP hatası, zaman aşımı ya da geçersiz JSON gelirse sıradaki modele geçilir. Hepsi düşerse site kural tabanlı planı gösterir ve "YZ şu an yanıt vermiyor" yazar. İstekte `chat_template_kwargs: {thinking: false, enable_thinking: false}` ve `temperature: 0` gönderilir; yoksa modeller düşünmeye token harcayıp boş cevap dönüyor. Model cihaz adını serbest yazmasın diye sistem promptunda `cihazlar.json`'daki kimlik listesi verilir, model yalnızca bu kimliklerden seçer.
+
 **Adım 5 · Yayın** (Z: biri yeterli)
 - [ ] 5.1 GitHub Pages (statik, YZ'siz) — repo public olunca.
 - [ ] 5.2 (E) Oracle + myRouter: Podman servisi `server/plan.mjs`, 80/443, ücretsiz adres, HTTPS.
@@ -434,4 +448,4 @@ server/plan.mjs        Node, bağımlılıksız: web/dist'i sunar + POST /api/pl
 
 **Claude araştırıp kaynakla yazacak:** A3 cihaz güçleri, A5 EPDK üç zamanlı konut tarifesi, 81 il merkezi koordinatları, C1 NIM uç noktası ve kotası, Open-Meteo lisansı.
 
-**Takımdan gelecek:** sorumlular, NIM hesabı ve model, sunucu durumu, teslim saati teyidi, sunumu kimin yapacağı ve hangi araçla. (Cevaplar geldikçe bu satır güncellenir.)
+**Takımdan gelecek:** sorumlular, sunucu durumu, teslim saati teyidi, sunumu kimin yapacağı ve hangi araçla. (Cevaplar geldikçe bu satır güncellenir.)
