@@ -376,6 +376,12 @@ Site ad, adres, telefon, e-posta ya da konum koordinatı toplamaz. Konum yalnız
 
 ## 16. Web sitesi inşa planı (14.12.2026 12.15)
 
+> **Siteyi yapacak kişi buradan başlasın:**
+> 1. Ne yapılacak: §15 (sayfalar, Z/E/S öncelik, puan ve rozet kuralları). Nasıl: bu bölüm (dosyalar, Adım 0–6).
+> 2. Veri: `web/public/data.json` hazır ve otomatik güncelleniyor; alan adları `analysis/hesapla.py` içindeki `calistir()`'da.
+> 3. YZ: sistem promptları (`SYS_AYRISTIR`, `SYS_ACIKLA`), cihaz kimlik listesi ve üç sağlayıcının istek biçimi `tools/yz_deneme.py` içinde (`cagir()`); `server/plan.mjs` bunları aynen kullanır. Model sırası aşağıda.
+> 4. Anahtarlar: `.env.example`'ı `.env` olarak kopyala, değerleri takımdan **özel mesajla** al. Anahtar GitHub'a, sohbet grubuna ya da ön yüz koduna konmaz.
+
 Sayfaların içeriği §15'te. Bu bölüm **nasıl yapılacağını** söyler: dosyalar, alt adımlar, sıra. Görev Kartı İSÜ tarafından iptal edildi (commit `03f3488`), kapsamı yalnızca §15 belirler.
 
 ### Teknik iskelet
