@@ -572,7 +572,7 @@ GHCR'ye giriş için GitHub'da `write:packages` yetkili kişisel erişim anahtar
   "image": "ghcr.io/planckoasis/greenhour:1.0.0",
   "requires": { "arch": ["aarch64"],
     "features": ["memory-limit", "pids-limit", "logs", "cpu-limit", "local-port", "gateway-route", "persistent-storage", "env-vars"] },
-  "resources": { "memoryMiB": 256, "cpu": { "percent": 50, "cores": [] }, "pidsMax": 128 },
+  "resources": { "memoryMiB": 1024, "cpu": { "percent": 50, "cores": [] }, "pidsMax": 128 },
   "ports": [ { "host": 8454, "container": 443 } ],
   "gateway": [ { "hostname": "yesilsaat.citadel3d.com", "port": 8454 } ],
   "volumes": [ { "name": "data", "mountPath": "/data" } ],
