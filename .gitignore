@@ -24,3 +24,6 @@ Thumbs.db
 
 # Ham veri: lisansı netleşmeden repoya girmez (docs/veri_kaynaklari.md)
 data/ham/
+
+# Vite önbelleği
+web/.vite/
