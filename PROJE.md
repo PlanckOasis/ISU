@@ -6,7 +6,7 @@
 
 ## Fikrin net tanımı (takım kararı, 14.12.2026)
 
-> **Tek cümle:** GreenHour (Yeşil Saat), vatandaşlara elektriklerini hangi saatlerde kullanırlarsa yenilenebilir enerjiden en çok yararlanacaklarını gösteren bir web sitesidir.
+> **Tek cümle:** Yeşil Saat, vatandaşlara elektriklerini hangi saatlerde kullanırlarsa yenilenebilir enerjiden en çok yararlanacaklarını gösteren bir web sitesidir.
 
 - **Hedef kitle:** Vatandaşlar, yani evinde elektrik kullanan herkes.
 - **Esas sorun:** Yenilenebilir enerji büyük ölçüde depolanamıyor. Şebekede üretim ve tüketim her an dengede olmak zorunda. Bu yüzden güneşin ve rüzgârın bol olduğu saatlerde üretilen yenilenebilir enerjiden tam verimle yararlanılamıyor. Talebin en yüksek olduğu akşam saatlerinde ise açık, fosil kaynaklı santrallerle kapatılıyor.
@@ -64,7 +64,7 @@ Elektriğin hangi kaynaktan geldiği gün içinde saat saat değişir. Güneşli
 - Ölçüt: **MAE** (CO₂ yoğunluğu, g/kWh) ve "yeşil saat isabeti" (önerilen saatlerin gerçekten en yeşil saatler arasında olma oranı).
 - Basit bir kıyas (baseline): "dünkü aynı saat". Model bundan iyi değilse açıkça söylenir.
 - **Sonuç (EPİAŞ 2024–2026, son 28 gün):** eski §4.5 tahmini (son 4 haftanın aynı günü) MAE'de kıyastan **iyi değildi** (39,8 / 26,5 g/kWh). Seçilen yeni yöntemin sonucu aşağıdaki "Yöntem seçimi ve sonuç" tablosunda (son 28 gün MAE 30,4 / 26,5; isabet %84 / %73).
-- **Yeniden çalıştırma (14.12):** Kaggle sonucu aynı çıktı. EPİAŞ 2024-2026 model sayıları ekip arkadaşının koşusudur, ham CSV olmadığı için yeniden çalıştırılmadı.
+- **Yeniden çalıştırma (14.12):** Kaggle sonucu aynı çıktı. EPİAŞ 2024-2026 sayıları Enes'in koşusu; PR #1 birleştirildikten sonra aynı CSV ile yeniden çalıştırıldı, sonuç aynı (14.12, 13.05).
 - **Önceki sonuç (Kaggle 2018-2023, son 28 gün):** §4.5 tahmini kıyastan **iyi değil** (eski yöntem: MAE 35,5 / 32,2 g/kWh; isabet 0,375 / 0,321). Yeni yöntemle aynı veri: 29,9 / 32,2; isabet 0,384 / 0,321.
 - Sonuç sayıları sunuma ve README'ye girer; uydurulmaz, çalıştırılmadıysa "doğrulanmadı" yazılır.
 
@@ -218,7 +218,7 @@ D. Yayın: Oracle ARM sunucu + myRouter + ücretsiz adres (yedek: GitHub Pages)
 |---|---|
 | Girdi | Geçmiş saatlik üretim (§3) + yarının hava tahmini (bulut, güneş ışınımı, rüzgâr) |
 | Çıktı | Yarın için saat saat "yeşillik" tahmini, en iyi 4 saat, kaynak bazında tepe saatleri, cihaz önerileri |
-| Hesap | Bugün: son 4 haftanın aynı gün ve saatinin ortalaması (`hesapla.py`, hazır). Ek: hava tahminiyle güneş ve rüzgâr düzeltmesi |
+| Hesap | Bugün: seviye dünden, şekil son 7 günden (`hesapla.py`, hazır; seçim §5). Ek: hava tahminiyle güneş ve rüzgâr düzeltmesi |
 | Doğrulama | Son 28 gün test; MAE ve yeşil saat isabeti, "dünkü aynı saat" kıyasıyla (§5) |
 
 **Gereken araştırma ve veri:**
@@ -299,7 +299,7 @@ D. Yayın: Oracle ARM sunucu + myRouter + ücretsiz adres (yedek: GitHub Pages)
 
 **Sunumda cümle:** "Gerçek veride yeşil saatleri bulduk ve tahminimizi test ettik. Bu saatlere kaydırmanın etkisini görmek için gerçek üretim eğrileriyle bir kasaba simülasyonu kurduk."
 
-**Dikkat:** İlk gerçek veri koşusunda (commit `e2eabeb`) tahmin modelinin MAE'si (34,1) "dünkü aynı saat" kıyasından (25,6) kötü; yeşil saat isabeti ise daha iyi (0,83 / 0,73). Sunumda ikisi de dürüstçe yazılır (§5).
+**Not (güncellendi):** İlk koşudaki (Mendeley 2015–2020, commit `e2eabeb`) sayılar artık geçerli değil. Güncel model ve doğrulama sonuçları §5 "Yöntem seçimi ve sonuç" tablosunda.
 
 ## 15. Sayfa planı (kesin kapsam, 14.12.2026 12.10)
 
