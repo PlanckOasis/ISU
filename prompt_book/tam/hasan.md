@@ -409,3 +409,14 @@ Aşağıdaki cevaplar yukarıdaki promptların devamında, bilgisayardaki oturum
 
 ### H16 devamı (birleştirme sürüyor)
 > Ekibin `main`'deki değişiklikleri dalımıza birleştirildi, şimdi GitHub'a gönderiliyor. Bilgisayarında bir GitHub giriş penceresi açılırsa hasanemirkul9-coder ile giriş yap, parolayı sohbete yazma. Sonucu 2–3 dakikada raporlarım.
+
+## H18
+**Prompt (12.30):**
+> 2.eklendi,5.yap(direkt copy paste yap hiçbir şeyi değiştirme)
+
+**Cevap:**
+> **5. madde tamam: Hasan Emir'in kayıtları birebir repoda.** Prompt ve cevaplar hiçbir kelimesi değiştirilmeden (yazım hataların dahil) [`prompt_book/tam/hasan.md`](https://github.com/PlanckOasis/ISU/blob/claude/project-thread-5x2bh7/prompt_book/tam/hasan.md) içinde, özet kayıtlar H01–H17 olarak `prompt_book/hasan.md`'de, sayaç `PROMPT_BOOK.md` tablosunda güncel. Commit: [`56c21aa`](https://github.com/PlanckOasis/ISU/commit/56c21aa) (dal, push edildi). Bu mesajla gelen H18 de eklenecek.
+>
+> **2. madde başladı:** `main`'de mhdkr2012-ai'nin EPİAŞ 2024–2026 saatlik, lisanssız güneş dahil ve PTF'li verisini (commit `726fc71`) buldum. Bilgisayardaki oturum `main`'i dalımıza birleştirip analizi bununla çalıştıracak. Önce şu soruların cevabını raporlayacak: güneş dahil olunca öğlen CO₂ düşüyor mu, "ucuz saat ile yeşil saat aynı değil" bulgusu değişiyor mu, hangi yıl için. Bulgu değişirse ekran, README ve PROJE.md'yi yalnızca sonuçlara uyacak kadar güncelleyecek.
+>
+> Bir uyarı: ekip aynı dosyalara (`data.json`, grafikler, `veri_kaynaklari.md`) yazdığı için PR #1'de yine çakışma çıkabilir. Birleştirmeyi o oturum çözecek, `main`'e almadan önce takıma haber ver.
