@@ -579,6 +579,8 @@ Anahtarlı manifest repoya **commit edilmez**. Repoda yalnızca `<takımdan>` ye
 
 ### Alan adı
 
+**Karar (14.12 13.15):** Yarışma için **sslip.io** kullanılır; hazır, hesap istemez, HTTPS'i denendi. Manifestte `<ALAN-ADI>` = `greenhour.<ip-tireli>.sslip.io` (tam adres takım sohbetinde). Daha akılda kalır bir ad istenirse DuckDNS'e geçilir: yalnızca manifestteki ad ve `SITE_HOST` değişir, kod değişmez.
+
 | Seçenek | Hesap | HTTPS | Not |
 |---|---|---|---|
 | **sslip.io** (`greenhour.<ip-tireli>.sslip.io`) | Gerekmez | Çalıştı (denendi) | **Önerilen.** Adın içinde IP görünür; zaten sitenin adresinden bulunabilir. |

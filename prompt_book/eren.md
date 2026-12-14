@@ -195,4 +195,12 @@
 - **Doğrulama / değişiklik:** İlk kurulum "isolated network" ve "Unsafe unit directory" hatası verdi; ağ satırı eklendi, dizin izinleri 700 yapıldı. HTTP-01 doğrulaması kapıcı yüzünden çalışmayacağı için TLS-ALPN seçildi. Sunucu IP'si repoya yazılmadı.
 - **Commit:** `0d03b47`
 
+### R24 · 14.12 13.15 · Faz 2b
+- **Amaç:** Alan adı kararı.
+- **Prompt:**
+  > tamam domaini ne yapacağız
+- **Çıktı özeti:** Karar sslip.io (denenmiş, hesapsız, HTTPS çalışıyor); DuckDNS isteğe bağlı geçiş yolu. PROJE.md §17'ye yazıldı.
+- **Doğrulama / değişiklik:** sslip.io adresi R23'te dışarıdan HTTPS ile açıldı.
+- **Commit:** (bu commit)
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
