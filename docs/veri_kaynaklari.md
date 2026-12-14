@@ -81,6 +81,8 @@ Sayfaları açılıp özeti okundu; yalnızca metin ve atıf için kullanılır,
 | Aydem Perakende, *Day and Night Tariff / Peak Times*, 15.06.2026 | https://www.aydemperakende.com.tr/en/blog/day-and-night-tariff-peak-times | 14.12.2026 | Üç zamanlı tarife saatleri. **Sayfada TL fiyatı yok; tarife rakamları doğrulanacak** |
 | Brandon, List ve ark., PNAS, 2018 | https://pmc.ncbi.nlm.nih.gov/articles/PMC6431171 | 14.12.2026 | Dürtmenin pik tüketime etkisi (ABD) |
 | List, Pragidis, Price, NBER WP 32837, 2024 | https://nber.org/system/files/working_papers/w32837/w32837.pdf | 14.12.2026 | Dürtme ve yük kaydırma (İsveç) |
+| Çatı GES Atlası & Karekod (EPDK Kurul Kararı 14461, RG 04.04.2026 sayı 33214 atfı) | https://gesatlasi.com.tr/veri/elektrik-tarifeleri/mesken , https://www.karekod.org/blog/elektrik-fiyatlari/ | 14.12.2026 | Çok zamanlı mesken elektrik tarifesi (4 Nisan 2026, KDV hariç: gündüz 4,3755 / puant 6,1725 / gece 2,9386 TL/kWh; EPDK PDF'i erişim engeli nedeniyle üç tutarlı ikincil kaynaktan çapraz doğrulandı) |
+| COP31 Antalya Eylem Gündemi (35x35) & 7552 sayılı İklim Kanunu (RG 09.07.2025, 32951) | https://iklim-hack-cop31.masterfabric.co , `docs/sartname/sartname-09112026.pdf` §2.3 | 14.12.2026 | Slayt 1 politika uyumu ve Türkiye 2053 net sıfır bağlamı |
 
 ## Denenip alınamayanlar (14.12.2026)
 

@@ -136,7 +136,7 @@ Kullanılan araçlar: **Claude Code, Claude, Antigravity, Codex**. Hangi aracın
 [MIT](LICENSE) © 2026 A-Eye takımı, İstanbul Atatürk Fen Lisesi.
 
 ## Public yapmadan önce
-- [ ] Kodda ve git geçmişinde gizli anahtar ya da `.env` yok
-- [ ] `[DOLDURULACAK]` alanı kalmadı
+- [x] Kodda ve git geçmişinde gizli anahtar ya da `.env` yok
+- [x] `[DOLDURULACAK]` alanı kalmadı
 - [x] LICENSE eklendi
 - [ ] Demo videosu ya da ekran görüntüsü bağlantısı eklendi
