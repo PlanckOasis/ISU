@@ -1,5 +1,5 @@
 import type { Veri } from "./veri";
-import { SAATLER, YESIL, SICAK, MENEKSE, fmt, grafik, sa, co2Renk } from "./ortak";
+import { saatOnerisi, kaydirici, SAATLER, YESIL, SICAK, MENEKSE, fmt, grafik, sa, co2Renk } from "./ortak";
 import { kadranCiz } from "./kadran";
 import { reduce } from "./ortak";
 import { animasyon } from "./hareket";
@@ -32,27 +32,23 @@ export function sayfaYesil(el: HTMLElement, v: Veri) {
         </div>
       </div>
     </section>
-    <section class="ekran etki" id="hesap"><div class="ic">
-      <h2>Saati değiştirince ne olur?</h2>
-      <div class="iki-sutun"><div>
-          <div class="ayarlar">
-            <label>Ne zaman kullanıyorsun?<output for="sec"></output>
-              <input id="sec" type="range" min="0" max="23" step="1" value="${v.etki_1_kwh?.eski_saat ?? 19}">
-            </label>
-            <label>Ne kadar elektrik?<input id="kwh" type="number" min="0.1" step="0.1" value="1" aria-label="Tüketim, kWh"><span>kWh</span>
-              <input id="miktar" type="range" min="0.1" max="10" step="0.1" value="1" aria-label="Tüketimi kaydır">
-            </label>
-            <div class="olcutler"><label><input type="radio" name="olcut" value="co2" checked>Daha az CO₂</label><label><input type="radio" name="olcut" value="fiyat">Düşük toptan fiyat</label></div>
-          </div>
-          <p id="sonuc" aria-live="polite" class="buyuk"></p>
-          <p class="not">TL toptan piyasa fiyatıdır (PTF), faturan değil. ${v.veri_araligi[0].slice(0, 4)}–${v.veri_araligi[1].slice(0, 4)} saatlik ortalamasıyla hesaplanır.</p>
-      </div><div>
-      <h3>Türkiye geneli · ${v.veri_araligi.map(t => t.slice(0,4)).join("–")}</h3>
-      <div class="bulgu">En düşük CO₂ saatleri ${aralik(v.ortalama_yesil_saatler)} (${sa(temiz.saat)}: ${fmt(temiz.co2)} g/kWh). En düşük toptan fiyat ${sa(ucuz.saat)} (${fmt(ucuz.fiyat)} TL/MWh) saatinde. En yüksek fiyat ${sa(pahali.saat)} (${fmt(pahali.fiyat)} TL/MWh). ${ortusuyor ? "Ucuz saat ile yeşil saat örtüşüyor." : "Ucuz saat ile yeşil saat örtüşmüyor."}</div>
-      </div></div></div></section>
-    ${hikayeHtml(v)}
-    ${simHtml()}
-
+    <section class="ekran hesap-afis" id="hesap"><div class="ic">
+      <h2>Saati <em>kaydır.</em></h2>
+      <div class="afis-icerik">
+        <div class="ayar">
+          <label for="sec">Kullandığın saat <output for="sec"></output></label>
+          <input id="sec" type="range" min="0" max="23" step="1" value="${v.etki_1_kwh?.eski_saat ?? 19}">
+          <label for="miktar">Tüketim <span><input id="kwh" type="number" min="0.1" step="0.1" value="1" aria-label="Tüketim, kWh"> kWh</span></label>
+          <input id="miktar" type="range" min="0.1" max="10" step="0.1" value="1">
+          <div class="olcutler"><label><input type="radio" name="olcut" value="co2" checked>En temiz saat</label><label><input type="radio" name="olcut" value="fiyat">En ucuz toptan fiyat</label></div>
+        </div>
+        <div id="sonuc" aria-live="polite"></div>
+      </div>
+      <p class="hesap-not">Türkiye ortalaması · ${v.veri_araligi.map(t=>t.slice(0,4)).join("–")} · Toptan fiyat, ev tarifesinden farklıdır.</p>
+    </div></section>
+    <div class="dip">
+    <details><summary>Saatlik grafikler</summary>
+      <p>En düşük CO₂ yoğunluğu ${sa(temiz.saat)}. Toptan fiyat ${sa(ucuz.saat)} saatinde en düşük, ${sa(pahali.saat)} saatinde en yüksek. ${ortusuyor ? "En ucuz saat yeşil aralıkta." : "En ucuz saat yeşil aralığın dışında."}</p>
     <section class="ekran sakin"><div class="ic">
       <h2>Saat saat CO₂ ve fiyat</h2>
       <div class="grafik-izgara">
@@ -66,28 +62,39 @@ export function sayfaYesil(el: HTMLElement, v: Veri) {
       <details><summary>Kaynak dağılımı (saate göre)</summary><img class="grafik" src="./grafik1_saatlik_kaynak.png" alt="Saatlik kaynak dağılımı" /></details>
     </div></section>
 
+    </details>
+    <details><summary>Tahmin ne kadar doğru?</summary>
     <section class="ekran sakin dogrulama"><div class="ic">
-      <h2>Tahmin ne kadar doğru?</h2>
+
       <table><tr><th>Test</th><th>Model MAE</th><th>Kıyas MAE</th><th>Model isabet</th><th>Kıyas isabet</th></tr>
         ${satir(`Son ${d28.test_gun_sayisi} gün`, d28)}${d365 ? satir(`Son ${d365.test_gun_sayisi} gün`, d365) : ""}</table>
       <p class="not">MAE: ortalama sapma (g CO₂/kWh), düşük iyidir. Kıyas: "dünkü aynı saat". İsabet: önerilen 4 saatin gerçekten en yeşil 4 saat arasında olma oranı. Tahmin yalnızca geçmiş veriden yapılır.</p>
       <h2>Bu sonuçların sınırları</h2>
       ${sinirlarHtml(v)}
-    </div></section>`;
+    </div></section></details>
+    <details><summary>Tarife ve karbon</summary>${hikayeHtml(v)}</details>
+    <details><summary>Kasaba simülasyonu · Örnek veri</summary>${simHtml()}</details>
+    </div>`;
 
+  let secilenSaat: number | undefined;
   const kad = el.querySelector<HTMLElement>("#kadran")!;
   const tarih = (t: string) => new Date(t.slice(0,10) + "T12:00:00").toLocaleDateString("tr-TR", {day:"numeric", month:"long", year:"numeric"});
   const modCiz = (m: string) => {
     const tahmin = m === "yarin";
     durum.tahmin = tahmin;
+    secilenSaat = undefined;
     el.querySelectorAll<HTMLButtonElement>("[data-mod]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mod === m)));
     const saatler = tahmin ? y.yesil_saatler : v.ortalama_yesil_saatler;
     el.querySelector("#aralik")!.textContent = aralik(saatler).replace("–"," – ");
     el.querySelector("#donem")!.textContent = tahmin ? `EPİAŞ verileriyle tahmin · ${tarih(y.tarih)}` : `EPİAŞ · ${v.veri_araligi.map(tarih).join(" – ")}`;
-    kadranCiz(kad, { co2: tahmin ? y.co2 : ort.map(s => s.co2), yesil: tahmin ? [] : ort.map(s => s.yesil_oran), yesilSaatler: saatler });
+    kadranCiz(kad, { co2: tahmin ? y.co2 : ort.map(s => s.co2), yesil: tahmin ? [] : ort.map(s => s.yesil_oran), yesilSaatler: saatler },h => {secilenSaat=h;});
   };
   el.querySelector<HTMLButtonElement>("#eve")!.onclick = () => document.querySelector<HTMLButtonElement>("[data-s=evim]")!.click();
   el.querySelector<HTMLButtonElement>("#etki")!.onclick = () => {
+    if(secilenSaat!==undefined) {
+      el.querySelector<HTMLInputElement>("#sec")!.value=String(secilenSaat);
+      hesapla();
+    }
     el.querySelector("#hesap")!.scrollIntoView({behavior:reduce()?"instant":"smooth"});
     el.querySelector<HTMLInputElement>("#sec")!.focus({preventScroll:true});
   };
@@ -99,16 +106,19 @@ export function sayfaYesil(el: HTMLElement, v: Veri) {
   const hesapla = () => {
     const kwh = +(el.querySelector<HTMLInputElement>("#kwh")!.value) || 0, sec = +el.querySelector<HTMLInputElement>("#sec")!.value;
     el.querySelector("output[for=sec]")!.textContent=sa(sec);
-    el.querySelector("#sec")!.setAttribute("aria-valuetext",sa(sec));
+    kaydirici(el.querySelector<HTMLInputElement>("#sec")!,sa(sec));
+    kaydirici(miktar,fmt(kwh,1)+" kWh");
     if (kwh <= 0) { el.querySelector("#sonuc")!.textContent = "Sıfırdan büyük bir tüketim gir."; return; }
     const olcut = el.querySelector<HTMLInputElement>("[name=olcut]:checked")!.value;
     const hedef = ort.reduce((a, b) => ((olcut === "fiyat" ? b.fiyat < a.fiyat : b.co2 < a.co2) ? b : a));
     const donem = v.veri_araligi.map(t => t.slice(0,4)).join("–");
     const g = kwh * (ort[sec].co2 - hedef.co2), tl = (kwh * (ort[sec].fiyat - hedef.fiyat)) / 1000;
-    const c = g < 0 || tl < 0 ? " Ölçütler çelişiyor: birinde kazanırken ötekinde kaybediyorsun." : "";
-    el.querySelector("#sonuc")!.innerHTML = hedef.saat === sec
-      ? `${sa(sec)} zaten ${olcut === "fiyat" ? "en ucuz" : "en düşük CO₂'li"} saat.`
-      : `${sa(sec)} yerine ${sa(hedef.saat)}: <strong class="mono">${fmt(Math.abs(g), 1)} g</strong> CO₂ ${g >= 0 ? "daha az" : "DAHA FAZLA"}, toptan fiyatla <strong class="mono">${fmt(Math.abs(tl), 2)} TL</strong> <small class="not">(${donem})</small> ${tl >= 0 ? "daha ucuz" : "DAHA PAHALI"}.${c}`;
+    const sonuc=el.querySelector("#sonuc")!;
+    const fark = hedef.saat===sec ? "Zaten en uygun saattesin" :
+      `${fmt(Math.abs(g),1)} g ${g>=0?"daha az":"daha fazla"} CO₂`;
+    sonuc.innerHTML = saatOnerisi(hedef.saat===sec ? "Seçtiğin saat" : sa(sec)+" yerine",hedef.saat,fark)
+      + (hedef.saat===sec ? "" : `<small>Toptan fiyat · ${fmt(Math.abs(tl),2)} TL ${tl>=0?"daha düşük":"daha yüksek"} (${donem})</small>`)
+      + (g<0||tl<0 ? "<small>En ucuz ve en temiz saatler farklı.</small>" : "");
   };
   const miktar = el.querySelector<HTMLInputElement>("#miktar")!, sayi = el.querySelector<HTMLInputElement>("#kwh")!;
   miktar.oninput=()=>{ sayi.value=miktar.value; hesapla(); };

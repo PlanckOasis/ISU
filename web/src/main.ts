@@ -1,3 +1,4 @@
+import "@fontsource/archivo-black/index.css";
 import "@fontsource-variable/manrope/index.css";
 import "@fontsource-variable/fraunces/standard-italic.css";
 import "@fontsource-variable/jetbrains-mono/index.css";

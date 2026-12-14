@@ -1,6 +1,6 @@
 import { Chart, registerables } from "chart.js";
 Chart.register(...registerables);
-Chart.defaults.font.family = '"General Sans", system-ui, sans-serif';
+Chart.defaults.font.family = '"Manrope Variable", system-ui, sans-serif';
 const css = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 Chart.defaults.color = css("--soluk");
 Chart.defaults.borderColor = css("--cizgi");
@@ -25,4 +25,22 @@ export function co2Renk(c: number, mn: number, mx: number) {
   const [a, b, u] = t < 0.5 ? [css("--yesil"), css("--kehribar"), t * 2] : [css("--kehribar"), css("--kizil"), (t - 0.5) * 2];
   const A = hexRgb(a), B = hexRgb(b);
   return `rgb(${A.map((x, i) => Math.round(x + (B[i] - x) * u)).join(",")})`;
+}
+
+// İki hesaplayıcıda da aynı saat ve fark düzeni.
+export function saatOnerisi(baslik:string, saat:number, fark:string) {
+  return `<div class="afis-saat">
+    <span>${baslik}</span>
+    <b>${sa(saat)}
+      <svg aria-hidden="true" viewBox="0 0 300 48" preserveAspectRatio="none">
+        <path d="M7 32 Q114 3 290 20 Q194 14 55 39"/>
+      </svg>
+    </b>
+    <strong>${fark}</strong>
+  </div>`;
+}
+export function kaydirici(input:HTMLInputElement, deger:string) {
+  input.setAttribute("aria-valuetext",deger);
+  const oran=(+input.value-Number(input.min))/(Number(input.max)-Number(input.min));
+  input.style.setProperty("--dolu", (oran*100)+"%");
 }
