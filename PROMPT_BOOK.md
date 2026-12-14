@@ -9,7 +9,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 
 | Üye | Dosya | Kayıt | ★ Önemli |
 |---|---|---|---|
-| Emir | [prompt_book/emir.md](prompt_book/emir.md) | 81 | 27 |
+| Emir | [prompt_book/emir.md](prompt_book/emir.md) | 82 | 28 |
 | Enes | [prompt_book/enes.md](prompt_book/enes.md) | 3 | 2 |
 | Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 31 | 13 |
 | Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 43 | 14 |
@@ -256,3 +256,11 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 - **Çıktı özeti:** Kaydırmalı saat, anlık karşılaştırma, Evim ve geçişler.
 - **Doğrulama:** npm run build, Chrome ekran denemeleri. Fiziksel cihaz testi yapılmadı.
 - **Commit:** 6057bf7
+
+### P19 · 15.05 · Faz 3
+- **Araç:** OpenAI Codex (GPT-6)
+- **Amaç:** Evim ve etki hesabı arayüzlerini sadeleştirmek.
+- **Prompt ve yanıt:** [E82](prompt_book/tam/emir.md#e82)
+- **Çıktı özeti:** Cihaz simgeleri, anlık öneri, açılır teknik ayrıntılar.
+- **Doğrulama:** npm run build ve Chrome ekran testleri. Fiziksel telefon testi yapılmadı.
+- **Commit:** 6a13a06
