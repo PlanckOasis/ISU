@@ -1,0 +1,21 @@
+{
+	http_port 8080
+	https_port 8443
+	auto_https disable_redirects
+}
+
+{$SITE_HOST} {
+	tls {
+		issuer acme {
+			disable_http_challenge
+		}
+	}
+	encode gzip
+	handle /api/* {
+		reverse_proxy 127.0.0.1:3000
+	}
+	handle {
+		root * /srv
+		file_server
+	}
+}

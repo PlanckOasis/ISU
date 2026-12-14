@@ -23,6 +23,25 @@ function ardisikGun(k: Kayit): number {
 export function sayfaPlan(el: HTMLElement, v: Veri) {
   if (!durum.isler.length) profilYukle("aile");
   const engelli = new Array(24).fill(false);
+  let yzNot = "", yzMetin = "";
+  const yzSor = async () => {
+    yzNot = "YZ okuyor…"; ciz();
+    try {
+      const r = await fetch("/api/plan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ metin: yzMetin }) });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.hata || "HTTP " + r.status);
+      engelli.fill(false);
+      for (const [a, b] of j.musait_degil as [number, number][]) for (let h = a; h < b; h++) engelli[h % 24] = true;
+      const yeni = (j.gorevler as { cihaz: string; sure_saat: number | null }[]).flatMap((g) => {
+        const c = durum.cihazlar.find((x) => x.id === g.cihaz); if (!c) return [];
+        const eski = durum.isler.find((i) => i.cihaz.id === c.id);
+        return [{ cihaz: c, baslangic: eski ? eski.baslangic : 20, sure: g.sure_saat ?? c.sure_saat }];
+      });
+      durum.isler = yeni;
+      yzNot = `YZ (${j.model}) ${yeni.length} işi ve müsait olmadığın saatleri tabloya çevirdi. Hesabı YZ değil, uygulama yapar. Evim'de saati olmayan işlerde eski saat 20.00 varsayıldı.`;
+    } catch (e) { yzNot = `YZ'ye ulaşılamadı (${(e as Error).message}). Saatleri aşağıdan elle işaretleyebilirsin; plan YZ olmadan da çalışır.`; }
+    ciz();
+  };
   const ciz = () => {
     const isler = durum.isler.filter((i) => i.cihaz.ertelenebilir);
     const plan = planla(isler, engelli, v.yarin_tahmini.co2);
@@ -39,7 +58,12 @@ export function sayfaPlan(el: HTMLElement, v: Veri) {
         <h1>Hangi saatlerde müsait değilsin?</h1>
         <p class="buyuk">İşaretli saatlere iş konmaz. Planı yarının tahminine (${v.yarin_tahmini.tarih}) göre yaparız. <span class="etiket-sentetik">Örnek/sentetik veri</span></p>
         <div class="saatler">${engelli.map((e, h) => `<label><input type="checkbox" data-h="${h}" ${e ? "checked" : ""}><span>${String(h).padStart(2, "0")}</span></label>`).join("")}</div>
-        <p class="not" style="margin-top:12px">İşler "Evim" sayfasındaki ertelenebilir işlerdir. YZ ile anlatma kutusu yakında. Plan YZ olmadan da çalışır.</p>
+        <p class="not" style="margin-top:12px">İşler "Evim" sayfasındaki ertelenebilir işlerdir. Plan YZ olmadan da çalışır.</p>
+        <label for="yz-metin"><strong>Ya da gününü yaz, YZ tabloya çevirsin:</strong></label>
+        <textarea id="yz-metin" rows="3" maxlength="1000" style="width:100%" placeholder="Örn: Bugün çamaşır ve bulaşık makinesi çalışacak, ütü 1 saat. 8-17 okuldayım, 23'ten sonra uyurum."></textarea>
+        <p class="not">Ad, adres, telefon yazma. Metin kaydedilmez.</p>
+        <button class="eylem" id="yz-sor">YZ ile doldur</button>
+        ${yzNot ? `<p class="not" role="status">${yzNot.replace(/</g, "&lt;")}</p>` : ""}
       </div></section>
       <section class="ekran sakin"><div class="ic">
         <h2>Plan: günde <span class="mono">${fmt(kazanc, 1)} g</span> CO₂ daha az.</h2>
@@ -64,6 +88,9 @@ export function sayfaPlan(el: HTMLElement, v: Veri) {
       else delete k2[g][c.dataset.k!];
       yaz(k2); ciz();
     }));
+    const kutu = el.querySelector<HTMLTextAreaElement>("#yz-metin")!;
+    kutu.value = yzMetin; kutu.oninput = () => (yzMetin = kutu.value);
+    el.querySelector<HTMLButtonElement>("#yz-sor")!.onclick = () => { if (yzMetin.trim()) yzSor(); };
     el.querySelector<HTMLButtonElement>("#sifirla")!.onclick = () => { localStorage.removeItem(ANAHTAR); ciz(); };
   };
   ciz();
