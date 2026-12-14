@@ -11,7 +11,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 |---|---|---|---|
 | Emir | [prompt_book/emir.md](prompt_book/emir.md) | 41 | 13 |
 | Enes | [prompt_book/enes.md](prompt_book/enes.md) | 3 | 2 |
-| Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 13 | 7 |
+| Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 14 | 8 |
 | Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 0 | 0 |
 
 - Emir'in 13 Aralık kayıtları (E01–E09) **açılış öncesi hazırlıktır**: MCP kurulumu, şartname okuma, takım tanıtımı. Kod, tasarım veya sunum üretilmedi.
@@ -102,3 +102,12 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 - **Çıktı özeti:** `PROJE.md` §13: A kullanım × kaynak, B yeşil saatler, C YZ planlayıcı (NVIDIA NIM), D yayın (Oracle + myRouter). Araştırma maddeleri A1–D5 ve sorumlu tablosu.
 - **Doğrulama / değişiklik:** YZ anahtarı yalnızca sunucuda tutulacak şekilde yazıldı; YZ sayı üretmez, B'nin tablosunu kullanır; YZ çalışmazsa kural tabanlı yedek var.
 - **Commit:** `4e0233c`
+
+### P5 · 12.15 · Faz 2a
+- **Araç:** Claude (Claude Code, Opus 5.5)
+- **Amaç:** Etkiyi gösterme yöntemi: kasaba simülasyonu mu, gerçek veri mi. Kişi dosyasında karşılığı: Eren R14.
+- **Prompt (kısaltılmış, tam metin [eren.md R14](prompt_book/eren.md)):**
+  > … Sen bunu mu önerirsin yoksa gerçek hayat, tamamıyla gerçek hayat verisiyle verileri göstererek işte çıkarım yaptık dememizi mi önerirsin?
+- **Çıktı özeti:** `PROJE.md` §14: gerçek veri ana kanıt, simülasyon "örnek/sentetik" etiketli demo; eğriler gerçek veriden, toplam kWh sabit, birden çok gün ve tohum.
+- **Doğrulama / değişiklik:** Veri setinin güneş eksikliği nedeniyle güneş eğrisi Open-Meteo'dan alınacak.
+- **Commit:** `e501a25`

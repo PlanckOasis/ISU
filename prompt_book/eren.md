@@ -115,4 +115,12 @@
 - **Doğrulama / değişiklik:** myRouter'ın ne yaptığı kendi proje raporundan okundu (SSH ajanı, Podman, HAProxy 80/443). NIM anahtarının "her sayfada girilmeden çalışması" isteği, anahtar tarayıcıya hiç gitmeyecek şekilde sunucu ucuna bağlandı (şartname 8.2, 11). Akıllı sayaç prototipe bağlanmadı, "zorluklar"a yazıldı. Sunucu IP'si repoya yazılmadı.
 - **Commit:** `4e0233c`
 
+### R14 ★ · 14.12 12.15 · Faz 2a
+- **Amaç:** Yapılacaklar listesini fikir dosyasına aktarmak, fazlalıkları görmek; gösterim yöntemine karar vermek (kasaba simülasyonu mu, gerçek veri mi).
+- **Prompt (kısaltılmış):**
+  > Bu hazırladığın yapılacaklar listesini bir tane fikir dosyasının varsa işte onun içine de aktar. Orada fazlalık bir şey varsa, bunların dışında ekstra bir şey varsa bana söyle [...] Simülasyon üzerinde işte bir kasabayı besleyen 3 tane elektrik kaynağı [...] biri rüzgar türbini, biri güneş paneli, biri termik santral. [...] Sen bunu mu önerirsin yoksa gerçek hayat, tamamıyla gerçek hayat verisiyle verileri göstererek işte çıkarım yaptık dememizi mi önerirsin?
+- **Çıktı özeti:** Fikir dosyası zaten PROJE.md (liste §13'te). PROJE.md §14: gerçek veri ana kanıt + gerçek eğrilerden ölçeklenmiş kasaba simülasyonu, kuralları ve ölçütleri. Fazlalıklar kullanıcıya listelendi.
+- **Doğrulama / değişiklik:** Takım arkadaşının veri notu okundu: veri setinde lisanssız güneş yok, bu yüzden simülasyonun güneş eğrisi Open-Meteo ışınımından alınacak diye yazıldı. Model MAE'sinin kıyastan kötü olduğu not edildi.
+- **Commit:** `e501a25`
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->

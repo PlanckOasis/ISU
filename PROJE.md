@@ -268,7 +268,7 @@ D. Yayın: Oracle ARM sunucu + myRouter + ücretsiz adres (yedek: GitHub Pages)
 | Etiket | Kaynak ve tarih | Her grafikte **"örnek/sentetik veri (simülasyon)"** (şartname 8.2) |
 
 **Simülasyonun güvenilir olması için kurallar:**
-- Güneş ve rüzgâr üretim **eğrileri gerçek veriden** alınır (seçilen bir bölgenin ya da Türkiye'nin saatlik güneş/rüzgâr profili, kasaba boyutuna ölçeklenir). Sadece ölçek sentetiktir.
+- Güneş ve rüzgâr üretim **eğrileri gerçek veriden** alınır (seçilen bir bölgenin ya da Türkiye'nin saatlik güneş/rüzgâr profili, kasaba boyutuna ölçeklenir). Sadece ölçek sentetiktir. **Güneş eğrisi için:** Mendeley/EPİAŞ verisinde lisanssız güneş üretimi yok, güneş payı çok düşük görünür (`docs/veri_kaynaklari.md`). Güneşin saatlik şekli bu yüzden Open-Meteo güneş ışınımından alınır; rüzgâr eğrisi veriden ya da Open-Meteo rüzgâr hızından.
 - Termik santral açığı kapatır: termik = max(0, talep − güneş − rüzgâr). Depolama yok; fazla yenilenebilir "kullanılamayan" olarak ayrıca gösterilir (esas sorunumuz tam bu).
 - Rastgele kullanım ile planlı kullanımda **toplam kWh aynıdır**, yalnızca saatler değişir. Aksi hâlde kazanç hileli görünür.
 - Aynı simülasyon birkaç farklı gün (güneşli, bulutlu, rüzgârlı) ve birkaç rastgele tohum ile koşulur; ortalama ve aralık verilir, tek iyi gün seçilmez.
