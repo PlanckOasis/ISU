@@ -209,6 +209,14 @@
   > para vermiyeceğim hali hazırda citadel3d.com adında bir domainim var bunun önüne yeşilsaat.citadel3d.com olsa mesela olmaz mı · neden ben otomatik yapmanı istiyorum cloudflare mcp bağlı değil mi? · hostinger dan almıştım domaini domain adresi citadel3d.com
 - **Çıktı özeti:** Alan adı Hostinger'da kayıtlı ama DNS'i Cloudflare'de. Cloudflare CLI (`cf`) kuruldu, kullanıcı tarayıcıdan onay verdi; `yesilsaat.citadel3d.com` A kaydı DNS only eklendi. Deneme servisine ikinci ad bağlandı, Let's Encrypt sertifikası alındı, HTTPS dışarıdan doğrulandı. PROJE.md §17 kararı güncellendi.
 - **Doğrulama / değişiklik:** "ş" harfli ad yerine ASCII `yesilsaat` seçildi. Cloudflare'in genel DNS'i kaydı çözdü; okul ağının DNS'i henüz çözmedi (eski boş cevabı önbellekte tutuyor), bu not edildi. Mevcut citadel3d.com sitesi etkilenmedi.
-- **Commit:** (bu commit)
+- **Commit:** R25 ile aynı commit
+
+### R26 · 14.12 13.40 · Faz 2b
+- **Amaç:** Yeni adreste deneyebilmek için bir görsel.
+- **Prompt:**
+  > bu adrese bir görsel falan hazırlayabilir misin deneyebileyim
+- **Çıktı özeti:** Gerçek `data.json` (EPİAŞ 2024–2026) ile tek sayfalık deneme sayfası: saatlik CO₂ çubukları, en temiz 4 saat yeşil, 4 özet sayı, kaynak satırı. Sunucuya yüklendi, Caddy dosya sunacak şekilde değiştirildi. Sayfa repoya girmedi (asıl site başka üyede).
+- **Doğrulama / değişiklik:** Tarayıcıda açılıp ekran görüntüsüyle kontrol edildi. Veride en kirli saat 05.00 çıktı; "akşam en kirli" varsayımı bu veriyle desteklenmiyor (PROJE.md §12).
+- **Commit:** Yok
 
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
