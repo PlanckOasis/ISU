@@ -109,3 +109,12 @@ Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden 
 - **Çıktı özeti:** `web/` iskeleti (Vite, TypeScript, Chart.js): yeşil saat çipleri, saatlik CO₂ grafiği, cihaz tasarruf hesabı, doğrulama kartı; `data.json` yoksa "veri henüz yok" der. Veri **indirilemedi**: bu oturumun ağı EPİAŞ, Kaggle, Open-Meteo ve Ember adreslerine izin vermiyor (HTTP 403).
 - **Doğrulama / değişiklik:** `npm run build` geçti. `analysis/hesapla.py` ile geçici **sentetik** bir CSV'den üretilen JSON ile ekran açıldı, tasarruf cümlesi ve grafik hatasız çalıştı (konsolda hata yok). Bu test verisi ve çıktıları silindi, commit edilmedi; gerçek veriyle **henüz denenmedi**. Takımdan biri Kaggle CSV'yi indirince `python analysis/hesapla.py data/ham/<dosya>.csv` ile denenecek.
 - **Commit:** `7a5c2e7`
+
+### P7 · 11.36 · Faz 2a
+- **Araç:** Claude (Claude Code, Sonnet 5.5)
+- **Amaç:** İnternetten çekilebilen her veriyi indirmek ve rapor vermek.
+- **Prompt:**
+  > şimdi sen ne kadar veri alabildin? internetten kaynaklarını fetchleybileceğimiz ne kadar verimiz varsa onu  kullanacağız bana rapor ver
+- **Çıktı özeti:** 12 adrese erişim denendi. Yalnızca GitHub (raw.githubusercontent.com ve api.github.com) açıktı. OWID energy-data'dan Türkiye'nin 41 yıllık (1985–2025) yıllık verisi indirildi (`data/ham/owid_turkiye_yillik.csv`, git dışı). EPİAŞ, Kaggle, Open-Meteo, Ember, Electricity Maps, ENTSO-E, Mendeley, Dünya Bankası ve Global Solar Atlas ağ politikası yüzünden (HTTP 403) indirilemedi.
+- **Doğrulama / değişiklik:** İndirilen dosya pandas ile okundu, 41 satır, 2025 için karbon yoğunluğu 474,7 g/kWh görüldü. Bu veri yıllıktır, saatlik değildir; saatlik analiz için yeterli değil. Lisans README'sinden okundu (CC BY 4.0, üçüncü taraf bileşenleri ayrı).
+- **Commit:** `2bf1a29`
