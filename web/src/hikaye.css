@@ -50,3 +50,40 @@
   .gun-serit { transition: none; }
   .yanan .k { transition: none; }
 }
+
+/* Kasaba simülasyonu (simulasyon.ts). --gok: 0 gece, 1 öğlen; zemin buna göre açılır. */
+.sim h2 { max-width: 20ch; }
+.sim-kontrol { display: flex; align-items: center; gap: 16px 20px; flex-wrap: wrap; margin: 22px 0 18px; }
+.sim-oynat { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 20px; border-radius: 999px; border: 1px solid var(--vurgu); background: var(--vurgu); color: var(--vurgu-yazi); font: inherit; font-weight: 500; font-size: 16px; cursor: pointer; transition: background .3s var(--egri), transform .2s var(--egri); }
+.sim-oynat:hover { background: var(--vurgu-koyu); } .sim-oynat:active { transform: scale(.97); }
+.sim-oynat svg { width: 16px; height: 16px; fill: currentColor; }
+.sim-oynat .dur, .sim-oynat[aria-pressed="true"] .oynat { display: none; } .sim-oynat[aria-pressed="true"] .dur { display: inline; }
+.sim-saat { font-size: clamp(30px, 3.4vw, 44px); font-weight: 600; letter-spacing: -.04em; min-width: 4.2ch; color: var(--yazi); }
+.sim-cubuk { flex: 1 1 260px; accent-color: var(--vurgu); padding: 0; border: 0; background: none; }
+.kasabalar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 40px); }
+.kasaba { margin: 0; }
+.kasaba figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.k-ad { font-family: var(--baslik); font-weight: 600; font-size: clamp(20px, 2vw, 26px); color: var(--yazi); }
+.kasaba.var .k-ad { color: var(--yesil); }
+.k-sayac { font-size: 18px; color: var(--yazi); }
+.kasaba svg { width: 100%; height: auto; display: block; }
+.kasaba .zemin { fill: color-mix(in srgb, var(--panel) calc(100% - var(--gok, 0) * 55%), #6f8f7c); transition: fill .5s var(--egri); }
+.kasaba .cati { fill: #24332C; } .kasaba .govde { fill: #2E4036; }
+.kasaba .pencere { fill: #18231E; transition: fill .35s var(--egri), filter .35s var(--egri); }
+.kasaba .pencere.yanik { filter: drop-shadow(0 0 5px currentColor) brightness(1.1); }
+.kasaba .agac { fill: #1F4A33; }
+.sim-sonuc { margin: clamp(22px, 4vh, 36px) 0 10px; border-top: 2px solid var(--yazi); }
+.s-satir { display: grid; grid-template-columns: minmax(180px, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px clamp(16px, 3vw, 40px); align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--cizgi); }
+.s-ad { font-family: var(--baslik); font-weight: 600; font-size: clamp(18px, 1.8vw, 24px); color: var(--yazi); }
+.s-ad small { display: block; font-family: var(--metin); font-weight: 400; font-size: 14px; color: var(--soluk); }
+.s-r { font-size: clamp(24px, 2.8vw, 38px); font-weight: 600; letter-spacing: -.04em; color: var(--yazi); line-height: 1.1; }
+.s-r small { font-family: var(--metin); font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--soluk); }
+.s-satir.tr .s-r:nth-child(2) { color: var(--yesil); }
+.benimseme { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 14px 0 8px; font-size: 15px; color: var(--soluk); }
+.benimseme input { flex: 0 1 260px; accent-color: var(--vurgu); padding: 0; border: 0; background: none; }
+.benimseme output { font-size: 18px; color: var(--yazi); min-width: 4ch; }
+.sim-not { max-width: 95ch; }
+@media (max-width: 760px) {
+  .kasabalar { grid-template-columns: 1fr; }
+  .s-satir { grid-template-columns: 1fr 1fr; } .s-ad { grid-column: 1 / -1; }
+}
