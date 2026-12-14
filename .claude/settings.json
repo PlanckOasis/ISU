@@ -1,0 +1,12 @@
+{
+  "enableAllProjectMcpServers": true,
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/prompt-gunlugu.mjs\"" }
+        ]
+      }
+    ]
+  }
+}

@@ -16,7 +16,12 @@ Hackathon ürünü. **Repo şimdilik gizli; teslimden önce public yapılacak.**
 _Teknoloji seçilince doldurulacak._
 
 ## Klasörler
-- `docs/` — fikir, mimari, sunum notları
+- `docs/sartname/` — Uygulama Şartnamesi (09.11.2026); çelişkide esas belge
+- `docs/prompt_gunlugu.md` — tüm promptların ham kaydı (Claude Code'da otomatik)
+- `docs/veri_kaynaklari.md` — Veri Kaynakları Listesi (teslim)
+- `PROMPT_BOOK.md` — Prompt Book + YZ Kullanım Beyanı (teslim)
+- `AGENTS.md` / `CLAUDE.md` — YZ ajanlarına kurallar
+- `tools/iklim-hackathon-mcp.mjs` — hackathon bilgi MCP'si (`.mcp.json` ile Claude Code'da otomatik açılır)
 
 ## Public yapmadan önce
 - [ ] Gizli anahtar / `.env` repoda yok (`git log -p | grep -i key` kontrol)
