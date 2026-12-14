@@ -71,6 +71,7 @@ Kaggle dosyasında tüketim − toplam üretim farkı, Ember'e göre eksik olan 
 ## Denenip alınamayanlar (14.12.2026)
 
 - EPİAŞ Şeffaflık API: PTF, gerçek zamanlı üretim ve tüketim uçları giriş (TGT) istiyor, veri çekilmedi.
+
 **EPİAŞ kullanım şartı (not)**
 - EPİAŞ, Şeffaflık Platformu'nu mevzuat gereği genel piyasa verilerini (fiyat, hacim vb.) kamuya açık yayımlamak için işletir ([Şeffaflık Platformu hakkında](https://www.epias.com.tr/about-transparency-platform)). Veriye ücretsiz bir hesapla erişilir.
 - Platformda CC BY gibi açık bir veri lisansı metni **bulamadık**. EPİAŞ, veri paylaşan kurumlardan gelen verinin doğruluğundan sorumlu olmadığını belirtir.
