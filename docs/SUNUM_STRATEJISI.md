@@ -4,7 +4,7 @@
 
 ## 1. Güçlü yanlar
 
-1. **Gerçek veri, çalışan prototip.** EPİAŞ 2024–2026 saatlik veri, veri sayfası `data.json`'ı okuyor. Ö2 + Ö3 (toplam %40) burada.
+1. **Gerçek veri, çalışan prototip.** EPİAŞ 2024–2026 saatlik veri, arayüz `data.json`'ı okuyor. Ö2 + Ö3 (toplam %40) burada.
 2. **Dürüst doğrulama.** Test ayrımı, MAE ve "dünkü aynı saat" kıyası var. Modelin son 28 günde kıyastan kötü olduğunu kendiniz söylemeniz jüriye (bilişim/YZ uzmanı) güven verir (Ö2, Ö7).
 3. **Kendi hatasını yakalamış bulgu.** Kaggle 2018–2023'te lisanssız güneş eksikti ve en yeşil saat akşam çıkıyordu. Lisanssız güneş eklenince en düşük CO₂ saatleri 11–14'e geçti. Bu, "veriyi sorguladık" hikâyesidir ve çok az takımda olur.
 4. **İki ölçüt örtüşüyor.** En ucuz saat (12.00, 1.357 TL/MWh) ile en düşük CO₂ (12.00, ~323 g/kWh) aynı: kullanıcıya "ya para ya iklim" dedirtmiyor. 20.00'de PTF 3.118, CO₂ ~377.
@@ -16,14 +16,14 @@
 
 | # | Zayıf yan | Jüri sorusu | Önerilen cevap |
 |---|-----------|-------------|----------------|
-| 1 | **PTF toptan fiyat**, evin faturası değil | "Ev gerçekten 1,73 TL kazanır mı?" | "Hayır, tek zamanlı tarifede kazanmaz. TL, toptan piyasadaki maliyet farkını gösterir. Üç zamanlı tarifede ev bunu kısmen görür." (Tarifede 17–22 zaten 'puant' ve en pahalı; bkz. §4 kaynak 7.) |
+| 1 | **PTF toptan fiyat**, evin faturası değil | "Ev gerçekten 1,73 TL kazanır mı?" | "Hayır, tek zamanlı tarifede kazanmaz. TL, toptan piyasadaki maliyet farkını gösterir. Üç zamanlı tarifede ev bunu kısmen görür." (Tarifede 17–22 zaten 'puant' ve en pahalı; bkz. §4 kaynak 5.) |
 | 2 | **Ortalama emisyon faktörü**, marjinal değil | "Çamaşırı kaydırınca gerçekten ne kadar CO₂ azalır?" | "Biz ortalama yoğunluk kullandık: şebekenin o saatteki karışımı. Gerçek kaçınılan emisyon marjinal santrale bağlı ve farklı olabilir; bu bilimsel bir tartışma (kaynak 3–4). Sıralama için kullanıyoruz, kesin tasarruf iddiası için değil." |
 | 3 | **CO₂ farkı orta büyüklükte** (323 ↔ 377 g/kWh, ~%15) | "Bu fark etki yaratacak kadar büyük mü?" | "Tek ev için küçük, ama yük kaydırma toplamda anlamlı: akşam pikinin düşmesi gaz santralini devreden çıkarır. Yine de tek tek etkiyi şişirmiyoruz." |
 | 4 | **IPCC katsayıları doğrulanmadı** | "Katsayılar nereden?" | "IPCC AR5 WG3 Annex III yaşam döngüsü medyanları. Takımca ayrıca doğrulanmadı; liste `docs/veri_kaynaklari.md`'de." (Sunumdan önce Annex III tablosuna bakıp rakamları teyit edin.) |
 | 5 | **Tahmin modeli son 28 günde kıyastan kötü** (MAE 30,4 / 26,5) | "Modeliniz basit kıyasa yenildi, neden kullanıyorsunuz?" | "Son 365 günde iyi (23,7 / 24,6), yeşil saat isabeti her iki pencerede iyi (%84 / %73; %68 / %60). Ürün saatleri sıralıyor, mutlak değeri değil; o yüzden isabeti esas aldık. Seçimi doğrulama penceresinde yaptık, teste bakarak değil." |
 | 6 | **EPİAŞ verisinin lisansı belirsiz** | "Veriyi yeniden dağıtıyor musunuz?" | "Hayır. Ham veri repoda yok; herkes kendi ücretsiz hesabıyla indiriyor. Repoda yalnızca türetilmiş özet var." |
 | 7 | **Kullanım verisi ev ölçümü değil** | "Evin tüketimini nereden biliyorsunuz?" | "Bilmiyoruz; kullanıcının anlattığı alışkanlıktan tahmin ediyoruz ve sitede 'tahmin' yazıyor. Kişisel veri toplamıyoruz (11.3)." |
-| 8 | **Davranış değişir mi?** Kanıt yok | "İnsanlar gerçekten kaydırır mı?" | "Alan deneylerinde bilgi mesajları pik tüketimi yüzde birkaç düşürüyor (kaynak 8). Biz bunu ölçmedik; pilotta ölçmek bir sonraki adımımız." |
+| 8 | **Davranış değişir mi?** Kanıt yok | "İnsanlar gerçekten kaydırır mı?" | "Alan deneylerinde bilgi mesajları pik tüketimi yüzde birkaç düşürüyor (kaynak 6–7). Biz bunu ölçmedik; pilotta ölçmek bir sonraki adımımız." |
 | 9 | **Akşam talebi esnek mi?** | "Klima/ocak kaydırılamaz" | "Kaydırılabilir olanlar: çamaşır, bulaşık, şarj, su ısıtıcı. Uygulamada cihaz 'ertelenebilir' diye işaretleniyor." |
 | 10 | **Türkiye geneli veri, ilçe yok** | "Sancaktepe için mi?" | "Veri ulusal. İlçe yalnızca bağlam; ilçe iddiası yapmıyoruz." |
 | 11 | **YZ asistanı güvenilirliği** | "YZ yanlış saat önerirse?" | "YZ sayı üretmez; saatleri hesap verir. YZ çalışmazsa tablo elle doldurulur." |
