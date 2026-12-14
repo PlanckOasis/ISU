@@ -129,6 +129,6 @@
   > ... Şimdi hangi sayfaya ne ekliyoruz? 3 sayfamız var dedik. [...] AI kısmı altında oyunlaştırma yapalım. [...] Liste uygulama işaretinde sana işte bir puan versin. [...] rozet versin sonrasında o rozeti açıp CV'sine koyabilsin [...] Şimdi netleştirmediği hiçbir şeyi böyle rastgele yazma. Ne eksiğimiz var? Niye de kesinliğe ulaşamadık şu an?
 - **Çıktı özeti:** PROJE.md §15: 3 sayfa, her özellik Z/E/S öncelikli; puan = kaçınılan CO₂ ÷ 10, 4 rozet, localStorage; rozet PNG "kendi beyanı"; konum tarayıcıda ile çevrilir; eksikler tablosu.
 - **Doğrulama / değişiklik:** TL hesabının PTF ile yapılması yanlıştı (vatandaş PTF ödemez); konut üç zamanlı tarifeye çevrildi, tek zamanlı tarifede TL kazancı olmadığı yazıldı. "Bölgedeki kullanım" için il düzeyinde veri olmadığı belirtildi. Eski belirsiz maddelerin üstü çizildi.
-- **Commit:** (bu commit)
+- **Commit:** `caea322`
 
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
