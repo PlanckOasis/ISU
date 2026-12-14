@@ -38,3 +38,17 @@ Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden 
   > Diğer arkadaşlarımın Claude'larının ve arkadaşlarımın iyi anlaması için bir MD dosyası hazırlar mısın? Repoda en üstte görünsün, Claude'lar eklendiği gibi otomatik okusun.
 - **Çıktı özeti:** `PROJE.md` (fikir, veri, hesap mantığı, doğrulama planı, mimari, rol önerisi, açık sorular); `CLAUDE.md` içe aktarır, README başından linkli. Commit `01ebbc6`.
 - **Doğrulama / değişiklik:** Hane bazlı veri olmadığı ve kişisel/sahte veri yasak olduğu için ev tüketimi "kullanıcı girdisi veya sentetik etiketli profil" olarak değiştirildi. IPCC emisyon katsayıları henüz kaynak tablodan doğrulanmadı (`docs/veri_kaynaklari.md`'ye yazılınca doğrulanacak). Rol eşleşmesi öneri, takım onaylamadı.
+
+### P1 · 11.30 · Faz 2a
+- **Araç:** Claude (Claude Code, Opus 5.5)
+- **Amaç:** Ekibin GreenHour fikrini (aynı kWh'nin saatine göre yeşil ya da fosil olması, alışkanlıkları dinleyip daha yeşil saat öneren YZ asistanı) proje belgesine işlemek ve şartnameye uygunluğunu kontrol etmek.
+- **Prompt (kısaltılmış):**
+  > Görev kartından başlayalım. GreenHour fikrimiz var: sabah kullandığımız 10 kWh ile akşam kullandığımız 10 kWh aynı değil… Kişi adresini ve günlük kullanım alışkanlıklarını bedava API anahtarına bağlı bir YZ ajanına anlatsın, ajan elektrik kullanım şemasını çıkarıp eleştirsin ve daha yeşil saatler önersin. GitHub'da olmayan kısımları amacımıza ekle.
+- **Çıktı özeti:** `PROJE.md`'ye §10 (problem cümlesi, 4 kullanıcı hikâyesi), §11 (YZ asistanı akışı ve sınırları), §12 (veriyle doğrulanacak iddialar) eklendi. README'deki tema, problem, kullanıcı ve çözüm alanları dolduruldu.
+- **Doğrulama / değişiklik:** Şartnameye göre üç noktada fikir değiştirildi:
+  - "Adres" yerine yalnızca **ilçe seçimi** konuldu, çünkü adres kişisel veridir (8.2ç, 11.3).
+  - Sayıları YZ'nin değil hesabın üretmesi kararlaştırıldı (8.2d).
+  - Anahtarın repoya ve tarayıcıya açık girmemesi ve YZ çalışmazsa elle doldurulan form şartı eklendi.
+
+  "Sabah daha yeşil", "fazla enerji boşa gidiyor" ve "Sancaktepe'de rüzgâr türbini var" iddiaları **doğrulanmadı**; §12'de kaynak ve veri bekliyor.
+- **Commit:** `b6447de`
