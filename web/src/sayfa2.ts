@@ -14,13 +14,11 @@ export function sayfaYesil(el: HTMLElement, v: Veri) {
   const satir = (ad: string, d: typeof d28) =>
     `<tr><td>${ad}</td><td class="m">${d.test_gun_sayisi}</td><td class="m">${fmt(d.model.mae_g_kwh, 1)}</td><td class="m">${fmt(d.baseline.mae_g_kwh, 1)}</td><td class="m">%${fmt(d.model.yesil_saat_isabeti * 100)}</td><td class="m">%${fmt(d.baseline.yesil_saat_isabeti * 100)}</td></tr>`;
   el.innerHTML = `
-    <section class="ekran"><div class="ic">
+    <section class="ekran hero"><div class="ic"><div class="hero-ic"><div>
       <h1>Yeşil saatler</h1>
       <p class="buyuk">Türkiye şebekesinde elektriğin hangi saatte daha az CO₂ saldığını gösterir. Yarın (${y.tarih}) için en yeşil saatler <strong class="mono">${aralik(y.yesil_saatler)}</strong>.</p>
       <div class="bulgu"><strong>Bulgu.</strong> En düşük CO₂ saatleri ${aralik(v.ortalama_yesil_saatler)} (${sa(temiz.saat)}: ${fmt(temiz.co2)} g/kWh). Toptan fiyatın en ucuz olduğu saat ${sa(ucuz.saat)} (${fmt(ucuz.fiyat)} TL/MWh), en pahalısı ${sa(pahali.saat)} (${fmt(pahali.fiyat)} TL/MWh). ${ortusuyor ? "Ucuz saat ile yeşil saat örtüşüyor." : "Ucuz saat ile yeşil saat örtüşmüyor."}</div>
-      <div class="hero-ic" style="margin-top:20px">
-        <div>
-          <h2>1 kWh'yi kaydırırsan</h2>
+          <h3 style="margin-top:22px">1 kWh'yi kaydırırsan</h3>
           <div class="satir"><label>kWh <input id="kwh" type="number" min="0.1" step="0.1" value="1" style="width:80px"></label>
             <label>Şu an <select id="sec">${ort.map((s) => `<option value="${s.saat}" ${s.saat === 19 ? "selected" : ""}>${sa(s.saat)}</option>`).join("")}</select></label>
             <label>Ölçüt <select id="olcut"><option value="co2">En düşük CO₂</option><option value="fiyat">En ucuz (PTF)</option></select></label></div>
@@ -29,16 +27,17 @@ export function sayfaYesil(el: HTMLElement, v: Veri) {
           <div class="mod" role="group" aria-label="Kadran verisi"><button data-mod="yarin" aria-pressed="true">Yarın tahmini</button><button data-mod="ort" aria-pressed="false">Genel ortalama</button></div>
         </div>
         <div><div class="kadran" id="kadran"></div><p class="ipucu" id="kadran-not"></p></div>
-      </div>
-    </div></section>
+      </div></div></section>
 
     <section class="ekran sakin"><div class="ic">
       <h2>Saat saat CO₂ ve fiyat</h2>
-      <div class="sarmal" style="height:340px"><canvas id="g1"></canvas></div>
-      <p class="not">Yeşil çubuklar en düşük CO₂'li 4 saat. Çizgi: toptan fiyat (TL/MWh). EPİAŞ Şeffaflık Platformu, ${v.veri_araligi[0].slice(0, 10)} – ${v.veri_araligi[1].slice(0, 10)} saatlik ortalaması.</p>
-      <div class="izgara" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
-        <div><h3>Yarın tahmini ve son gün</h3><div class="sarmal"><canvas id="g3"></canvas></div></div>
-        <div><h3>Yenilenebilir pay (%)</h3><div class="sarmal"><canvas id="g2"></canvas></div><p class="not">Güneş, rüzgâr, hidro, jeotermal, biyokütle.</p></div>
+      <div class="grafik-izgara">
+        <div><div class="sarmal buyuk-grafik"><canvas id="g1"></canvas></div>
+          <p class="not">Yeşil çubuklar en düşük CO₂'li 4 saat. Çizgi: toptan fiyat (TL/MWh). EPİAŞ Şeffaflık Platformu, ${v.veri_araligi[0].slice(0, 10)} – ${v.veri_araligi[1].slice(0, 10)} saatlik ortalaması.</p></div>
+        <div class="yan-grafik">
+          <div><h3>Yarın tahmini ve son gün</h3><div class="sarmal kucuk-grafik"><canvas id="g3"></canvas></div></div>
+          <div><h3>Yenilenebilir pay (%)</h3><div class="sarmal kucuk-grafik"><canvas id="g2"></canvas></div><p class="not">Güneş, rüzgâr, hidro, jeotermal, biyokütle.</p></div>
+        </div>
       </div>
       <details><summary>Kaynak dağılımı (saate göre)</summary><img class="grafik" src="./grafik1_saatlik_kaynak.png" alt="Saatlik kaynak dağılımı" /></details>
     </div></section>

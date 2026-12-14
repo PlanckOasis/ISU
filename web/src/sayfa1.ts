@@ -16,20 +16,22 @@ export function sayfaEvim(el: HTMLElement, v: Veri) {
     const tlSimdi = gunlukTl(kwh), tlSonra = gunlukTl(kaydirilmis);
     const y0 = scrollY;
     el.innerHTML = `
-      <section class="ekran"><div class="ic">
+      <section class="ekran"><div class="ic"><div class="iki-sutun"><div>
         <h1>Evinde elektriği ne zaman kullanıyorsun?</h1>
         <p class="buyuk">Bir günlük alışkanlığını gir. Ne kadarının yeşil saate denk geldiğini gör. <span class="etiket-sentetik">Örnek/sentetik veri</span></p>
         <div class="uyari">Bu sayaç ölçümü değil, tahmindir. Cihaz güçleri tipik değerlerdir (kaynak: takım notu, doğrulanmadı; A3 kaynaklı tablo bekleniyor). Şebeke verisi Türkiye geneli ortalamasıdır.</div>
         <div class="satir" style="margin-top:16px"><label>Hazır profil
           <select id="profil">${Object.entries(PROFILLER).map(([k, p]) => `<option value="${k}">${p.ad}</option>`).join("")}</select></label>
           <button class="eylem ikincil" id="yukle">Yükle</button><button class="eylem ikincil" id="temiz">Boşalt</button></div>
+        </div><div>
+        <h3>Cihaz ekle</h3>
         <div class="satir"><select id="cihaz">${durum.cihazlar.map((c) => `<option value="${c.id}">${c.ad} (${c.kw} kW)</option>`).join("")}</select>
           <label>Başlangıç <input id="bas" type="number" min="0" max="23" value="19" style="width:70px"></label>
           <label>Süre (saat) <input id="sure" type="number" min="0.5" max="12" step="0.5" value="2" style="width:70px"></label>
           <button class="eylem" id="ekle">Ekle</button></div>
         <table><tr><th>Cihaz</th><th>Başlangıç</th><th>Süre</th><th>kWh</th><th></th></tr>
-        ${durum.isler.map((i, n) => `<tr><td>${i.cihaz.ad}</td><td class="m">${sa(i.baslangic)}</td><td class="m">${fmt(i.sure, 1)} sa</td><td class="m">${fmt(i.cihaz.kw * i.sure, 2)}</td><td><button class="eylem ikincil" data-sil="${n}">Sil</button></td></tr>`).join("") || `<tr><td colspan="5" class="not">Henüz iş yok.</td></tr>`}</table>
-      </div></section>
+        ${durum.isler.map((i, n) => `<tr><td>${i.cihaz.ad}</td><td class="m">${sa(i.baslangic)}</td><td class="m">${fmt(i.sure, 1)} sa</td><td class="m">${fmt(i.cihaz.kw * i.sure, 2)}</td><td><button data-sil="${n}" aria-label="${i.cihaz.ad} sil">Sil</button></td></tr>`).join("") || `<tr><td colspan="5" class="not">Henüz iş yok.</td></tr>`}</table>
+      </div></div></div></section>
       <section class="ekran sakin"><div class="ic">
         <h2>Bu alışkanlığın günde <span class="mono">${fmt(o.kwh, 1)} kWh</span>, <span class="mono">${fmt(o.co2_g)} g</span> CO₂.</h2>
         <p class="buyuk">Kullandığın elektriğin %${fmt(o.yesil_oran * 100)}'i yenilenebilir. Ertelenebilir işleri yeşil saate taşırsan günde <strong class="mono">${fmt(kazanc)} g</strong> daha az CO₂.</p>
@@ -38,13 +40,15 @@ export function sayfaEvim(el: HTMLElement, v: Veri) {
           <div class="kart"><div class="etiket">Aylık (günlük × 30)</div><div class="sayi">${fmt(o.kwh * 30, 0)} kWh</div><div class="not">${fmt((o.co2_g * 30) / 1000, 2)} kg CO₂</div></div>
           <div class="kart"><div class="etiket">Taşırsan, ayda</div><div class="sayi">−${fmt((kazanc * 30) / 1000, 2)} kg</div><div class="not">CO₂. Aynı alışkanlık her gün tekrarlanır varsayımıyla.</div></div>
         </div>
-        <div class="kart" style="margin-top:12px"><h3>Üç zamanlı tarifede maliyet (günlük)</h3>
+        <div class="sarmal" style="height:min(40vh,340px)"><canvas id="g"></canvas></div>
+        <p class="not">Çubuk: evin kWh'si. Çizgi: o saatte şebekede yenilenebilir pay (%).</p>
+      </div></section>
+      <section class="ekran"><div class="ic">
+        <div><h2>Üç zamanlı tarifede günlük maliyet</h2>
           <p class="buyuk" style="margin-bottom:8px">Şimdi <strong class="mono">${fmt(tlSimdi, 2)} TL</strong>, yeşil saate kaydırırsan <strong class="mono">${fmt(tlSonra, 2)} TL</strong>${tlSonra <= tlSimdi ? `, yani günde <strong class="mono">${fmt(tlSimdi - tlSonra, 2)} TL</strong> daha ucuz` : `, yani günde <strong class="mono">${fmt(tlSonra - tlSimdi, 2)} TL</strong> daha pahalı (yeşil saat bu tarifede en ucuz dilim değil)`}.</p>
           <table><tr><th>Dilim</th><th>Saat</th><th>Aktif enerji</th><th>+ dağıtım</th><th>Toplam TL/kWh</th></tr>
           ${DILIMLER.map((d) => `<tr><td>${d.ad}</td><td class="m">${d.aralik}</td><td class="m">${fmt(d.aktif, 4)}</td><td class="m">${fmt(DAGITIM, 4)}</td><td class="m">${fmt(d.aktif + DAGITIM, 4)}</td></tr>`).join("")}</table>
           <p class="not"><strong>Kaynak:</strong> EPDK mesken çok zamanlı tarife tablosu, ${TARIFE_TARIHI}. Rakamları <em>doğrudan</em> EPDK PDF'inden okumadık (erişim engelli). Üç ikincil siteden alındı ve birbirini tutuyor: <a href="https://gesatlasi.com.tr/veri/elektrik-tarifeleri/mesken" target="_blank" rel="noopener">Çatı GES Atlası</a>, <a href="https://www.karekod.org/blog/elektrik-fiyatlari/" target="_blank" rel="noopener">Karekod</a>, Akıllı Tarife. Araştırma: <code>docs/SUNUM_STRATEJISI.md</code> §4 (takım notu, <strong>resmî kaynakla doğrulanmadı</strong>). Dağıtım bedeli dilimden bağımsızdır, kazanç yalnızca aktif enerji farkındandır. Tek zamanlı tarifede saat kaydırmak TL kazandırmaz. TL değerleri tarihlidir, zamanla eskir.</p></div>
-        <div class="sarmal" style="margin-top:12px"><canvas id="g"></canvas></div>
-        <p class="not">Çubuk: evin kWh'si. Çizgi: o saatte şebekede yenilenebilir pay (%).</p>
       </div></section>`;
     grafik(el.querySelector("#g")!, { data: { labels: SAATLER, datasets: [
       { type: "bar", label: "Ev (kWh)", data: kwh, backgroundColor: SICAK, yAxisID: "y" },

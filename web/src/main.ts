@@ -1,4 +1,3 @@
-import "@fontsource-variable/schibsted-grotesk/index.css";
 import "@fontsource-variable/jetbrains-mono/index.css";
 import { yukle } from "./veri";
 import { durum } from "./durum";
@@ -6,6 +5,10 @@ import { temizleGrafikler } from "./ortak";
 import { sayfaEvim } from "./sayfa1";
 import { sayfaYesil } from "./sayfa2";
 import { sayfaPlan } from "./sayfa3";
+import { kaydirmaKur, dugmeleriSarmala } from "./kaydirma";
+
+kaydirmaKur();
+new MutationObserver(() => dugmeleriSarmala(document)).observe(document.getElementById("icerik")!, { childList: true, subtree: true });
 
 const icerik = document.getElementById("icerik")!;
 const sayfalar: Record<string, (el: HTMLElement, v: any) => void> = { evim: sayfaEvim, yesil: sayfaYesil, plan: sayfaPlan };
