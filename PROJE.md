@@ -574,9 +574,9 @@ GHCR'ye giriş için GitHub'da `write:packages` yetkili kişisel erişim anahtar
     "features": ["memory-limit", "pids-limit", "logs", "cpu-limit", "local-port", "gateway-route", "persistent-storage", "env-vars"] },
   "resources": { "memoryMiB": 256, "cpu": { "percent": 50, "cores": [] }, "pidsMax": 128 },
   "ports": [ { "host": 8454, "container": 443 } ],
-  "gateway": [ { "hostname": "<ALAN-ADI>", "port": 8454 } ],
+  "gateway": [ { "hostname": "yesilsaat.citadel3d.com", "port": 8454 } ],
   "volumes": [ { "name": "data", "mountPath": "/data" } ],
-  "env": { "SITE_HOST": "<ALAN-ADI>", "NVIDIA_API_KEY": "<takımdan>", "GEMINI_API_KEY": "<takımdan>" }
+  "env": { "SITE_HOST": "yesilsaat.citadel3d.com", "NVIDIA_API_KEY": "<takımdan>", "GEMINI_API_KEY": "<takımdan>" }
 }
 ```
 Anahtarlı manifest repoya **commit edilmez**. Repoda yalnızca `<takımdan>` yer tutuculu hâli durur.
@@ -585,7 +585,7 @@ Anahtarlı manifest repoya **commit edilmez**. Repoda yalnızca `<takımdan>` ye
 
 ### Alan adı
 
-**Karar (14.12 13.15):** Yarışma için **sslip.io** kullanılır; hazır, hesap istemez, HTTPS'i denendi. Manifestte `<ALAN-ADI>` = `greenhour.<ip-tireli>.sslip.io` (tam adres takım sohbetinde). Daha akılda kalır bir ad istenirse DuckDNS'e geçilir: yalnızca manifestteki ad ve `SITE_HOST` değişir, kod değişmez.
+**Karar (14.12 13.30):** Ana adres **`https://yesilsaat.citadel3d.com`** (takımın mevcut alan adının alt alanı, ek ücret yok). DNS Cloudflare'de, kayıt **DNS only (gri bulut)**: turuncu bulutta Cloudflare araya girer ve sunucu kendi sertifikasını alamaz. Sertifika Let's Encrypt'ten alındı, dışarıdan doğrulandı. Yedek adres sslip.io (aynı servise iki ad bağlı, tam adres takım sohbetinde). Manifestte `gateway` iki rota, `SITE_HOST` iki ad (virgülle) taşır. Not: okul ağının DNS'i yeni kaydı bir süre göremeyebilir; demoda okul ağında açılmazsa yedek adres kullanılır.
 
 | Seçenek | Hesap | HTTPS | Not |
 |---|---|---|---|

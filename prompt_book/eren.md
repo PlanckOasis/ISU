@@ -203,4 +203,12 @@
 - **Doğrulama / değişiklik:** sslip.io adresi R23'te dışarıdan HTTPS ile açıldı.
 - **Commit:** (bu commit)
 
+### R25 · 14.12 13.30 · Faz 2b
+- **Amaç:** Para vermeden takımın mevcut alan adının alt alanını kullanmak, DNS kaydını otomatik eklemek.
+- **Prompt:**
+  > para vermiyeceğim hali hazırda citadel3d.com adında bir domainim var bunun önüne yeşilsaat.citadel3d.com olsa mesela olmaz mı · neden ben otomatik yapmanı istiyorum cloudflare mcp bağlı değil mi? · hostinger dan almıştım domaini domain adresi citadel3d.com
+- **Çıktı özeti:** Alan adı Hostinger'da kayıtlı ama DNS'i Cloudflare'de. Cloudflare CLI (`cf`) kuruldu, kullanıcı tarayıcıdan onay verdi; `yesilsaat.citadel3d.com` A kaydı DNS only eklendi. Deneme servisine ikinci ad bağlandı, Let's Encrypt sertifikası alındı, HTTPS dışarıdan doğrulandı. PROJE.md §17 kararı güncellendi.
+- **Doğrulama / değişiklik:** "ş" harfli ad yerine ASCII `yesilsaat` seçildi. Cloudflare'in genel DNS'i kaydı çözdü; okul ağının DNS'i henüz çözmedi (eski boş cevabı önbellekte tutuyor), bu not edildi. Mevcut citadel3d.com sitesi etkilenmedi.
+- **Commit:** (bu commit)
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
