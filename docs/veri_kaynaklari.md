@@ -6,15 +6,18 @@
 | Turkish electricity data (Kurucu, G.; EPİAŞ kaynaklı), saatlik üretim, talep, PTF, 2015-2020, 52.604 satır | https://data.mendeley.com/datasets/7z3fndwnjv/1 (DOI 10.17632/7z3fndwnjv.1) | 14.12.2026 | CC BY 4.0 | İlk analiz (yerini 2019-2023 verisi aldı); karşılaştırma için (§ Sınırlar) |
 | Open-Meteo Historical Weather API: İstanbul, Ankara, İzmir, Antalya, Konya, saatlik güneş ışınımı ve 100 m rüzgâr, 2023, il başına 8.760 saat. Model verisi, ölçüm değil | https://open-meteo.com/en/docs/historical-weather-api | 14.12.2026 | CC BY 4.0 (https://open-meteo.com/en/licence) | İndirildi, henüz kullanılmadı |
 | Ember aylık (2018-01 … 2026-10) ve yıllık (1990-2025) elektrik verisi, Türkiye satırları | https://ember-energy.org/data/monthly-electricity-data/ , https://ember-energy.org/data/yearly-electricity-data/ | 14.12.2026 | CC BY 4.0 | Sütun eşlemesinin yıllık toplamlarla elle kontrolü |
-| EPİAŞ gerçek zamanlı üretim, kaynağa göre saatlik, 2019-2023, 43.824 satır (derleyen: Poyraz14-new). **`data.json` ve grafiklerin güncel kaynağı** | https://github.com/Poyraz14-new/Anomaly-Detection-Dataset | 14.12.2026 | Lisans belirtilmemiş, kaynak EPİAŞ; ham CSV repoya girmez | `web/public/data.json`, `analysis/cikti/` |
+| EPİAŞ gerçek zamanlı üretim, kaynağa göre saatlik, 2019-2023, 43.824 satır (derleyen: Poyraz14-new). Ara analiz, yerini Kaggle verisi aldı | https://github.com/Poyraz14-new/Anomaly-Detection-Dataset | 14.12.2026 | Lisans belirtilmemiş, kaynak EPİAŞ; ham CSV repoya girmez | Kaggle verisiyle çapraz kontrol |
 | Anatolian Energy Atlas günlük özetleri (EPİAŞ kaynaklı): 2026-01-01 … 2026-12-12, 346 gün + son günün 24 saati | https://github.com/Egeyenice/anatolian-energy-atlas | 14.12.2026 | Saatlik veri "© EPİAŞ", lisans belirtilmemiş | İndirildi, henüz kullanılmadı |
 | Arca HES (16,35 MW, Doğu Karadeniz, Solaklı deresi) hidro üretimi: saatlik 61.368 satır (2019-2025), günlük 2.532 satır | https://data.mendeley.com/datasets/44tm676psm/1 | 14.12.2026 | CC BY 4.0 (ERA5-Land sütunları Copernicus lisansına tabi) | İndirildi, kullanılmadı (tek santral) |
 | Güneş santrali evirici üretimi, 10 dakikalık, 2021 ve 2022 (09.12.2022'ye kadar); santralin yeri sayfada yazmıyor (kurum: İTÜ) | https://data.mendeley.com/datasets/2tpv28kr83 | 14.12.2026 | CC BY 4.0 | İndirildi, kullanılmadı |
 | Türkiye yıllık elektrik verisi 1975-2022, 48 satır | https://github.com/Deniz2030/turkiye-electricity-forecasting | 14.12.2026 | CC BY 4.0 | İndirildi, kullanılmadı |
+| **Hourly energy data, Türkiye 2018-2023** (Zamanis, A.; EPİAŞ kaynaklı): saatlik tüketim, kaynağa göre üretim, PTF (TRY, USD, EUR / MWh), 52.584 saat. **`data.json` ve grafiklerin güncel kaynağı** | https://www.kaggle.com/datasets/ahmetzamanis/energy-consumption-and-pricing-trkiye-2018-2023 | 14.12.2026 | CC BY-SA 4.0 (sayfa bilgisi); türetilen çıktılarda aynı lisans ve atıf gerekir | `web/public/data.json`, `analysis/cikti/` |
 
 ## Güncel veri (2019-2023) doğrulaması ve sınırı
 
 Yıllık toplamlar (TWh) Ember ile karşılaştırıldı, sol bu veri, sağ Ember: rüzgâr 2023 33,7 / 33,9; hidro 63,7 / 63,7; doğal gaz 66,4 / 66,5; kömür 118,2 / 118,0. **Güneş tutmuyor:** 2019 0,19 / 9,57; 2020 0,42 / 11,20; 2021 1,55 / 13,28; 2022 2,77 / 15,16; 2023 3,86 / 18,40. Veri yalnızca lisanslı santralleri kapsıyor, çatı ve lisanssız güneş yok. Öğlen saatlerinin gerçek yeşilliği bu veride **olduğundan düşük** görünür.
+
+Kaggle 2018-2023 dosyasında da aynı tablo çıktı (2018 güneş 0,06 / 7,80; diğer yıllar aynı). Fiyat toptan PTF'dir, ev faturası değildir: 2023 saatlik ortalaması en düşük 12.00'de 1.731, en yüksek 20.00'de 2.681 TRY/MWh.
 
 ## Sınırlar (Mendeley verisi)
 
@@ -26,4 +29,3 @@ Yıllık toplamlar (TWh) Ember ile karşılaştırıldı, sol bu veri, sağ Embe
 ## Denenip alınamayanlar (14.12.2026)
 
 - EPİAŞ Şeffaflık API: PTF, gerçek zamanlı üretim ve tüketim uçları giriş (TGT) istiyor, veri çekilmedi.
-- Kaggle "Hourly energy data, Türkiye 2018-2023" (https://www.kaggle.com/datasets/ahmetzamanis/energy-consumption-and-pricing-trkiye-2018-2023): indirme hesap istediği için indirilmedi. Sayfa bilgisi: CC BY-SA 4.0, ~8,5 MB, 2018-2023 saatlik tüketim, kaynak türüne göre üretim ve birkaç para biriminde fiyat. Tam sütun adları **doğrulanmadı**.
