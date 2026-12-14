@@ -309,3 +309,19 @@
 - **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h29](tam/hasan.md#h29)
 - **Doğrulama / değişiklik:** Chrome Headless ile hem `1440x900` tarayıcı ekran görüntüsü hem de 5 sayfalık `Yesil_Saat_Sunum.pdf` (`VERIFIED_PAGES=5`) üretilip görsel olarak kontrol edildi.
 - **Commit:** `ce52182`
+
+### H30 ★ · 14.12 14.41 · Faz 3
+- **Araç:** Antigravity (Google)
+- **Amaç:** Sunumu sadeleştirip okunabilirliğini artırmak ve şartname uygunluk eksiklerini (`docs/veri_kaynaklari.md`, `HACKATHON_BAGLAM.md`, `docs/SUNUM_STRATEJISI.md`, `README.md`, `PROMPT_BOOK.md` 18+ mentör izni ve `OpenAI Codex` satırı, `mbc` etiketi) kapatıp GitHub'a yüklemek.
+- **Prompt:**
+> Herşey şartnameye uygun mu kontrol et,sunumu htmlden yapmayı kabul ettiler ve sunum dosyasıyla konuşma metnini çalışmaya başlamadan önce şimdi buraya at
+>
+> 18 yaş üstü uygulamalar için mentörden izin aldık yz beyanında olması lazım
+>
+> sunum çok karışık olmuş sadeleştir bir yandan da
+>
+> bunları tamamla (şartname kontrolünde çıkan eksikler)
+- **Çıktı özeti:** 5 slaytlık `docs/sunum/sunum.html` ve `Yesil_Saat_Sunum.pdf` kelime yoğunluğu azaltılarak sadeleştirildi (tüm aktif/adaptif animasyonlar, simülatörler ve tema geçişi korunarak). `docs/veri_kaynaklari.md`'ye tarife ve COP31/7552 kaynakları eklendi; `HACKATHON_BAGLAM.md`'deki son `[DOLDURULACAK]` dolduruldu; `docs/SUNUM_STRATEJISI.md` konuşma metni süreleri ve ifadeleri eşitlendi; `README.md` kontrol kutuları işaretlendi; `PROMPT_BOOK.md`'ye `OpenAI Codex` satırı ile 18 yaş üstü YZ uygulamaları için mentör izni beyanı (8.2f) eklendi ve `mbc` etiketi atıldı.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h30](tam/hasan.md#h30)
+- **Doğrulama / değişiklik:** Chrome Headless ile sadeleştirilmiş 5 sayfalık `Yesil_Saat_Sunum.pdf` (`VERIFIED_PAGES=5`) yeniden üretilip görsel olarak incelendi; `git grep` ile kalan `[DOLDURULACAK]` ve gizli anahtar taraması yapıldı.
+- **Commit:** `232494c`, `1a6bea5`
