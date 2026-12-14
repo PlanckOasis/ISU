@@ -33,10 +33,10 @@ Veri: EPİAŞ Şeffaflık Platformu, 01.01.2024 – 31.10.2026 saatlik lisanslı
 ## Ekip
 | GitHub | Rol (şartname/kılavuz iş bölümü) |
 |---|---|
-| [@PlanckOasis](https://github.com/PlanckOasis) | _[DOLDURULACAK]_ |
-| [@mhdkr2012-ai](https://github.com/mhdkr2012-ai) | **Takım kaptanı** (teslimi yapar) · _[DOLDURULACAK]_ |
-| [@hasanemirkul9-coder](https://github.com/hasanemirkul9-coder) | _[DOLDURULACAK]_ |
-| [@emirselahattindemirci78-max](https://github.com/emirselahattindemirci78-max) | _[DOLDURULACAK]_ |
+| [@PlanckOasis](https://github.com/PlanckOasis) | **Yağız Eren Yitik** · Yayın ve altyapı: YZ API anahtarları, sunucu, alan adı |
+| [@mhdkr2012-ai](https://github.com/mhdkr2012-ai) | **Muhammed Enes Kara** · **Takım kaptanı** (teslimi yapar) · Yapay zekâ ve yazılım: EPİAŞ verisi, analiz, tahmin modeli, otomatik güncelleme |
+| [@hasanemirkul9-coder](https://github.com/hasanemirkul9-coder) | **Hasan Emir Kul** · Veri sorumlusu: veri setlerinin karşılaştırılması ve doğrulanması, kod birleştirme ve çakışmalar |
+| [@emirselahattindemirci78-max](https://github.com/emirselahattindemirci78-max) | **Emir Selahattin Demirci** · Tasarım ve anlatım: web sitesi arayüzü, sunum |
 
 Roller: **Problem sahibi** (problemi tanımlar) · **Veri sorumlusu** (veriyi temizler, grafikler) · **Yapay zekâ ve yazılım** (prototip, Prompt Book) · **Tasarım ve anlatım** (arayüz, sunum, README). Bir kişi takım kaptanı olur ve teslimi yapar.
 
