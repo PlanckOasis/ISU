@@ -11,7 +11,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 |---|---|---|---|
 | Emir | [prompt_book/emir.md](prompt_book/emir.md) | 56 | 19 |
 | Enes | [prompt_book/enes.md](prompt_book/enes.md) | 3 | 2 |
-| Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 21 | 11 |
+| Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 22 | 11 |
 | Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 23 | 6 |
 
 - Emir'in 13 Aralık kayıtları (E01–E09) **açılış öncesi hazırlıktır**: MCP kurulumu, şartname okuma, takım tanıtımı. Kod, tasarım veya sunum üretilmedi.
