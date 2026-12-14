@@ -2,6 +2,7 @@ import type { Veri } from "./veri";
 import { durum, profilYukle, PROFILLER } from "./durum";
 import { toplamKwh, ozet } from "./hesap";
 import { planla } from "./planla";
+import { DILIMLER, DAGITIM, TARIFE_TARIHI, gunlukTl } from "./tarife";
 import { SAATLER, YESIL, SICAK, fmt, grafik, sa } from "./ortak";
 
 export function sayfaEvim(el: HTMLElement, v: Veri) {
@@ -11,12 +12,14 @@ export function sayfaEvim(el: HTMLElement, v: Veri) {
     const co2 = v.ortalama_saatlik.map((s) => s.co2);
     const oneri = planla(durum.isler.filter((i) => i.cihaz.ertelenebilir), new Array(24).fill(false), co2);
     const kazanc = oneri.reduce((a, p) => a + p.kacinilan, 0);
+    const kaydirilmis = toplamKwh([...durum.isler.filter((i) => !i.cihaz.ertelenebilir), ...oneri.map((p) => ({ ...p.is, baslangic: p.yeni }))]);
+    const tlSimdi = gunlukTl(kwh), tlSonra = gunlukTl(kaydirilmis);
     const y0 = scrollY;
     el.innerHTML = `
       <section class="ekran"><div class="ic">
         <h1>Evinde elektriği ne zaman kullanıyorsun?</h1>
         <p class="buyuk">Bir günlük alışkanlığını gir. Ne kadarının yeşil saate denk geldiğini gör. <span class="etiket-sentetik">Örnek/sentetik veri</span></p>
-        <div class="uyari">Bu sayaç ölçümü değil, tahmindir. Cihaz güçleri tipik değerlerdir. Şebeke verisi Türkiye geneli ortalamasıdır.</div>
+        <div class="uyari">Bu sayaç ölçümü değil, tahmindir. Cihaz güçleri tipik değerlerdir (kaynak: takım notu, doğrulanmadı; A3 kaynaklı tablo bekleniyor). Şebeke verisi Türkiye geneli ortalamasıdır.</div>
         <div class="satir" style="margin-top:16px"><label>Hazır profil
           <select id="profil">${Object.entries(PROFILLER).map(([k, p]) => `<option value="${k}">${p.ad}</option>`).join("")}</select></label>
           <button class="eylem ikincil" id="yukle">Yükle</button><button class="eylem ikincil" id="temiz">Boşalt</button></div>
@@ -35,7 +38,12 @@ export function sayfaEvim(el: HTMLElement, v: Veri) {
           <div class="kart"><div class="etiket">Aylık (günlük × 30)</div><div class="sayi">${fmt(o.kwh * 30, 0)} kWh</div><div class="not">${fmt((o.co2_g * 30) / 1000, 2)} kg CO₂</div></div>
           <div class="kart"><div class="etiket">Taşırsan, ayda</div><div class="sayi">−${fmt((kazanc * 30) / 1000, 2)} kg</div><div class="not">CO₂. Aynı alışkanlık her gün tekrarlanır varsayımıyla.</div></div>
         </div>
-        <div class="sarmal"><canvas id="g"></canvas></div>
+        <div class="kart" style="margin-top:12px"><h3>Üç zamanlı tarifede maliyet (günlük)</h3>
+          <p class="buyuk" style="margin-bottom:8px">Şimdi <strong class="mono">${fmt(tlSimdi, 2)} TL</strong>, yeşil saate kaydırırsan <strong class="mono">${fmt(tlSonra, 2)} TL</strong>${tlSonra <= tlSimdi ? `, yani günde <strong class="mono">${fmt(tlSimdi - tlSonra, 2)} TL</strong> daha ucuz` : `, yani günde <strong class="mono">${fmt(tlSonra - tlSimdi, 2)} TL</strong> daha pahalı (yeşil saat bu tarifede en ucuz dilim değil)`}.</p>
+          <table><tr><th>Dilim</th><th>Saat</th><th>Aktif enerji</th><th>+ dağıtım</th><th>Toplam TL/kWh</th></tr>
+          ${DILIMLER.map((d) => `<tr><td>${d.ad}</td><td class="m">${d.aralik}</td><td class="m">${fmt(d.aktif, 4)}</td><td class="m">${fmt(DAGITIM, 4)}</td><td class="m">${fmt(d.aktif + DAGITIM, 4)}</td></tr>`).join("")}</table>
+          <p class="not"><strong>Kaynak:</strong> EPDK mesken çok zamanlı tarife tablosu, ${TARIFE_TARIHI}. Rakamları <em>doğrudan</em> EPDK PDF'inden okumadık (erişim engelli). Üç ikincil siteden alındı ve birbirini tutuyor: <a href="https://gesatlasi.com.tr/veri/elektrik-tarifeleri/mesken" target="_blank" rel="noopener">Çatı GES Atlası</a>, <a href="https://www.karekod.org/blog/elektrik-fiyatlari/" target="_blank" rel="noopener">Karekod</a>, Akıllı Tarife. Araştırma: <code>docs/SUNUM_STRATEJISI.md</code> §4 (takım notu, <strong>resmî kaynakla doğrulanmadı</strong>). Dağıtım bedeli dilimden bağımsızdır, kazanç yalnızca aktif enerji farkındandır. Tek zamanlı tarifede saat kaydırmak TL kazandırmaz. TL değerleri tarihlidir, zamanla eskir.</p></div>
+        <div class="sarmal" style="margin-top:12px"><canvas id="g"></canvas></div>
         <p class="not">Çubuk: evin kWh'si. Çizgi: o saatte şebekede yenilenebilir pay (%).</p>
       </div></section>`;
     grafik(el.querySelector("#g")!, { data: { labels: SAATLER, datasets: [
