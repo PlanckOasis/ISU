@@ -1,0 +1,12 @@
+{
+  "not": "TİPİK DEĞERLER. Kaynaklı cihaz gücü tablosu (PROJE.md A3) gelince değiştirilecek. Sitede 'tahmini değer' diye yazar.",
+  "cihazlar": [
+    { "id": "camasir", "ad": "Çamaşır makinesi", "kw": 0.9, "sure_saat": 2, "ertelenebilir": true },
+    { "id": "bulasik", "ad": "Bulaşık makinesi", "kw": 1.0, "sure_saat": 2, "ertelenebilir": true },
+    { "id": "utu", "ad": "Ütü", "kw": 1.8, "sure_saat": 1, "ertelenebilir": true },
+    { "id": "firin", "ad": "Fırın", "kw": 2.0, "sure_saat": 1, "ertelenebilir": false },
+    { "id": "klima", "ad": "Klima", "kw": 1.2, "sure_saat": 3, "ertelenebilir": false },
+    { "id": "sarj", "ad": "Telefon ve tablet şarjı", "kw": 0.02, "sure_saat": 3, "ertelenebilir": true },
+    { "id": "arac", "ad": "Elektrikli araç şarjı", "kw": 3.7, "sure_saat": 4, "ertelenebilir": true }
+  ]
+}
