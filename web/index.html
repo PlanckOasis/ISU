@@ -1,12 +1,25 @@
 <!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Yeşil Saat</title>
+  <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
-  <div id="app"></div>
+  <header class="ust">
+    <div class="marka"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="oklch(52% 0.14 152)" stroke-width="3" stroke-dasharray="58 24" stroke-linecap="round" transform="rotate(-90 16 16)"/><circle cx="16" cy="16" r="3.5" fill="oklch(74% 0.16 67)"/></svg><span>Yeşil Saat</span></div>
+    <nav id="sekmeler" role="tablist">
+      <button role="tab" data-s="evim">Evim</button>
+      <button role="tab" data-s="yesil">Yeşil saatler</button>
+      <button role="tab" data-s="plan">Planlayıcı</button>
+    </nav>
+  </header>
+  <main id="icerik"></main>
+  <footer class="alt">
+    <p><strong>Gizlilik.</strong> Site ad, adres, telefon, e-posta ya da konum koordinatı toplamaz. Puan ve rozetler yalnızca bu cihazın tarayıcısında durur.</p>
+    <p id="kaynak-notu"></p>
+  </footer>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
