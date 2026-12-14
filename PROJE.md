@@ -63,7 +63,7 @@ Elektriğin hangi kaynaktan geldiği gün içinde saat saat değişir. Güneşli
 - Verinin **son 2–4 haftası test** olarak ayrılır, tahmin yalnızca önceki veriden yapılır.
 - Ölçüt: **MAE** (CO₂ yoğunluğu, g/kWh) ve "yeşil saat isabeti" (önerilen saatlerin gerçekten en yeşil saatler arasında olma oranı).
 - Basit bir kıyas (baseline): "dünkü aynı saat". Model bundan iyi değilse açıkça söylenir.
-- **Sonuç (EPİAŞ 2024–2026, son 28 gün):** §4.5 tahmini MAE'de kıyastan **iyi değil** (39,8 / 26,5 g/kWh); yeşil saat isabeti daha iyi (0,839 / 0,732).
+- **Sonuç (EPİAŞ 2024–2026, son 28 gün):** eski §4.5 tahmini (son 4 haftanın aynı günü) MAE'de kıyastan **iyi değildi** (39,8 / 26,5 g/kWh). Seçilen yeni yöntemin sonucu aşağıdaki "Yöntem seçimi ve sonuç" tablosunda (son 28 gün MAE 30,4 / 26,5; isabet %84 / %73).
 - **Yeniden çalıştırma (14.12):** Kaggle sonucu aynı çıktı. EPİAŞ 2024-2026 model sayıları ekip arkadaşının koşusudur, ham CSV olmadığı için yeniden çalıştırılmadı.
 - **Önceki sonuç (Kaggle 2018-2023, son 28 gün):** §4.5 tahmini kıyastan **iyi değil** (MAE 35,5 / 32,2 g/kWh; isabet 0,375 / 0,321).
 - Sonuç sayıları sunuma ve README'ye girer; uydurulmaz, çalıştırılmadıysa "doğrulanmadı" yazılır.
