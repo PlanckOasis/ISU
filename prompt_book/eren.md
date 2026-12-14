@@ -400,6 +400,22 @@
 - **Doğrulama / değişiklik:** Tablodaki sayılar ve dosya yolları kaynak kayıtlarla karşılaştırıldı.
 - **Commit:** bu kayıtla aynı commit
 
+### R49 · 14.12 16.00 · Faz 3
+- **Amaç:** Herkese açık GitHub bağlantısını almak.
+- **Prompt:**
+  > github public linkini verf
+- **Çıktı özeti:** https://github.com/PlanckOasis/ISU ve teslim etiketi bağlantısı verildi.
+- **Doğrulama / değişiklik:** Kod değişikliği yok.
+- **Commit:** kod değişikliği yok
+
+### R50 · 14.12 16.05 · Faz 3
+- **Amaç:** Sunumu GitHub Pages üzerinden de açılabilir yapmak.
+- **Prompt:**
+  > tamam sunum için github pages oluştur
+- **Çıktı özeti:** GitHub Pages `main` dalının kökünden yayına açıldı; kökteki `index.html` sunuma (`docs/sunum/animasyonlu/v1/`) yönlendiriyor, `.nojekyll` ile dosyalar olduğu gibi sunuluyor. Video yolu repo köküne göre düzeltildi (`../../../../video/...`); bu yol hem Pages'te hem yesilsaat.citadel3d.com/sunum'da çalışıyor.
+- **Doğrulama / değişiklik:** Pages derlemesi ve sunum adresi kontrol edildi.
+- **Commit:** bu kayıtla aynı commit
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
 
 ### R32 · 14.12 · Faz 3 · ★ Yerel geliştirme
