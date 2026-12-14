@@ -299,3 +299,13 @@
 - **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h28](tam/hasan.md#h28)
 - **Doğrulama / değişiklik:** `Yesil_Saat_Sunum.pdf` yeniden üretildi, Python ile `VERIFIED_PAGES=5` kontrolü yapıldı ve 5 sayfanın tamamı görsel olarak incelenerek metin taşması olmadığı doğrulandı. Şartname veri dürüstlüğü kuralı (8.2d) gereği 5 TL / 1–2 TL rakamları gerçek ölçüm gibi değil, açıkça "örnek teşvik senaryosu" etiketiyle yazıldı.
 - **Commit:** `4b2375e`, `86932cb`
+
+### H29 ★ · 14.12 14.05 · Faz 3
+- **Araç:** Antigravity (Google)
+- **Amaç:** Sunumu aktif ve adaptif animasyonlar içeren, her ekran boyutuna uyum sağlayan etkileşimli bir HTML sunumuna dönüştürmek ve aynı dosyadan 5 sayfalık teslim PDF'inin de eksiksiz üretilmesini sağlamak.
+- **Prompt:**
+> html olarak hazırlayacağız aktif ve adaptif animasyonlar kullan
+- **Çıktı özeti:** `docs/sunum/sunum.html` çift modlu (`@media screen` etkileşimli/animasyonlu sahne + `@media print` 5 sayfalık sabit teslim PDF'i) yapıya geçirildi: pencere/projektör boyutuna göre otomatik ölçeklenen 16:9 sahne ve 960 px altı mobil/bölünmüş ekran uyumu, klavye/dokunmatik geçiş, 3:00 geri sayım sayacı, Koyu Projeksiyon / Bej-Turkuaz Site Teması geçişi, Slayt 1'de 50 Hz canlı öğle-akşam şebeke döngüsü, Slayt 2'de kademeli yükselen CO₂ çubukları + kendi çizilen PTF eğrisi + 24 saatlik fare üstü veri inceleyici, Slayt 3'te akıcı sayaçlı cihaz kaydırma simülatörü (1 / 2,5 / 5 kWh), Slayt 4'te animasyonlu isabet çubukları ve Slayt 5'te canlı Yeşil Bakiye teşvik primi kaydırıcısı eklendi. Ekip arkadaşının `b92875f` ve `c891bde` ile yaptığı Slayt 1 ve Slayt 3 düzeltmeleri korundu.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h29](tam/hasan.md#h29)
+- **Doğrulama / değişiklik:** Chrome Headless ile hem `1440x900` tarayıcı ekran görüntüsü hem de 5 sayfalık `Yesil_Saat_Sunum.pdf` (`VERIFIED_PAGES=5`) üretilip görsel olarak kontrol edildi.
+- **Commit:** `ce52182`

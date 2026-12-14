@@ -598,3 +598,13 @@ Aşağıdaki cevaplar yukarıdaki promptların devamında, bilgisayardaki oturum
 > Slayt 1'e elektriğin neden depolanamadığını (50 Hz anlık arz-talep dengesi ve ~40.000 MWh şebeke ölçeğinde batarya yatırım kısıtı) ve akşam pikinin karbon/maliyet etkisini (1.357 → 3.118 TL/MWh, 2,3 kat), Slayt 5'e ise devlet-vatandaş kazan-kazan "Yeşil Teşvik Primi ve Uygulama Bakiyesi" önerisini (örnek teşvik senaryosu: kamu 5 TL tasarruf ettiğinde 1–2 TL vatandaş uygulama bakiyesi, 3–4 TL net kamu tasarrufu) ekledim.
 >
 > 5 sayfalık yeni PDF'i görsel olarak doğruladım (`4b2375e`); konuşma metnini de depolama kısıtı ve kazan-kazan Yeşil Teşvik Primi önerisiyle güncelledim (`86932cb`) ve Prompt Book (`H27`–`H28`) ile Antigravity YZ Kullanım Beyanı kayıtlarını GitHub `main` dalına yükledim.
+
+## H29
+
+**Prompt (kullanıcı):**
+
+> html olarak hazırlayacağız aktif ve adaptif animasyonlar kullan
+
+**Cevap (Antigravity):**
+
+> Etkileşimli ve adaptif animasyonlu `sunum.html` dosyasını oluşturdum (takım arkadaşınızın `b92875f` ve `c891bde` ile Slayt 1 ve Slayt 3'te yaptığı düzeltmeleri ve yeni Bej-Turkuaz site temasını da koruyarak). Tarayıcı sahnesini (`1440×900` canlı görünüm) ve 5 sayfalık PDF çıktısını (`VERIFIED_PAGES=5`) görsel olarak doğrulayıp `ce52182` commit'i ile GitHub `main` dalına yükledim.
