@@ -18,8 +18,9 @@ export function planla(isler: Is[], engelli: boolean[], co2: number[]): PlanSati
     }
     const eskiCo2 = isCo2(is, is.baslangic, co2);
     if (en < 0) return { is, eski: is.baslangic, yeni: is.baslangic, eskiCo2, yeniCo2: eskiCo2, kacinilan: 0, yerlesti: false };
-    // Eski saat zaten daha iyiyse işi yerinde bırak.
-    if (eskiCo2 <= enCo2) return { is, eski: is.baslangic, yeni: is.baslangic, eskiCo2, yeniCo2: eskiCo2, kacinilan: 0, yerlesti: true };
+    // Eşit sonuçta mevcut saati yalnızca hâlâ müsaitse koru.
+    const eskiUygun = Array.from({ length: uzun }, (_,k) => (is.baslangic+k)%24).every(h => !engelli[h]);
+    if (eskiUygun && eskiCo2 <= enCo2) return { is, eski: is.baslangic, yeni: is.baslangic, eskiCo2, yeniCo2: eskiCo2, kacinilan: 0, yerlesti: true };
     return { is, eski: is.baslangic, yeni: en, eskiCo2, yeniCo2: enCo2, kacinilan: eskiCo2 - enCo2, yerlesti: true };
   });
 }

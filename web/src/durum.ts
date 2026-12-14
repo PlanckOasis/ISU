@@ -11,9 +11,13 @@ export const PROFILLER: Record<string, { ad: string; satirlar: ProfilSatiri[] }>
     { id: "firin", baslangic: 19, sure: 1 }] },
 };
 
-export const durum: { cihazlar: Cihaz[]; isler: Is[] } = { cihazlar: [], isler: [] };
+export const durum = {
+  cihazlar: [] as Cihaz[], isler: [] as Is[], profil: "", tahmin: false,
+  gorevler: [] as Is[], engelli: new Array<boolean>(24).fill(false)
+};
 
 export function profilYukle(anahtar: string) {
+  durum.profil = anahtar;
   durum.isler = PROFILLER[anahtar].satirlar.flatMap((s) => {
     const c = durum.cihazlar.find((x) => x.id === s.id);
     return c ? [{ cihaz: c, baslangic: s.baslangic, sure: s.sure }] : [];

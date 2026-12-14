@@ -17,17 +17,29 @@ function izin(ip) {
 
 http.createServer(async (req, res) => {
   const cevap = (kod, nesne) => { res.writeHead(kod, { "Content-Type": "application/json; charset=utf-8" }); res.end(JSON.stringify(nesne)); };
+  if (req.method === "GET" && req.url === "/api/durum") {
+    const k = sayac.get("site");
+    res.setHeader("Cache-Control","no-store");
+    return cevap(200, { hazir: !k || k.d !== Math.floor(Date.now()/60000) || k.n < 30 });
+  }
   if (req.method !== "POST" || !["/api/plan", "/api/acikla"].includes(req.url)) return cevap(404, { hata: "yok" });
   if (!izin("site")) return cevap(429, { hata: "Çok hızlı, bir dakika sonra dene" });
-  let govde = "";
-  for await (const p of req) { govde += p; if (govde.length > 4000) return cevap(413, { hata: "metin çok uzun" }); }
+  let bayt = 0;
+  const parcalar = [];
+  for await (const p of req) {
+    bayt += p.length;
+    if (bayt > 4000) return cevap(413, { hata: "metin çok uzun" });
+    parcalar.push(p);
+  }
+  const govde = Buffer.concat(parcalar).toString("utf8");
   let j;
   try { j = JSON.parse(govde); } catch { return cevap(400, { hata: "bozuk istek" }); }
   if (req.url === "/api/acikla") {
     if (!Array.isArray(j?.plan?.plan)) return cevap(400, { hata: "plan yok" });
     return cevap(200, await acikla(j.plan));
   }
-  const metin = String(j.metin || "").slice(0, 500).trim();
+  const metin = String(j?.metin || "").trim();
+  if (metin.length > 500) return cevap(413, { hata: "metin çok uzun" });
   if (!metin) return cevap(400, { hata: "metin boş" });
   cevap(200, await ayristir(metin)); // her zaman sonuç döner; metin kaydedilmez, loglanmaz
 }).listen(PORT, "127.0.0.1", () => console.log(`plan.mjs ${PORT} dinliyor, ${CIHAZLAR.length} cihaz`));

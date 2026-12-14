@@ -19,7 +19,7 @@ function ekranlar() {
 function tekerlek(e: WheelEvent) {
   if (kapali() || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
   const hedefEl = e.target as HTMLElement;
-  if (hedefEl.closest("textarea")) return;
+  if (hedefEl.closest("textarea,dialog,select") || document.querySelector("dialog[open]")) return;
   const simdi = performance.now();
   if (simdi < kilit) { e.preventDefault(); return; }
   const liste = ekranlar(), y = scrollY, vh = innerHeight, yon = Math.sign(e.deltaY);

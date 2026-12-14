@@ -111,7 +111,7 @@ export function simKur(el: HTMLElement, v: Veri, cihazlar: Cihaz[]) {
   };
   oran.addEventListener("input", ciz); ciz();
   kok.querySelector(".sim-not")!.textContent =
-    `Kayan makineler yılda ev başına ${fmt(kayanKwh / EV, 0)} kWh tüketiyor; yalnızca saatleri değişiyor, tüketim aynı. Varsayımlar: çamaşır haftada 4, bulaşık 6, ütü 2 kez; evlerin %75'inde bulaşık makinesi var; ütü kaymaz. CO₂: EPİAŞ ${v.veri_araligi[0].slice(0, 4)}–${v.veri_araligi[1].slice(0, 4)} saatlik ortalama yoğunluk, marjinal etki değil; herkes aynı saate kayarsa fark küçülebilir. TL: üç zamanlı mesken tarifesi (resmî kaynakla doğrulanmadı, ${TARIFE_TARIHI}); tek zamanlı tarifedeki evin faturası değişmez. Hane sayısı: TÜİK, İstatistiklerle Aile 2025 (${fmt(HANE_SAYISI)}).`;
+    `Kayan makineler yılda ev başına ${fmt(kayanKwh / EV, 0)} kWh tüketiyor; yalnızca saatleri değişiyor, tüketim aynı. Varsayımlar: çamaşır haftada 4, bulaşık 6, ütü 2 kez; evlerin %75'inde bulaşık makinesi var; ütü kaymaz. CO₂: EPİAŞ ${v.veri_araligi[0].slice(0, 4)}–${v.veri_araligi[1].slice(0, 4)} saatlik ortalama yoğunluk, marjinal etki değil; herkes aynı saate kayarsa fark küçülebilir. TL: üç zamanlı mesken tarifesi (resmî kaynakla doğrulanmadı, ${TARIFE_TARIHI}); tek zamanlı tarifedeki evin faturası değişmez. Hane sayısı: TÜİK, İstatistiklerle Aile 2025 (${fmt(HANE_SAYISI)}, doğrulanmadı).`;
 
   // Zaman: her saat pencereleri yakar, sayaçlar o saate kadar biriken CO₂'yi gösterir.
   const saatYazi = kok.querySelector<HTMLOutputElement>(".sim-saat")!, cubuk = kok.querySelector<HTMLInputElement>(".sim-cubuk")!;

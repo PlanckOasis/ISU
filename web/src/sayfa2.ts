@@ -95,6 +95,8 @@ export function sayfaYesil(el: HTMLElement, v: Veri) {
   const tarih = (t: string) => new Date(t.slice(0,10) + "T12:00:00").toLocaleDateString("tr-TR", {day:"numeric", month:"long", year:"numeric"});
   const modCiz = (m: string) => {
     const tahmin = m === "yarin";
+    durum.tahmin = tahmin;
+    el.querySelectorAll<HTMLButtonElement>("[data-mod]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mod === m)));
     const saatler = tahmin ? y.yesil_saatler : v.ortalama_yesil_saatler;
     el.querySelector("#aralik")!.textContent = aralik(saatler).replace("–"," – ");
     el.querySelector("#aciklama")!.textContent = tahmin
@@ -108,9 +110,9 @@ export function sayfaYesil(el: HTMLElement, v: Veri) {
     el.querySelector("#hesap")!.scrollIntoView();
     el.querySelector<HTMLInputElement>("#kwh")!.focus({preventScroll:true});
   };
-  modCiz("ort");
+  modCiz(durum.tahmin ? "yarin" : "ort");
   el.querySelectorAll<HTMLButtonElement>("[data-mod]").forEach((b) => (b.onclick = () => {
-    el.querySelectorAll("[data-mod]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); modCiz(b.dataset.mod!);
+    modCiz(b.dataset.mod!);
   }));
 
   const hesapla = () => {
@@ -118,11 +120,12 @@ export function sayfaYesil(el: HTMLElement, v: Veri) {
     if (kwh <= 0) { el.querySelector("#sonuc")!.textContent = "Sıfırdan büyük bir tüketim gir."; return; }
     const olcut = el.querySelector<HTMLSelectElement>("#olcut")!.value;
     const hedef = ort.reduce((a, b) => ((olcut === "fiyat" ? b.fiyat < a.fiyat : b.co2 < a.co2) ? b : a));
+    const donem = v.veri_araligi.map(t => t.slice(0,4)).join("–");
     const g = kwh * (ort[sec].co2 - hedef.co2), tl = (kwh * (ort[sec].fiyat - hedef.fiyat)) / 1000;
     const c = g < 0 || tl < 0 ? " Ölçütler çelişiyor: birinde kazanırken ötekinde kaybediyorsun." : "";
     el.querySelector("#sonuc")!.innerHTML = hedef.saat === sec
       ? `${sa(sec)} zaten ${olcut === "fiyat" ? "en ucuz" : "en düşük CO₂'li"} saat.`
-      : `${sa(sec)} yerine ${sa(hedef.saat)}: <strong class="mono">${fmt(Math.abs(g), 1)} g</strong> CO₂ ${g >= 0 ? "daha az" : "DAHA FAZLA"}, toptan fiyatla <strong class="mono">${fmt(Math.abs(tl), 2)} TL</strong> ${tl >= 0 ? "daha ucuz" : "DAHA PAHALI"}.${c}`;
+      : `${sa(sec)} yerine ${sa(hedef.saat)}: <strong class="mono">${fmt(Math.abs(g), 1)} g</strong> CO₂ ${g >= 0 ? "daha az" : "DAHA FAZLA"}, toptan fiyatla <strong class="mono">${fmt(Math.abs(tl), 2)} TL</strong> <small class="not">(${donem})</small> ${tl >= 0 ? "daha ucuz" : "DAHA PAHALI"}.${c}`;
   };
   ["#kwh", "#sec", "#olcut"].forEach((s) => el.querySelector(s)!.addEventListener("input", hesapla));
   hesapla();
