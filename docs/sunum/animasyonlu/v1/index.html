@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Yeşil Saat · A-Eye Takımı Sunumu</title>
+  <meta name="description" content="Yeşil Saat: Türkiye elektrik şebekesinde en düşük CO₂ ve en ucuz saatleri canlı EPİAŞ verisiyle gösteren akıllı talep planlayıcı sunumu." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070A09'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%2300E58F' stroke-width='2.6' stroke-dasharray='46 18' stroke-linecap='round' transform='rotate(-90 16 16)'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%2300E58F'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./sunum.css" />
+</head>
+<body>
+  <div class="imlec" id="imlec" aria-hidden="true"></div>
+
+  <main id="sahne" data-ton="dark">
+    <!-- Sabit Üst Telemetri Başlığı -->
+    <header id="ust">
+      <div class="marka">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-dasharray="52 24" stroke-linecap="round" transform="rotate(-90 16 16)" />
+          <circle cx="16" cy="16" r="3.6" fill="currentColor" />
+        </svg>
+        <span>YEŞİL SAAT</span>
+        <span style="opacity:.5;font-weight:500;">// A-EYE · İAFL</span>
+      </div>
+      <div class="ust-sag">
+        <span class="bolum-rozet" id="ust-bolum">01 // KAPAK</span>
+        <span id="ust-sayac">01 / 16</span>
+      </div>
+    </header>
+
+    <!-- ==================== SLAYT 01: KAPAK ==================== -->
+    <section class="s ton-dark aktif" id="s1" data-ton="dark" data-bolum="01 // KAPAK" data-baslik="Yeşil Saat · Açılış">
+      <canvas class="bg-tuval" id="s1-halka" aria-hidden="true"></canvas>
+      <div class="doku-izgara" aria-hidden="true"></div>
+      <div class="s1-grid">
+        <div>
+          <div class="eyebrow" data-karis><i class="nokta"></i>COP31 ANTALYA · TA-1 TEMİZ ENERJİ DÖNÜŞÜMÜ</div>
+          <h1 class="h-dev s1-baslik" data-bol>Yeşil<br>saatler.</h1>
+          <p class="s1-alt" data-anim>
+            Elektriği hangi saatte kullanırsan yenilenebilir enerjiden en yüksek verimi alacağını <strong>24.840 saatlik gerçek EPİAŞ verisiyle</strong> gösteren akıllı planlayıcı.
+          </p>
+          <div class="s1-kpis" data-anim>
+            <div class="s1-kpi">
+              <small>EN YEŞİL PENCERE</small>
+              <b class="yesil" data-karis>11:00–14:00</b>
+            </div>
+            <div class="s1-kpi">
+              <small>12:00 YOĞUNLUK</small>
+              <b>323 g/kWh</b>
+            </div>
+            <div class="s1-kpi">
+              <small>12:00 TOPTAN PTF</small>
+              <b>1.357 TL</b>
+            </div>
+          </div>
+        </div>
+        <div class="kadran-kutu" data-anim>
+          <svg id="s1-kadran" class="kadran-svg" viewBox="0 0 540 540" aria-label="24 saatlik etkileşimli CO₂ kadranı"></svg>
+        </div>
+      </div>
+      <aside class="not">Selamlama. İstanbul Atatürk Fen Lisesi'nden A-Eye takımıyız. Yeşil Saat, vatandaşa elektriği hangi saatte kullanırsa en temiz ve en ucuz olacağını gösteren canlı veri platformu.</aside>
+    </section>
+
+    <!-- ==================== SLAYT 02: FİZİKSEL GERÇEK ==================== -->
+    <section class="s ton-emerald" id="s2" data-ton="emerald" data-bolum="02 // FİZİKSEL KISIT" data-baslik="Depolanamayan Şebeke">
+      <canvas class="bg-tuval" id="s2-osc" aria-hidden="true"></canvas>
+      <div>
+        <div class="eyebrow" data-karis><i class="nokta"></i>ESAS SORUN · ANLIK ARZ-TALEP DENGESİ</div>
+        <div class="h-dev s2-dev" data-bol><span data-say="50.00" data-ondalik="2">50,00</span> <small>Hz</small></div>
+        <div class="s2-alt-grid">
+          <div style="display:flex;flex-direction:column;justify-content:space-between;gap:24px;" data-anim>
+            <h2 class="h-bas" style="font-size:66px;color:#05160D;">Elektrik su gibi depoda <em>beklemez.</em></h2>
+            <p style="font-size:32px;line-height:1.38;font-weight:500;color:#082415;">
+              Üretilen her kilovatsaat <b>aynı saniyede</b> tüketilmek zorundadır. Türkiye'nin saatlik ~40.000 MWh yükünü öğleden akşama saklayacak dev bataryalar milyarlarca dolar yatırım ister ve mevcut şebeke depolaması çok sınırlıdır.
+            </p>
+            <div style="display:flex;gap:16px;flex-wrap:wrap;">
+              <span class="sentetik-etiket" style="background:#070A09;color:#00E58F;border-color:#070A09;">ÖĞLE GÜNEŞİ SAKLANAMAZ</span>
+              <span class="sentetik-etiket" style="background:rgba(7,10,9,0.1);color:#05160D;">AKŞAM FOSİL SANTRAL DEVREYE GİRER</span>
+            </div>
+          </div>
+          <div class="s2-akis" data-anim>
+            <div class="mono" style="font-size:15px;color:var(--yesil);letter-spacing:.14em;">ŞEBEKE MİMARİSİ // DEPOLAMA YOK</div>
+            <svg viewBox="0 0 640 310" style="width:100%;height:auto;margin:12px 0;">
+              <rect x="16" y="34" width="170" height="110" rx="18" fill="#101815" stroke="#00E58F" stroke-width="2.5" />
+              <text x="101" y="78" text-anchor="middle" fill="#00E58F" font-family="JetBrains Mono Variable,monospace" font-size="16" font-weight="700">ÜRETİM</text>
+              <text x="101" y="106" text-anchor="middle" fill="#EEF3F0" font-size="15">Güneş + Rüzgar</text>
+              <text x="101" y="128" text-anchor="middle" fill="#8FA39A" font-size="13">Öğle Zirvesi</text>
+
+              <path class="akis-yol" d="M 192 89 L 252 89" stroke="#00E58F" stroke-width="4" fill="none" />
+              <rect x="256" y="20" width="136" height="138" rx="20" fill="#16211D" stroke="#EEF3F0" stroke-width="2" />
+              <text x="324" y="68" text-anchor="middle" fill="#EEF3F0" font-family="JetBrains Mono Variable,monospace" font-size="16" font-weight="700">50.00 Hz</text>
+              <text x="324" y="94" text-anchor="middle" fill="#00E58F" font-size="14">ANLIK DENGE</text>
+              <text x="324" y="122" text-anchor="middle" fill="#EF5347" font-family="JetBrains Mono Variable,monospace" font-size="12" font-weight="700">DEV BATARYA YOK</text>
+
+              <path class="akis-yol" d="M 398 89 L 456 89" stroke="#F59E0B" stroke-width="4" fill="none" />
+              <rect x="460" y="34" width="164" height="110" rx="18" fill="#101815" stroke="#F59E0B" stroke-width="2.5" />
+              <text x="542" y="78" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono Variable,monospace" font-size="16" font-weight="700">TÜKETİM</text>
+              <text x="542" y="106" text-anchor="middle" fill="#EEF3F0" font-size="15">Ev &amp; Cihazlar</text>
+              <text x="542" y="128" text-anchor="middle" fill="#8FA39A" font-size="13">Akşam Yığılması</text>
+
+              <rect x="16" y="196" width="608" height="92" rx="16" fill="rgba(0,229,143,0.08)" stroke="rgba(0,229,143,0.4)" />
+              <text x="320" y="232" text-anchor="middle" fill="#00E58F" font-family="JetBrains Mono Variable,monospace" font-size="18" font-weight="700">ÇÖZÜM: EN UCUZ "SANAL BATARYA"</text>
+              <text x="320" y="262" text-anchor="middle" fill="#EEF3F0" font-size="16">Donanım beklemeden ertelenebilir tüketimi öğle güneşine kaydır.</text>
+            </svg>
+            <div class="mono" style="font-size:14px;color:var(--soluk);">COP31 35x35 · TÜRKİYE 2053 NET SIFIR · 7552 İKLİM KANUNU</div>
+          </div>
+        </div>
+      </div>
+      <aside class="not">Fiziksel gerçek: elektrik bekletilemez. Saatlik ~40.000 MWh yükü depolayacak bataryalar milyarlarca dolar. Bu yüzden tüketim zamanlamasını değiştirmek en ucuz sanal bataryadır.</aside>
+    </section>
+
+    <!-- ==================== SLAYT 03: MANİFESTO & ÇAPRAZ BANTLAR ==================== -->
+    <section class="s ton-paper" id="s3" data-ton="paper" data-bolum="03 // PROBLEM" data-baslik="Aynı 1 kWh, Farklı Karbon">
+      <div class="doku-nokta" aria-hidden="true"></div>
+      <div class="bantlar" aria-hidden="true">
+        <div class="bant b1"><div class="bant-ray" id="s3-bant1"></div></div>
+        <div class="bant b2"><div class="bant-ray" id="s3-bant2"></div></div>
+      </div>
+      <div style="max-width:1580px;margin:0 auto;">
+        <div class="eyebrow" data-karis><i class="nokta"></i>24.840 SAATLİK KARBON GERÇEĞİ</div>
+        <p class="manifesto" id="s3-manifesto"></p>
+      </div>
+      <aside class="not">Aynı priz, aynı makine, aynı 1 kWh. Sabah 05:00'te ortalama 435 g CO₂ taşıyorken öğlen 12:00'de 323 g taşır. Aradaki tek fark saat — ve saati vatandaş seçer.</aside>
+    </section>
+
+    <!-- ==================== SLAYT 04: YAKALADIĞIMIZ HATA ==================== -->
+    <section class="s ton-dark" id="s4" data-ton="dark" data-bolum="04 // VERİ DOĞRULAMASI" data-baslik="Veriyi Sorguladık: Lisanssız Güneş">
+      <div class="doku-izgara" aria-hidden="true"></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;">
+          <div>
+            <div class="eyebrow" data-karis><i class="nokta"></i>ÇAPRAZ DOĞRULAMA · EMBER × EPİAŞ</div>
+            <h2 class="h-bas" data-bol>Veriyi sorguladık, <em>hatayı</em> yakaladık.</h2>
+          </div>
+          <div style="display:flex;gap:12px;" data-anim>
+            <button type="button" class="btn btn-ikincil" id="s4-kaggle">1 · Kaggle 2018–23 (Eksik Güneş)</button>
+            <button type="button" class="btn btn-birincil aktif" id="s4-epias">2 · EPİAŞ 2024–26 (Gerçek Tablo)</button>
+          </div>
+        </div>
+
+        <div class="hata-sahne">
+          <div style="display:flex;flex-direction:column;justify-content:space-between;gap:20px;" data-anim>
+            <div class="kart" style="border-color:rgba(239,83,71,0.45);">
+              <div class="mono kizil" style="font-size:15px;font-weight:700;margin-bottom:8px;">İLK DENEMEDEKİ YANILGI (KAGGLE 2023)</div>
+              <p style="font-size:25px;line-height:1.4;color:var(--yazi);">
+                Yalnız lisanslı santralleri içeren sette 2023 güneşi <b>3,84 TWh</b> görünüyordu. Ember toplamı ise <b>18,40 TWh</b>'ti. Bu yüzden akşam (18–20) yanlışlıkla en yeşil görünüyordu.
+              </p>
+            </div>
+            <div class="kart yesil-cerceve">
+              <div class="mono" style="font-size:15px;font-weight:700;color:var(--yesil);margin-bottom:8px;">LİSANSSIZ GÜNEŞ EKLENİNCE (EPİAŞ 2024–26)</div>
+              <p style="font-size:25px;line-height:1.4;color:var(--yazi);">
+                Çatı ve lisanssız güneş eklendiğinde öğlen güneş üretimi (~12.000 MWh ort.) ortaya çıktı ve gerçek en temiz saatler <b>11:00–14:00</b>'e oturdu.
+              </p>
+            </div>
+            <div class="kart" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:22px 26px;">
+              <div>
+                <div class="mono muted" style="font-size:13px;">KAGGLE LİSANSLI (2023)</div>
+                <div class="mono kizil" style="font-size:42px;font-weight:800;">3,84 TWh</div>
+              </div>
+              <div style="border-left:1px solid var(--cizgi);padding-left:18px;">
+                <div class="mono muted" style="font-size:13px;">EMBER TOPLAM GÜNEŞ</div>
+                <div class="mono" style="font-size:42px;font-weight:800;color:var(--yesil);">18,40 TWh</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kart" style="padding:24px 28px;display:flex;flex-direction:column;justify-content:space-between;" data-anim>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="mono" id="s4-durum" style="font-size:17px;font-weight:700;color:var(--yesil);">AKTİF GÖRÜNÜM: EPİAŞ LİSANSLI + LİSANSSIZ (EN YEŞİL: 11–14)</span>
+              <span class="sentetik-etiket">24 SAAT MORPH</span>
+            </div>
+            <svg id="s4-morph" class="morph-svg" viewBox="0 0 820 430" aria-label="Kaggle ve EPİAŞ saatlik CO2 dönüşüm grafiği"></svg>
+          </div>
+        </div>
+      </div>
+      <aside class="not">Veriyi körü körüne kabul etmedik. Kaggle setinde lisanssız güneş eksik olduğu için akşam yeşil çıkıyordu; Ember yıllık toplamlarıyla çapraz kontrol yapıp bu hatayı yakaladık ve EPİAŞ lisanssız üretim verisini birleştirdik.</aside>
+    </section>
+
+    <!-- ==================== SLAYT 05: ANA BULGU (24 SAAT CO2 + PTF) ==================== -->
+    <section class="s ton-dark" id="s5" data-ton="dark" data-bolum="05 // ANA BULGU" data-baslik="Ucuz Saat = Yeşil Saat">
+      <div class="doku-izgara" aria-hidden="true"></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;">
+          <div>
+            <div class="eyebrow" data-karis><i class="nokta"></i>EPİAŞ 24.840 SAAT ORTALAMASI × IPCC AR5</div>
+            <h2 class="h-bas" data-bol>Ucuz saat ile yeşil saat <em>örtüşüyor.</em></h2>
+          </div>
+          <div class="kart" style="padding:14px 24px;display:flex;gap:28px;flex:none;" data-anim>
+            <div>
+              <div class="mono muted" style="font-size:12px;">12:00 · EN TEMİZ &amp; EN UCUZ</div>
+              <div class="mono" style="font-size:25px;font-weight:800;color:var(--yesil);white-space:nowrap;">323,2 g · 1.357 TL</div>
+            </div>
+            <div style="border-left:1px solid var(--cizgi);padding-left:24px;">
+              <div class="mono muted" style="font-size:12px;">20:00 · AKŞAM PİKİ (2,3×)</div>
+              <div class="mono kizil" style="font-size:25px;font-weight:800;white-space:nowrap;">376,6 g · 3.118 TL</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s5-grafik-kart" data-anim>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <span class="mono" style="font-size:15px;color:var(--soluk);">SOL: KARBON YOĞUNLUĞU (g CO₂/kWh · çubuk)</span>
+            <span class="mono" id="s5-hud" style="font-size:19px;font-weight:700;color:var(--yesil);">SAAT ÇUBUKLARININ ÜZERİNE GELEREK 24 SAATİ TARAYIN</span>
+            <span class="mono menekse" style="font-size:15px;">SAĞ: TOPTAN PTF (TL/MWh · çizgi)</span>
+          </div>
+          <svg id="s5-svg" viewBox="0 0 1660 540" style="width:100%;height:auto;" aria-label="24 saatlik CO2 ve toptan PTF grafiği"></svg>
+        </div>
+      </div>
+      <aside class="not">Kullanıcıya "ya iklim ya cüzdan" dedirtmiyoruz. Saat 12:00 hem 323 g/kWh ile en düşük karbona hem de 1.357 TL/MWh ile en düşük toptan fiyata sahip. Akşam 20:00'de toptan elektrik 2,3 katına çıkıyor.</aside>
+    </section>
+
+    <!-- ==================== SLAYT 06: 3 YIL 4 MEVSİM SAĞLAMLIK ==================== -->
+    <section class="s ton-paper" id="s6" data-ton="paper" data-bolum="06 // SAĞLAMLIK" data-baslik="3 Yıl &amp; 4 Mevsim Sabit">
+      <div class="doku-nokta" aria-hidden="true"></div>
+      <div>
+        <div class="eyebrow" data-karis><i class="nokta"></i>MEVSİM &amp; YIL DAYANIKLILIK TESTİ (1.035 GÜN)</div>
+        <h2 class="h-bas" data-bol>Tek bir şanslı gün değil. <em>Üç yıl</em> boyunca sabit.</h2>
+
+        <div class="izgara-2" style="margin-top:42px;grid-template-columns:1.35fr 0.65fr;gap:48px;">
+          <div style="display:grid;gap:24px;" data-anim>
+            <div class="kart yesil-cerceve" style="display:flex;align-items:center;gap:36px;padding:30px 38px;">
+              <div class="s6-stat-dev" style="color:var(--yesil-koyu);min-width:290px;">%<span data-say="87.5" data-ondalik="1">87,5</span></div>
+              <div>
+                <h3 style="font-size:32px;margin-bottom:6px;">1.035 günün neredeyse dokuzunda aynı aralık</h3>
+                <p style="font-size:23px;color:var(--soluk);line-height:1.4;">İncelenen 1.035 günün %87,5'inde günün en temiz saati <b>10:00–15:00</b> güneş penceresinde gerçekleşti.</p>
+              </div>
+            </div>
+            <div class="izgara-2" style="gap:24px;">
+              <div class="kart" style="padding:28px 32px;">
+                <div class="mono muted" style="font-size:15px;">2024 · 2025 · 2026</div>
+                <div class="s6-stat-dev" style="font-size:82px;margin:10px 0;">12:00</div>
+                <p style="font-size:22px;color:var(--soluk);">Üç yılın üçünde de tek başına en düşük karbon yoğunluklu saat.</p>
+              </div>
+              <div class="kart" style="padding:28px 32px;">
+                <div class="mono muted" style="font-size:15px;">YAZ · KIŞ · BAHAR · GÜZ</div>
+                <div class="s6-stat-dev" style="font-size:82px;margin:10px 0;color:var(--yesil-koyu);">11–14</div>
+                <p style="font-size:22px;color:var(--soluk);">Dört mevsimin tamamında en yeşil 4 saatlik pencere değişmedi.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="kart" style="display:grid;place-items:center;padding:28px;height:100%;" data-anim>
+            <svg viewBox="0 0 420 420" style="width:100%;max-width:410px;height:auto;">
+              <circle cx="210" cy="210" r="180" fill="none" stroke="rgba(10,15,13,0.12)" stroke-width="2" stroke-dasharray="6 8" />
+              <g class="mevsim-donen">
+                <circle cx="210" cy="210" r="154" fill="none" stroke="#058C5A" stroke-width="10" stroke-dasharray="190 50" stroke-linecap="round" />
+                <circle cx="210" cy="30" r="14" fill="#00E58F" stroke="#0A0F0D" stroke-width="3" />
+                <circle cx="390" cy="210" r="14" fill="#F59E0B" stroke="#0A0F0D" stroke-width="3" />
+                <circle cx="210" cy="390" r="14" fill="#EF5347" stroke="#0A0F0D" stroke-width="3" />
+                <circle cx="30" cy="210" r="14" fill="#8FA8FF" stroke="#0A0F0D" stroke-width="3" />
+              </g>
+              <text x="210" y="190" text-anchor="middle" fill="#4A5B53" font-family="JetBrains Mono Variable,monospace" font-size="18" font-weight="700">4 / 4 MEVSİM</text>
+              <text x="210" y="236" text-anchor="middle" fill="#0A0F0D" font-family="JetBrains Mono Variable,monospace" font-size="44" font-weight="800">11–14</text>
+              <text x="210" y="268" text-anchor="middle" fill="#058C5A" font-family="JetBrains Mono Variable,monospace" font-size="16" font-weight="700">SABİT YEŞİL KUŞAK</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <aside class="not">Bu bulgu mevsimsel bir rastlantı değil: 2024, 2025 ve 2026'nın tamamında tek başına en temiz saat 12:00; dört mevsimin hepsinde en yeşil 4 saat 11–14.</aside>
+    </section>
+
+    <!-- ==================== SLAYT 07: TARİFE ÇELİŞKİSİ ==================== -->
+    <section class="s ton-dark" id="s7" data-ton="dark" data-bolum="07 // TARİFE ÇELİŞKİSİ" data-baslik="Perakende Tarife vs Karbon">
+      <div class="doku-izgara" aria-hidden="true"></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;">
+          <div>
+            <div class="eyebrow" data-karis><i class="nokta"></i>EPDK 4 NİSAN 2026 MESKEN TARİFESİ × KARBON</div>
+            <h2 class="h-bas" data-bol>Tarife geceyi ödüllendirir. Oysa gece <span class="kizil">en kirli.</span></h2>
+          </div>
+          <div style="display:flex;gap:10px;" data-anim>
+            <button type="button" class="btn btn-birincil aktif" id="s7-mod-co2">CO₂ Yoğunluğu (g/kWh)</button>
+            <button type="button" class="btn btn-ikincil" id="s7-mod-tl">Fatura Fiyatı (TL/kWh)</button>
+          </div>
+        </div>
+
+        <div style="display:grid;gap:22px;margin-top:34px;" data-anim>
+          <div class="tarife-satir" style="border-color:rgba(239,83,71,0.48);">
+            <div>
+              <div class="mono kizil" style="font-size:15px;font-weight:700;">EN UCUZ TARİFE AMA EN KİRLİ</div>
+              <div style="font-size:34px;font-weight:800;margin-top:4px;white-space:nowrap;">Gece · 22–06</div>
+              <div class="mono muted" style="font-size:15px;margin-top:4px;white-space:nowrap;">2,94 TL/kWh · PTF 2.351 TL</div>
+            </div>
+            <div>
+              <div class="tarife-ray"><div class="tarife-dolgu" id="s7-bar-gece" style="--w:100%;background:var(--kizil);"></div></div>
+              <div class="mono muted" style="font-size:15px;margin-top:10px;">Baz yük kömür payı gece yüksek olduğu için ortalama yoğunluk en yüksekte.</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="mono kizil" id="s7-val-gece" style="font-size:52px;font-weight:800;">416 g</div>
+              <div class="mono muted" style="font-size:14px;">g CO₂ / kWh</div>
+            </div>
+          </div>
+
+          <div class="tarife-satir" style="border-color:rgba(0,229,143,0.48);">
+            <div>
+              <div class="mono" style="font-size:15px;font-weight:700;color:var(--yesil);">EN TEMİZ DİLİM</div>
+              <div style="font-size:34px;font-weight:800;margin-top:4px;white-space:nowrap;">Gündüz · 06–17</div>
+              <div class="mono muted" style="font-size:15px;margin-top:4px;white-space:nowrap;">4,38 TL/kWh · PTF 2.006 TL</div>
+            </div>
+            <div>
+              <div class="tarife-ray"><div class="tarife-dolgu" id="s7-bar-gunduz" style="--w:85%;background:var(--yesil);"></div></div>
+              <div class="mono muted" style="font-size:15px;margin-top:10px;">Güneş saatleri (11–14: 323 g) bu dilimin içinde ama ayrı bir ucuz fiyat almıyor.</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="mono" id="s7-val-gunduz" style="font-size:52px;font-weight:800;color:var(--yesil);">354 g</div>
+              <div class="mono muted" style="font-size:14px;">g CO₂ / kWh</div>
+            </div>
+          </div>
+
+          <div class="tarife-satir" style="border-color:rgba(245,158,11,0.42);">
+            <div>
+              <div class="mono kehribar" style="font-size:15px;font-weight:700;">EN PAHALI SAATLER</div>
+              <div style="font-size:34px;font-weight:800;margin-top:4px;white-space:nowrap;">Puant · 17–22</div>
+              <div class="mono muted" style="font-size:15px;margin-top:4px;white-space:nowrap;">6,17 TL/kWh · PTF 2.968 TL</div>
+            </div>
+            <div>
+              <div class="tarife-ray"><div class="tarife-dolgu" id="s7-bar-puant" style="--w:90%;background:var(--kehribar);"></div></div>
+              <div class="mono muted" style="font-size:15px;margin-top:10px;">19:00 → 12:00 kaydırması üç zamanlı tarifede <b>~1,80 TL/kWh</b> tasarruf sağlar (tek zamanlıda 0 TL).</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="mono kehribar" id="s7-val-puant" style="font-size:52px;font-weight:800;">374 g</div>
+              <div class="mono muted" style="font-size:14px;">g CO₂ / kWh</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="not">Mevcut üç zamanlı tarifede en ucuz dilim gece (2,94 TL), ama gerçek veride 416 g CO₂/kWh ile en kirli dilim gece! Tek zamanlı tarifedeyse saat kaydırmanın faturaya etkisi sıfır. Bu yüzden politika önerisi olarak "Yeşil Güneş Dilimi" ve "Yeşil Teşvik Primi" sunuyoruz.</aside>
+    </section>
+
+    <!-- ==================== SLAYT 08: PROTOTİP (3 MODÜL TEK EKRAN) ==================== -->
+    <section class="s ton-dark" id="s8" data-ton="dark" data-bolum="08 // CANLI PROTOTİP" data-baslik="3 Modüllü Çalışan Platform">
+      <div class="doku-izgara" aria-hidden="true"></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;">
+          <div>
+            <div class="eyebrow" data-karis><i class="nokta"></i>ÇALIŞAN PROTOTİP · TYPESCRIPT + PYTHON + NODE 22</div>
+            <h2 class="h-bas" data-bol>Üç modül, tek akış. <em>Canlı</em> yayında.</h2>
+          </div>
+          <span class="url-hap">https://yesilsaat.citadel3d.com</span>
+        </div>
+
+        <div class="tarayici-kab" style="margin-top:26px;" data-anim>
+          <div class="tarayici-ust">
+            <div class="noktalar"><i></i><i></i><i></i></div>
+            <div style="display:flex;gap:10px;">
+              <button type="button" class="btn btn-birincil aktif" data-sekme="yesil" style="padding:8px 18px;font-size:14px;">01 · Yeşil Saatler</button>
+              <button type="button" class="btn btn-ikincil" data-sekme="evim" style="padding:8px 18px;font-size:14px;">02 · Evim &amp; Tarife</button>
+              <button type="button" class="btn btn-ikincil" data-sekme="plan" style="padding:8px 18px;font-size:14px;">03 · YZ Planlayıcı</button>
+            </div>
+            <span class="mono muted" style="font-size:14px;">data.json → anlık</span>
+          </div>
+          <div class="sekme-ekrani" id="s8-icerik"></div>
+        </div>
+      </div>
+      <aside class="not">Sitemiz yesilsaat.citadel3d.com üzerinde HTTPS ile canlı yayında. Üç sekme aynı gerçek data.json dosyasını okur: Yeşil Saatler kadran ve tahmini, Evim alışkanlık ve 3 zamanlı faturayı, Planlayıcı ise YZ destekli zamanlamayı sunar.</aside>
+    </section>
+
+    <!-- ==================== SLAYT 09: İNTERAKTİF CİHAZ KAYDIRMA ==================== -->
+    <section class="s ton-paper" id="s9" data-ton="paper" data-bolum="09 // CANLI DENEME" data-baslik="Cihazını Öğleye Kaydır">
+      <div class="doku-nokta" aria-hidden="true"></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;">
+          <div>
+            <div class="eyebrow" data-karis><i class="nokta"></i>ETKİLEŞİMLİ HESAP MOTORU (hesap.ts + cihazlar.json)</div>
+            <h2 class="h-bas" data-bol>Bir işi seç, <em>yeşil saate</em> kaydır.</h2>
+          </div>
+          <span class="sentetik-etiket">TİPİK CİHAZ GÜÇLERİ · TAHMİNİ kW</span>
+        </div>
+
+        <div class="izgara-2" style="margin-top:30px;grid-template-columns:0.85fr 1.15fr;gap:36px;align-items:stretch;" data-anim>
+          <div style="display:flex;flex-direction:column;gap:12px;" id="s9-cihazlar"></div>
+
+          <div class="kart" style="background:#070A09;color:#EEF3F0;display:flex;flex-direction:column;justify-content:space-between;padding:34px 38px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+                <span class="mono" style="font-size:15px;color:var(--yesil);">MEVCUT BAŞLANGIÇ SAATİNİ KAYDIR</span>
+                <span class="mono" id="s9-saat-yazi" style="font-size:30px;font-weight:800;color:var(--kehribar);">19:00 → 12:00</span>
+              </div>
+              <input type="range" id="s9-slider" min="0" max="23" step="1" value="19" style="width:100%;accent-color:#00E58F;height:10px;cursor:pointer;" />
+
+              <svg viewBox="0 0 740 130" style="width:100%;height:auto;margin:22px 0;">
+                <rect x="10" y="28" width="210" height="74" rx="16" fill="#16211D" stroke="#EF5347" stroke-width="2" />
+                <text x="115" y="58" text-anchor="middle" fill="#8FA39A" font-family="JetBrains Mono Variable,monospace" font-size="13">ESKİ SAAT</text>
+                <text id="s9-svg-eski" x="115" y="86" text-anchor="middle" fill="#EF5347" font-family="JetBrains Mono Variable,monospace" font-size="24" font-weight="800">19:00</text>
+
+                <path class="isin-hat" d="M 228 65 Q 370 10 512 65" fill="none" stroke="#00E58F" stroke-width="3.5" />
+                <polygon points="516,66 502,55 505,71" fill="#00E58F" />
+                <text id="s9-svg-kwh" x="370" y="26" text-anchor="middle" fill="#EEF3F0" font-family="JetBrains Mono Variable,monospace" font-size="15" font-weight="700">1,8 kWh</text>
+
+                <rect x="520" y="28" width="210" height="74" rx="16" fill="rgba(0,229,143,0.12)" stroke="#00E58F" stroke-width="2.5" />
+                <text x="625" y="58" text-anchor="middle" fill="#8FA39A" font-family="JetBrains Mono Variable,monospace" font-size="13">OPTİMAL YEŞİL</text>
+                <text id="s9-svg-yeni" x="625" y="86" text-anchor="middle" fill="#00E58F" font-family="JetBrains Mono Variable,monospace" font-size="24" font-weight="800">12:00</text>
+              </svg>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;">
+              <div style="background:#101815;border:1px solid rgba(238,243,240,0.12);border-radius:14px;padding:16px 18px;">
+                <div class="mono muted" style="font-size:12px;">CO₂ FARKI</div>
+                <div class="mono" id="s9-co2" style="font-size:32px;font-weight:800;color:var(--yesil);margin-top:6px;">−94 g</div>
+              </div>
+              <div style="background:#101815;border:1px solid rgba(238,243,240,0.12);border-radius:14px;padding:16px 18px;">
+                <div class="mono muted" style="font-size:12px;">3 ZAMANLI TARİFE</div>
+                <div class="mono kehribar" id="s9-tl" style="font-size:32px;font-weight:800;margin-top:6px;">3,23 TL</div>
+              </div>
+              <div style="background:#101815;border:1px solid rgba(238,243,240,0.12);border-radius:14px;padding:16px 18px;">
+                <div class="mono muted" style="font-size:12px;">TOPTAN PTF</div>
+                <div class="mono menekse" id="s9-ptf" style="font-size:32px;font-weight:800;margin-top:6px;">3,11 TL</div>
+              </div>
+              <div style="background:#101815;border:1px solid rgba(238,243,240,0.12);border-radius:14px;padding:16px 18px;">
+                <div class="mono muted" style="font-size:12px;">YEŞİL PUAN</div>
+                <div class="mono" id="s9-puan" style="font-size:32px;font-weight:800;color:#EEF3F0;margin-top:6px;">+9 pt</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="not">Burada jüriden istedikleri cihazı seçebiliriz. Örnek: Çamaşır makinesini (1,8 kWh) akşam 19:00'dan öğle 11:00–13:00 bandına aldığımızda oluşan hem CO₂ hem TL farkını kod doğrudan hesaplar.</aside>
+    </section>
+
+    <!-- ==================== SLAYT 10: 8 BASAMAKLI SORUMLU YZ ZİNCİRİ ==================== -->
+    <section class="s ton-dark" id="s10" data-ton="dark" data-bolum="10 // SORUMLU YZ MİMARİSİ" data-baslik="Sayı Uydurmayan YZ Zinciri">
+      <div class="doku-izgara" aria-hidden="true"></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;">
+          <div>
+            <div class="eyebrow" data-karis><i class="nokta"></i>Ö7 · GÜVENLİK, DOĞRULAMA &amp; YEDEK MİMARİSİ (yz.mjs)</div>
+            <h2 class="h-bas" data-bol>YZ yalnız metni anlar. <em>Sayıyı kod hesaplar.</em></h2>
+          </div>
+          <div style="display:flex;gap:12px;" data-anim>
+            <button type="button" class="btn btn-birincil" id="s10-ariza">⚡ Node 1 Arızası Simüle Et</button>
+            <button type="button" class="btn btn-ikincil" id="s10-sifirla">Sıfırla</button>
+          </div>
+        </div>
+
+        <div class="kart" style="margin-top:26px;padding:24px 30px;" data-anim>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <span class="mono" style="font-size:17px;color:var(--soluk);">GİRDİ: <em>"Yarın çamaşır ve bulaşık var, 08–17 okuldayım. [ADRES GİZLENDİ]"</em></span>
+            <span class="sentetik-etiket" id="s10-durum" style="color:var(--yesil);border-color:rgba(0,229,143,0.4);">AKTİF MODEL: NIM NEMOTRON 3.5 (7/7 TEST)</span>
+          </div>
+
+          <div class="yz-paket"></div>
+
+          <div class="izgara-4" style="gap:16px;" id="s10-zincir">
+            <div class="yz-dugum aktif-dugum" data-n="0">
+              <div class="mono" style="font-size:13px;color:var(--yesil);">BASAMAK 01 · 6 sn</div>
+              <h4 style="font-size:21px;margin:6px 0;">NIM Nemotron 3.5</h4>
+              <p class="muted" style="font-size:15px;">Yalnız şemalı JSON üretir. 7/7 test geçti (0,8–1,3 sn).</p>
+            </div>
+            <div class="yz-dugum" data-n="1">
+              <div class="mono muted" style="font-size:13px;">BASAMAK 02–07 · YEDEKLER</div>
+              <h4 style="font-size:21px;margin:6px 0;">Gemini Flash-Lite &amp; OR</h4>
+              <p class="muted" style="font-size:15px;">Üst üste 3 hatada devre kesici (60 sn) sıradakine geçer.</p>
+            </div>
+            <div class="yz-dugum" data-n="2">
+              <div class="mono menekse" style="font-size:13px;">MUHAFIZ KATMANI</div>
+              <h4 style="font-size:21px;margin:6px 0;">Şema &amp; Sayı Filtresi</h4>
+              <p class="muted" style="font-size:15px;">Kişisel veri alanı yok. Planda olmayan sayı uyduran model reddedilir!</p>
+            </div>
+            <div class="yz-dugum" data-n="3">
+              <div class="mono kehribar" style="font-size:13px;">BASAMAK 08 · %100 GARANTİ</div>
+              <h4 style="font-size:21px;margin:6px 0;">Kural Tabanlı Yedek</h4>
+              <p class="muted" style="font-size:15px;">Tüm API'ler düşse bile planla.ts &amp; hesap.ts kesintisiz çalışır.</p>
+            </div>
+          </div>
+
+          <div style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding-top:18px;border-top:1px solid var(--cizgi);">
+            <div class="mono" style="font-size:15px;"><b style="color:var(--yesil);">✓ ANAHTAR GİZLİ:</b> Yalnız sunucuda (.env repoda yok)</div>
+            <div class="mono" style="font-size:15px;"><b style="color:var(--yesil);">✓ HIZ SINIRI:</b> Dakikada 30 istek · İstek metni kaydedilmez</div>
+            <div class="mono" style="font-size:15px;"><b style="color:var(--yesil);">✓ BÜTÇE:</b> Maks 25 sn toplam · 7 vakalı saldırı testi geçti</div>
+          </div>
+        </div>
+      </div>
+      <aside class="not">Sorumlu YZ tasarımımız: YZ asla CO₂ ya da TL hesaplamaz. Yalnız Türkçe cümleyi JSON cihaz listesine çevirir. Açıklamada tablo dışı sayı uyduran model otomatik reddedilir ve bir sonraki basamağa geçilir.</aside>
+    </section>
+
+    <!-- ==================== SLAYT 11: MODEL DOĞRULAMA & DÜRÜSTLÜK ==================== -->
+    <section class="s ton-dark" id="s11" data-ton="dark" data-bolum="11 // DOĞRULAMA &amp; MAE" data-baslik="Test Sonuçları ve Dürüst Kıyas">
+      <div class="doku-izgara" aria-hidden="true"></div>
+      <div>
+        <div class="eyebrow" data-karis><i class="nokta"></i>7 YÖNTEM ARASINDAN SEÇİLDİ: SEVİYE DÜNDEN, ŞEKİL SON 7 GÜNDEN</div>
+        <h2 class="h-bas" data-bol>Güçlü olduğumuz yeri de, <em>yenildiğimiz</em> yeri de söylüyoruz.</h2>
+
+        <div class="izgara-2" style="margin-top:34px;gap:34px;align-items:stretch;" data-anim>
+          <div class="kart yesil-cerceve" style="display:flex;align-items:center;gap:34px;padding:34px;">
+            <svg viewBox="0 0 220 220" style="width:220px;height:220px;flex:none;">
+              <circle cx="110" cy="110" r="88" fill="none" stroke="rgba(238,243,240,0.1)" stroke-width="18" />
+              <circle class="halka-olcer" cx="110" cy="110" r="88" fill="none" stroke="#00E58F" stroke-width="18" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="89" />
+              <text x="110" y="106" text-anchor="middle" fill="#00E58F" font-family="JetBrains Mono Variable,monospace" font-size="42" font-weight="800">%83,9</text>
+              <text x="110" y="136" text-anchor="middle" fill="#8FA39A" font-family="JetBrains Mono Variable,monospace" font-size="14">KIYAS: %73,2</text>
+            </svg>
+            <div>
+              <div class="mono" style="font-size:15px;color:var(--yesil);font-weight:700;">SON 28 GÜN · EN YEŞİL 4 SAAT İSABETİ</div>
+              <h3 style="font-size:34px;margin:8px 0 12px;">Saat sıralamada açık ara öndeyiz</h3>
+              <p style="font-size:21px;color:var(--soluk);line-height:1.45;">
+                Mutlak hatada (MAE) son 28 günde <b>30,4 vs 26,5 g/kWh</b> ile "dünkü aynı saat" kıyasının gerisindeyiz. Ancak ürün saat sıralar; yeşil saat isabetinde <b>%83,9 vs %73,2</b> ile belirgin üstünüz.
+              </p>
+            </div>
+          </div>
+
+          <div class="kart" style="display:flex;align-items:center;gap:34px;padding:34px;">
+            <svg viewBox="0 0 220 220" style="width:220px;height:220px;flex:none;">
+              <circle cx="110" cy="110" r="88" fill="none" stroke="rgba(238,243,240,0.1)" stroke-width="18" />
+              <circle class="halka-olcer" cx="110" cy="110" r="88" fill="none" stroke="#8FA8FF" stroke-width="18" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="176" />
+              <text x="110" y="106" text-anchor="middle" fill="#8FA8FF" font-family="JetBrains Mono Variable,monospace" font-size="42" font-weight="800">%68,2</text>
+              <text x="110" y="136" text-anchor="middle" fill="#8FA39A" font-family="JetBrains Mono Variable,monospace" font-size="14">KIYAS: %59,8</text>
+            </svg>
+            <div>
+              <div class="mono menekse" style="font-size:15px;font-weight:700;">SON 365 GÜN · UZUN DÖNEM PERFORMANSI</div>
+              <h3 style="font-size:34px;margin:8px 0 12px;">Bir yılda hem MAE hem isabet önde</h3>
+              <p style="font-size:21px;color:var(--soluk);line-height:1.45;">
+                365 günlük testte modelimiz MAE'de kıyası geçiyor (<b>23,7 vs 24,6 g/kWh</b>) ve yeşil saat isabetinde <b>+8,4 puan</b> önde. Yöntem test penceresine bakılmadan doğrulamada seçildi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="not">Doğrulamada dürüstüz: 7 model doğrulama penceresinde yarıştırıldı, "seviye dünden şekil son 7 günden" seçildi. Son 28 günde MAE'de kıyasa yeniliyoruz (30,4 vs 26,5), ama ürün saatleri sıraladığı için yeşil saat isabeti (%83,9 vs %73,2) belirleyicidir.</aside>
+    </section>
+
+    <!-- ==================== SLAYT 12: KASABA & TÜRKİYE SİMÜLASYONU ==================== -->
+    <section class="s ton-dark" id="s12" data-ton="dark" data-bolum="12 // ÖLÇEK SİMÜLASYONU" data-baslik="40 Ev &amp; 81 İl Türkiye Dalgası">
+      <div class="doku-izgara" aria-hidden="true"></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;">
+          <div>
+            <div class="eyebrow" data-karis><i class="nokta"></i>SENTETİK ÖRNEK SİMÜLASYON · 26.977.795 HANE (TÜİK 2025)</div>
+            <h2 class="h-bas" style="font-size:62px;" data-bol>Bir kasaba, aynı gün, iki kez.</h2>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;" data-anim>
+            <button type="button" class="btn btn-birincil" id="s12-oynat">▶ Günü Oynat</button>
+            <span class="mono" id="s12-saat" style="font-size:34px;font-weight:800;color:var(--yesil);min-width:110px;">00:00</span>
+            <input type="range" id="s12-saat-bar" min="0" max="23" step="1" value="0" style="width:200px;accent-color:#00E58F;" />
+          </div>
+        </div>
+
+        <div class="sim-kutu" data-anim>
+          <div class="kasaba-kart">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="mono kizil" style="font-weight:700;font-size:16px;">YEŞİL SAAT YOK</span>
+              <span class="mono" id="s12-kg-yok" style="font-size:20px;font-weight:800;">0,0 kg CO₂</span>
+            </div>
+            <svg id="s12-ev-yok" viewBox="0 0 400 245" style="width:100%;height:auto;background:#090E0C;border-radius:12px;"></svg>
+          </div>
+
+          <div class="kasaba-kart" style="border-color:rgba(0,229,143,0.4);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="mono" style="font-weight:700;font-size:16px;color:var(--yesil);">YEŞİL SAAT VAR</span>
+              <span class="mono" id="s12-kg-var" style="font-size:20px;font-weight:800;color:var(--yesil);">0,0 kg CO₂</span>
+            </div>
+            <svg id="s12-ev-var" viewBox="0 0 400 245" style="width:100%;height:auto;background:#090E0C;border-radius:12px;"></svg>
+          </div>
+
+          <div class="kasaba-kart">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="mono" style="font-weight:700;font-size:15px;">81 İL ŞEBEKE DALGASI</span>
+              <span class="mono" id="s12-oran-yazi" style="color:var(--yesil);font-weight:700;">%10 Katılım (2,7 M hane)</span>
+            </div>
+            <canvas id="s12-harita"></canvas>
+            <input type="range" id="s12-oran" min="1" max="100" step="1" value="10" style="width:100%;accent-color:#00E58F;margin-top:10px;" />
+          </div>
+        </div>
+
+        <div class="izgara-3" style="margin-top:18px;gap:20px;" data-anim>
+          <div class="kart" style="padding:18px 24px;">
+            <div class="mono muted" style="font-size:13px;">BİR EV · YILLIK TASARRUF (SENTETİK)</div>
+            <div class="mono" id="s12-bir-ev" style="font-size:36px;font-weight:800;color:var(--yesil);margin-top:4px;">−43,2 kg · 555 TL</div>
+          </div>
+          <div class="kart" style="padding:18px 24px;">
+            <div class="mono muted" style="font-size:13px;">40 EVLİK KASABA · YILLIK</div>
+            <div class="mono" id="s12-kasaba" style="font-size:36px;font-weight:800;margin-top:4px;">−1.728 kg CO₂</div>
+          </div>
+          <div class="kart yesil-cerceve" style="padding:18px 24px;">
+            <div class="mono muted" style="font-size:13px;">TÜRKİYE ÖLÇEĞİ (TÜİK 26,98 M HANE)</div>
+            <div class="mono" id="s12-tr" style="font-size:36px;font-weight:800;color:var(--yesil);margin-top:4px;">−116.520 ton CO₂</div>
+          </div>
+        </div>
+      </div>
+      <aside class="not">Bu simülasyon sentetik bir örnektir ve sayfada da açıkça etiketlidir. Solda alışkanlıklarını akşam çalıştıran 40 ev, sağda aynı kWh toplamını öğlen yeşil pencereye kaydıran 40 ev. Alt satırda TÜİK 2025 hane sayısına katılım oranıyla ölçekleniyor.</aside>
+    </section>
+
+    <!-- ==================== SLAYT 13: KAZAN-KAZAN POLİTİKA ÖNERİSİ ==================== -->
+    <section class="s ton-paper" id="s13" data-ton="paper" data-bolum="13 // POLİTİKA &amp; TEŞVİK" data-baslik="Kazan-Kazan: Yeşil Teşvik Primi">
+      <div class="doku-nokta" aria-hidden="true"></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;">
+          <div>
+            <div class="eyebrow" data-karis><i class="nokta"></i>ÜRÜN &amp; POLİTİKA ÖNERİSİ · FAZ-2 AKILLI SAYAÇ ENTEGRASYONU</div>
+            <h2 class="h-bas" data-bol>Kazan-kazan modeli: <em>Yeşil Teşvik Primi</em></h2>
+          </div>
+          <span class="sentetik-etiket">ÖRNEK TEŞVİK SENARYOSU</span>
+        </div>
+
+        <div class="kart tevik-akisi" style="margin-top:34px;padding:34px 40px;" data-anim>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:16px;">
+            <p style="font-size:26px;line-height:1.42;max-width:1040px;color:#0A0F0D;">
+              Tek zamanlı tarifede vatandaş saat kaydırınca faturası değişmiyor; oysa pikten öğleye kayan yük <b>kamuyu pahalı pik santral ve ithal yakıt maliyetinden kurtarıyor</b>. Kamu sağladığı tasarrufun bir bölümünü <b>Yeşil Bakiye</b> cüzdanına iade etsin!
+            </p>
+            <div style="background:#070A09;color:#EEF3F0;padding:16px 24px;border-radius:16px;min-width:340px;">
+              <div class="mono" style="font-size:13px;color:var(--yesil);">VATANDAŞ PRİM PAYI (5 TL ÖRNEK SENARYO)</div>
+              <input type="range" id="s13-slider" min="1" max="2.5" step="0.25" value="1.5" style="width:100%;accent-color:#00E58F;margin:10px 0;" />
+              <div class="mono" id="s13-oran-lbl" style="font-size:16px;">Primi ayarla: 1,50 TL / kWh</div>
+            </div>
+          </div>
+
+          <div class="izgara-3" style="gap:24px;">
+            <div class="kart" style="background:#070A09;color:#EEF3F0;">
+              <div class="mono muted" style="font-size:14px;">1 · KAMU NET KAZANCI</div>
+              <div class="mono" id="s13-kamu" style="font-size:64px;font-weight:800;color:var(--yesil);margin:10px 0;">+3,50 TL</div>
+              <p class="muted" style="font-size:20px;">Pik santral yükü düşer, ithal doğal gaz faturası azalır, devlet net kârda kalır.</p>
+            </div>
+            <div class="kart" style="background:#070A09;color:#EEF3F0;border-color:rgba(245,158,11,0.5);">
+              <div class="mono kehribar" style="font-size:14px;">2 · VATANDAŞ YEŞİL BAKİYE</div>
+              <div class="mono kehribar" id="s13-vatandas" style="font-size:64px;font-weight:800;margin:10px 0;">+1,50 TL</div>
+              <p class="muted" style="font-size:20px;" id="s13-yillik">Günde 1 kWh → Yılda +548 TL fatura / ulaşım kredisi.</p>
+            </div>
+            <div class="kart" style="background:#070A09;color:#EEF3F0;border-color:rgba(143,168,255,0.45);">
+              <div class="mono menekse" style="font-size:14px;">3 · İKLİM KAZANCI</div>
+              <div class="mono menekse" style="font-size:64px;font-weight:800;margin:10px 0;">−52,3 g</div>
+              <p class="muted" style="font-size:20px;">Öğle güneşinden tam verim; günde 1 kWh kaydırmada yılda ~19 kg CO₂ düşüşü.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="not">Tek zamanlı faturadaki vatandaşı da sisteme dahil eden önerimiz: pik saatte kamu atıyorum 5 TL tasarruf sağlıyorsa, bunun 1–2 TL'sini uygulamadaki Yeşil Bakiye cüzdanına geri versin. Böylece hem devlet hem vatandaş hem iklim kazanır.</aside>
+    </section>
+
+    <!-- ==================== SLAYT 14: ETKİ, LİTERATÜR & YAYILIM PLANI ==================== -->
+    <section class="s ton-dark" id="s14" data-ton="dark" data-bolum="14 // ETKİ &amp; YAYILIM" data-baslik="Literatür ve 3 Adımlı Pilot">
+      <div class="doku-izgara" aria-hidden="true"></div>
+      <div>
+        <div class="eyebrow" data-karis><i class="nokta"></i>Ö4 · MALİYET ≈ 0 TL · GİTHUB ACTİONS HER GÜN 07:00 OTOMATİK GÜNCELLEME</div>
+        <h2 class="h-bas" data-bol>Ölçülü, düşük maliyetli ve <em>ölçeklenebilir.</em></h2>
+
+        <div class="izgara-3" style="margin-top:32px;gap:24px;" data-anim>
+          <div class="kart yesil-cerceve">
+            <div class="mono muted" style="font-size:14px;">1 HANE · GÜNDE 1 KWH</div>
+            <div class="mono" style="font-size:58px;font-weight:800;color:var(--yesil);margin:8px 0;">~19 kg/yıl</div>
+            <p class="muted" style="font-size:19px;">Hesaplanan yıllık CO₂ düşüşü; üç zamanlı tarifede ~656 TL/yıl (Nis 2026).</p>
+          </div>
+          <div class="kart">
+            <div class="mono menekse" style="font-size:14px;">BRANDON ET AL., PNAS 2018</div>
+            <div class="mono menekse" style="font-size:58px;font-weight:800;margin:8px 0;">%3,8–6,8</div>
+            <p class="muted" style="font-size:19px;">42.100 hanede pik enerji bilgi raporlarının ölçtüğü gerçek pik tüketim düşüşü.</p>
+          </div>
+          <div class="kart">
+            <div class="mono kehribar" style="font-size:14px;">GOOGLE CARBON-AWARE (2021)</div>
+            <div class="mono kehribar" style="font-size:58px;font-weight:800;margin:8px 0;">%9,8</div>
+            <p class="muted" style="font-size:19px;">Veri merkezlerinde esnek iş yükü kaydırma + İsveç prosumer deneyi (List, NBER 2024).</p>
+          </div>
+        </div>
+
+        <div style="margin-top:34px;" data-anim>
+          <div class="adim-cizgi"><i></i></div>
+          <div class="izgara-3" style="gap:24px;">
+            <div class="kart">
+              <div class="mono" style="font-size:15px;color:var(--yesil);font-weight:700;">ADIM 01 · OKUL PİLOTU (2 HAFTA)</div>
+              <h3 style="font-size:28px;margin:8px 0;">Pano + QR Kod</h3>
+              <p class="muted" style="font-size:19px;">Gönüllü ailelerin anonim "kaydırdım" sayaçlarıyla gerçek davranış değişimini ölçmek.</p>
+            </div>
+            <div class="kart">
+              <div class="mono kehribar" style="font-size:15px;font-weight:700;">ADIM 02 · MAHALLE ÖLÇEĞİ</div>
+              <h3 style="font-size:28px;margin:8px 0;">Okul-Aile &amp; Muhtarlık</h3>
+              <p class="muted" style="font-size:19px;">Sıfır ek sunucu maliyetiyle veli grupları ve yerel topluluklarda yaygınlaştırma.</p>
+            </div>
+            <div class="kart">
+              <div class="mono menekse" style="font-size:15px;font-weight:700;">ADIM 03 · ŞEHİR ÖLÇEĞİ</div>
+              <h3 style="font-size:28px;margin:8px 0;">Akıllı Sayaç &amp; Yeşil Bakiye</h3>
+              <p class="muted" style="font-size:19px;">Dağıtım şirketi / belediye iş birliği ile Faz-2 teşvik primi doğrulaması.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="not">Etki iddiamız abartısız: literatürdeki saha deneyleri (%3,8–%6,8 pik düşüşü) bilgi dürtmelerinin ucuz ve gerçek etkisini gösteriyor. İlk olarak okulumuzda 2 haftalık QR pilotuyla ölçüm yapmaya hazırız.</aside>
+    </section>
+
+    <!-- ==================== SLAYT 15: SINIRLAR & EKİP ==================== -->
+    <section class="s ton-dark" id="s15" data-ton="dark" data-bolum="15 // SINIRLAR &amp; EKİP" data-baslik="Bilimsel Sınırlar ve A-Eye Ekibi">
+      <div class="doku-izgara" aria-hidden="true"></div>
+      <div class="izgara-2" style="gap:44px;align-items:stretch;">
+        <div style="display:flex;flex-direction:column;justify-content:space-between;" data-anim>
+          <div>
+            <div class="eyebrow" data-karis><i class="nokta"></i>BİLİMSEL DÜRÜSTLÜK &amp; KVKK</div>
+            <h2 class="h-bas" style="font-size:56px;" data-bol>Açık <em>sınırlarımız.</em></h2>
+          </div>
+          <div style="display:grid;gap:14px;margin-top:20px;">
+            <div class="kart" style="padding:18px 22px;">
+              <b class="kehribar mono" style="font-size:15px;">1 · ORTALAMA VS MARJİNAL EMİSYON</b>
+              <p class="muted" style="font-size:18px;margin-top:4px;">Ortalama yoğunluk kullanıldı (WattTime vs Electricity Maps tartışması); bu yüzden "daha yeşil saat" diyoruz.</p>
+            </div>
+            <div class="kart" style="padding:18px 22px;">
+              <b class="menekse mono" style="font-size:15px;">2 · ULUSAL ŞEBEKE &amp; TAHMİNİ GÜÇ</b>
+              <p class="muted" style="font-size:18px;margin-top:4px;">Veri Türkiye genelidir (il bazlı üretim yok); hane tüketimi sayaç değil tipik cihaz kW tahminidir.</p>
+            </div>
+            <div class="kart" style="padding:18px 22px;">
+              <b class="mono" style="font-size:15px;color:var(--yesil);">3 · KAYDIRILABİLİR PAY &amp; GİZLİLİK</b>
+              <p class="muted" style="font-size:18px;margin-top:4px;">Gerçek kaydırma oranı pilotla ölçülecek. Ad, adres, koordinat tutulmaz; puanlar yerel cihazdadır.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;justify-content:space-between;" data-anim>
+          <div>
+            <div class="eyebrow"><i class="nokta"></i>A-EYE TAKIMI · İSTANBUL ATATÜRK FEN LİSESİ</div>
+            <h2 class="h-bas" style="font-size:56px;">Dört kişi, <em>paylaşılmış</em> roller.</h2>
+          </div>
+          <div class="izgara-2" style="gap:16px;margin-top:20px;">
+            <div class="kart yesil-cerceve" style="padding:22px 24px;">
+              <div class="mono" style="font-size:14px;color:var(--yesil);font-weight:700;">TAKIM KAPTANI · YZ &amp; YAZILIM</div>
+              <h3 style="font-size:28px;margin:8px 0;">Muhammed Enes Kara</h3>
+              <p class="muted" style="font-size:17px;">EPİAŞ veri hattı, tahmin modeli, otomatik güncelleme, teslim.</p>
+            </div>
+            <div class="kart" style="padding:22px 24px;">
+              <div class="mono" style="font-size:14px;color:var(--yesil);font-weight:700;">VERİ SORUMLUSU</div>
+              <h3 style="font-size:28px;margin:8px 0;">Hasan Emir Kul</h3>
+              <p class="muted" style="font-size:17px;">Veri çapraz doğrulaması, sağlamlık testi, sunum.</p>
+            </div>
+            <div class="kart" style="padding:22px 24px;">
+              <div class="mono" style="font-size:14px;color:var(--yesil);font-weight:700;">TASARIM &amp; ANLATIM</div>
+              <h3 style="font-size:28px;margin:8px 0;">Emir Selahattin Demirci</h3>
+              <p class="muted" style="font-size:17px;">Web sitesi arayüzü, görsel dil, CO₂ kadranı.</p>
+            </div>
+            <div class="kart" style="padding:22px 24px;">
+              <div class="mono" style="font-size:14px;color:var(--yesil);font-weight:700;">YAYIN &amp; ALTYAPI</div>
+              <h3 style="font-size:28px;margin:8px 0;">Yağız Eren Yitik</h3>
+              <p class="muted" style="font-size:17px;">8 basamaklı YZ sunucusu, kapsayıcı, HTTPS yayın.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="not">Sınırlarımızı açıkça yazıyoruz: ortalama emisyon faktörü, ulusal şebeke düzeyi ve sayaçsız cihaz tahmini. Tüm promptlar ve YZ kullanım beyanı PROMPT_BOOK.md'de şeffafça kayıtlı.</aside>
+    </section>
+
+    <!-- ==================== SLAYT 16: KAPANIŞ ==================== -->
+    <section class="s ton-emerald" id="s16" data-ton="emerald" data-bolum="16 // KAPANIŞ" data-baslik="Teşekkürler · Yeşil Saat">
+      <canvas class="bg-tuval" id="s16-halka" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:.25;pointer-events:none;"></canvas>
+      <div>
+        <div class="eyebrow" data-karis><i class="nokta"></i>TEŞEKKÜRLER · SORULARINIZI BEKLİYORUZ</div>
+        <h2 class="h-dev" data-bol>Aynı kWh.<br>Doğru saat.</h2>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;border-top:4px solid #05160D;padding-top:34px;margin-top:48px;flex-wrap:wrap;gap:24px;" data-anim>
+          <div>
+            <div class="mono" style="font-size:50px;font-weight:800;color:#05160D;">yesilsaat.citadel3d.com</div>
+            <div class="mono" style="font-size:22px;color:#0C3B24;margin-top:8px;">github.com/PlanckOasis/ISU · MIT Lisansı © 2026 A-Eye</div>
+          </div>
+          <div style="display:flex;gap:14px;">
+            <button type="button" class="btn" id="s16-demo-git" style="background:#070A09;color:#00E58F;">⚡ Etkileşimli Demoya Dön (Slayt 09)</button>
+            <button type="button" class="btn" id="s16-bas" style="background:rgba(7,10,9,0.12);color:#05160D;border-color:#05160D;">↺ Başa Sar</button>
+          </div>
+        </div>
+      </div>
+      <aside class="not">Teşekkür ederiz, sorularınızı bekliyoruz. İsterseniz jüri sorularını Slayt 5, 9, 10 veya 12 üzerindeki canlı simülatörlerle yanıtlayabiliriz.</aside>
+    </section>
+
+    <!-- Alt 24 saatlik CO2 ilerleme şeridi -->
+    <div id="gun-cubuk-kab" aria-hidden="true"><div id="gun-cubuk"></div></div>
+  </main>
+
+  <!-- Konuşmacı Notları (N tuşu) -->
+  <div id="notlar" aria-live="polite"></div>
+
+  <!-- Genel Bakış Izgarası (G tuşu) -->
+  <div id="izgara-panel" aria-label="Tüm slaytlar">
+    <div style="display:flex;justify-content:space-between;align-items:center;max-width:1460px;margin:0 auto;">
+      <div class="mono" style="font-size:20px;color:var(--yesil);font-weight:700;">YEŞİL SAAT // 16 SLAYT GENEL BAKIŞ</div>
+      <button type="button" class="btn btn-ikincil" id="izgara-kapat">KAPAT [ESC]</button>
+    </div>
+    <div class="izgara-liste" id="izgara-liste"></div>
+  </div>
+
+  <!-- Presenter HUD -->
+  <nav id="hud" aria-label="Sunum Kontrolleri">
+    <button type="button" id="h-geri" title="Önceki Slayt (←)">◀</button>
+    <button type="button" id="h-izgara" title="Tüm Slaytlar (G)">⊞ 01 / 16</button>
+    <button type="button" id="h-ileri" title="Sonraki Slayt (→ / Boşluk)">▶</button>
+    <div class="sep"></div>
+    <button type="button" id="sayac-zaman" title="3:00 Sunum Sayacını Başlat / Duraklat (T) · Çift tıkla: Sıfırla">⏱ 03:00</button>
+    <button type="button" id="h-not" title="Konuşmacı Notları (N)">Notlar</button>
+    <button type="button" id="h-tam" title="Tam Ekran (F)">⛶ Tam Ekran</button>
+  </nav>
+
+  <script src="./assets/gsap.min.js"></script>
+  <script src="./sunum.js"></script>
+</body>
+</html>
