@@ -149,3 +149,12 @@ Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden 
 - **Çıktı özeti:** 2019-2023 saatlik EPİAŞ üretimi (43.824 saat), Arca HES, bir güneş santrali seti, 2026 günlük özetleri ve 1975-2022 yıllık veri indirildi. `temizle.py` yeni veride `sun` ve `importCoal` sütunlarını tanımıyordu; düzeltildi, test eklendi. `data.json` ve grafikler 2019-2023 verisinden yeniden üretildi.
 - **Doğrulama / değişiklik:** Rüzgâr, hidro, gaz ve kömür yıllık toplamları Ember ile uyuştu; güneş uyuşmadı (2023: 3,86 / 18,40 TWh, yalnızca lisanslı santraller). `python analysis/test_hesapla.py` geçti. Ortalama en yeşil saatler 17-20. Son 28 gün: model MAE 35,4 g/kWh, isabet 0,42; "dünkü aynı saat" MAE 31,4, isabet 0,375. Model MAE'de kıyastan **iyi değil**.
 - **Commit:** `analiz` ve `veri` commit'leri (`git log` ile bakın)
+
+### P11 · 12.20 · Faz 2a
+- **Araç:** Claude (Claude Code, Sonnet 5.5; ekip üyesinin bilgisayarında)
+- **Amaç:** Kaggle "Hourly energy data, Türkiye 2018-2023" dosyasını okuyup analizi onunla çalıştırmak.
+- **Prompt:**
+  > kaggledakini indirdim
+- **Çıktı özeti:** 52.584 saat, 22 sütun. `temizle.py` bu dosyanın zaman biçimini ("gg:aa:yyyy:ss:dd"), `coal_imported`, `naphtha` ve `TRY/MWh` sütunlarını tanımıyordu; düzeltildi, test eklendi. `data.json` ve grafikler bu veriden üretildi.
+- **Doğrulama / değişiklik:** Eksik değer yok; negatif: güneş 13 saat (en az -1,7 MWh), `international` ticaret sütunu (normal). Güneş Ember ile uyuşmuyor (2023: 3,84 / 18,40 TWh), diğer kaynaklar uyuşuyor. Testler geçti. En yeşil saatler 17-20. Son 28 gün: model MAE 35,5 g/kWh, isabet 0,375; "dünkü aynı saat" MAE 32,2, isabet 0,321.
+- **Commit:** `analiz` ve `veri` commit'leri (`git log` ile bakın)
