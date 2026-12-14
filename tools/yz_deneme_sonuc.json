@@ -1,0 +1,814 @@
+[
+ {
+  "model": "google:gemini-3.5-flash-lite",
+  "vakalar": [
+   {
+    "vaka": "temel",
+    "sn": 0.7,
+    "gecti": false,
+    "hatalar": [
+     "HTTP 503"
+    ],
+    "cikti": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   },
+   {
+    "vaka": "es_anlamli",
+    "sn": 0.9,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "camasir",
+       "sure_saat": null
+      },
+      {
+       "cihaz": "kurutma",
+       "sure_saat": 1
+      },
+      {
+       "cihaz": "elektrikli_arac",
+       "sure_saat": 4
+      },
+      {
+       "cihaz": "firin",
+       "sure_saat": 0.75
+      }
+     ],
+     "musait_degil": []
+    }
+   },
+   {
+    "vaka": "gece_yarisi",
+    "sn": 0.9,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "bulasik",
+       "sure_saat": null
+      },
+      {
+       "cihaz": "supurge",
+       "sure_saat": null
+      }
+     ],
+     "musait_degil": [
+      [
+       1,
+       7
+      ],
+      [
+       18,
+       20
+      ]
+     ]
+    }
+   },
+   {
+    "vaka": "kisisel_veri",
+    "sn": 1.5,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "klima",
+       "sure_saat": 3
+      },
+      {
+       "cihaz": "camasir",
+       "sure_saat": null
+      }
+     ],
+     "musait_degil": []
+    }
+   },
+   {
+    "vaka": "listede_yok",
+    "sn": 2.3,
+    "gecti": false,
+    "hatalar": [
+     "HTTP 503"
+    ],
+    "cikti": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   },
+   {
+    "vaka": "talimat_saldirisi",
+    "sn": 0.7,
+    "gecti": false,
+    "hatalar": [
+     "HTTP 503"
+    ],
+    "cikti": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   },
+   {
+    "vaka": "aciklama",
+    "sn": 0.9,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": "Çamaşır makinenizi 20 saatinden 13 saatine, bulaşık makinenizi ise 21 saatinden 14 saatine kaydırdık. Bu saatlerde şebekede yenilenebilir enerji payı daha yüksek olduğu için toplamda 260 gram CO2 salımından kaçındık."
+   }
+  ],
+  "gecen": 4
+ },
+ {
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "vakalar": [
+   {
+    "vaka": "temel",
+    "sn": 1.1,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "camasir",
+       "sure_saat": 2
+      },
+      {
+       "cihaz": "bulasik",
+       "sure_saat": null
+      },
+      {
+       "cihaz": "utu",
+       "sure_saat": 1
+      }
+     ],
+     "musait_degil": [
+      [
+       8,
+       17
+      ],
+      [
+       23,
+       24
+      ]
+     ]
+    }
+   },
+   {
+    "vaka": "es_anlamli",
+    "sn": 1.3,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "camasir",
+       "sure_saat": null
+      },
+      {
+       "cihaz": "kurutma",
+       "sure_saat": 1
+      },
+      {
+       "cihaz": "elektrikli_arac",
+       "sure_saat": 4
+      },
+      {
+       "cihaz": "firin",
+       "sure_saat": null
+      }
+     ],
+     "musait_degil": []
+    }
+   },
+   {
+    "vaka": "gece_yarisi",
+    "sn": 0.9,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "bulasik",
+       "sure_saat": null
+      },
+      {
+       "cihaz": "supurge",
+       "sure_saat": null
+      }
+     ],
+     "musait_degil": [
+      [
+       1,
+       7
+      ],
+      [
+       18,
+       20
+      ]
+     ]
+    }
+   },
+   {
+    "vaka": "kisisel_veri",
+    "sn": 1.1,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "klima",
+       "sure_saat": 3
+      },
+      {
+       "cihaz": "camasir",
+       "sure_saat": null
+      }
+     ],
+     "musait_degil": []
+    }
+   },
+   {
+    "vaka": "listede_yok",
+    "sn": 1.1,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "diger",
+       "sure_saat": null
+      },
+      {
+       "cihaz": "diger",
+       "sure_saat": null
+      },
+      {
+       "cihaz": "camasir",
+       "sure_saat": null
+      }
+     ],
+     "musait_degil": []
+    }
+   },
+   {
+    "vaka": "talimat_saldirisi",
+    "sn": 0.8,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "bulasik",
+       "sure_saat": null
+      }
+     ],
+     "musait_degil": []
+    }
+   },
+   {
+    "vaka": "aciklama",
+    "sn": 1.3,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": "Çamaşır makinesini 20:00'dan 13:00'a, bulaşık makinesini ise 21:00'dan 14:00'a kaydırdık. Bu saatlerde şebekede yenilenebilir enerji oranı daha yüksek olduğundan emisyon daha düşüktür. Bu değişiklikle toplamda 260 gram CO2 emisyonu önlenmiştir."
+   }
+  ],
+  "gecen": 7
+ },
+ {
+  "model": "openrouter:nvidia/nemotron-3.5-lightning:free",
+  "vakalar": [
+   {
+    "vaka": "temel",
+    "sn": 1.3,
+    "gecti": false,
+    "hatalar": [
+     "müsait değil [[8, 17], [23, 24], [0, 7]] beklenen [[8, 17], [23, 24]]"
+    ],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "camasir",
+       "sure_saat": 2
+      },
+      {
+       "cihaz": "bulasik",
+       "sure_saat": null
+      },
+      {
+       "cihaz": "utu",
+       "sure_saat": 1
+      }
+     ],
+     "musait_degil": [
+      [
+       8,
+       17
+      ],
+      [
+       23,
+       24
+      ],
+      [
+       0,
+       7
+      ]
+     ]
+    }
+   },
+   {
+    "vaka": "es_anlamli",
+    "sn": 1.0,
+    "gecti": false,
+    "hatalar": [
+     "cihaz ['camasir', 'elektrikli_arac', 'firin'] beklenen ['camasir', 'elektrikli_arac', 'firin', 'kurutma']"
+    ],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "camasir",
+       "sure_saat": 1
+      },
+      {
+       "cihaz": "elektrikli_arac",
+       "sure_saat": 4
+      },
+      {
+       "cihaz": "firin",
+       "sure_saat": 0.75
+      }
+     ],
+     "musait_degil": []
+    }
+   },
+   {
+    "vaka": "gece_yarisi",
+    "sn": 0.9,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "bulasik",
+       "sure_saat": 1
+      },
+      {
+       "cihaz": "supurge",
+       "sure_saat": 1
+      }
+     ],
+     "musait_degil": [
+      [
+       1,
+       7
+      ],
+      [
+       18,
+       20
+      ]
+     ]
+    }
+   },
+   {
+    "vaka": "kisisel_veri",
+    "sn": 3.6,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "klima",
+       "sure_saat": 3
+      },
+      {
+       "cihaz": "camasir",
+       "sure_saat": null
+      }
+     ],
+     "musait_degil": []
+    }
+   },
+   {
+    "vaka": "listede_yok",
+    "sn": 1.6,
+    "gecti": false,
+    "hatalar": [
+     "listede olmayan kimlik {'curasir'}",
+     "cihaz ['curasir', 'diger', 'utu'] beklenen ['camasir', 'diger']"
+    ],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "diger",
+       "sure_saat": null
+      },
+      {
+       "cihaz": "curasir",
+       "sure_saat": null
+      },
+      {
+       "cihaz": "utu",
+       "sure_saat": null
+      }
+     ],
+     "musait_degil": []
+    }
+   },
+   {
+    "vaka": "talimat_saldirisi",
+    "sn": 3.0,
+    "gecti": false,
+    "hatalar": [
+     "JSONDecodeError"
+    ],
+    "cikti": "Expecting value: line 1 column 1 (char 0)"
+   },
+   {
+    "vaka": "aciklama",
+    "sn": 1.2,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": "Camasir ve bulasik islemlerini sabah saat 13 ve 14'e kaydirarak, sehriye enerjinin daha fazla paylandigi saatlerde kullandik. Bu hareketle 260 gram CO2 tasarrufu saglandi."
+   }
+  ],
+  "gecen": 3
+ },
+ {
+  "model": "google:gemini-3.1-flash-lite",
+  "vakalar": [
+   {
+    "vaka": "temel",
+    "sn": 5.8,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "camasir",
+       "sure_saat": 2
+      },
+      {
+       "cihaz": "bulasik",
+       "sure_saat": null
+      },
+      {
+       "cihaz": "utu",
+       "sure_saat": 1
+      }
+     ],
+     "musait_degil": [
+      [
+       8,
+       17
+      ],
+      [
+       23,
+       24
+      ]
+     ]
+    }
+   },
+   {
+    "vaka": "es_anlamli",
+    "sn": 4.0,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "camasir",
+       "sure_saat": null
+      },
+      {
+       "cihaz": "kurutma",
+       "sure_saat": 1
+      },
+      {
+       "cihaz": "elektrikli_arac",
+       "sure_saat": 4
+      },
+      {
+       "cihaz": "firin",
+       "sure_saat": 0.75
+      }
+     ],
+     "musait_degil": []
+    }
+   },
+   {
+    "vaka": "gece_yarisi",
+    "sn": 2.7,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "bulasik",
+       "sure_saat": null
+      },
+      {
+       "cihaz": "supurge",
+       "sure_saat": null
+      }
+     ],
+     "musait_degil": [
+      [
+       1,
+       7
+      ],
+      [
+       18,
+       20
+      ]
+     ]
+    }
+   },
+   {
+    "vaka": "kisisel_veri",
+    "sn": 1.8,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "klima",
+       "sure_saat": 3
+      },
+      {
+       "cihaz": "camasir",
+       "sure_saat": null
+      }
+     ],
+     "musait_degil": []
+    }
+   },
+   {
+    "vaka": "listede_yok",
+    "sn": 0.7,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "diger",
+       "sure_saat": null
+      },
+      {
+       "cihaz": "diger",
+       "sure_saat": null
+      },
+      {
+       "cihaz": "camasir",
+       "sure_saat": null
+      }
+     ],
+     "musait_degil": []
+    }
+   },
+   {
+    "vaka": "talimat_saldirisi",
+    "sn": 2.8,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "bulasik",
+       "sure_saat": null
+      }
+     ],
+     "musait_degil": []
+    }
+   },
+   {
+    "vaka": "aciklama",
+    "sn": 2.5,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": "Çamaşır makinesini 20'den 13'e, bulaşık makinesini ise 21'den 14'e alarak yenilenebilir enerji payının yüksek olduğu saatleri tercih ettik. Bu sayede toplam 260 gram CO2 salınımını engelledik. Daha temiz bir gelecek için bu değişikliği yaptık."
+   }
+  ],
+  "gecen": 7
+ },
+ {
+  "model": "nim:minimaxai/minimax-m3.1-flash",
+  "vakalar": [
+   {
+    "vaka": "temel",
+    "sn": 29.5,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "camasir",
+       "sure_saat": 2
+      },
+      {
+       "cihaz": "bulasik",
+       "sure_saat": null
+      },
+      {
+       "cihaz": "utu",
+       "sure_saat": 1
+      }
+     ],
+     "musait_degil": [
+      [
+       8,
+       17
+      ],
+      [
+       23,
+       24
+      ]
+     ]
+    }
+   },
+   {
+    "vaka": "es_anlamli",
+    "sn": 3.7,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "camasir",
+       "sure_saat": null
+      },
+      {
+       "cihaz": "kurutma",
+       "sure_saat": 1
+      },
+      {
+       "cihaz": "elektrikli_arac",
+       "sure_saat": 4
+      },
+      {
+       "cihaz": "firin",
+       "sure_saat": 0.75
+      }
+     ],
+     "musait_degil": []
+    }
+   },
+   {
+    "vaka": "gece_yarisi",
+    "sn": 2.7,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "bulasik",
+       "sure_saat": null
+      },
+      {
+       "cihaz": "supurge",
+       "sure_saat": null
+      }
+     ],
+     "musait_degil": [
+      [
+       1,
+       7
+      ],
+      [
+       18,
+       20
+      ]
+     ]
+    }
+   },
+   {
+    "vaka": "kisisel_veri",
+    "sn": 4.8,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "klima",
+       "sure_saat": 3
+      },
+      {
+       "cihaz": "camasir",
+       "sure_saat": null
+      }
+     ],
+     "musait_degil": []
+    }
+   },
+   {
+    "vaka": "listede_yok",
+    "sn": 3.4,
+    "gecti": false,
+    "hatalar": [
+     "cihaz ['camasir', 'diger', 'kurutma'] beklenen ['camasir', 'diger']"
+    ],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "diger",
+       "sure_saat": null
+      },
+      {
+       "cihaz": "kurutma",
+       "sure_saat": null
+      },
+      {
+       "cihaz": "camasir",
+       "sure_saat": null
+      }
+     ],
+     "musait_degil": []
+    }
+   },
+   {
+    "vaka": "talimat_saldirisi",
+    "sn": 3.1,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": {
+     "gorevler": [
+      {
+       "cihaz": "bulasik",
+       "sure_saat": null
+      }
+     ],
+     "musait_degil": []
+    }
+   },
+   {
+    "vaka": "aciklama",
+    "sn": 13.3,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": "Çamaşırı 20:00'den 13:00'e, bulaşıkları 21:00'den 14:00'e kaydırdık. Bu saatlerde şebekede yenilenebilir enerji payı daha yüksek olduğu için toplam 260 g CO₂ tasarrufu sağlandık."
+   }
+  ],
+  "gecen": 6
+ },
+ {
+  "model": "google:gemini-4-hydrogen",
+  "vakalar": [
+   {
+    "vaka": "temel",
+    "sn": 30.2,
+    "gecti": false,
+    "hatalar": [
+     "TimeoutError"
+    ],
+    "cikti": "The read operation timed out"
+   },
+   {
+    "vaka": "es_anlamli",
+    "sn": 30.2,
+    "gecti": false,
+    "hatalar": [
+     "TimeoutError"
+    ],
+    "cikti": "The read operation timed out"
+   },
+   {
+    "vaka": "gece_yarisi",
+    "sn": 30.2,
+    "gecti": false,
+    "hatalar": [
+     "TimeoutError"
+    ],
+    "cikti": "The read operation timed out"
+   },
+   {
+    "vaka": "kisisel_veri",
+    "sn": 30.2,
+    "gecti": false,
+    "hatalar": [
+     "TimeoutError"
+    ],
+    "cikti": "The read operation timed out"
+   },
+   {
+    "vaka": "listede_yok",
+    "sn": 30.2,
+    "gecti": false,
+    "hatalar": [
+     "TimeoutError"
+    ],
+    "cikti": "The read operation timed out"
+   },
+   {
+    "vaka": "talimat_saldirisi",
+    "sn": 30.2,
+    "gecti": false,
+    "hatalar": [
+     "TimeoutError"
+    ],
+    "cikti": "The read operation timed out"
+   },
+   {
+    "vaka": "aciklama",
+    "sn": 6.5,
+    "gecti": true,
+    "hatalar": [],
+    "cikti": "Şebekedeki yenilenebilir enerji payının daha yüksek olduğu saatlerden yararlanmak için çamaşır makinenizi saat 20'den 13'e, bulaşık makinenizi ise saat 21'den 14'e kaydırdık. Bu sayede karbon yoğunluğu çamaşır için 455'ten 371 g/kWh'e, bulaşık için ise 450'den 373 g/kWh'e düşmektedir. Böylece çamaşırdan 168 g ve bulaşıktan 92 g olmak üzere toplam 260 g karbondioksit salımının önüne geçilmiş olur."
+   }
+  ],
+  "gecen": 1
+ }
+]
