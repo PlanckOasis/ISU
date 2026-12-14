@@ -572,3 +572,33 @@ Aşağıdaki cevaplar yukarıdaki promptların devamında, bilgisayardaki oturum
 > - **Yeni yöntemle Kaggle** (yeniden çalıştırdım): MAE 29,9, kıyas 32,2.
 >
 > 2024–2026 sayıları ekip arkadaşının koşusu; ham CSV bende olmadığı için yeniden hesaplamadım. `main`'e birleştirmedim; o karar sende (PR #1).
+
+## H26
+
+**Prompt (kullanıcı, proje asistanının aktardığı biçimiyle):**
+
+> <!-- reply 1 -->
+> > A. Veri ve doğrulama
+> > 
+> > Veriyi 2024, 2025, 2026 ve yaz/kış için ayrı ayrı hesapla; en düşük CO₂ saati her biri için 11–14 mü? (veri sorumlusu, 20 dk). Çıkmıyorsa dürüstçe yaz.
+> > IPCC Annex III tablosunu aç, koddaki katsayılarla karşılaştır, veri_kaynaklari.md’ye link+tarih yaz. Yapamazsan “doğrulanıyor” de (15 dk).
+> > EPİAŞ Şeffaflık kullanım koşullarını oku, bulduğunu veri_kaynaklari.md’ye yaz (10 dk).
+> > Cihaz kWh değerlerinin kaynağını/varsayımını veri_kaynaklari.md’ye yaz (10 dk).
+> > Belgedeki 8 literatür kaynağını veri_kaynaklari.md’ye ekle: link + erişim tarihi (10 dk).
+> > B. Prototip
+>
+> bunları hallet
+
+**Cevap (Claude):**
+
+> Listenin A bölümünü (1–5) başlattım. Ham EPİAŞ verisi sende olduğu için bilgisayardaki oturum yapıyor. Güncel `main`'den yeni dalda çalışıp en sonda PR açacak.
+>
+> - **A1:** 2024, 2025, 2026 ve yaz/kış için ayrı ayrı: en düşük CO₂ saatleri 11–14 mü? Çıkmazsa dürüstçe yazılacak.
+> - **A2:** IPCC Annex III katsayıları koddakilerle karşılaştırılacak. Açılamazsa "doğrulanıyor" yazılacak.
+> - **A3:** EPİAŞ kullanım koşulları okunacak.
+> - **A4:** Cihaz kWh değerlerinin kaynağı veya varsayımı yazılacak.
+> - **A5:** Literatür kaynaklarını daha önce `veri_kaynaklari.md`'ye ekledim ([`e148f49`](https://github.com/PlanckOasis/ISU/commit/e148f49)). Belge "8 kaynak" diyor ama ben 7 eklemişim. Eksik olanı bulup ekleyecek, tekrar eklemeyecek.
+>
+> **Senden gereken:** `epias_2024-01-01_2026-10-31.csv` dosyası `ISU\data\ham\` içinde yoksa A1'in yıl ve mevsim ayrımı yapılamaz. Dosya yoksa oturum bunu sana söyleyecek.
+>
+> Bitince sonuçları ve commit kodlarını buraya yazacağım.
