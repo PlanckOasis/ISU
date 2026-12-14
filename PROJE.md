@@ -4,6 +4,24 @@
 >
 > Durum: **taslak (Faz 2a, 14.12.2026)**. Takım onayladıkça güncellenir. Çelişki olursa takıma sor, sessizce silme.
 
+## Fikrin net tanımı (takım kararı, 14.12.2026)
+
+> **Tek cümle:** GreenHour (Yeşil Saat), vatandaşlara elektriklerini hangi saatlerde kullanırlarsa yenilenebilir enerjiden en çok yararlanacaklarını gösteren bir web sitesidir.
+
+- **Hedef kitle:** Vatandaşlar, yani evinde elektrik kullanan herkes.
+- **Esas sorun:** Yenilenebilir enerji büyük ölçüde depolanamıyor. Şebekede üretim ve tüketim her an dengede olmak zorunda. Bu yüzden güneşin ve rüzgârın bol olduğu saatlerde üretilen yenilenebilir enerjiden tam verimle yararlanılamıyor. Talebin en yüksek olduğu akşam saatlerinde ise açık, fosil kaynaklı santrallerle kapatılıyor.
+- **Hangi konuda çözüyoruz:** Talebin zamanlaması. Vatandaşlara, enerji kullanımlarını hangi saatlere kaydırırlarsa yenilenebilir enerjinin daha verimli kullanılacağını gösteriyoruz.
+
+**Ana görevler (sitenin yaptıkları):**
+1. **Evin saatlik enerji kullanımını gösterir.** Kullanım, kişinin anlattığı alışkanlıklardan çıkarılır. Sayaç ölçümü değildir, tahmindir ve sitede böyle yazar.
+2. **Her saatte şebekedeki elektriğin kaynağını gösterir:** ne kadarı yenilenebilir, ne kadarı fosil. Bu gerçek veriden gelir (§3, §4).
+3. **Yenilenebilir üretimin en yüksek olduğu saatleri ("yeşil saatler") gösterir.** Bugünün ortalaması ve yarının tahmini.
+4. **YZ asistanı alışkanlıkları dinler** (§11). Kullanım şemasını çıkarır, eleştirir ve hangi işin hangi daha yeşil saate kaydırılabileceğini önerir.
+
+**Beklenen etki:** Vatandaş, enerji kullanımını nasıl yöneteceği konusunda bilinçlenir. Yanlış saatte kullanımı azaltır ve sürdürülebilir eylem planına yönelik harekete geçer.
+
+"Fazla yenilenebilir enerji boşa gidiyor" cümlesi sunumda ancak kaynağı bulunursa kullanılır (§12). O zamana kadar "en çok bu saatlerde üretiliyor" denir.
+
 ## 1. Tema
 
 **TA-1 Temiz Enerji Dönüşümü** · COP31 Eylem Gündemi: Temiz Enerji ve Elektrifikasyon (35x35: 2035'e kadar %35 elektrifikasyon).
@@ -16,7 +34,7 @@ Elektriğin hangi kaynaktan geldiği gün içinde saat saat değişir. Güneşli
 - **Kullanıcıya ne söyler:** "Çamaşır makinesini 19.00 yerine 13.00'te çalıştırırsan ~X g CO₂ ve ~Y TL tasarruf" (X, Y veriden hesaplanır).
 - **Davranış değişimi (oyunlaştırma):** yeşil saatte yapılan iş için puan, seri (streak) ve rozet. Okul/sınıf ölçeğinde toplam tasarruf panosu.
 - **Ayrıntılar:** Problem ve kullanıcı hikâyeleri §10, alışkanlıkları dinleyen YZ asistanı §11, doğrulanacak iddialar §12.
-- **Hedef kullanıcı (öneri):** okul ve ev; ilk kullanıcı lise öğrencisi ve ailesi, ikinci kullanıcı okul yönetimi (laboratuvar, şarj, klima zamanlaması).
+- **Hedef kullanıcı:** ~~okul ve ev; lise öğrencisi ve ailesi, okul yönetimi~~ → takım kararıyla **vatandaşlar** (bkz. "Fikrin net tanımı"). Okul, ileride bir kullanım alanı olarak kalabilir.
 
 ## 3. Veri
 
@@ -92,7 +110,7 @@ Kesin eşleşme README "Ekip" tablosuna yazılır.
 - [ ] Anahtar tarayıcıda açıkta kalmasın diye hangi yol seçilecek: kullanıcı kendi anahtarını girer mi, küçük bir sunucu mu? (§11)
 - [ ] Pilot ilçe Sancaktepe mi? İlçe yalnızca bağlam için mi kullanılacak? (§10, §12)
 
-## 10. Problem ve kullanıcı hikâyeleri (Faz 1 çıktısı, taslak)
+## 10. Problem ve kullanıcı hikâyeleri (Faz 1 çıktısı)
 
 **Ana fikir: "Aynı 10 kWh aynı değil."** Bir ilçe (pilot: Sancaktepe) sabah 10 kWh de harcasa, akşam 10 kWh de harcasa faturadaki sayı aynıdır. Ama o elektriğin nereden geldiği aynı değildir.
 - Yenilenebilir üretimin yüksek olduğu saatlerde şebekede ihtiyaç fazlası yeşil enerji olabilir. Türkiye'de depolama kapasitesi sınırlı olduğu için bu fazla enerjinin bir kısmı kullanılamadan kaybolabilir.
@@ -100,15 +118,15 @@ Kesin eşleşme README "Ekip" tablosuna yazılır.
 
 İki iddia da §12'de veriyle doğrulanacak.
 
-**Problem cümlesi (taslak):** Evler ve okullar, ertelenebilir elektrik işlerini (çamaşır, bulaşık, şarj, klima ön soğutma) şebekenin en fosil yoğun akşam saatlerinde yapıyor. Hangi saatin "yeşil" olduğunu bilmedikleri için yenilenebilir enerjinin bol olduğu saatleri kaçırıyorlar.
+**Problem cümlesi:** Yenilenebilir enerji depolanamadığı ve şebekede arz-talep dengesi her an sağlanmak zorunda olduğu için yenilenebilir enerjiden tam verimle yararlanılamıyor. Vatandaşlar ise elektriği hangi saatte kullanırlarsa yenilenebilir enerjinin daha verimli kullanılacağını bilmiyor. Bu yüzden ertelenebilir işlerini (çamaşır, bulaşık, şarj, klima) çoğunlukla fosil yoğun akşam saatlerinde yapıyorlar.
 
-**Hedef kullanıcı:** Lise öğrencisi ve ailesi (ev). İkinci kullanıcı okul yönetimi. Görev Kartındaki hedef kullanıcıyla karşılaştırılacak (§9).
+**Hedef kullanıcı:** Vatandaşlar, yani evinde elektrik kullanan herkes.
 
 **Kullanıcı hikâyeleri:**
-1. Bir **öğrenci** olarak günlük elektrik alışkanlıklarımı kendi cümlelerimle yazmak istiyorum, böylece hangi saatlerde ne kadar elektrik kullandığımı bir grafikte görebilirim.
-2. Bir **aile** olarak çamaşır ve bulaşık makinesini hangi saate kaydırırsam ne kadar CO₂ ve TL tasarruf edeceğimi görmek istiyorum, böylece akşam pikinden kaçınabilirim.
-3. Bir **kullanıcı** olarak yarının yeşil saatlerini önceden görmek istiyorum, böylece ertelenebilir işlerimi planlayabilirim.
-4. Bir **okul yöneticisi** olarak laboratuvar, şarj ve klima zamanlamasını yeşil saatlere göre ayarlamak istiyorum, böylece okulun karbon ayak izini düşürüp öğrencilere örnek olabilirim.
+1. Bir **vatandaş** olarak günlük elektrik alışkanlıklarımı kendi cümlelerimle yazmak istiyorum, böylece hangi saatlerde ne kadar elektrik kullandığımı bir grafikte görebilirim.
+2. Bir **vatandaş** olarak çamaşır ve bulaşık makinesini hangi saate kaydırırsam ne kadar CO₂ ve TL tasarruf edeceğimi görmek istiyorum, böylece akşam pikinden kaçınabilirim.
+3. Bir **vatandaş** olarak yarının yeşil saatlerini önceden görmek istiyorum, böylece ertelenebilir işlerimi planlayabilirim.
+4. Bir **vatandaş** olarak evimde kullandığım elektriğin o saatte ne kadarının yenilenebilir, ne kadarının fosil kaynaklı olduğunu görmek istiyorum, böylece kendi kullanımımın etkisini anlayabilirim.
 
 ## 11. YZ asistanı: alışkanlıkları dinleyen koç (ekip fikri)
 

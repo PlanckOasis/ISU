@@ -14,9 +14,9 @@ Açık iklim verisini analiz edip yapay zekâyı sorumlu kullanarak, Görev Kart
 - Ürün: **Yeşil Saat / GreenHour** (ad kesinleşmedi). Ayrıntılar [PROJE.md](PROJE.md)'de.
 - Tematik alan: TA-1 Temiz Enerji Dönüşümü
 - Görev Kartı: _[DOLDURULACAK]_
-- Problem cümlesi: Evler ve okullar ertelenebilir elektrik işlerini en fosil yoğun akşam saatlerinde yapıyor, çünkü hangi saatin yeşil olduğunu bilmiyorlar (taslak, [PROJE.md §10](PROJE.md)).
-- Hedef kullanıcı: lise öğrencisi ve ailesi; ikinci kullanıcı okul yönetimi (taslak).
-- Çözüm: Türkiye'nin saatlik üretim verisinden her saatin yeşillik oranını ve CO₂ yoğunluğunu hesaplayan, kullanıcının alışkanlıklarını dinleyip ertelenebilir işleri yeşil saatlere kaydırmayı öneren tek ekranlı site.
+- Esas sorun: Yenilenebilir enerji depolanamıyor ve şebekede arz-talep dengesi her an sağlanmak zorunda. Bu yüzden yenilenebilir enerjiden tam verimle yararlanılamıyor ([PROJE.md](PROJE.md), "Fikrin net tanımı").
+- Hedef kitle: vatandaşlar.
+- Çözüm: Vatandaşlara, enerji kullanımlarını hangi saatlerde düzenlerlerse yenilenebilir enerjinin daha verimli kullanılacağını gösteren site. Site üç şey gösterir: evin saatlik kullanımı (anlatılan alışkanlıklardan çıkarılır), her saatte elektriğin yenilenebilir ve fosil payı (gerçek veriden), yenilenebilir üretimin en yüksek olduğu saatler. Bir YZ asistanı alışkanlıkları eleştirip daha yeşil saatler önerir.
 - Demoda gösterilecek akış: _[DOLDURULACAK]_
 
 > Repo şimdilik gizli; teslimden önce public yapılacak.
