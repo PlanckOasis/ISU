@@ -238,7 +238,7 @@ D. Yayın: Oracle ARM sunucu + myRouter + ücretsiz adres (yedek: GitHub Pages)
 **Gereken araştırma ve veri:**
 - [x] C1. (Uç nokta `https://integrate.api.nvidia.com/v1/chat/completions`, OpenAI uyumlu; anahtar takımda, yalnızca `.env`'de. Kota sınırı hâlâ doğrulanmadı.) NIM uç noktası ve kimlik doğrulama (OpenAI uyumlu API), ücretsiz kota ve istek sınırı. Kota aşılırsa ne olur, para çekilir mi: kaynaktan doğrulanacak.
 - [x] C2. (Sıra aşağıda, §16 "Model sırası".) Model seçimi: Türkçe anlayan, hızlı, ücretsiz bir model. 3 örnek iş listesiyle denenecek, sonuç Prompt Book'a.
-- [x] C3. NVIDIA hesabının kullanım koşullarındaki yaş sınırı (şartname 8.2f): koşullar reşit olma yaşını istiyor. 14.12.2026 öğle arasında İSÜ mentörleri ve takım mentörümüz kullanıma izin verdi; YZ Beyanı'nda yazılı.
+- [x] C3. NVIDIA hesabının kullanım koşullarındaki yaş sınırı (şartname 8.2f): koşullar reşit olma yaşını istiyor. 14.12.2026 öğle arasında mentörler Yağız Öztürk ve Beyazıt Bestami Yüksel kullanıma izin verdi; YZ Beyanı'nda yazılı.
 - [ ] C4. Sistem promptu: yalnızca verilen tabloya dayan, sayı uydurma, kişisel bilgi isteme. Prompt Book'a yazılır.
 - [ ] C5. Çıktı biçimi: JSON plan (iş, saat, gerekçe). Site bunu tabloya ve grafiğe çevirir.
 
