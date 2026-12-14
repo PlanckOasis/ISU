@@ -243,4 +243,12 @@
 - **Doğrulama / değişiklik:** Sunucu yerelde 3 istekle denendi (normal, kişisel veri + talimat saldırısı, bozuk istek); NIM anahtarı bozulunca Gemini'ye geçtiği görüldü. Canlı sitede tarayıcıdan denendi. Bir takım arkadaşı aynı anda Planlayıcı'yı değiştirdiği için çakışma çıktı; onun görev girişi korunup YZ kutusu ona bağlandı. "Hesabı yorumlar" ifadesi beyandan çıkarıldı (kodda yok).
 - **Commit:** bu kayıtla aynı gün, `[Faz 2b] yz:` ve `[Faz 2b] belge:` commit'leri
 
+### R29 · 14.12 13.50 · Faz 2b
+- **Amaç:** YZ kısmını ayrı modül yapmak, model listesini uzatmak, her durumda sonuç almak.
+- **Prompt:**
+  > yani yz kısmını bir modül olarak hazırlamak istiyorum gerekirse listeyi biraz daha uzun yapma hydrogen ekle ya da open router ın direk free çıkışını bağla. garanti sonuç verebilsin.
+- **Çıktı özeti:** `server/yz/yz.mjs` (8 basamaklı zincir: NIM, 2 Gemini, OpenRouter lightning, minimax, `openrouter/free`, Hydrogen, kural tabanlı), devre kesici, toplam süre bütçesi, açıklamada uydurma sayı reddi; `server/yz/test.mjs`; `server/plan.mjs` modülü kullanacak şekilde sadeleşti, `/api/acikla` ve IP sınırı eklendi.
+- **Doğrulama / değişiklik:** Her model tek başına 4 kurgusal vakayla canlı sınandı (kişisel veri ve talimat saldırısı dahil); geçersiz cevaplarda kural tabanlı basamak devreye girdi. Kural tabanlıda "telefon" kelimesi yanlış cihaz ekliyordu, düzeltildi. Hydrogen açıklamada sayı uydurduğu için reddedildi.
+- **Commit:** (bu commit)
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->

@@ -627,16 +627,23 @@ Kurallar (sistem istemi, `tools/yz_deneme.py` `SYS_AYRISTIR`):
 - "Kesin", "garanti" deme; plan yarın **tahminine** göre. Sağlık, para tavsiyesi verme.
 - `temperature 0.3`, en çok 200 token.
 
-### Hangi model, hangi sırayla (deneme seti sonucu, §16)
-| Sıra | Model | Ayrıştır | Açıkla | Not |
-|---|---|---|---|---|
-| 1 | NIM `nvidia/nemotron-3.5-super-vl-120b-a12b` | ✓ | ✓ | 7/7, ~1,3 sn. `chat_template_kwargs: {thinking:false, enable_thinking:false}` şart |
-| 2 | Google `gemini-3.1-flash-lite` | ✓ | ✓ | 7/7, ~1,1 sn. `responseMimeType: application/json` |
-| 3 | Google `gemini-3.5-flash-lite` | ✓ | ✓ | ara ara 503 |
-| 4 | NIM `minimaxai/minimax-m3.1-flash` | ✓ | — | 6/7, bazen 30 sn; yalnız ayrıştırma |
-| 5 | Kural tabanlı | — | şablon cümle | YZ yok: elle seçim + "Plan: X işi Y saatine, Z g az CO₂" |
+### Modül: `server/yz/yz.mjs` (14.12 13.50, test edildi)
+`ayristir(metin)` ve `acikla(plan)` **her zaman** sonuç döndürür; son basamak YZ'siz. `server/plan.mjs` yalnızca bu modülü çağırır. Cihaz listesi sitenin `web/public/cihazlar.json` dosyasından okunur (tek kaynak).
 
-Geçiş kuralı: her model 8 sn; HTTP hatası, zaman aşımı veya doğrulamadan geçmeyen JSON → sıradaki. Cevapta hangi modelin kullanıldığı küçük yazıyla görünür (Ö7 şeffaflık).
+| Sıra | Model | Süre sınırı | Tek başına 4 vakalık test (14.12 13.50) |
+|---|---|---|---|
+| 1 | NIM `nvidia/nemotron-3.5-super-vl-120b-a12b` | 6 sn | 4/4, 0,5–4 sn |
+| 2 | Google `gemini-3.1-flash-lite` | 6 sn | 4/4, 1,5–6 sn |
+| 3 | Google `gemini-3.5-flash-lite` | 6 sn | 4/4, 0,4–0,8 sn |
+| 4 | OpenRouter `nvidia/nemotron-3.5-lightning:free` | 6 sn | 3/4 (saldırı vakasında geçersiz JSON → kural tabanlı yakaladı) |
+| 5 | NIM `minimaxai/minimax-m3.1-flash` | 8 sn | 3/4 (aynı) |
+| 6 | OpenRouter `openrouter/free` (ücretsiz modeller yönlendiricisi) | 10 sn | 4/4, 0,6–1,3 sn |
+| 7 | Google `gemini-4-hydrogen` | 12 sn | 4/4, 2–5 sn; açıklamada sayı uydurduğu için reddedildi |
+| 8 | Kural tabanlı anahtar kelime / şablon cümle | — | 3/4 (kişisel veri vakasında fazladan cihaz yok, düzeltildi: 4/4) |
+
+- **Garanti nasıl:** toplam bütçe 25 sn; bütçe biterse kalan modeller atlanır. Üst üste 3 kez düşen model 60 sn devre dışı (kota dolunca bekletmez). Her model çıktısı şema + cihaz listesi + saat doğrulamasından geçer; açıklamada plandakiler dışında sayı varsa reddedilir. Hepsi düşerse kural tabanlı sonuç döner, kullanıcı hiçbir zaman boş cevap görmez.
+- **OpenRouter kotası:** ücretsiz katmanda günde 50 istek; bu yüzden 4. ve 6. sırada, yedek.
+- **Test:** `node --env-file=.env server/yz/test.mjs` (anahtarsız da çalışır). Tek modeli sınamak: `YZ_TEK=<model> node --env-file=.env server/yz/test.mjs`.
 
 ### Sunucu (`server/plan.mjs`, bağımlılıksız Node)
 - Uçlar: `POST /api/sohbet {metin}` → `{isler, musait_degil, anlasilmayan, model}`; `POST /api/acikla {plan}` → `{metin, model}`.
@@ -649,7 +656,7 @@ Geçiş kuralı: her model 8 sn; HTTP hatası, zaman aşımı veya doğrulamadan
 - Ekranda sabit not: "YZ yalnız yazdığını tabloya çevirir; hesaplar uygulamanındır. Kişisel bilgi yazma."
 
 ### Yapılacaklar (sıra)
-- [ ] `server/plan.mjs`: iki uç, model sırası, doğrulama, sınırlar
+- [x] `server/plan.mjs` + `server/yz/yz.mjs`: iki uç, 8 basamaklı zincir, doğrulama, IP sınırı (14.12 13.50)
 - [ ] `tools/yz_deneme.py` 7 vakası sunucuya karşı tekrar koşsun (geçme: ilk iki modelde 7/7)
 - [ ] `web/src/sohbet.ts`: istek + `isler` dönüşümü (görünüm arkadaşın tasarımına takılır)
 - [ ] Sunucuya kurulum (§17) ve beyana Gemini satırı
