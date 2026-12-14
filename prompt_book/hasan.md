@@ -531,3 +531,13 @@
 - **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h45](tam/hasan.md#h45)
 - **Doğrulama / değişiklik:** main'de `tsc`, `npm run build`, Python ve YZ testleri geçti; yerelde `git status` temiz (bilgisayar oturumu). Model adları Antigravity kaydından, kullanıcı teyidi ayrıca alınmadı.
 - **Commit:** bu commit
+
+### H46 · 14.12 15.17 · Faz 3
+- **Araç:** Antigravity (Google · Gemini 4 Neon)
+- **Amaç:** `PROMPT_BOOK.md` YZ Kullanım Beyanı tablosundaki eksik kesin model adlarını (`NVIDIA NIM`, `Google Gemini API`, `OpenRouter`, `OpenAI Codex`) tamamlamak (Antigravity modelleri PR #9 ile zaten eklenmişti).
+- **Prompt:**
+> beyana hangi modeller kullanıldıysa onu ekle
+- **Çıktı özeti:** `server/yz/yz.mjs` ve `prompt_book/*.md` kayıtları esas alınarak `PROMPT_BOOK.md` YZ Kullanım Beyanı tablosuna `nvidia/nemotron-3.5-super-vl-120b-a12b`, `minimaxai/minimax-m3.1-flash`, `gemini-4-hydrogen`, `nvidia/nemotron-3.5-lightning:free`, `openrouter/free` ve `GPT-6` kesin model adları eklendi (PR #9 ile eklenen Antigravity satırı korundu).
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h46](tam/hasan.md#h46)
+- **Doğrulama / değişiklik:** Tüm model kimlikleri `server/yz/yz.mjs` dosyasından birebir doğrulandı.
+- **Commit:** bu commit

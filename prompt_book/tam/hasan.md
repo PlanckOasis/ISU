@@ -1238,3 +1238,13 @@ Aşağıdaki cevaplar yukarıdaki promptların devamında, bilgisayardaki oturum
 **Cevap (Claude Sonnet 5.5):**
 
 > Antigravity işleri main'de ve eksiksiz; yerel klonda commit edilmemiş değişiklik yok. Antigravity konuşma kaydına göre kullanılan modeller Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen ve Gemini 3.8 Flash. YZ Kullanım Beyanı'ndaki Antigravity satırına eklendi. H27–H30 kayıtları değiştirilmedi (eski kayıt değişmez); modeller bu düzeltme kaydıyla bildirilir.
+
+## H46
+
+**Prompt (kullanıcı):**
+
+> beyana hangi modeller kullanıldıysa onu ekle
+
+**Cevap (Antigravity):**
+
+> `PROMPT_BOOK.md` YZ Kullanım Beyanı tablosuna `server/yz/yz.mjs` ve ekip kayıtlarından doğrulanan eksik kesin model adları eklendi: NVIDIA NIM (`nvidia/nemotron-3.5-super-vl-120b-a12b`, `minimaxai/minimax-m3.1-flash`), Google Gemini API (`gemini-3.1-flash-lite`, `gemini-3.5-flash-lite`, `gemini-4-hydrogen`), OpenRouter (`nvidia/nemotron-3.5-lightning:free`, `openrouter/free`), OpenAI Codex (`GPT-6`). PR #9 ile eklenen Antigravity modelleri (`Gemini 4 Neon`, `Gemini 4 Carbon`, `Gemini 4 Hydrogen`, `Gemini 3.8 Flash`) korundu ve `H46` kaydıyla GitHub `main` dalına push edildi.
