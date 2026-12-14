@@ -25,13 +25,13 @@ export function sayfaYesil(el: HTMLElement, v: Veri) {
           </svg></span></h1>
         <p class="buyuk" id="aciklama"></p>
         <div class="eylemler">
-          <button class="eylem" id="planla">Günümü planla</button>
-          <button id="etki"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6m-6 4h.2m3 0h.2m3 0h.2M9 15h.2m3 0h.2m3 0v3M9 18h.2m3 0h.2"/></svg>Etkiyi hesapla</button>
+          <button class="eylem" id="etki">Etkiyi hesapla</button>
+          <button id="eve"><svg viewBox="0 0 24 24"><path d="M3 10l9-8 9 8v11h-7v-7h-4v7H3Z"/></svg>Evimi incele</button>
         </div>
         <p class="kaynak"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg><span id="donem"></span></p>
       </div>
       <div class="saat-alani">
-        <div class="mod" role="group" aria-label="Kadran verisi"><button data-mod="ort" aria-pressed="true">Genel ortalama</button><button data-mod="yarin" aria-pressed="false">Tahmin</button></div>
+        <div class="grafik-bas"><h2>Karbon yoğunluğu</h2><div class="mod" role="group" aria-label="Grafik verisi"><button data-mod="ort" aria-pressed="true">Genel ortalama</button><button data-mod="yarin" aria-pressed="false">Tahmin</button></div></div>
         <div class="kadran" id="kadran"></div>
         <div class="lejant"><span>Düşük CO₂</span><span>Orta</span><span>Yüksek CO₂</span></div>
       </div>
@@ -87,7 +87,7 @@ export function sayfaYesil(el: HTMLElement, v: Veri) {
     el.querySelector("#donem")!.textContent = tahmin ? `EPİAŞ verileriyle tahmin · ${tarih(y.tarih)}` : `EPİAŞ · ${v.veri_araligi.map(tarih).join(" – ")}`;
     kadranCiz(kad, { co2: tahmin ? y.co2 : ort.map(s => s.co2), yesil: tahmin ? [] : ort.map(s => s.yesil_oran), yesilSaatler: saatler });
   };
-  el.querySelector<HTMLButtonElement>("#planla")!.onclick = () => document.querySelector<HTMLButtonElement>("[data-s=plan]")!.click();
+  el.querySelector<HTMLButtonElement>("#eve")!.onclick = () => document.querySelector<HTMLButtonElement>("[data-s=evim]")!.click();
   el.querySelector<HTMLButtonElement>("#etki")!.onclick = () => {
     el.querySelector("#hesap")!.scrollIntoView();
     el.querySelector<HTMLInputElement>("#kwh")!.focus({preventScroll:true});

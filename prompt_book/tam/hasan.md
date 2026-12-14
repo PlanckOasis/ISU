@@ -637,3 +637,19 @@ Aşağıdaki cevaplar yukarıdaki promptların devamında, bilgisayardaki oturum
 **Cevap (Antigravity):**
 
 > Etkileşimli ve adaptif animasyonlu `sunum.html` dosyasını oluşturdum (takım arkadaşınızın `b92875f` ve `c891bde` ile Slayt 1 ve Slayt 3'te yaptığı düzeltmeleri ve yeni Bej-Turkuaz site temasını da koruyarak). Tarayıcı sahnesini (`1440×900` canlı görünüm) ve 5 sayfalık PDF çıktısını (`VERIFIED_PAGES=5`) görsel olarak doğrulayıp `ce52182` commit'i ile GitHub `main` dalına yükledim.
+
+## H30
+
+**Prompt (kullanıcı):**
+
+> Herşey şartnameye uygun mu kontrol et,sunumu htmlden yapmayı kabul ettiler ve sunum dosyasıyla konuşma metnini çalışmaya başlamadan önce şimdi buraya at
+
+> 18 yaş üstü uygulamalar için mentörden izin aldık yz beyanında olması lazım
+
+> sunum çok karışık olmuş sadeleştir bir yandan da
+
+> bunları tamamla (şartname kontrolünde çıkan eksikler)
+
+**Cevap (Antigravity):**
+
+> Sunum (`docs/sunum/sunum.html` ve `Yesil_Saat_Sunum.pdf`) tüm animasyon ve etkileşimleri korunarak sadeleştirildi (`232494c`), şartname uygunluk eksikleri (`docs/veri_kaynaklari.md`, `HACKATHON_BAGLAM.md`, `docs/SUNUM_STRATEJISI.md`, `README.md`) kapatıldı (`1a6bea5`), `PROMPT_BOOK.md` tablosuna `OpenAI Codex` ve 18+ mentör izni beyanı (Şartname 8.2f) eklendi ve `mbc` etiketi atılarak GitHub `main` dalına yüklendi.
