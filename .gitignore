@@ -24,3 +24,13 @@ Thumbs.db
 
 # Ham veri: lisansı netleşmeden repoya girmez (docs/veri_kaynaklari.md)
 data/ham/
+
+# Yerel dağıtım paketleri ve kimlik bilgileri
+*.zip
+*.pfx
+*.p12
+*.jks
+*.kdbx
+.npmrc
+.netrc
+*.service.json

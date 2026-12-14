@@ -1,47 +1,47 @@
-# ISU
+# Yeşil Saat
 
-> 📌 **Hackathon bağlamı → [HACKATHON_BAGLAM.md](HACKATHON_BAGLAM.md)**  
-> Saatler, teslim, temalar, veri setleri, mimari, puanlama ve YZ kuralları tek dosyada. İşe başlamadan önce okuyun.
->
-> 💡 **Proje: Yeşil Saat → [PROJE.md](PROJE.md)**  
-> Fikir ("elektrik para gibi"), veri, hesap mantığı, doğrulama, mimari ve açık sorular.
+[Araştırma ve kaynaklar](docs/veri_kaynaklari.md) · [Sunum](docs/sunum/Yesil_Saat_Sunum.pdf) · [YZ kullanımı](PROMPT_BOOK.md)
+
+## Hızlı başlangıç
+
+Node.js 22.18+ ile `cd web`, `npm ci` ve `npm run dev` komutlarını sırayla çalıştırın. Terminaldeki yerel adresi açın. Örnek veri, grafikler, elle planlama ve kasaba simülasyonu API anahtarı gerektirmez. Üretim derlemesi için `npm run build` kullanın.
 
 **A-Eye** takımının **"İklim Verisinden Akıllı Çözümlere" Öğrenci Hackathonu** reposu (COP31 Antalya Eylem Gündemi temalı, İstanbul İl MEM, 14 Aralık 2026). Okul: **İstanbul Atatürk Fen Lisesi**.
 
 ## Amaç
-Açık iklim verisini analiz edip yapay zekâyı sorumlu kullanarak, Görev Kartındaki probleme okul, mahalle ya da şehir ölçeğinde **çalışan, tek ekranlı bir prototip** geliştirmek. Net süre 300 dakika. Kesin teslim günün programında **16.00**, şartnamede **15.30**; **15.30'da hazır olun** (bkz. [HACKATHON_BAGLAM.md](HACKATHON_BAGLAM.md) §11).
+Evde ertelenebilir işleri, elektrik üretiminin tahmini karbon yoğunluğu düşük saatlere kaydırmayı araştırıyoruz. Türkiye üretim karışımı ve piyasa takas fiyatları kullanılıyor.
 
-- Ürün: **Yeşil Saat**. Ayrıntılar [PROJE.md](PROJE.md)'de.
-- Canlı prototip: **https://yesilsaat.citadel3d.com** (okul ağı açamazsa yedek adres takım sohbetinde).
+- [Bilimsel dayanak ve hesaplar](docs/veri_kaynaklari.md#bilimsel-dayanak-ve-hesapların-kapsamı)
+- Web arayüzünün varsayılan görünümü geçmiş dönem ortalamalarını gösterir. Depodaki son gözlem 31 Ekim 2026, örnek tahmin 1 Kasım 2026 içindir.
 - Tematik alan: TA-1 Temiz Enerji Dönüşümü
-- Görev Kartı: **İSÜ tarafından iptal edildi** (yarışma günü son güncelleme). Problem, TA-1 kapsamında takımın kendi tanımıdır ([PROJE.md](PROJE.md)).
-- Problem cümlesi: Elektriğin hem en az CO₂ salan hem de toptan fiyatı en ucuz saatleri öğlen (2024–2026 verisi), ama çamaşır, bulaşık, şarj gibi işler çoğu zaman pahalı ve daha kirli akşam saatlerine kalıyor. Evler ve okullar bunu görmüyor.
-- Esas sorun: Yenilenebilir enerji depolanamıyor ve şebekede arz-talep dengesi her an sağlanmak zorunda. Bu yüzden yenilenebilir enerjiden tam verimle yararlanılamıyor ([PROJE.md](PROJE.md), "Fikrin net tanımı").
+- Takımın tanımladığı problem, TA-1 kapsamındaki evsel elektrik tüketiminin zamanlamasıdır.
+- Problem: Güneş ve rüzgâr üretiminin zamanlaması, evdeki tüketimle her zaman örtüşmez. Saatlik üretim karışımını evden görmek güçtür.
+- Depolama ve talep esnekliği bu farkı yönetmeye yardımcı olabilir. [IEA, Electricity 2026](https://www.iea.org/reports/electricity-2026/flexibility).
 - Hedef kitle: vatandaşlar, yani evinde elektrik kullanan herkes (takım kararı; okul yönetimi hedef kitleden çıkarıldı).
-- Çözüm (takım tanımı): Vatandaşlara, enerji kullanımlarını hangi saatlerde düzenlerlerse yenilenebilir enerjinin daha verimli kullanılacağını gösteren site. Site üç şey gösterir: evin saatlik kullanımı (anlatılan alışkanlıklardan çıkarılır), her saatte elektriğin yenilenebilir ve fosil payı (gerçek veriden), yenilenebilir üretimin en yüksek olduğu saatler. Bir YZ asistanı alışkanlıkları eleştirip daha yeşil saatler önerir.
+- Çözüm: Evdeki cihazlardan bir tüketim profili tahmin edilir. Planlayıcı, kullanıcının uygun olduğu saatlerde hesaplanan emisyon yoğunluğunu karşılaştırır.
 - Yerel sürümde **Ana sayfa** projenin amacını anlatır. **Araştırma** bölümünde yöntem, testler ve kaynaklar okunabilir. **Simülasyon** bölümünde 1.000 veya 10.000 evin aynı gün içinde güneş, rüzgâr ve termik üretimle nasıl beslendiği iki planla karşılaştırılır. Varsayımlar [veri kaynaklarında](docs/veri_kaynaklari.md).
-- **Yeşil saatler:** 24 saatlik CO₂ kadranı, veri döneminin ertesi gününe ait tahmin, CO₂ ve toptan fiyat grafiği, doğrulama kartı, 40 evlik kasaba simülasyonu (sentetik). **Evim:** alışkanlıktan saatlik tüketim ve üç zamanlı tarife. **Planlayıcı:** iş listesi, müsait olunmayan saatler, YZ ile doldurma kutusu, anlık plan, puan ve rozetler.
-- Demoda gösterilecek akış: (1) kadranda yarının yeşil saatleri, (2) 19.00 yerine 12.00: 1 kWh başına 52 g CO₂ ve toptan fiyatla 1,73 TL daha az, (3) Planlayıcı'da günü bir cümleyle yazıp planı görmek, (4) doğrulama kartı ve sınır notları.
+- **Yeşil saatler:** 24 saatlik CO₂e kadranı, veri döneminin ertesi gününe ait tahmin, CO₂e ve toptan fiyat grafiği, doğrulama kartı, 40 evlik kasaba simülasyonu (sentetik). **Evim:** alışkanlıktan saatlik tüketim ve üç zamanlı tarife. **Planlayıcı:** iş listesi, müsait olunmayan saatler, YZ ile doldurma kutusu, anlık plan, puan ve rozetler.
+- Demo: Kadranda 12.00 ve 19.00 saatlerini karşılaştırın. Planlayıcıya bir iş ekleyin. Simülasyonda katılımı sıfıra indirip iki planın eşitlendiğini kontrol edin.
 
 ## Sonuçlar ve sınırlar
 Veri: EPİAŞ Şeffaflık Platformu, 01.01.2024 – 31.10.2026 saatlik lisanslı + lisanssız üretim ve PTF (ekip arkadaşı indirdi, `analysis/epias_indir.py`; bkz. [docs/veri_kaynaklari.md](docs/veri_kaynaklari.md)).
-- Saatlik ortalama: en ucuz saat 12.00 (1.357 TL/MWh), en pahalı 20.00 (3.118 TL/MWh); en düşük CO₂ saatleri 11.00–14.00 (12.00: 323 g/kWh, 19.00: 376 g/kWh). **Ucuz saat ile yeşil saat örtüşüyor.**
-- Son 28 gün tahmini: seçilen model MAE 30,4 g/kWh, "dünkü aynı saat" kıyası 26,5. **Son 28 günde model MAE'de kıyastan iyi değil**; son 365 günde iyi (23,7 / 24,6). Yeşil saat isabeti son 28 günde %84 / %73, son 365 günde %68 / %60 (model daha iyi). Ayrıntı: PROJE.md §5.
-- Önceki sonuç (Kaggle 2023, yalnız lisanslı santraller): en ucuz saat 12.00, en düşük CO₂ saatleri akşamdı. Lisanssız güneş eklenince bu bulgu tersine döndü.
+- Saatlik ortalama: en ucuz saat 12.00 (1.357 TL/MWh), en pahalı 20.00 (3.118 TL/MWh); en düşük CO₂e saatleri 11.00–14.00 (12.00: 323 g/kWh, 19.00: 376 g/kWh). **Ucuz saat ile yeşil saat örtüşüyor.**
+- Son 28 gün tahmini: seçilen model MAE 30,4 g/kWh, "dünkü aynı saat" kıyası 26,5. **Son 28 günde model MAE'de kıyastan iyi değil**; son 365 günde iyi (23,7 / 24,6). Yeşil saat isabeti son 28 günde %84 / %73, son 365 günde %68 / %60 (model daha iyi). Ayrıntılar için [hesapların kapsamı](docs/veri_kaynaklari.md).
+- 2023 serisinde akşam öne çıkmıştı. Yeni veride lisanssız üretim kapsamı ve karşılaştırılan yıllar birlikte değişti. Etkilerini ayrı ölçmedik.
 - PTF toptan fiyattır; tek zamanlı tarifedeki ev bu farkı kazanmaz. TL değerleri birkaç yılın ortalamasıdır, enflasyondan etkilenir.
 - Ortalama emisyon kullandık, marjinal değil. Yük kaydırmada marjinal emisyon daha doğru olabilir; bu yüzden "X g kaçınıldı" yerine "bu saat daha düşük karbon yoğunluklu" diyoruz.
-- Günde 1 kWh'yi 19.00'dan 12.00'ye kaydıran bir ev yılda yaklaşık 19 kg CO₂ daha az salar (52,3 g × 365). Bu bir hesap, ölçüm değil.
+- Aynı 1 kWh tüketimi her gün 19.00 yerine 12.00’de varsaymak yıllık yaklaşık 19 kg CO₂e farkı verir. Bu, tarihsel yoğunluklarla hesaplanan bir senaryodur. Marjinal üretim tepkisi ve gerçekleşen azaltım ölçülmedi.
 - Evlerin ne kadar tüketimi kaydırabildiğini ölçmedik. Pilot plan: okulda 2 hafta, gönüllü ailelerin "kaydırdım" işaretlerini anonim sayaçla toplamak ve önceki 2 haftayla karşılaştırmak.
 
-> Repo şimdilik gizli; teslimden önce public yapılacak.
+> Kaynak kodun açık paylaşımı için çalışma geçmişinden ayrı bir dağıtım paketi kullanılır. Özel yarışma kayıtları, kişisel bilgiler ve ham veri dağıtıma dahil edilmez.
 
 ## Ekip
-| GitHub | Rol (şartname/kılavuz iş bölümü) |
+| Sorumluluk | Kapsam |
 |---|---|
-| [@PlanckOasis](https://github.com/PlanckOasis) | **Yağız Eren Yitik** · Yayın ve altyapı: YZ API anahtarları, sunucu, alan adı |
-| [@mhdkr2012-ai](https://github.com/mhdkr2012-ai) | **Muhammed Enes Kara** · **Takım kaptanı** (teslimi yapar) · Yapay zekâ ve yazılım: EPİAŞ verisi, analiz, tahmin modeli, otomatik güncelleme |
-| [@hasanemirkul9-coder](https://github.com/hasanemirkul9-coder) | **Hasan Emir Kul** · Veri sorumlusu: veri setlerinin karşılaştırılması ve doğrulanması, kod birleştirme ve çakışmalar |
-| [@emirselahattindemirci78-max](https://github.com/emirselahattindemirci78-max) | **Emir Selahattin Demirci** · Tasarım ve anlatım: web sitesi arayüzü, sunum |
+| Yayın ve altyapı | Sunucu, alan adı, isteğe bağlı YZ hizmetleri |
+| Kaptanlık ve yazılım | EPİAŞ verisi, analiz, tahmin ve otomasyon |
+| Veri doğrulama | Kaynak karşılaştırmaları ve entegrasyon |
+| Tasarım ve anlatım | Arayüz, sunum ve görsel anlatım |
 
 Roller: **Problem sahibi** (problemi tanımlar) · **Veri sorumlusu** (veriyi temizler, grafikler) · **Yapay zekâ ve yazılım** (prototip, Prompt Book) · **Tasarım ve anlatım** (arayüz, sunum, README). Bir kişi takım kaptanı olur ve teslimi yapar.
 
@@ -64,8 +64,8 @@ python -m venv .venv
 .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 python analysis/test_hesapla.py   # testler, sentetik test verisiyle
-export EPIAS_KULLANICI=... EPIAS_SIFRE=...   # kendi EPİAŞ Şeffaflık hesabınız; repoya yazmayın
-python analysis/epias_indir.py 2024-01-01 2026-12-13   # → data/ham/epias_<bas>_<bit>.csv
+# Kendi EPIAS_KULLANICI ve EPIAS_SIFRE değerlerinizi yerel ortamda tanımlayın.
+python analysis/epias_indir.py 2024-01-01 2026-10-31
 python analysis/hesapla.py data/ham/epias_2024-01-01_2026-10-31.csv
 ```
 - **Ham veri repoda yok:** `data/ham/` git'e girmez. EPİAŞ verisi yeniden dağıtılmaz; herkes kendi ücretsiz EPİAŞ hesabıyla `epias_indir.py` ile aynı veriyi indirir. Repoda yalnızca türetilmiş özet (`web/public/data.json`) ve grafikler var.
@@ -74,27 +74,27 @@ python analysis/hesapla.py data/ham/epias_2024-01-01_2026-10-31.csv
 - Okuyucu EPİAŞ'ın Türkçe sütunlarını ve Kaggle'ın İngilizce sütunlarını tanır. Hangi sütunu neye eşlediğini ekrana yazar.
 - Çıktılar:
   - `analysis/cikti/grafik1_saatlik_kaynak.png` (saate göre kaynak dağılımı)
-  - `analysis/cikti/grafik2_saatlik_co2.png` (son yıl: saate göre CO₂ yoğunluğu ve toptan fiyat)
-  - `web/public/data.json` (arayüzün okuduğu dosya: ortalama saatlik CO₂, yarın tahmini, doğrulama sonuçları)
+  - `analysis/cikti/grafik2_saatlik_co2.png` (son yıl: saate göre CO₂e yoğunluğu ve toptan fiyat)
+  - `web/public/data.json` (saatlik ortalamalar, veri döneminden sonraki gün için tahmin ve geriye dönük testler)
 
 **Arayüz:** `web/public/data.json` dosyasını okuyan tek ekran (`cd web && npm install && npm run dev`)
 
-**YZ planlayıcı (isteğe bağlı):** `server/plan.mjs`, bağımlılık yok, Node 22. Anahtarlar yalnız ortam değişkeninde (`.env.example`), repoya girmez. YZ yalnızca kullanıcının metnini cihaz/saat tablosuna çevirir; CO₂ ve plan hesabını tarayıcıdaki kural tabanlı kod yapar. YZ cevap vermezse site YZ'siz çalışır.
+**İsteğe bağlı planlayıcı servisi** Ayrı terminalde proje kökünden aşağıdaki komutu çalıştırın. Anahtarsız kullanım kural tabanlıdır. Sağlayıcı etkinleştirirseniz girilen metin harici servislere iletilebilir. Kişisel veri kullanmayın. `.env.example` boş bir şablondur. Yerel `.env` dosyasını yalnız kendi anahtarlarınızla oluşturun ve paylaşmayın.
 ```
-CIHAZ_DOSYA=web/public/cihazlar.json NVIDIA_API_KEY=... GEMINI_API_KEY=... node server/plan.mjs   # 127.0.0.1:3000, POST /api/plan
+node server/plan.mjs  # veya yapılandırdıysanız node --env-file=.env server/plan.mjs
 ```
-Yayın: `deploy/Containerfile` + `deploy/Caddyfile` (tek konteyner, Oracle ARM sunucu, myRouter; ayrıntı PROJE.md §17).
+Dağıtım için `deploy/Containerfile` ve `deploy/Caddyfile` örnektir. İlk olarak web arayüzünü derleyin. Kendi `SITE_HOST` ayarınızı kullanın.
 
 ## Teknolojiler
 - **Python:** pandas, matplotlib (veri temizleme, analiz, tahmin, grafikler), `analysis/test_hesapla.py` testleri
-- **TypeScript:** Vite, Chart.js, GSAP (3 sekmeli tek sayfa)
+- **TypeScript:** Vite, Chart.js, GSAP (altı bölüm)
 - **Sunucu:** Node.js 22 (`server/plan.mjs`), Caddy (HTTPS, Let's Encrypt), Podman
-- **YZ:** NVIDIA NIM (nemotron-3.5-super), yedek Google Gemini (3.1 / 3.5 flash-lite); sıra ve deneme sonucu `tools/yz_deneme.py`, PROJE.md §16
+- **YZ:** İsteğe bağlı sağlayıcılar ve kural tabanlı yedek `server/yz/yz.mjs` içinde.
 
 ## Örnek çıktı
 - Saate göre kaynak dağılımı: [analysis/cikti/grafik1_saatlik_kaynak.png](analysis/cikti/grafik1_saatlik_kaynak.png)
-- Saate göre CO₂ yoğunluğu ve toptan fiyat: [analysis/cikti/grafik2_saatlik_co2.png](analysis/cikti/grafik2_saatlik_co2.png)
-- Canlı site: https://yesilsaat.citadel3d.com
+- Saate göre CO₂e yoğunluğu ve toptan fiyat: [analysis/cikti/grafik2_saatlik_co2.png](analysis/cikti/grafik2_saatlik_co2.png)
+- [Etkileşimli arayüzün veri özeti](web/public/data.json)
 
 ## Gelecek adımlar
 - Akıllı sayaç verisiyle evin gerçek saatlik tüketimi (prototipte yok, kullanıcı alışkanlığını kendisi girer).
@@ -126,10 +126,10 @@ Araştırma listesine ek metin koymak için `docs/arastirma/` altında konu baş
 Kullanılan araçlar: **Claude Code, Claude, Antigravity, Codex**. Hangi aracın hangi fazda ne için kullanıldığı [PROMPT_BOOK.md](PROMPT_BOOK.md) içindeki YZ Kullanım Beyanı'nda.
 
 ## Lisans
-[MIT](LICENSE) © 2026 A-Eye takımı, İstanbul Atatürk Fen Lisesi.
+[MIT](LICENSE) © 2026 A-Eye takımı, İstanbul Atatürk Fen Lisesi. MIT lisansı ekibin özgün yazılımı içindir. Harici veri, yayın ve kütüphanelerin kendi koşulları geçerlidir. Ham EPİAŞ verisi paylaşılmamaktadır.
 
-## Public yapmadan önce
-- [ ] Kodda ve git geçmişinde gizli anahtar ya da `.env` yok
-- [ ] `[DOLDURULACAK]` alanı kalmadı
+## Açık paylaşım öncesi
+- [ ] Yarışma geçmişini özel tutun. Dağıtım paketini geçmişi olmayan ayrı bir depoya alın.
+- [ ] Yeni depoda yazar e-postasını, kişisel bilgileri, anahtarları ve üçüncü taraf koşullarını kontrol edin.
 - [x] LICENSE eklendi
 - [ ] Demo videosu ya da ekran görüntüsü bağlantısı eklendi

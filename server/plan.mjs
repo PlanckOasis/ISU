@@ -27,7 +27,7 @@ http.createServer(async (req, res) => {
     if (!Array.isArray(j?.plan?.plan)) return cevap(400, { hata: "plan yok" });
     return cevap(200, await acikla(j.plan));
   }
-  const metin = String(j.metin || "").slice(0, 500).trim();
+  const metin = String(j?.metin || "").slice(0, 500).trim();
   if (!metin) return cevap(400, { hata: "metin boş" });
   cevap(200, await ayristir(metin)); // her zaman sonuç döner; metin kaydedilmez, loglanmaz
 }).listen(PORT, "127.0.0.1", () => console.log(`plan.mjs ${PORT} dinliyor, ${CIHAZLAR.length} cihaz`));
