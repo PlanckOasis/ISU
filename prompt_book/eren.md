@@ -467,6 +467,14 @@
 - **Doğrulama / değişiklik:** 52,3 g × 365 × 10⁶ hane × 87 €/t = 1,66 milyon € hesaplandı; canlıda kart taşması yok. Fiyat birincil borsa verisinden (ICE) kontrol edilmedi, dosyada yazılı.
 - **Commit:** bu kayıtla aynı commit
 
+### R57 · 14.12 16.50 · Faz 3
+- **Amaç:** 12. slaytı (Etki & Yayılım) sadeleştirmek; sıfır maliyet → teknoloji → alışkanlık → teşvik basamaklarının kazancını sayıyla göstermek.
+- **Prompt:**
+  > (ekran görüntüsü: 12. slayt "Ölçülü, düşük maliyetli ve ölçeklenebilir.") bu sayfada da anlamsız olan şeyleri sil sıfır maliyet, biraz teknoloji alışkanlık ve teşvik ile ne kadar kazanç sağlandığına sayısal verilerle belirt.
+- **Çıktı özeti:** Konuyla ilgisiz Google veri merkezi (%9,8) kartı, 3 adımlı pilot kartları ve GitHub Actions etiketi çıkarıldı. Yerine dört basamak: 0 TL (ücretsiz, günlük otomatik veri) · −52,3 g ve 1,73 TL / kaydırılan kWh · ~19 kg CO₂ ve ~656 TL/yıl (üç zamanlı tarife) · +548 TL/yıl (1,50 TL/kWh örnek prim). Altta 1 milyon hane senaryosu: ~19 bin t CO₂, ~631 milyon TL toptan maliyet, ~1,7 milyon € karbon değeri (AB ETS). Brandon vd. (PNAS 2018) kanıt olarak tek satırda kaldı. Konuşmacı notu yenilendi.
+- **Doğrulama / değişiklik:** 52,3×365=19,1 kg; 1,73×365=631 TL; 1,5×365=548 TL hesaplandı. Canlıda 5 kartta taşma yok, sayaç 12 / 13.
+- **Commit:** bu kayıtla aynı commit
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
 
 ### R32 · 14.12 · Faz 3 · ★ Yerel geliştirme
