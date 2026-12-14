@@ -541,3 +541,13 @@
 - **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h46](tam/hasan.md#h46)
 - **Doğrulama / değişiklik:** Tüm model kimlikleri `server/yz/yz.mjs` dosyasından birebir doğrulandı.
 - **Commit:** bu commit
+
+### H47 · 14.12 15.24 · Faz 3
+- **Araç:** Claude (Anthropic), Sonnet 5.5
+- **Amaç:** HTML sunum izni ve v1/v2 klasörleri notunu uygunluk tablosuna işlemek.
+- **Prompt:**
+> html sunumu yapmaya izin verildi ve v1 v2 klasörleri de gelişimi göstermek açısından
+- **Çıktı özeti:** `HACKATHON_BAGLAM.md` §12 madde 4 güncellendi: HTML sunum izni ve v1/v2 klasörlerinin bilerek tutulması "organizatör izni, kullanıcı beyanı" notuyla yazıldı. İzin yazısı ya da mesajı repoda yok; jüri sorarsa kullanıcı söyleyecek. Teslim PDF'i ≤5 slayt kalıyor. Slayt dosyalarına dokunulmadı.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h47](tam/hasan.md#h47)
+- **Doğrulama / değişiklik:** Yok (belge değişikliği; izin beyanı kullanıcıdan, belgesi doğrulanmadı).
+- **Commit:** bu commit
