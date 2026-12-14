@@ -1,0 +1,23 @@
+# Ortam ve gizli bilgiler
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Bağımlılıklar ve derleme
+node_modules/
+dist/
+build/
+.next/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editör / işletim sistemi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
