@@ -489,3 +489,19 @@
 - **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h42](tam/hasan.md#h42)
 - **Doğrulama / değişiklik:** GitHub API ile birleşme doğrulandı.
 - **Commit:** 39512e5
+
+### H43 ★ · 14.12 14.56 · Faz 3
+- **Araç:** Claude (Anthropic), Sonnet 5.5
+- **Amaç:** Prompt Book ve GitHub yüklemelerini tamamlamak, şartname ve kılavuz uygunluğunu kontrol etmek.
+- **Prompt:**
+> burada yaptığımız konuşmaları ve gelişmeleri sırasıla propmt book a ve githuba yükledin mi herşeyin şartnameye uygunluğunu kontrol et
+>
+> tamam herşeyin klavuza uygunluğunu kontrol et
+>
+> ne yaptıysak github reposuna yükleprompt book için de aynı şekilde
+>
+> (karar kartı: "Yalnız #3, #4 ve #7")
+- **Çıktı özeti:** Prompt Book eksikleri (H31–H42) ve şartname/kılavuz uygunluk tablosu (`HACKATHON_BAGLAM.md` §12, 21 madde) PR #7 ile, ayrıca PR #3 ve #4 merge commit ile main'e birleşti (8b316b4, 02f4334, 7747e47). PR #6 (sunum) slayt işi arkadaşlarda olduğu için birleştirilmedi. Uyumsuz: repo private, `teslim` etiketi ve kaptan yüklemesi bekliyor, demo kaydı ve 3 dk prova yok.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h43](tam/hasan.md#h43)
+- **Doğrulama / değişiklik:** PR durumları GitHub API ile kontrol edildi; birleşme sonrası main'de H01–H43 ve Beyan satırı görüldü.
+- **Commit:** 7747e47
