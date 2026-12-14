@@ -276,6 +276,15 @@
 - **Doğrulama / değişiklik:** Sayılar README ile elle karşılaştırıldı; betik çalıştırılmadı.
 - **Commit:** `e148f49`
 
+### H26 · 14.12 13.10 · Faz 2b
+- **Araç:** Claude (Anthropic), Claude Code (Sonnet 5.5)
+- **Amaç:** SUNUM_STRATEJISI §5 A bölümünü (veri doğrulama, IPCC, EPİAŞ koşulları, cihaz değerleri, literatür) yapmak.
+- **Prompt:**
+> bunları hallet
+- **Çıktı özeti:** Beş adım bilgisayardaki oturumla yapıldı; yıl ve yaz/kış sonucu ham CSV olmadığı için alınamadı, hesap koda eklendi.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h26](tam/hasan.md#h26)
+- **Doğrulama / değişiklik:** Sentetik testle geçti; gerçek veriyle çalıştırılmadı. IPCC birincil kaynağı doğrulanamadı.
+- **Commit:** `1464d31`, `976faad`, `9f866b9`, `704e51b`, `8a496b5`, `6ba2585`, `631fde1`, `74de773`
 *(Not: H26 kaydı `claude/veri-dogrulama-a` dalındadır; numara çakışmaması için H27'den devam edildi.)*
 
 ### H27 ★ · 14.12 13.38 · Faz 3
