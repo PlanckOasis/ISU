@@ -108,7 +108,7 @@ Süreler tahmindir; roller takımın kararıdır.
 - [ ] Veriyi 2024, 2025, 2026 ve yaz/kış için ayrı hesapla; en düşük CO₂ saati her birinde 11–14 mü? Çıkmıyorsa dürüstçe yaz (20 dk) — **yapılamadı: ham EPİAŞ CSV bu bilgisayarda yok; betik hazır (`analysis/dogrulama.py`)**
 - [x] IPCC Annex III katsayılarını koddakilerle karşılaştır — ikincil kaynakla uyuşuyor, birincil PDF "doğrulanıyor"
 - [x] EPİAŞ Şeffaflık kullanım koşullarını oku — alt bilgi: kaynak gösterilerek çoğaltılıp kullanılabilir
-- [x] Cihaz kWh değerlerinin kaynağını/varsayımını yaz — kodda cihaz tablosu yok; 1,0 kWh varsayım
+- [x] Cihaz kWh değerlerinin kaynağını/varsayımını yaz — `cihazlar.json` tipik değerler, kaynaksız (varsayım)
 - [x] Bu belgedeki literatür kaynaklarını `veri_kaynaklari.md`'ye ekle: link + erişim tarihi
 - [ ] EPDK tarife PDF'ini yarışma bilgisayarında bir kez aç ve §4 kaynak 6'daki rakamlarla karşılaştır (5 dk)
 

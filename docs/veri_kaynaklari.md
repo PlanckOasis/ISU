@@ -88,7 +88,19 @@ IPCC'nin PDF'i açılamadı (403). Aşağıdaki "kaynak" sütunu, Wikipedia'nın
 
 ## Cihaz tüketim değerleri
 
-`web/` ve `analysis/` içinde **cihaz kW/kWh tablosu yok** (14.12, Faz 2b, kod arandı). Ekrandaki "Cihaz tüketimi" kutusunun başlangıç değeri 1,0 kWh bir **örnek varsayımdır, ölçüm değil, doğrulanmadı**; kullanıcı değiştirir. Etki hesabı (`etki_1_kwh`) 1 kWh içindir. `tools/yz_deneme.py` yalnız cihaz adlarını içerir, güç değeri yok.
+`web/public/cihazlar.json` (ana site): **tipik değerler, varsayım; kaynağı yok, doğrulanmadı** (dosyanın kendi notu da böyle; PROJE.md A3 açık).
+
+| Cihaz | kW | Varsayılan süre (saat) |
+|---|---|---|
+| Çamaşır makinesi | 0,9 | 2 |
+| Bulaşık makinesi | 1,0 | 2 |
+| Ütü | 1,8 | 1 |
+| Fırın | 2,0 | 1 |
+| Klima | 1,2 | 3 |
+| Telefon ve tablet şarjı | 0,02 | 3 |
+| Elektrikli araç şarjı | 3,7 | 4 |
+
+`analysis/hesapla.py` etki hesabı (`etki_1_kwh`) ve `web/hasan-iskelet/` kutusundaki 1,0 kWh da örnek varsayımdır.
 
 ## Literatür ve bağlam kaynakları (sunum için; veri değil, 14.12.2026)
 
