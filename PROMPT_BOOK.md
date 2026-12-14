@@ -130,3 +130,12 @@ Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden 
 - **Doğrulama / değişiklik:** `python analysis/test_hesapla.py` geçti, `npm run build` geçti, arayüz tarayıcıda hatasız açıldı. Son 28 gün: model MAE 23,0 g/kWh, yeşil saat isabeti 0,911; "dünkü aynı saat" kıyası MAE 21,5, isabet 0,821. Model MAE'de kıyastan **iyi değil**. Veride güneş neredeyse yok (bkz. `docs/veri_kaynaklari.md` § Sınırlar).
 - **Commit:** `analiz` ve `veri` commit'leri (`git log` ile bakın)
 
+### P10 · 12.15 · Faz 2a
+- **Araç:** Claude (Claude Code, Sonnet 5.5; ekip üyesinin bilgisayarında)
+- **Amaç:** Hesap istemeyen ek açık veriyi indirmek, güneş sütununu doğrulamak ve analizi güncel veriyle çalıştırmak.
+- **Prompt:**
+  > bu kaynak taraması bittiğinde repoya ekle
+- **Çıktı özeti:** 2019-2023 saatlik EPİAŞ üretimi (43.824 saat), Arca HES, bir güneş santrali seti, 2026 günlük özetleri ve 1975-2022 yıllık veri indirildi. `temizle.py` yeni veride `sun` ve `importCoal` sütunlarını tanımıyordu; düzeltildi, test eklendi. `data.json` ve grafikler 2019-2023 verisinden yeniden üretildi.
+- **Doğrulama / değişiklik:** Rüzgâr, hidro, gaz ve kömür yıllık toplamları Ember ile uyuştu; güneş uyuşmadı (2023: 3,86 / 18,40 TWh, yalnızca lisanslı santraller). `python analysis/test_hesapla.py` geçti. Ortalama en yeşil saatler 17-20. Son 28 gün: model MAE 35,4 g/kWh, isabet 0,42; "dünkü aynı saat" MAE 31,4, isabet 0,375. Model MAE'de kıyastan **iyi değil**.
+- **Commit:** `analiz` ve `veri` commit'leri (`git log` ile bakın)
+
