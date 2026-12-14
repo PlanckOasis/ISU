@@ -155,4 +155,20 @@
 - **Doğrulama / değişiklik:** Ölçülen süre ve JSON geçerliliği; 503 ve 404 veren modeller elendi. Ücretsiz katman veri kullanımı ve yaş şartı not edildi.
 - **Commit:** `5b93b6a`
 
+### R19 · 14.12 12.50 · Faz 2a
+- **Amaç:** Gemini 4 Hydrogen'in kullanım sınırlarını öğrenmek.
+- **Prompt:**
+  > gemini-4-hydrogen kullanım kısıtlaması ne
+- **Çıktı özeti:** Google fiyat ve hız sınırı sayfaları okundu: ücretsiz katman var; Arama temellendirmesi ve Batch ücretsiz katmanda yok; ücretsiz katman verisi ürün geliştirmede kullanılır. Dakikalık/günlük sınırlar belgelerde yok, AI Studio proje sayfasında.
+- **Doğrulama / değişiklik:** Sınır sayıları uydurulmadı; "belgede yok" diye yazıldı.
+- **Commit:** önceki commit (Hydrogen notu)
+
+### R20 · 14.12 13.00 · Faz 2a
+- **Amaç:** OpenRouter anahtarını eklemek ve 3 anahtarla model sırası çıkarmak.
+- **Prompt (anahtar gizlendi):**
+  > tamam sk-or-v1-…(gizlendi) bu da open router api keyi artık birinin olması lazım. burada da hangi modellerin kullanıldığına bak ve bana öneri bir model sıralaması hazırla bu 3 api key ile
+- **Çıktı özeti:** Anahtar `.env`'e yazıldı. Anahtar bilgisi: ücretsiz katman, kredi 0, günde 50 ücretsiz istek. 466 modelden 11'i ücretsiz; 5'i denendi (günlük kotadan 5 istek harcandı). 8 basamaklı, 3 sağlayıcılı sıra PROJE.md §16'da.
+- **Doğrulama / değişiklik:** Günlük 50 istek sınırı nedeniyle OpenRouter ilk sıraya konmadı.
+- **Commit:** `227c19c`
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
