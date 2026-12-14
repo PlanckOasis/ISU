@@ -125,3 +125,4 @@ img.grafik { width: 100%; border-radius: 10px; border: 1px solid var(--cizgi); }
 .bulgu { background: oklch(96% 0.03 152); border: 1px solid oklch(86% 0.05 152); border-radius: 10px; padding: 12px 16px; max-width: 70ch; margin: 8px 0; }
 .sinirlar { padding-left: 20px; max-width: 74ch; } .sinirlar li { margin-bottom: 8px; }
 html { scroll-snap-type: y proximity; } .ekran { scroll-snap-stop: normal; }
+.gorevler{padding-left:18px;margin:10px 0}.gorevler li{margin:4px 0}.yz{display:block;max-width:60ch;margin-top:12px}.yz textarea{width:100%;display:block}
