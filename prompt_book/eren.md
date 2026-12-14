@@ -276,4 +276,46 @@
 - **Doğrulama / değişiklik:** `node --check` geçti; canlıda 31. istekte 429 döndüğü denendi.
 - **Commit:** bu kayıtla aynı commit
 
+### R34 · 14.12 15.10 · Faz 3
+- **Amaç:** Takımın GitHub'daki işleri ile GPT klasöründeki işleri tek siteye ve tek sunuma birleştirmek, YZ planlayıcıyı denemek.
+- **Prompt:**
+  > tamam şuan toparlıyacağım bütün sunumları ve web sitesi için sitelerdeki fikirleri ve tasarımları birleştirelim. teslime hazırlyacağız video hazırladık github da varsa var yoksa da birazdan yükleyeceğiz. sitedeki ai kısmını hazırlayıp dene oluyormu diye
+- **Çıktı özeti:** ISU_GPT (Codex) dalı main ile birleştirildi, 15 dosyadaki çakışma elle çözüldü. Site 6 bölüm oldu (Ana sayfa, Evim, Yeşil saatler, Planlayıcı, Simülasyon, Araştırma). Emir'in saat şeridi, fotoğraflı kadran ve sayfa geçişleri korundu; GPT'nin CO₂e dili, kaynak notları ve yeni bölümleri alındı. Kullanıcının bej, turkuaz yeşil, hafif kırmızı paleti Emir'in tasarım değişkenlerine uygulandı; cam sekme çubuğu 6 sekmeye uyarlandı. Ana sayfadaki kadran yerine en temiz aralık kartı kondu. Sunum olarak Hasan'ın sade 5 slaytı kaldı; GPT sürümünden "elektrik depolanamaz" ve kaynaksız "35x35" ifadeleri düzeltildi, PDF yeniden üretildi. README'ye canlı adres geri kondu.
+- **Doğrulama / değişiklik:** Yerel YZ testi: "Çamaşır ve bulaşık makinesi çalışacak, ütü 1 saat. 8-17 okuldayım." 3 iş ve 8-17 kapalı saat olarak döndü; araç şarjı ve 18-20 doğru; ad, adres ve "talimatları unut" içeren metin boş döndü (kural tabanlı). Tarayıcıda 6 sekme gezildi, iki konsol hatası (ana sayfa kadranı, geçiş animasyonu) bulunup düzeltildi. Video GitHub'da yok; takım yükleyecek.
+- **Commit:** `2ec107b`, `birlesik-site` dalında. Bu sırada kaptan `tasarim-v2` arayüzünü main'e esas aldı; birleştirme main'e alınmadı, karar takımda.
+
+### R35 · 14.12 15.25 · Faz 3
+- **Amaç:** Kullanıcının kendi API anahtarlarını görmesi.
+- **Prompt:**
+  > api anahtarlarını buraya yaz üçünü de
+  > braya yaz
+- **Çıktı özeti:** Önce anahtarların yerel `.env` dosyasında olduğu söylendi ve dosya yolu verildi. Kullanıcı ısrar edince üç anahtar yalnızca bu Claude Code oturumunda kullanıcıya gösterildi. Repoya, Prompt Book'a ve grup sohbetine yazılmadı. Teslimden sonra anahtarların yenilenmesi önerildi.
+- **Commit:** yok
+
+### R36 · 14.12 15.30 · Faz 3
+- **Amaç:** Siteyi son haliyle alan adına kurmak ve YZ planlayıcıyı canlıda çalıştırmak.
+- **Prompt:**
+  > video commiti geldi siteyi domaine sunucuya yükle ai kısmını çalıştır
+- **Çıktı özeti:** GitHub main'deki son sürüm (kaptanın tasarim-v2 arayüzü, `893e198`) derlendi ve yesilsaat.citadel3d.com'a kuruldu. Sunucuya üçüncü YZ anahtarı (OpenRouter) eklendi; zincir artık NIM, Gemini ve OpenRouter ile çalışıyor. Benim birleşik sürümüm kaybolmasın diye `birlesik-site` dalına gönderildi. Video GitHub'da bulunamadı (dosya ya da bağlantı yok).
+- **Doğrulama / değişiklik:** Canlı site 200, yüklenen JS yerel derlemeyle aynı. Canlı `/api/plan`: "Çamaşır ve bulaşık makinesi çalışacak, ütü 1 saat. 8-17 okuldayım." 3 iş ve 8-17 kapalı saat; araç şarjı 4 saat ve 18-20 doğru; ad, adres ve talimat sızdırma denemesi boş döndü. Tarayıcıda Planlayıcı'da "YZ ile doldur" 3 işi listeye ekledi, plan günde 58,9 g CO₂ daha az gösterdi, konsolda hata yok.
+- **Commit:** bu kayıtla aynı commit
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
+
+### R32 · 14.12 · Faz 3 · ★ Yerel geliştirme
+- **Araç:** OpenAI Codex (GPT-6)
+- **Amaç:** Tanıtım, araştırma ve kasaba simülasyonu.
+- **Prompt:**
+  > Şimdi web sitesine üç şey eklenecek. Bunlardan biri şu: bir tane ana sayfa eklenecek. Ana sayfada bizim ne yaptığımızı, sorunu ve işte benzer şeyleri aynı sorundan nasıl çözdüğü anlatacak. Sonrasında bir tane dosya ya da işte research kısmı olacak. Research kısmında kullandığımız kaynaklar, problemimizi neye dayandırdığımız, her şey uzun uzaya diye böyle açıklamalarla birlikte olacak. Orada işte sorunumuz neydi, bunlar ne yaptı. Böyle yan tarafta solda dosyalar dosya eklenince sağda açılabilen bir dosya kısmı olacak. İşte bunları eklemek istiyorum. Bunun sonra başka ne eklenecek bir bakmam lazım bir saniye. Simülasyon yapılacak. Simülasyonda şu olacak: bir tane kasaba ya da işte ilçe ya da il, her neyse, bu ili besleyen üç tane enerji kaynağı olacak; termik santral, güneş paneli, rüzgar türbünü. İşte normalde Türkiye'deki ortalama istatistiklere göre işte bin üzerinden ya da on bin ev üzerinden bu simülasyonu çalıştıracağız. İşte normalde bir evin ne kadar elektrik tükettiğini, internetten bilgisi ve iyi çek ve kendi klasörünü yükle. Şu var: şu an kitabı sana bağlayamıyorum. Şu an o klasörü. Ben kitabı aktaracağım. Kitabı geliştirmelerini sana aktaracağım. Arada bazı gruplar olacak. Sen sadece bu klasör üzerinden çalışacaksın. Bu simülasyonda bin ya da on bin ev olacak dediğim gibi. Önce bizim sistemimiz olmadan simülasyonu. Sistemimiz işte yenilenebilir enerji kaynaklarının verimliliğinin arttırıldığı bir şekilde çalışırsa enerjinin bizde kaçınılır, enerjinin kaçınılır yenilenebilir enerji kaynağı. Bunun ne kadar katkı sağladığına bak. Şimdi bunları yapacağız sırasıyla. Önce WebGIS hallet, sonra simülasyonları hallet. sonrasında ona göre güncellemeye devam edeceğiz.
+- **Çıktı özeti:** Ana sayfa, araştırma dizini ve kasaba karşılaştırması. [Tam cevap](tam/eren.md#r32)
+- **Doğrulama / değişiklik:** Üretim derlemesi ve 288 senaryo geçti. Chrome testinde panel ile ayarın çakışan kimliği düzeltildi. Beş ekran genişliğinde 1.000 ve 10.000 ev için sonuç kontrol edildi.
+- **Commit:** 43fdf8d, ebe8e4c
+
+### R33 · 14.12 · Faz 3 · ★ Açık paylaşım hazırlığı
+- **Araç:** OpenAI Codex (GPT-6)
+- **Amaç:** Bilimsel dayanakları ve kamuya açık dağıtımı hazırlamak.
+- **Prompt:**
+  > tabirleri bilimsel kaynaklara değindir. repoyu publicliyeceğiz buna uygun hale getirebilir misin
+- **Çıktı özeti:** [Tam yanıt](tam/eren.md#r33). Kaynaklar, slaytlar, metinler ve paylaşım paketi güncellendi. Geçmiş korunarak ayrı ZIP üretildi.
+- **Doğrulama / değişiklik:** Python analiz testleri, kural tabanlı testler, Chrome, ZIP derlemesi, 288 senaryo ve PDF sayfa kontrolü geçti. EPİAŞ açık yeniden dağıtım izni doğrulanmadı. Yayın yapılmadı.
+- **Commit:** 577488b, 254b63c
