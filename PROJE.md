@@ -64,6 +64,7 @@ Elektriğin hangi kaynaktan geldiği gün içinde saat saat değişir. Güneşli
 - Ölçüt: **MAE** (CO₂ yoğunluğu, g/kWh) ve "yeşil saat isabeti" (önerilen saatlerin gerçekten en yeşil saatler arasında olma oranı).
 - Basit bir kıyas (baseline): "dünkü aynı saat". Model bundan iyi değilse açıkça söylenir.
 - **Sonuç (EPİAŞ 2024–2026, son 28 gün):** §4.5 tahmini MAE'de kıyastan **iyi değil** (39,8 / 26,5 g/kWh); yeşil saat isabeti daha iyi (0,839 / 0,732).
+- **Yeniden çalıştırma (14.12):** Kaggle sonucu aynı çıktı. EPİAŞ 2024-2026 model sayıları ekip arkadaşının koşusudur, ham CSV olmadığı için yeniden çalıştırılmadı.
 - **Önceki sonuç (Kaggle 2018-2023, son 28 gün):** §4.5 tahmini kıyastan **iyi değil** (MAE 35,5 / 32,2 g/kWh; isabet 0,375 / 0,321).
 - Sonuç sayıları sunuma ve README'ye girer; uydurulmaz, çalıştırılmadıysa "doğrulanmadı" yazılır.
 
@@ -156,6 +157,7 @@ Kesin eşleşme README "Ekip" tablosuna yazılır.
 Sunumda bu iddialar ancak doğrulanırsa ve kaynağı `docs/veri_kaynaklari.md`'ye yazılırsa kullanılır (8.2d):
 - [x] **"Sabah daha yeşil."** **Çürütüldü, en yeşil dilim öğlen** (EPİAŞ 2024–2026): 06-10 arası 381, 11-15 arası 328, 17-21 arası 373 g CO₂/kWh. (Kaggle 2023, lisanssız güneş yok: 455 / 433 / 418.)
 - [x] **"Akşam pikinde fosil payı artar."** **Öğlene göre doğrulandı** (EPİAŞ 2024–2026): yenilenebilir payı 06-10 %49,5, 11-15 %57,3, 17-21 %48,0. (Kaggle 2023, lisanssız güneş yok: fosil payı %62,1 / %59,5 / %58,7, yani çürütülmüştü.)
+- [x] **"Akşam/öğlen çelişkisi lisanssız güneşten geliyor."** **Doğrulandı** (Kaggle 2021-2023; farkın lisanssız üretim olduğu çıkarımdır): tüketim-üretim farkı güneşe eklenince en düşük CO₂ saatleri 17-22 arasından 11-14'e geçiyor. Ucuz saatle örtüşme yalnız 2023 yıllık ortalamada; 2021-2022'de en ucuz saat 04. Ayrıntı: `docs/veri_kaynaklari.md`.
 - [ ] **"Fazla yenilenebilir enerji boşa gidiyor."** Kaynak gerekir. Aday: EPİAŞ'ın yük atma (YAT) talimatları ya da ilgili bir rapor. Bulunamazsa "boşa gidiyor" yerine "en çok bu saatlerde var" denir.
 - [ ] **Sancaktepe'deki rüzgâr türbinleri:** Kaynakla doğrulanmadan sunuma girmez. Ayrıca veri **Türkiye geneli**dir; ilçe düzeyinde üretim verisi yoktur. İlçe yalnızca kullanıcı bağlamı ve pilot bölge olarak kullanılır.
 

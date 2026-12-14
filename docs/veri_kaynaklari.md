@@ -24,21 +24,49 @@ Kaggle 2018-2023 dosyasında da aynı tablo çıktı (2018 güneş 0,06 / 7,80; 
 
 **Notlar (Mendeley veri seti)**
 - İndirme: sayfadaki `data_final.csv` dosyasını `data/ham/mendeley_epias_2015_2020.csv` adıyla kaydedin. Dosya git'e girmez (`data/ham/`).
-- Bu veri **gerçek zamanlı üretimin tamamı değildir**: GÖP'te eşleşen arz + YEKDEM üretimidir. İkili anlaşmalar ve lisanssız üretim (2015–2020'de güneşin çoğu) içinde değildir. Bu yüzden güneş payı gerçekte olduğundan çok düşük görünür.
+- Bu veri **gerçek zamanlı üretimin tamamı değildir** (`_resm` için aşağıdaki nota bakın). İkili anlaşmalar ve lisanssız üretim (2015–2020'de güneşin çoğu) içinde değildir. Bu yüzden güneş payı gerçekte olduğundan çok düşük görünür.
 - 2020'den sonra güneş kurulu gücü çok arttı; güncel yeşil saatler için EPİAŞ gerçek zamanlı üretim verisi gerekir (hesap ister).
 
 **Notlar (EPİAŞ)**
 - Kasım 2026 lisanssız üretim henüz yayınlanmadığı (0 geliyor) için veri 31.10.2026'da kesildi.
 - Lisanssız üretim gerçek zamanlı üretime eklenir; eklenmezse öğlen güneşi (~12.000 MWh ortalama) görünmez.
 
-**Açık çelişki (takım karar verecek):** yukarıdaki not YEKDEM (`_resm`) üretimini GÖP arzına ek sayar. Aşağıdaki "Sınırlar" notu, yıllık toplamları Ember ile karşılaştırarak `_resm` sütunlarını alt küme sayar; `temizle.py` şu an güneş dışındaki `_resm` sütunlarını eklemiyor. `data.json` artık Mendeley verisinden üretilmiyor.
+**Mendeley `_resm` notu (14.12 yeniden kontrol, Ember yıllık toplamlarıyla):** 2018-2020'de `_resm` (YEKDEM) sütunları `_market`in alt kümesi gibi davranıyor: yalnız `_market` rüzgârı Ember'e yakın (2020: 24,0 / 24,6 TWh), üstüne eklemek iki katına çıkarıyor (44,7). 2015-2017 **belirsiz**: 2015'te eklemek Ember'e yaklaştırıyor (10,8 / 11,65), 2016-2017'de iki yorum da tutmuyor. `temizle.py` güneş dışındaki `_resm` sütunlarını eklemiyor. `data.json` artık Mendeley verisinden üretilmiyor.
 
 ## Sınırlar (Mendeley verisi)
 
 - Güneş neredeyse yok: veride yalnızca YEKDEM lisanslı güneş var (2020: 0,4 TWh), Ember aynı yıl 11,2 TWh veriyor. "Öğlen güneşle yeşil" iddiası bu veriyle **gösterilemez**.
 - Veri 2015-2020. Arayüzdeki "yarın" 01.01.2021'dir, güncel bir tahmin değildir.
 - `_market` sütunlarının gerçekleşen üretim mi gün öncesi plan mı olduğu **doğrulanmadı**. Yıllık toplam 2020'de 267 TWh, Ember 302 TWh.
-- `_resm` (YEKDEM) sütunları `_market`in alt kümesi sayıldı ve güneş dışında eklenmedi. Bu, yıllık toplamların Ember ile karşılaştırmasına dayanan bir çıkarımdır.
+- `_resm` (YEKDEM) sütunları için yukarıdaki "Mendeley `_resm` notu"na bakın.
+
+## Doğrulama: çelişen iki sonuç (14.12.2026)
+
+Soru: Kaggle 2018-2023'te en düşük CO₂ saatleri akşam, EPİAŞ 2024-2026'da öğlen. Fark lisanssız güneşten mi? Betik: `python analysis/dogrulama.py`.
+
+Kaggle dosyasında tüketim − toplam üretim farkı, Ember'e göre eksik olan güneşe çok yakın (2021: 12,11 / 11,73; 2022: 12,52 / 12,39; 2023: 14,71 / 14,58 TWh) ve yalnız gündüz büyüyor. **Bu farkın lisanssız üretim olduğu bir çıkarımdır.** Güneşe eklenince:
+
+| Yıl | En düşük 4 CO₂ saati, yalnız lisanslı | Fark eklenince | En ucuz saat | Eklenince örtüşüyor mu |
+|---|---|---|---|---|
+| 2021 | 17, 18, 19, 20 | 11, 12, 13, 14 | 04 | Hayır |
+| 2022 | 18, 19, 20, 21 | 11, 12, 13, 14 | 04 | Hayır |
+| 2023 | 18, 19, 20, 22 | 11, 12, 13, 14 | 12 | Evet |
+
+- **Sonuç: hipotez doğrulandı** (aynı yıl, aynı dosya; yalnız güneş değişiyor). 2018-2020'de fark sıfıra yakın olduğu için Ember aylık güneşi saatlere dağıtan tahmin kullanıldı; o da yeşil saatleri öğlene taşıyor (10-14 arası).
+- **"Ucuz = yeşil" her yıl geçerli değil:** 2018-2022'de en ucuz saat gecedir (04-06). Örtüşme 2023'te ve EPİAŞ 2024-2026 ortalamasında görüldü. 2023'te yaz (en ucuz 07) ve kış (en ucuz 03) ayrı bakılınca örtüşmüyor.
+- 2023, fark eklenmiş: petrol/diğer, doğal gaz, kömür, güneş katsayıları ayrı ayrı ±%20 değiştirilince en yeşil saatler (11-14) ve örtüşme değişmedi. Ember tahminiyle ise doğal gaz ×0,8 ya da kömür ×1,2 en yeşil saatleri 13-16'ya kaydırıyor; o yöntemde örtüşme hassas.
+
+| Kontrol | Sonuç |
+|---|---|
+| Yıllık TWh, Kaggle 2023 / Ember | güneş 3,84 / 18,40; rüzgâr 33,77 / 33,88; hidro 63,69 / 63,72; gaz 66,58 / 66,48; kömür 118,18 / 118,03; toplam 305,7 / 319,8 |
+| Kaggle ile Poyraz14, 2023 saatlik CO₂ | aynı (en büyük fark 0,46 g/kWh) |
+| 2026 Ocak-Ekim güneş, Anatolian Atlas (lisanslı) / Ember | 7,47 / 36,66 TWh |
+| Eksik / çift saat, boş değer | Kaggle 0 / 0 / 0; Poyraz14 0 / 0 / 0 (hep UTC+3); Mendeley 4 / 0 / 0; EPİAŞ 2024-2026 saat sayısı tam (24.840) |
+| Kaggle tüketim − üretim (ithalat/ihracat üretim toplamının içinde) | ortalama +768 MWh; saatlerin %25'inde %1'den büyük (yukarıdaki gündüz farkı) |
+| Kaggle PTF (TL/MWh) | negatif yok; sıfır saat: 2018-2023'te toplam 105; en yüksek 2023'te 4.200, 2022'de 4.800. Tavan fiyat mevzuatı **doğrulanmadı** |
+| Model, Kaggle son 28 gün (yeniden çalıştırıldı) | MAE 35,5 / kıyas 32,2; isabet 0,375 / 0,321 |
+| IPCC AR5 katsayıları | **doğrulanamadı** (ipcc.ch PDF'i 403 verdi) |
+| EPİAŞ 2024-2026: yıl/mevsim ayrımı, lisanslı-toplam kıyası, Ember TWh, PTF uçları, boş değer | **yapılmadı**, ham `epias_2024-01-01_2026-10-31.csv` gerekli |
 
 ## Denenip alınamayanlar (14.12.2026)
 
