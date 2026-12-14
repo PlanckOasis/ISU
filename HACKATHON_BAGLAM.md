@@ -157,7 +157,7 @@ Kaynak: `docs/sartname/sartname-09112026.pdf` ve `docs/KILAVUZ.md` (Teslimat lis
 
 | # | Madde (kaynak) | Durum | Not ve gereken eylem |
 |---|---|---|---|
-| 1 | Prototip + kısa README GitHub'da (Kılavuz Teslimat) | K | Kod ve README var. **Repo hâlâ private**; teslimden önce kaptan public yapmalı (README "Public yapmadan önce" listesi). |
+| 1 | Prototip + kısa README GitHub'da (Kılavuz Teslimat) | U | Kod ve README var; repo 14.12 ~15.45'te herkese açık yapıldı (geçmiş tarandı, anahtar yok). Canlı: https://yesilsaat.citadel3d.com |
 | 2 | README başlıkları: problem, çözüm, veri+lisans, teknoloji, kurulum, ekran görüntüsü, YZ kullanımı, sınırlar, ekip+lisans (Kılavuz README istemi) | U | Başlıklar var; `npm install`, `pip install -r requirements.txt`, `npm run dev` yazılı. |
 | 3 | README'de `[DOLDURULACAK]` kalmamalı | U | README'de yok. Başka dosyalarda geçmesi (PROJE.md tablo, SUNUM_STRATEJISI kontrol listeleri) teslimi etkilemez, istenirse temizlenir. |
 | 4 | Sunum ≤5 slayt, PDF (6.3) | U | Takım kararı (14.12, 16.05): sunumda 16 slaytlık animasyonlu HTML (`docs/sunum/animasyonlu/v1`, sitede https://yesilsaat.citadel3d.com/sunum) kullanılıyor ve canlı siteye geçiliyor; 5 slaytlık `sunum.html` ve PDF'i repodan çıkarıldı (git geçmişinde duruyor). HTML sunum izni organizatörden alındı (kullanıcı beyanı); slayt sınırı konusu takımca konuşuldu (kullanıcı beyanı). `_ayrintili` dosyaları ve `v2` gelişimi göstermek için tutuluyor. |
@@ -171,8 +171,8 @@ Kaynak: `docs/sartname/sartname-09112026.pdf` ve `docs/KILAVUZ.md` (Teslimat lis
 | 12 | Kodda parola/API anahtarı yok (Kılavuz Teslimat) | U | `main` taranıp anahtar/`.env`/`data/ham` bulunmadı (kontrol 14.12 ~15.00). Teslim öncesi son bir kez tekrar taranmalı. |
 | 13 | Lisans ve kaynak gösterimi (11.1) | U | `LICENSE` (MIT) var; veri lisansları listede. Zenodo (CC BY 4.0) anma PR #3'te. |
 | 14 | Veri dürüstlüğü: tahmin/sentetik gerçek ölçüm gibi sunulmaz (8.2d) | U | Doğrulama sonucu (model kıyasından kötü olduğu dönem dahil) README/PROJE'de dürüst yazılı. |
-| 15 | Git geçmişi: faz etiketleri, merge commit, force push yok (8.2c, AGENTS §4) | K | `ara-hedef-1230` ve `mbc` var. **`teslim` etiketi teslimden hemen önce** atılacak (geri alınamaz; PR'lar main'e girdikten sonra). `faz-1` etiketi yok, istenirse eklenir. |
-| 16 | İsteğe bağlı ≤60 sn demo kaydı | H | Yok, zorunlu değil. Sunum salonunda canlı demo bağlama süresi 3 dk içindedir; kayıt güvenlik için önerilir. |
+| 15 | Git geçmişi: faz etiketleri, merge commit, force push yok (8.2c, AGENTS §4) | U | `ara-hedef-1230`, `mbc` ve teslim anındaki `teslim` etiketi var. |
+| 16 | İsteğe bağlı ≤60 sn demo kaydı | U | `video/yesil_saat_tanitim.mp4` (52 sn); sunumun 9. slaytında da oynatılıyor. |
 | 17 | Sunum 3 dk + 2 dk soru, roller paylaşılmış (6.3, Ö6) | K | Konuşma metni `docs/SUNUM_STRATEJISI.md`'de; 3 dk prova ve rol paylaşımı yapılmadı. |
 | 18 | Teslim saati (6.1) | K | Şartname 15.30, kılavuz/gün programı 16.00, takım hedefi 15.45. README/YARISMA_REHBERI'nde hâlâ 15.30 geçen satırlar var; çelişki §2'de kayıtlı. |
 | 19 | Kılavuz teslimat: Kaptan teslim klasörüne yükler | H | Henüz yapılmadı; kaptan (Enes) 16.00 öncesi yükleyecek. |

@@ -384,6 +384,14 @@
 - **Doğrulama / değişiklik:** `gh repo view` PUBLIC döndü.
 - **Commit:** bu kayıtla aynı commit
 
+### R47 · 14.12 15.50 · Faz 3
+- **Amaç:** Teslim öncesi son kontrol ve teslim etiketi.
+- **Prompt:**
+  > teslim etmek için şuan herşey hazır mı şartnameye son kez bak teslim tagımız var mı
+- **Çıktı özeti:** Kılavuz teslimat listesi ve HACKATHON_BAGLAM kontrol tablosuyla karşılaştırıldı: prototip + README GitHub'da (repo herkese açık), Prompt Book ve YZ Kullanım Beyanı, veri kaynakları listesi, LICENSE, video var; gizli anahtar taraması temiz; web derlemesi ve Python testleri geçti; site 200. Tablodaki eski satırlar (repo private, video yok, etiket yok) güncellendi. `teslim` etiketi yoktu; bu commit'e atıldı. Açık PR #6 silinen 5 slaytlık dosyalara dokunduğu için birleştirilmemeli. Sunum 5 slayt PDF kuralı takım kararıyla 17 slaytlık HTML'e bırakıldı.
+- **Doğrulama / değişiklik:** `git tag teslim` GitHub'a gönderildi.
+- **Commit:** bu kayıtla aynı commit
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
 
 ### R32 · 14.12 · Faz 3 · ★ Yerel geliştirme
