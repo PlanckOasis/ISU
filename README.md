@@ -19,8 +19,8 @@ Açık iklim verisini analiz edip yapay zekâyı sorumlu kullanarak, Görev Kart
 - Esas sorun: Yenilenebilir enerji depolanamıyor ve şebekede arz-talep dengesi her an sağlanmak zorunda. Bu yüzden yenilenebilir enerjiden tam verimle yararlanılamıyor ([PROJE.md](PROJE.md), "Fikrin net tanımı").
 - Hedef kitle: vatandaşlar, yani evinde elektrik kullanan herkes (takım kararı; okul yönetimi hedef kitleden çıkarıldı).
 - Çözüm (takım tanımı): Vatandaşlara, enerji kullanımlarını hangi saatlerde düzenlerlerse yenilenebilir enerjinin daha verimli kullanılacağını gösteren site. Site üç şey gösterir: evin saatlik kullanımı (anlatılan alışkanlıklardan çıkarılır), her saatte elektriğin yenilenebilir ve fosil payı (gerçek veriden), yenilenebilir üretimin en yüksek olduğu saatler. Bir YZ asistanı alışkanlıkları eleştirip daha yeşil saatler önerir.
-- Prototipte şu an çalışan: saat bazında CO₂ yoğunluğunu ve toptan elektrik fiyatını (PTF) yan yana gösteren, kullanıcıya işini hangi ölçüte göre (CO₂ / fiyat) kaydıracağını seçtiren tek ekran.
-- Demoda gösterilecek akış: (1) üstteki bulgu cümlesi, (2) 2024–2026 CO₂ + PTF grafiği, (3) cihaz hesabında 19.00 için 1 kWh'yi 12.00'ye almak: 52 g CO₂ daha az ve toptan fiyatla 1,73 TL daha ucuz, (4) sınır notları ve doğrulama kartı.
+- Prototipte çalışan: 3 sekmeli site. **Yeşil saatler:** 24 saatlik CO₂ kadranı, yarının tahmini, CO₂ ve toptan fiyat grafiği, doğrulama kartı, 40 evlik kasaba simülasyonu (sentetik). **Evim:** alışkanlıktan saatlik tüketim ve üç zamanlı tarife. **Planlayıcı:** iş listesi, müsait olunmayan saatler, YZ ile doldurma kutusu, anlık plan, puan ve rozetler.
+- Demoda gösterilecek akış: (1) kadranda yarının yeşil saatleri, (2) 19.00 yerine 12.00: 1 kWh başına 52 g CO₂ ve toptan fiyatla 1,73 TL daha az, (3) Planlayıcı'da günü bir cümleyle yazıp planı görmek, (4) doğrulama kartı ve sınır notları.
 
 ## Sonuçlar ve sınırlar
 Veri: EPİAŞ Şeffaflık Platformu, 01.01.2024 – 31.10.2026 saatlik lisanslı + lisanssız üretim ve PTF (ekip arkadaşı indirdi, `analysis/epias_indir.py`; bkz. [docs/veri_kaynaklari.md](docs/veri_kaynaklari.md)).
@@ -28,6 +28,9 @@ Veri: EPİAŞ Şeffaflık Platformu, 01.01.2024 – 31.10.2026 saatlik lisanslı
 - Son 28 gün tahmini: seçilen model MAE 30,4 g/kWh, "dünkü aynı saat" kıyası 26,5. **Son 28 günde model MAE'de kıyastan iyi değil**; son 365 günde iyi (23,7 / 24,6). Yeşil saat isabeti son 28 günde %84 / %73, son 365 günde %68 / %60 (model daha iyi). Ayrıntı: PROJE.md §5.
 - Önceki sonuç (Kaggle 2023, yalnız lisanslı santraller): en ucuz saat 12.00, en düşük CO₂ saatleri akşamdı. Lisanssız güneş eklenince bu bulgu tersine döndü.
 - PTF toptan fiyattır; tek zamanlı tarifedeki ev bu farkı kazanmaz. TL değerleri birkaç yılın ortalamasıdır, enflasyondan etkilenir.
+- Ortalama emisyon kullandık, marjinal değil. Yük kaydırmada marjinal emisyon daha doğru olabilir; bu yüzden "X g kaçınıldı" yerine "bu saat daha düşük karbon yoğunluklu" diyoruz.
+- Günde 1 kWh'yi 19.00'dan 12.00'ye kaydıran bir ev yılda yaklaşık 19 kg CO₂ daha az salar (52,3 g × 365). Bu bir hesap, ölçüm değil.
+- Evlerin ne kadar tüketimi kaydırabildiğini ölçmedik. Pilot plan: okulda 2 hafta, gönüllü ailelerin "kaydırdım" işaretlerini anonim sayaçla toplamak ve önceki 2 haftayla karşılaştırmak.
 
 > Repo şimdilik gizli; teslimden önce public yapılacak.
 

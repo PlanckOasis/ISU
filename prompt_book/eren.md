@@ -251,4 +251,21 @@
 - **Doğrulama / değişiklik:** Her model tek başına 4 kurgusal vakayla canlı sınandı (kişisel veri ve talimat saldırısı dahil); geçersiz cevaplarda kural tabanlı basamak devreye girdi. Kural tabanlıda "telefon" kelimesi yanlış cihaz ekliyordu, düzeltildi. Hydrogen açıklamada sayı uydurduğu için reddedildi.
 - **Commit:** (bu commit)
 
+### R29 · 14.12 14.00 · Faz 3
+- **Amaç:** Planlayıcı sayfasını tasarım skill'iyle yeniden düzenlemek, kılavuz eksiklerini ve repodaki çelişkileri düzeltmek.
+- **Prompt:**
+  > bu sayfa olmaz. desing skill ile bu sayfayı tekrar düzenle. daha güzel bir tasarım olsun. bu klavuzla ilgili eyleri readme dosyasını ve benzeri sorunları düzelt github ı çelişen yer var mı diye kontrol et
+  > unslop skillini indir ve kullan
+- **Çıktı özeti:** impeccable skill'iyle Planlayıcı tek çalışma alanı oldu: YZ kutusu ve örnek cümleler, iş listesi, CO₂ renkli 24 saatlik şerit, anlık plan ve her işin eski saatten yeni saate kaydığı çizgi. unslop skill'i (cursor/plugins) indirildi, skillspector ile tarandı (0/100), kuruldu; README metinlerinde kuralları uygulandı. Çelişkiler düzeltildi: sunum Slayt 1 "akşam tam yük" ile Slayt 4 "gece en kirli" (Slayt 1 yumuşatıldı, PDF yeniden üretildi), beyandaki OpenRouter satırı ile kod, PROJE.md §16 model sırası ile `server/yz`, README'deki eski prototip ve demo satırları. README'ye marjinal/ortalama sınırı, yılda 19 kg hesabı ve pilot planı eklendi.
+- **Doğrulama / değişiklik:** Sayfa 1440 ve 390 piksel genişlikte tarayıcıda görüldü; düğme stil çakışması (genel düğme kuralı özel sınıfları eziyordu) bulunup düzeltildi. PDF yine 5 sayfa, aynı boyut.
+- **Commit:** `cf0ed36` ve belge commit'i
+
+### R30 · 14.12 14.05 · Faz 3
+- **Amaç:** Sitenin renklerini değiştirmek.
+- **Prompt:**
+  > renkleri böyle yapma oldukça kötü duruyor. bunun yerine renk paleti hazırla tukuazımsı bir yeşil ve hafif kırmızı tınıları ve bej ekle
+- **Çıktı özeti:** Yeni palet: bej zemin #F3ECDF, krem yüzey, koyu petrol yazı, turkuaz yeşil #17786B (düğme) ve #2A9D8F (veri), hafif kırmızı #D26A5E (kirli saat), kum #D8A657 (orta). Kontrast oranları CSS'te not edildi. Bütün sabit koyu tema renkleri değiştirildi.
+- **Doğrulama / değişiklik:** Yeşil saatler ve Planlayıcı tarayıcıda görüldü; saat şeridi bej zeminde soluk kaldığı için renk yoğunluğu artırıldı.
+- **Commit:** `b3dd387`
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->

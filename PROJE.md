@@ -452,6 +452,8 @@ server/plan.mjs        Node, bağımlılıksız: web/dist'i sunar + POST /api/pl
 
 Kişisel veri sızıntısı ve talimat saldırısı vakalarını ilk 3 model geçti. Hiçbir model açıklamada sayı uydurmadı.
 
+**Güncel durum (14.12, Faz 3):** Yayındaki zincir `server/yz/yz.mjs` içinde: 8 basamak, devre kesici, son basamak kural tabanlı. Aşağıdaki sıra ilk karardır.
+
 **Model sırası (deneme setine göre):** Biri hata, zaman aşımı ya da geçersiz JSON verirse sıradakine geçilir.
 
 | Sıra | Sağlayıcı · model |
