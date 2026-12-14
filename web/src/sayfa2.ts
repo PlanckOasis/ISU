@@ -4,6 +4,8 @@ import { kadranCiz } from "./kadran";
 import { animasyon } from "./hareket";
 import { sinirlarHtml } from "./sinirlar";
 import { hikayeHtml, hikayeKur } from "./hikaye";
+import { simHtml, simKur } from "./simulasyon";
+import { durum } from "./durum";
 
 export function sayfaYesil(el: HTMLElement, v: Veri) {
   const y = v.yarin_tahmini, ys = new Set(y.yesil_saatler), ort = v.ortalama_saatlik;
@@ -30,6 +32,7 @@ export function sayfaYesil(el: HTMLElement, v: Veri) {
         <div><div class="kadran" id="kadran"></div><p class="ipucu" id="kadran-not"></p></div>
       </div></div></section>
     ${hikayeHtml(v)}
+    ${simHtml()}
 
     <section class="ekran sakin"><div class="ic">
       <h2>Saat saat CO₂ ve fiyat</h2>
@@ -77,6 +80,7 @@ export function sayfaYesil(el: HTMLElement, v: Veri) {
   hesapla();
   animasyon(el);
   hikayeKur(el);
+  simKur(el, v, durum.cihazlar);
 
   grafik(el.querySelector("#g1")!, { data: { labels: SAATLER, datasets: [
       { type: "bar", label: "CO₂ (g/kWh)", data: ort.map((s) => s.co2), yAxisID: "y", backgroundColor: ort.map((s) => co2Renk(s.co2, Math.min(...ort.map((x) => x.co2)), Math.max(...ort.map((x) => x.co2)))), borderRadius: 4 },
