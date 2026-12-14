@@ -226,3 +226,13 @@
 - **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h20](tam/hasan.md#h20)
 - **Doğrulama / değişiklik:** `analysis/dogrulama.py` çalıştırıldı, testler geçti. Farkın lisanssız üretim olduğu çıkarımdır. IPCC katsayıları doğrulanamadı; EPİAŞ 2024-2026 ham CSV olmadığı için ayrıştırılamadı.
 - **Commit:** `565c738`, `997c04b`
+
+### H21 · 14.12 13.00 · Faz 2a
+- **Araç:** Claude (Anthropic), Claude Code (bilgisayardaki oturum)
+- **Amaç:** `main`'deki yeni işleri dala alıp eskiyen sayıları güncellemek.
+- **Prompt:**
+> çöz
+- **Çıktı özeti:** `main` birleştirildi; model MAE'si 30,4 / 26,5 oldu, bulgu değişmedi. Ekran ve belgeler güncellendi.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h21](tam/hasan.md#h21)
+- **Doğrulama / değişiklik:** `test_hesapla.py` ve `npm run build` geçti, ekran tarayıcıda kontrol edildi. 2024-2026 sayıları yeniden hesaplanmadı (ham CSV yok).
+- **Commit:** `347bfd1`, `186a616`

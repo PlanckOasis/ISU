@@ -495,3 +495,17 @@ Aşağıdaki cevaplar yukarıdaki promptların devamında, bilgisayardaki oturum
 > **Yapılamayanlar:** 2024–2026 için yıl yıl ve yaz/kış ayrımı, lisanslı-toplam kıyası, yıllık TWh ve fiyat uç değerleri. `epias_2024-01-01_2026-10-31.csv` gerekiyor: mhdkr2012-ai'den alıp `ISU\data\ham` klasörüne koyabilirsen bunları da yaparım.
 >
 > **Repoda:** `analysis/dogrulama.py` (tekrar çalıştırılabilir), `docs/veri_kaynaklari.md` ve `PROJE.md` §5 ve §12 güncellendi. Commit'ler 565c738 (betik) ve 997c04b (belgeler), `claude/project-thread-5x2bh7` dalında, push edildi. `main`'e birleştirmedim.
+
+## H21
+**Prompt (12.49):**
+> çöz
+
+**Cevap:**
+> **Çözdüm: ekibin `main`'deki yeni işlerini dalımıza aldım, çakışmaları giderdim, sayıları güncelledim ve push ettim.**
+>
+> - **Model sayıları değişti** (ekip arkadaşının yeni tahmin yöntemi): son 28 günde MAE 39,8 yerine **30,4**, kıyas 26,5. Yani son 28 günde hâlâ kıyastan kötü; son 365 günde ise daha iyi (23,7 / 24,6; yeşil saat isabeti 0,682 / 0,598).
+> - **Ana bulgu aynı:** en ucuz saat 12.00, en düşük CO₂ saatleri 11.00–14.00.
+> - **Güncellediklerim:** ekran (son 365 gün satırı ve tahmin açıklaması), README, PROJE.md, veri kaynakları. Testler ve `npm run build` geçti.
+> - **Yeni yöntemle Kaggle** (yeniden çalıştırdım): MAE 29,9, kıyas 32,2.
+>
+> 2024–2026 sayıları ekip arkadaşının koşusu; ham CSV bende olmadığı için yeniden hesaplamadım. `main`'e birleştirmedim; o karar sende (PR #1).
