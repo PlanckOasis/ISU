@@ -158,3 +158,14 @@ Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden 
 - **Çıktı özeti:** 52.584 saat, 22 sütun. `temizle.py` bu dosyanın zaman biçimini ("gg:aa:yyyy:ss:dd"), `coal_imported`, `naphtha` ve `TRY/MWh` sütunlarını tanımıyordu; düzeltildi, test eklendi. `data.json` ve grafikler bu veriden üretildi.
 - **Doğrulama / değişiklik:** Eksik değer yok; negatif: güneş 13 saat (en az -1,7 MWh), `international` ticaret sütunu (normal). Güneş Ember ile uyuşmuyor (2023: 3,84 / 18,40 TWh), diğer kaynaklar uyuşuyor. Testler geçti. En yeşil saatler 17-20. Son 28 gün: model MAE 35,5 g/kWh, isabet 0,375; "dünkü aynı saat" MAE 32,2, isabet 0,321.
 - **Commit:** `analiz` ve `veri` commit'leri (`git log` ile bakın)
+
+### P12 · 12.27 · Faz 2a
+- **Araç:** Claude (Claude Code, Sonnet 5.5; ekip üyesinin bilgisayarında)
+- **Amaç:** Fikri "ucuz saat ile yeşil saat aynı değil" bulgusu üzerine kurmak; analiz, arayüz ve belgeleri güncellemek.
+- **Prompt:**
+  > 1 i yap
+
+  Yönlendirme özeti (proje asistanı): data.json'a saatlik PTF ve en ucuz / en yeşil saat alanları, çift eksenli grafik, arayüzde bulgu cümlesi, CO₂/fiyat seçimi ve dürüstlük notları, README, PROJE.md, veri kaynakları.
+- **Çıktı özeti:** `hesapla.py` 2023 özeti ve yeni grafik2; arayüz güncellendi; README, PROJE.md, `docs/veri_kaynaklari.md` dolduruldu.
+- **Doğrulama / değişiklik:** Testler ve `npm run build` geçti, ekran tarayıcıda konsol hatasız açıldı, seçim üç örnekle denendi. 2023: en ucuz 12.00, en düşük CO₂ 18-20 ve 22. "Sabah daha yeşil" ve "akşam fosil payı artar" iddiaları bu veride çürütüldü.
+- **Commit:** `analiz`, `arayuz` ve `belge` commit'leri (`git log` ile bakın)
