@@ -26,6 +26,34 @@ def test_sutun_esleme():
     assert en["Biogas"] == "biyokutle" and en["Natural Gas"] == "dogalgaz" and en["Fuel Oil"] == "petrol"
 
 
+def test_mendeley_sutunlari():
+    """Piyasa (_market) sütunları üretimin tamamı, YEKDEM (_resm) sütunları bunun alt kümesi:
+    güneş dışında _resm eklenirse çift sayılır. İthal kömür "import" diye atlanmamalı."""
+    e = sutun_esle(["total", "naturalgas_market", "wind_market", "importedcoal_market", "rsh_market",
+                    "ror_market", "total_resm", "wind_resm", "solar_resm", "trashgas_resm",
+                    "MCP_TL", "MCP_USD", "MCP_EUR"])
+    assert e == {"naturalgas_market": "dogalgaz", "wind_market": "ruzgar", "importedcoal_market": "komur",
+                 "rsh_market": "hidro", "ror_market": "hidro", "solar_resm": "gunes", "MCP_TL": "fiyat"}
+
+
+def test_epias_gercek_zamanli_sutunlari():
+    """EPİAŞ realtime-generation alan adları: güneş "sun", ithal kömür "importCoal"."""
+    e = sutun_esle(["date", "total", "naturalGas", "dammedHydro", "importCoal", "sun", "importExport"])
+    assert e == {"naturalGas": "dogalgaz", "dammedHydro": "hidro", "importCoal": "komur", "sun": "gunes"}
+
+
+def test_kaggle_bicimi():
+    """Kaggle 2018-2023: zaman "gg:aa:yyyy:ss:dd", fiyat "TRY/MWh", "coal_imported" ithalat değil kömür."""
+    e = sutun_esle(["time", "consumption_MWh", "total_generation_MWh", "coal_imported", "naphtha",
+                    "international", "TRY/MWh", "USD/MWh", "EUR/MWh"])
+    assert e == {"consumption_MWh": "tuketim", "coal_imported": "komur", "naphtha": "petrol", "TRY/MWh": "fiyat"}
+    metin = "time,wind,TRY/MWh\n13:01:2018:00:00,1,5\n13:01:2018:01:00,1,6\n"
+    with tempfile.TemporaryDirectory() as d:
+        yol = Path(d) / "k.csv"
+        yol.write_text(metin, encoding="utf-8")
+        assert oku(yol).index[0] == pd.Timestamp("2018-01-13 00:00")
+
+
 def test_turkce_csv_okuma():
     metin = "Tarih;Saat;Doğal Gaz;Rüzgar;Toplam\n01.01.2023;00:00;1.000,5;500,5;1.501\n01.01.2023;01:00;800;700;1500\n"
     with tempfile.TemporaryDirectory() as d:

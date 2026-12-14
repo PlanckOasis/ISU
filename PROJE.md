@@ -30,6 +30,7 @@
 
 Elektriğin hangi kaynaktan geldiği gün içinde saat saat değişir. Güneşli öğlen ya da rüzgârlı gece saatlerinde şebekedeki elektriğin büyük kısmı yenilenebilirdir ("yeşil saat"); akşam pik saatlerinde ise doğal gaz ve kömür payı artar. Para gibi düşün: aynı kWh'yi **doğru saatte** harcarsan hem daha az CO₂ salarsın hem de çoğu zaman daha ucuza gelir.
 
+- **Veri bulgusu (güncel, EPİAŞ 2024–2026, lisanssız güneş dahil):** en ucuz saat 12.00 ve en düşük CO₂ saatleri 11.00–14.00; ikisi örtüşüyor (§12). Yukarıdaki "öğlen yeşil" varsayımı bu veride doğrulandı. Daha önceki "örtüşmüyor" sonucu (Kaggle 2023) yalnız lisanslı santralleri içeriyordu.
 - **Ne yapar:** Türkiye'nin saatlik üretim verisinden her saatin yeşillik oranını ve tahmini CO₂ yoğunluğunu (g CO₂/kWh) hesaplar; yarın için "yeşil saatleri" önerir.
 - **Kullanıcıya ne söyler:** "Çamaşır makinesini 19.00 yerine 13.00'te çalıştırırsan ~X g CO₂ ve ~Y TL tasarruf" (X, Y veriden hesaplanır).
 - ~~**Davranış değişimi (oyunlaştırma):** yeşil saatte yapılan iş için puan, seri (streak) ve rozet. Okul/sınıf ölçeğinde toplam tasarruf panosu.~~ → Kesin kurallar §15 Sayfa 3. Okul panosu prototipte yok.
@@ -40,7 +41,7 @@ Elektriğin hangi kaynaktan geldiği gün içinde saat saat değişir. Güneşli
 
 | Veri | İçerik | Not |
 |------|--------|-----|
-| Hourly energy data, Türkiye 2018-2023 (Kaggle) | Saatlik tüketim, kaynak türüne göre üretim, fiyat (PTF) | Ana veri. Organizatör ortak klasöründe olabilir |
+| Hourly energy data, Türkiye 2018-2023 (Kaggle) | Saatlik tüketim, kaynak türüne göre üretim, fiyat (PTF) | 2018-2023 kıyası (yalnız lisanslı santraller). Güncel ana veri: EPİAŞ 2024–2026, aşağıdaki satır |
 | EPİAŞ Şeffaflık Platformu | Saatlik gerçek zamanlı üretim, PTF | Canlıya alma için kaynak. Kullanım koşulları kontrol edilecek |
 | IPCC AR5 (WG3, Annex III) yaşam döngüsü emisyon katsayıları | g CO₂-eşd/kWh, medyan: kömür 820, doğal gaz 490, biyokütle 230, güneş 41–48, jeotermal 38, hidro 24, nükleer 12, rüzgâr 11–12 | Kaynak tabloda doğrulanıp `docs/veri_kaynaklari.md`'ye yazılacak |
 
@@ -55,13 +56,16 @@ Elektriğin hangi kaynaktan geldiği gün içinde saat saat değişir. Güneşli
 2. Saat başına CO₂ yoğunluğu = Σ(kaynak üretimi × katsayı) ÷ toplam üretim.
 3. **Yeşil saat** = günün en düşük CO₂ yoğunluklu N saati (veya eşik altı).
 4. Tasarruf = cihaz kWh × (seçilen saat yoğunluğu − önerilen saat yoğunluğu). ~~TL için aynı hesap PTF ile.~~ → PTF vatandaşın ödediği fiyat değildir; TL hesabı konut tarifesiyle yapılır (§15 Sayfa 1).
-5. Yarın tahmini (basit, açıklanabilir): aynı saat + aynı haftanın günü için son 4 haftanın ortalaması.
+5. Yarın tahmini (basit, açıklanabilir): aynı saat + aynı haftanın günü için son 4 haftanın ortalaması. → Güncel yöntem (seviye dünden, şekil son 7 günden) §5'te.
 
 ## 5. Doğrulama (jüri bunu soracak)
 
 - Verinin **son 2–4 haftası test** olarak ayrılır, tahmin yalnızca önceki veriden yapılır.
 - Ölçüt: **MAE** (CO₂ yoğunluğu, g/kWh) ve "yeşil saat isabeti" (önerilen saatlerin gerçekten en yeşil saatler arasında olma oranı).
 - Basit bir kıyas (baseline): "dünkü aynı saat". Model bundan iyi değilse açıkça söylenir.
+- **Sonuç (EPİAŞ 2024–2026, son 28 gün):** eski §4.5 tahmini (son 4 haftanın aynı günü) MAE'de kıyastan **iyi değildi** (39,8 / 26,5 g/kWh). Seçilen yeni yöntemin sonucu aşağıdaki "Yöntem seçimi ve sonuç" tablosunda (son 28 gün MAE 30,4 / 26,5; isabet %84 / %73).
+- **Yeniden çalıştırma (14.12):** Kaggle sonucu aynı çıktı. EPİAŞ 2024-2026 model sayıları ekip arkadaşının koşusudur, ham CSV olmadığı için yeniden çalıştırılmadı.
+- **Önceki sonuç (Kaggle 2018-2023, son 28 gün):** §4.5 tahmini kıyastan **iyi değil** (eski yöntem: MAE 35,5 / 32,2 g/kWh; isabet 0,375 / 0,321). Yeni yöntemle aynı veri: 29,9 / 32,2; isabet 0,384 / 0,321.
 - Sonuç sayıları sunuma ve README'ye girer; uydurulmaz, çalıştırılmadıysa "doğrulanmadı" yazılır.
 
 ### Yöntem seçimi ve sonuç (EPİAŞ 2024–10.2026, 14.12.2026)
@@ -120,7 +124,8 @@ Kesin eşleşme README "Ekip" tablosuna yazılır.
 ## 9. Açık sorular
 
 - [x] Görev Kartı: İSÜ tarafından iptal edildi (14.12.2026 son güncelleme). Özel kısıt yok; hedef kullanıcı takımın kararı (vatandaşlar).
-- [ ] Ortak klasördeki veri paketi hangisi? Fiyat (PTF) sütunu var mı?
+- [x] Fiyat (PTF) sütunu var mı? Kaggle 2018-2023 dosyasında var (TRY, USD, EUR / MWh).
+- [ ] Ortak klasördeki veri paketi hangisi?
 - [x] Ürün adı: **Yeşil Saat** (karar 14.12.2026; GreenHour kullanılmıyor).
 - [ ] YZ asistanı için hangi ücretsiz model ve anahtar? Kullananların yaşı aracın koşullarına uyuyor mu (şartname 8.2f)? (§11)
 - [ ] Anahtar tarayıcıda açıkta kalmasın diye hangi yol seçilecek: kullanıcı kendi anahtarını girer mi, küçük bir sunucu mu? (§11)
@@ -166,8 +171,9 @@ Kesin eşleşme README "Ekip" tablosuna yazılır.
 ## 12. Veriyle doğrulanacak iddialar
 
 Sunumda bu iddialar ancak doğrulanırsa ve kaynağı `docs/veri_kaynaklari.md`'ye yazılırsa kullanılır (8.2d):
-- [ ] **"Sabah daha yeşil."** Güneş üretimi genelde öğlen tepe yapar, rüzgâr gece de güçlü olabilir. Hangi saatin en yeşil olduğunu verideki saatlik ortalamalar söyleyecek, varsayım değil.
-- [ ] **"Akşam pikinde fosil payı artar."** Saatlik kaynak dağılımından gösterilecek (grafik 1).
+- [x] **"Sabah daha yeşil."** **Çürütüldü, en yeşil dilim öğlen** (EPİAŞ 2024–2026): 06-10 arası 381, 11-15 arası 328, 17-21 arası 373 g CO₂/kWh. (Kaggle 2023, lisanssız güneş yok: 455 / 433 / 418.)
+- [x] **"Akşam pikinde fosil payı artar."** **Öğlene göre doğrulandı** (EPİAŞ 2024–2026): yenilenebilir payı 06-10 %49,5, 11-15 %57,3, 17-21 %48,0. (Kaggle 2023, lisanssız güneş yok: fosil payı %62,1 / %59,5 / %58,7, yani çürütülmüştü.)
+- [x] **"Akşam/öğlen çelişkisi lisanssız güneşten geliyor."** **Doğrulandı** (Kaggle 2021-2023; farkın lisanssız üretim olduğu çıkarımdır): tüketim-üretim farkı güneşe eklenince en düşük CO₂ saatleri 17-22 arasından 11-14'e geçiyor. Ucuz saatle örtüşme yalnız 2023 yıllık ortalamada; 2021-2022'de en ucuz saat 04. Ayrıntı: `docs/veri_kaynaklari.md`.
 - [ ] **"Fazla yenilenebilir enerji boşa gidiyor."** Kaynak gerekir. Aday: EPİAŞ'ın yük atma (YAT) talimatları ya da ilgili bir rapor. Bulunamazsa "boşa gidiyor" yerine "en çok bu saatlerde var" denir.
 - [ ] **Sancaktepe'deki rüzgâr türbinleri:** Kaynakla doğrulanmadan sunuma girmez. Ayrıca veri **Türkiye geneli**dir; ilçe düzeyinde üretim verisi yoktur. İlçe yalnızca kullanıcı bağlamı ve pilot bölge olarak kullanılır.
 

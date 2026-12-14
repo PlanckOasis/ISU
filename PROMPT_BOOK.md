@@ -12,7 +12,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 | Emir | [prompt_book/emir.md](prompt_book/emir.md) | 56 | 19 |
 | Enes | [prompt_book/enes.md](prompt_book/enes.md) | 3 | 2 |
 | Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 24 | 12 |
-| Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 0 | 0 |
+| Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 25 | 6 |
 
 - Emir'in 13 Aralık kayıtları (E01–E09) **açılış öncesi hazırlıktır**: MCP kurulumu, şartname okuma, takım tanıtımı. Kod, tasarım veya sunum üretilmedi.
 - Aşağıdaki **Ortak kayıtlar** (P0, P1…) repoya iş üreten önemli promptlardır ve commit kodlarıyla eşleşir. Kişi dosyalarında karşılığı vardır (ör. P0 = Emir E18, P0b = Emir E33).
@@ -116,3 +116,116 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 - **Çıktı özeti:** `PROJE.md` §14: gerçek veri ana kanıt, simülasyon "örnek/sentetik" etiketli demo; eğriler gerçek veriden, toplam kWh sabit, birden çok gün ve tohum.
 - **Doğrulama / değişiklik:** Veri setinin güneş eksikliği nedeniyle güneş eğrisi Open-Meteo'dan alınacak.
 - **Commit:** `e501a25`
+
+> Numara notu: main ile birleştirmede numaralar çakıştı. Yağız Eren'in P3-P5 kayıtları korundu; bu bilgisayardaki ve buluttaki P3-P12 kayıtları P6-P15 oldu. Eski commit mesajlarındaki "Prompt Book P3-P12" buradaki P6-P15'tir.
+
+### P6 · 11.08 · Faz 2a
+- **Araç:** Claude (Claude Code, Opus 5.5)
+- **Amaç:** Repoya yazılan proje fikrini bulmak, özetlemek ve hackathon kurallarına göre saat saat çalışma planı çıkarmak.
+- **Prompt:**
+  > fikir yüklendi
+  >
+  > readme nin içinde proje fikri var ve varsayılan olarak sonneti kullan zor işler için opusa, kolay işler için haiku ya geç limitimi idareli kullanmalıyım
+- **Çıktı özeti:** Repo okundu. İlk bakışta fikir bulunamadı (README alanları boştu), kullanıcı fikrin README'de olduğunu söyleyince `PROJE.md` bulundu. Fikir, tema (TA-1) ve veri özetlendi. Faz 2a, 2b ve 3 için saat saat plan ve 4 açık soru sunuldu (hedef kullanıcı, PTF sütunu, roller, ürün adı). Kod yazılmadı, commit atılmadı.
+- **Doğrulama / değişiklik:** Plan `HACKATHON_BAGLAM.md` §2 saatleri ve `PROJE.md` ile karşılaştırıldı. Koşulmuş kod ya da test yok, plan **doğrulanmadı** (uygulanınca sınanacak). İnsan katkısı: fikri ekip üretti, model tercihi (Sonnet varsayılan, zor işte Opus, kolay işte Haiku) kullanıcının kararı.
+- **Commit:** yok (sohbet çıktısı; kayıt commit'i bu kayıtla birlikte atıldı)
+
+- **Sonraki istem (11.22):**
+  > görev kartı kalktı istediğimiz temadan istediğimiz problemi çözebiliyoruz
+- **Karar:** proje TA-1 Temiz Enerji altında GreenHour (Yeşil Saat) olarak kalır. Görev Kartı'nın kalktığı kullanıcının sözüne dayanıyor, şartname 7.1c ile çelişebilir, organizatör duyurusuyla **teyit edilmedi**.
+
+### P7 · 11.24 · Faz 2a
+- **Araç:** Claude (Claude Code, Sonnet 5.5; web araması ve sayfa okuma)
+- **Amaç:** GreenHour için lokasyona göre kullanılabilecek açık veri kaynaklarını internetten araştırıp `veriler.md` dosyasına yazmak.
+- **Prompt:**
+  > şimdi gir fetchel github rposunu şuanda temiz eneri ana alanı altında yazcağız şimdi reen hour projenmizdeki verileri bu claude üzerinden yapılacak ayrıca bir veriler.md dosyası olutur bu veriler dosyasında hackthon bağlamadki ve akıştaki şeylere bakacasksının işmdi bu verileri epiaş flndan unicef den fln vs. internetten deepsearh yapman lazım şimdi bu greenhour kapsamında lokasyona göre alacağımız verileri senin buman lazım kolay gelsin...
+- **Çıktı özeti:** `veriler.md` oluşturuldu: EPİAŞ API, eptr2, Kaggle setleri, Ember, Electricity Maps, ENTSO-E, Open-Meteo, GEPA, İSO ve UNICEF için erişim, kapsam ve lisans. Ana bulgu: Türkiye'de il bazlı saatlik üretim ya da CO₂ verisi bulunamadı; öneri ulusal saatlik CO₂ + il seçimiyle yerel hava verisi. `AGENTS.md` tablosuna satır eklendi.
+- **Doğrulama / değişiklik:** Yalnızca arama sonuçları ve açılabilen sayfalar okundu. Sayfada görülen bilgiler `✔`, görülmeyenler `?` işaretli (ör. Kaggle lisansları, Electricity Maps'te TR, Open-Meteo lisans metni, IPCC tablosu). UNICEF'ten kullanılabilir veri **bulunamadı**. Hiçbir veri indirilmedi, hiçbir sayı çalıştırılıp sınanmadı. Kullanmadan önce `docs/veri_kaynaklari.md` için tek tek doğrulanacak.
+- **Commit:** `69d703c`
+
+### P8 · 11.24 · Faz 2a
+- **Araç:** Claude (Claude Code, Sonnet 5.5)
+- **Amaç:** Kullanıcının YZ'ye verdiği istemlerin Prompt Book'a işlenmesi.
+- **Prompt:**
+  > yaptığım herşeyi prpmpt book a yükle
+- **Çıktı özeti:** Hackathon açılışından beri (11.08) proje için verilen istemler P3–P5 olarak eklendi. Sabahki hazırlık kurulumu proje işi olmadığı için eklenmedi. Bundan sonraki istemler de aynı biçimde eklenecek.
+- **Doğrulama / değişiklik:** İstem metinleri kullanıcının mesajlarından kelimesi kelimesine alındı (yazım hataları dahil). Saatler UTC+3.
+- **Commit:** bu kaydın commit'i (`git log` ile bakın)
+
+### P9 · 11.27 · Faz 2a
+- **Araç:** Claude (Claude Code, Sonnet 5.5)
+- **Amaç:** Veri çekmeye ve web sitesine başlamak; elektrik ihtiyacının hangi kaynaktan karşılandığını gösteren saatlik veriyi bulmak.
+- **Prompt:**
+  > şimdi websitesine ve veriere yavaştan başlamak istiyorum.verileri çekmeye başla ve bu projede bizi öne çıkaracak verileri fln eklememiz lazım epiaştan yada türkiyedeki herhangi bir konmdaki elektrik ihtiyacaının nereden karşılandığının bize verisi lazım,
+- **Çıktı özeti:** `web/` iskeleti (Vite, TypeScript, Chart.js): yeşil saat çipleri, saatlik CO₂ grafiği, cihaz tasarruf hesabı, doğrulama kartı; `data.json` yoksa "veri henüz yok" der. Veri **indirilemedi**: bu oturumun ağı EPİAŞ, Kaggle, Open-Meteo ve Ember adreslerine izin vermiyor (HTTP 403).
+- **Doğrulama / değişiklik:** `npm run build` geçti. `analysis/hesapla.py` ile geçici **sentetik** bir CSV'den üretilen JSON ile ekran açıldı, tasarruf cümlesi ve grafik hatasız çalıştı (konsolda hata yok). Bu test verisi ve çıktıları silindi, commit edilmedi; gerçek veriyle **henüz denenmedi**. Takımdan biri Kaggle CSV'yi indirince `python analysis/hesapla.py data/ham/<dosya>.csv` ile denenecek.
+- **Commit:** `7a5c2e7`
+
+### P10 · 11.36 · Faz 2a
+- **Araç:** Claude (Claude Code, Sonnet 5.5)
+- **Amaç:** İnternetten çekilebilen her veriyi indirmek ve rapor vermek.
+- **Prompt:**
+  > şimdi sen ne kadar veri alabildin? internetten kaynaklarını fetchleybileceğimiz ne kadar verimiz varsa onu  kullanacağız bana rapor ver
+- **Çıktı özeti:** 12 adrese erişim denendi. Yalnızca GitHub (raw.githubusercontent.com ve api.github.com) açıktı. OWID energy-data'dan Türkiye'nin 41 yıllık (1985–2025) yıllık verisi indirildi (`data/ham/owid_turkiye_yillik.csv`, git dışı). EPİAŞ, Kaggle, Open-Meteo, Ember, Electricity Maps, ENTSO-E, Mendeley, Dünya Bankası ve Global Solar Atlas ağ politikası yüzünden (HTTP 403) indirilemedi.
+- **Doğrulama / değişiklik:** İndirilen dosya pandas ile okundu, 41 satır, 2025 için karbon yoğunluğu 474,7 g/kWh görüldü. Bu veri yıllıktır, saatlik değildir; saatlik analiz için yeterli değil. Lisans README'sinden okundu (CC BY 4.0, üçüncü taraf bileşenleri ayrı).
+- **Commit:** `2bf1a29`
+
+### P11 · 11.55 · Faz 2a
+- **Araç:** Claude (Claude Code, Sonnet 5.5; ekip üyesinin bilgisayarında)
+- **Amaç:** Saatlik veriyi indirip analizden arayüze kadar gerçek veriyle çalıştırmak.
+- **Prompt:**
+  > 1.yolu uygula
+
+  > yaptığın commitleri bana da sunabilir misin
+- **Çıktı özeti:** Open-Meteo (5 il, 2023), Mendeley (2015-2020) ve Ember (Türkiye) indirildi; EPİAŞ ve Kaggle giriş istediği için alınmadı. `analysis/temizle.py` Mendeley sütunlarını yanlış okuyordu (ithal kömür ve hidro atlanıyor, YEKDEM sütunları ve üç para birimindeki fiyat toplanıyordu); eşleme düzeltildi, test eklendi. `data.json` ve iki grafik gerçek veriden üretildi.
+- **Doğrulama / değişiklik:** `python analysis/test_hesapla.py` geçti, `npm run build` geçti, arayüz tarayıcıda hatasız açıldı. Son 28 gün: model MAE 23,0 g/kWh, yeşil saat isabeti 0,911; "dünkü aynı saat" kıyası MAE 21,5, isabet 0,821. Model MAE'de kıyastan **iyi değil**. Veride güneş neredeyse yok (bkz. `docs/veri_kaynaklari.md` § Sınırlar).
+- **Commit:** `analiz` ve `veri` commit'leri (`git log` ile bakın)
+
+### P12 · 12.06 · Faz 2a
+- **Araç:** Claude (Claude Code, Sonnet 5.5; web araması ve sayfa okuma)
+- **Amaç:** Hesap gerektirmeyen, 2021 sonrası ve güneşli yılları içeren saatlik üretim verisini bulmak.
+- **Prompt:**
+  > daha fazla veri bulmamız lazım bazı yerlere hesapsız girmeye çalış.Derin araştırma yapmaya devam et,
+  >
+  > bu kaynak taraması bittiğinde repoya ekle
+- **Çıktı özeti:** `veriler.md` §9: GitHub'da herkese açık iki EPİAŞ derlemesi (2019–2023 saatlik, 2026 saatlik), bir yıllık TEİAŞ derlemesi, Kaggle ve MDPI makalesi. Lisansı olmayanlar işaretlendi.
+- **Doğrulama / değişiklik:** Yalnızca kaynak sayfaları okundu, dosyalar bu kayıtta **indirilip doğrulanmadı** (bilgisayardaki oturum yapıyor). Kimlik doğrulama aşılmadı. Lisansız verinin ham dosyası repoya konmaz.
+- **Commit:** `e43c13b`
+
+### P13 · 12.15 · Faz 2a
+- **Araç:** Claude (Claude Code, Sonnet 5.5; ekip üyesinin bilgisayarında)
+- **Amaç:** Hesap istemeyen ek açık veriyi indirmek, güneş sütununu doğrulamak ve analizi güncel veriyle çalıştırmak.
+- **Prompt:**
+  > bu kaynak taraması bittiğinde repoya ekle
+- **Çıktı özeti:** 2019-2023 saatlik EPİAŞ üretimi (43.824 saat), Arca HES, bir güneş santrali seti, 2026 günlük özetleri ve 1975-2022 yıllık veri indirildi. `temizle.py` yeni veride `sun` ve `importCoal` sütunlarını tanımıyordu; düzeltildi, test eklendi. `data.json` ve grafikler 2019-2023 verisinden yeniden üretildi.
+- **Doğrulama / değişiklik:** Rüzgâr, hidro, gaz ve kömür yıllık toplamları Ember ile uyuştu; güneş uyuşmadı (2023: 3,86 / 18,40 TWh, yalnızca lisanslı santraller). `python analysis/test_hesapla.py` geçti. Ortalama en yeşil saatler 17-20. Son 28 gün: model MAE 35,4 g/kWh, isabet 0,42; "dünkü aynı saat" MAE 31,4, isabet 0,375. Model MAE'de kıyastan **iyi değil**.
+- **Commit:** `analiz` ve `veri` commit'leri (`git log` ile bakın)
+
+### P14 · 12.20 · Faz 2a
+- **Araç:** Claude (Claude Code, Sonnet 5.5; ekip üyesinin bilgisayarında)
+- **Amaç:** Kaggle "Hourly energy data, Türkiye 2018-2023" dosyasını okuyup analizi onunla çalıştırmak.
+- **Prompt:**
+  > kaggledakini indirdim
+- **Çıktı özeti:** 52.584 saat, 22 sütun. `temizle.py` bu dosyanın zaman biçimini ("gg:aa:yyyy:ss:dd"), `coal_imported`, `naphtha` ve `TRY/MWh` sütunlarını tanımıyordu; düzeltildi, test eklendi. `data.json` ve grafikler bu veriden üretildi.
+- **Doğrulama / değişiklik:** Eksik değer yok; negatif: güneş 13 saat (en az -1,7 MWh), `international` ticaret sütunu (normal). Güneş Ember ile uyuşmuyor (2023: 3,84 / 18,40 TWh), diğer kaynaklar uyuşuyor. Testler geçti. En yeşil saatler 17-20. Son 28 gün: model MAE 35,5 g/kWh, isabet 0,375; "dünkü aynı saat" MAE 32,2, isabet 0,321.
+- **Commit:** `analiz` ve `veri` commit'leri (`git log` ile bakın)
+
+### P15 · 12.27 · Faz 2a
+- **Araç:** Claude (Claude Code, Sonnet 5.5; ekip üyesinin bilgisayarında)
+- **Amaç:** Fikri "ucuz saat ile yeşil saat aynı değil" bulgusu üzerine kurmak; analiz, arayüz ve belgeleri güncellemek.
+- **Prompt:**
+  > 1 i yap
+
+  Yönlendirme özeti (proje asistanı): data.json'a saatlik PTF ve en ucuz / en yeşil saat alanları, çift eksenli grafik, arayüzde bulgu cümlesi, CO₂/fiyat seçimi ve dürüstlük notları, README, PROJE.md, veri kaynakları.
+- **Çıktı özeti:** `hesapla.py` 2023 özeti ve yeni grafik2; arayüz güncellendi; README, PROJE.md, `docs/veri_kaynaklari.md` dolduruldu.
+- **Doğrulama / değişiklik:** Testler ve `npm run build` geçti, ekran tarayıcıda konsol hatasız açıldı, seçim üç örnekle denendi. 2023: en ucuz 12.00, en düşük CO₂ 18-20 ve 22. "Sabah daha yeşil" ve "akşam fosil payı artar" iddiaları bu veride çürütüldü.
+- **Commit:** `analiz`, `arayuz` ve `belge` commit'leri (`git log` ile bakın)
+
+### P16 · 12.35 · Faz 2a
+- **Araç:** Claude (Claude Code, Sonnet 5.5; ekip üyesinin bilgisayarında)
+- **Amaç:** Ekibin main dalındaki işi bizim dala birleştirip her şeyi GitHub'a göndermek.
+- **Prompt:**
+  > yaptığımız bütün değişiklikleri githuba eklemeiz gerekiyor bundan sonra yapılacalakları ekle,daha önce yaptıklarımızı ekledik mi diye kontrol et
+- **Çıktı özeti:** `origin/main` dala birleştirildi; çakışmalarda iki tarafın içeriği korundu, Prompt Book numaraları P6-P15'e kaydırıldı, `data.json` ve grafikler Kaggle verisinden yeniden üretildi.
+- **Doğrulama / değişiklik:** `python analysis/test_hesapla.py` geçti, `npm run build` geçti. Mendeley `_resm` sütunlarının üretime eklenip eklenmeyeceği konusunda iki not çelişiyor; takım kararı bekliyor (`docs/veri_kaynaklari.md`).
+- **Commit:** birleştirme commit'i (`git log` ile bakın)
