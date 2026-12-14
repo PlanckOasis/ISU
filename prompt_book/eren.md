@@ -99,4 +99,20 @@
 - **Doğrulama / değişiklik:** 'Evin anlık kullanımı' sayaç ölçümü olmadığı için 'anlatılan alışkanlıklardan çıkarılan saatlik tahmin' diye yazıldı. Eski hedef kullanıcı önerisi silinmedi, üstü çizildi.
 - **Commit:** `38c6bf1`
 
+### R12 · 14.12 11.55 · Faz 2a
+- **Amaç:** Faz 1'de istenenlerin durumunu görmek.
+- **Prompt:**
+  > Şimdi bizde faz 1'de ne isteniyor?
+- **Çıktı özeti:** Şartname 6.2'deki 5 çıktının durumu tablo hâlinde: 4'ü hazır, veri seti seçimi eksik.
+- **Doğrulama / değişiklik:** Repo dosyaları ve git geçmişiyle karşılaştırıldı.
+- **Commit:** Yok
+
+### R13 ★ · 14.12 12.05 · Faz 2a
+- **Amaç:** Projeyi üç ana başlığa ayırmak; her başlık için gereken veri ve araştırmayı planlamak; yayın ve YZ kararlarını yazmak.
+- **Prompt (sesli yazım, uzun; ortası kısaltıldı):**
+  > Şimdi bizde faz 1'de ne isteniyor? Şimdi projeyi netleştirdiğin zaman sana 3 ana başlık. Ama ben buradan bir daha geçeyim. Bunlardan birincisi kişilerin mesela bir evi düşünelim. Bir evdeki elektrik kullanımı ölçeceğiz. O anlarda o bölgedeki kullanılan elektriğin nerelerde ne kadar üretildiğini alacağız. [...] Toplamda 3 ana başlığı var. Bunları bir web sitesi halinde yapacağız. [...] bu dediklerimi net şekilde birbirinden ayır ve bir şablon hazırla. neyin altında hangi araştırmaların hangi verilerin gerekeceğinin planlamasını netleştir
+- **Çıktı özeti:** PROJE.md §13: A kullanım × kaynak, B yeşil saatler (hava tahminiyle), C NIM ile YZ planlayıcı (yalnızca B'nin tablosunu görür, kural tabanlı yedek), D Oracle ARM + myRouter yayını. Her başlıkta işaretlenebilir araştırma maddeleri (A1–D5) ve sorumlu tablosu.
+- **Doğrulama / değişiklik:** myRouter'ın ne yaptığı kendi proje raporundan okundu (SSH ajanı, Podman, HAProxy 80/443). NIM anahtarının "her sayfada girilmeden çalışması" isteği, anahtar tarayıcıya hiç gitmeyecek şekilde sunucu ucuna bağlandı (şartname 8.2, 11). Akıllı sayaç prototipe bağlanmadı, "zorluklar"a yazıldı. Sunucu IP'si repoya yazılmadı.
+- **Commit:** `4e0233c`
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->

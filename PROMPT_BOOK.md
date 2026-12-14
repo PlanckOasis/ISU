@@ -11,7 +11,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 |---|---|---|---|
 | Emir | [prompt_book/emir.md](prompt_book/emir.md) | 41 | 13 |
 | Enes | [prompt_book/enes.md](prompt_book/enes.md) | 0 | 0 |
-| Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 11 | 6 |
+| Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 13 | 7 |
 | Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 0 | 0 |
 
 - Emir'in 13 Aralık kayıtları (E01–E09) **açılış öncesi hazırlıktır**: MCP kurulumu, şartname okuma, takım tanıtımı. Kod, tasarım veya sunum üretilmedi.
@@ -93,3 +93,12 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 - **Çıktı özeti:** `PROJE.md` başına "Fikrin net tanımı" eklendi: tek cümle, hedef kitle, esas sorun, çözüm, 4 ana görev, beklenen etki. Problem cümlesi, kullanıcı hikâyeleri ve README buna göre güncellendi.
 - **Doğrulama / değişiklik:** "Evin anlık kullanımı" bir sayaç ölçümü olmadığı için "anlatılan alışkanlıklardan çıkarılan saatlik tahmin" olarak yazıldı. "Boşa gidiyor" iddiası kaynak bulunana kadar sunumda kullanılmayacak (PROJE.md §12).
 - **Commit:** `38c6bf1`
+
+### P4 · 12.05 · Faz 2a
+- **Araç:** Claude (Claude Code, Opus 5.5)
+- **Amaç:** Projeyi üç ana başlığa ayırmak ve her başlık için gereken veri ile araştırmayı planlamak. Kişi dosyasında karşılığı: Eren R13.
+- **Prompt (kısaltılmış, tam metin [eren.md R13](prompt_book/eren.md)):**
+  > … Toplamda 3 ana başlığı var. Bunları bir web sitesi halinde yapacağız. […] bu dediklerimi net şekilde birbirinden ayır ve bir şablon hazırla. neyin altında hangi araştırmaların hangi verilerin gerekeceğinin planlamasını netleştir
+- **Çıktı özeti:** `PROJE.md` §13: A kullanım × kaynak, B yeşil saatler, C YZ planlayıcı (NVIDIA NIM), D yayın (Oracle + myRouter). Araştırma maddeleri A1–D5 ve sorumlu tablosu.
+- **Doğrulama / değişiklik:** YZ anahtarı yalnızca sunucuda tutulacak şekilde yazıldı; YZ sayı üretmez, B'nin tablosunu kullanır; YZ çalışmazsa kural tabanlı yedek var.
+- **Commit:** `4e0233c`
