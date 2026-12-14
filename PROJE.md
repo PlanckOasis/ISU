@@ -256,9 +256,9 @@ D. Yayın: Oracle ARM sunucu + myRouter + ücretsiz adres (yedek: GitHub Pages)
 | Yedek | GitHub Pages: A ve B statik olarak çalışır; C yalnızca kural tabanlı yedekle çalışır (anahtar Pages'e konamaz) |
 
 **Gereken araştırma ve hazırlık:**
-- [ ] D1. myRouter'ın Oracle sunucusuna servis kurma akışı (Podman servisi + 80/443 yönlendirme) bu proje için denenecek.
-- [ ] D2. Ücretsiz adres seçimi ve sertifika.
-- [ ] D3. Oracle güvenlik listesinde 80/443'ün açık olması.
+- [x] D1. (§17: denendi, çalışıyor) myRouter'ın Oracle sunucusuna servis kurma akışı (Podman servisi + 80/443 yönlendirme) bu proje için denenecek.
+- [x] D2. (§17: sslip.io + Caddy, Let's Encrypt alındı) Ücretsiz adres seçimi ve sertifika.
+- [x] D3. (Dışarıdan 443 ve 80'e erişildi) Oracle güvenlik listesinde 80/443'ün açık olması.
 - [ ] D4. Sunucu IP'si, kullanıcı adı ve anahtar **repoya yazılmaz** (repo sonunda public olacak).
 - [ ] D5. Şartname 11: prototip yarışma sonunda kapatılabilir olmalı; servis tek komutla durdurulur.
 
@@ -494,3 +494,94 @@ Denenip sıraya alınmayanlar: Google `gemini-3.8-flash`, `gemini-flash-latest` 
 **Claude araştırıp kaynakla yazacak:** A3 cihaz güçleri, A5 EPDK üç zamanlı konut tarifesi, 81 il merkezi koordinatları, C1 NIM uç noktası ve kotası, Open-Meteo lisansı.
 
 **Takımdan gelecek:** sorumlular, sunucu durumu, teslim saati teyidi, sunumu kimin yapacağı ve hangi araçla. (Cevaplar geldikçe bu satır güncellenir.)
+
+## 17. Yayın: myRouter ile Oracle sunucusuna kurulum (14.12 13.00'te denendi)
+
+**Deneme sonucu:** Sunucuda bir deneme servisi kuruldu. Dışarıdan alan adıyla açıldı ve **gerçek HTTPS sertifikası (Let's Encrypt) otomatik alındı**. Yani sunucu, myRouter, 443 kapıcısı ve ücretsiz alan adı birlikte çalışıyor. Adres takıma sohbetten verildi; sunucu IP'si repoya yazılmaz (§13 D4).
+
+### myRouter neyi kabul eder (dil serbest, Rust zorunlu değil)
+
+myRouter'ın kendi şartnamesine göre servis şu biçimde olmalı:
+- **Bir kapsayıcı imajı (OCI).** İçindeki dil önemsiz: Node, Python, Go olabilir. Sunucu ARM'dir (`aarch64`), imaj `linux/arm64` için derlenir.
+- İmaj bir **kayıt defterinden çekilir**: GitHub Container Registry (`ghcr.io/planckoasis/greenhour:1.0.0`). Sunucu giriş yapmadan çeker, bu yüzden paket **public** olmalı. İmajın içinde anahtar, `.env` ya da parola olmaz.
+- Servis **yalnızca kendi yerel portunu** dinler (ör. `127.0.0.1:8453`). Dış dünyaya 443'ü myRouter'ın kapıcısı açar: alan adına göre (TLS SNI) bağlantıyı servise iletir, şifreyi açmaz. **HTTPS sertifikasını servis kendisi alır.**
+- Loglar yalnızca stdout/stderr'e yazılır. `SIGTERM` gelince en geç 10 sn'de kapanır.
+- Anahtarlar manifestin `env` alanıyla verilir; myRouter bunları sunucuda yalnızca sahibinin okuyabildiği bir dosyada tutar.
+
+### Önerilen yapı: tek kapsayıcı, Caddy + Node
+
+```
+Kapsayıcı (ghcr.io/planckoasis/greenhour, linux/arm64)
+  Caddy   :443   HTTPS (Let's Encrypt, TLS-ALPN), web/dist'i sunar, /api/* → 127.0.0.1:3000
+  Node    :3000  server/plan.mjs (yalnızca /api/plan; NIM / Gemini model sırası, §16)
+  /data          kalıcı birim: Caddy sertifikaları (yeniden başlatınca yeni sertifika istenmez)
+```
+
+Neden: tarayıcının **"Konumumu bul" özelliği yalnızca HTTPS'te çalışır**. Caddy sertifikayı kendi alır ve yeniler; denemede bu yöntem çalıştı.
+
+**Caddyfile** (imajın içinde; alan adı ortam değişkeninden):
+```
+{$SITE_HOST} {
+	tls {
+		issuer acme {
+			disable_http_challenge
+		}
+	}
+	handle /api/* {
+		reverse_proxy 127.0.0.1:3000
+	}
+	handle {
+		root * /srv
+		file_server
+	}
+}
+```
+`disable_http_challenge` gerekli: 80 numaralı port da aynı servise gelir ama servis HTTPS konuşur; sertifika 443 üzerinden (TLS-ALPN) doğrulanır. Bu yüzden `http://` adresi 400 verir, site yalnızca `https://` ile açılır.
+
+**Containerfile** (taslak):
+```dockerfile
+FROM docker.io/library/node:22-alpine
+RUN apk add --no-cache caddy tini
+COPY web/dist /srv
+COPY server /app
+COPY deploy/Caddyfile /etc/caddy/Caddyfile
+USER node
+ENTRYPOINT ["/sbin/tini", "--", "sh", "-c", "node /app/plan.mjs & exec caddy run --config /etc/caddy/Caddyfile"]
+```
+`tini` kapanma sinyalini iki sürece de iletir. Caddy 443'ü kapsayıcı içinde dinler; kök olmayan kullanıcıyla dinleyemezse `USER node` satırı kaldırılır (kapsayıcı zaten sunucuda yetkisiz kullanıcıyla çalışır).
+
+**Derleme ve yükleme** (geliştiricinin bilgisayarında, Docker Desktop ya da Podman ile):
+```
+docker buildx build --platform linux/arm64 -t ghcr.io/planckoasis/greenhour:1.0.0 --push .
+```
+GHCR'ye giriş için GitHub'da `write:packages` yetkili kişisel erişim anahtarı gerekir; anahtarı geliştirici kendi girer. Sonra GitHub'da paket ayarından görünürlük **Public** yapılır.
+
+**`myrouter.service.json`** (myRouter'da Servis ekle → Manifest dosyası):
+```json
+{
+  "schema": "myrouter.service/v1",
+  "id": "greenhour",
+  "name": "GreenHour",
+  "version": "1.0.0",
+  "image": "ghcr.io/planckoasis/greenhour:1.0.0",
+  "requires": { "arch": ["aarch64"],
+    "features": ["memory-limit", "pids-limit", "logs", "cpu-limit", "local-port", "gateway-route", "persistent-storage", "env-vars"] },
+  "resources": { "memoryMiB": 256, "cpu": { "percent": 50, "cores": [] }, "pidsMax": 128 },
+  "ports": [ { "host": 8454, "container": 443 } ],
+  "gateway": [ { "hostname": "<ALAN-ADI>", "port": 8454 } ],
+  "volumes": [ { "name": "data", "mountPath": "/data" } ],
+  "env": { "SITE_HOST": "<ALAN-ADI>", "NVIDIA_API_KEY": "<takımdan>", "GEMINI_API_KEY": "<takımdan>" }
+}
+```
+Anahtarlı manifest repoya **commit edilmez**. Repoda yalnızca `<takımdan>` yer tutuculu hâli durur.
+
+**Kurulum:** myRouter → Citadel sunucusu → Servisler → Servis ekle → manifest seç → Önizle → Onayla, kur ve başlat. Güncellemek için yeni sürüm etiketiyle (`1.0.1`) imaj yüklenir ve manifest aynı `id` ile yeniden uygulanır. Deneme servisi (`greenhour-deneme`) gerçek servis kurulunca **Kaldır** ile silinir.
+
+### Alan adı
+
+| Seçenek | Hesap | HTTPS | Not |
+|---|---|---|---|
+| **sslip.io** (`greenhour.<ip-tireli>.sslip.io`) | Gerekmez | Çalıştı (denendi) | **Önerilen.** Adın içinde IP görünür; zaten sitenin adresinden bulunabilir. |
+| DuckDNS (`greenhour.duckdns.org`) | Gerekir (kullanıcı kendi açar) | Aynı Caddy yöntemiyle | Daha güzel ad. Manifestte ve `SITE_HOST`'ta yalnızca ad değişir. |
+| Cloudflare Tunnel | Hızlı tünelde gerekmez | Cloudflare verir | Adres rastgele ve her açılışta değişebilir; demo için riskli. |
+| GitHub Pages (`planckoasis.github.io/ISU`) | Repo public olunca | Verir | Yedek: A ve B çalışır, YZ yalnızca kural tabanlı (§13 D). |
