@@ -123,4 +123,12 @@
 - **Doğrulama / değişiklik:** Takım arkadaşının veri notu okundu: veri setinde lisanssız güneş yok, bu yüzden simülasyonun güneş eğrisi Open-Meteo ışınımından alınacak diye yazıldı. Model MAE'sinin kıyastan kötü olduğu not edildi.
 - **Commit:** `e501a25`
 
+### R15 ★ · 14.12 12.10 · Faz 2a
+- **Amaç:** Oyunlaştırma ve TL tasarrufunu lafta bırakmamak: her özelliğin hangi sayfada olduğunu, puan kurallarını ve eksikleri netleştirmek.
+- **Prompt (kısaltılmış):**
+  > ... Şimdi hangi sayfaya ne ekliyoruz? 3 sayfamız var dedik. [...] AI kısmı altında oyunlaştırma yapalım. [...] Liste uygulama işaretinde sana işte bir puan versin. [...] rozet versin sonrasında o rozeti açıp CV'sine koyabilsin [...] Şimdi netleştirmediği hiçbir şeyi böyle rastgele yazma. Ne eksiğimiz var? Niye de kesinliğe ulaşamadık şu an?
+- **Çıktı özeti:** PROJE.md §15: 3 sayfa, her özellik Z/E/S öncelikli; puan = kaçınılan CO₂ ÷ 10, 4 rozet, localStorage; rozet PNG "kendi beyanı"; konum tarayıcıda ile çevrilir; eksikler tablosu.
+- **Doğrulama / değişiklik:** TL hesabının PTF ile yapılması yanlıştı (vatandaş PTF ödemez); konut üç zamanlı tarifeye çevrildi, tek zamanlı tarifede TL kazancı olmadığı yazıldı. "Bölgedeki kullanım" için il düzeyinde veri olmadığı belirtildi. Eski belirsiz maddelerin üstü çizildi.
+- **Commit:** (bu commit)
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->

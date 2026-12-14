@@ -32,7 +32,7 @@ Elektriğin hangi kaynaktan geldiği gün içinde saat saat değişir. Güneşli
 
 - **Ne yapar:** Türkiye'nin saatlik üretim verisinden her saatin yeşillik oranını ve tahmini CO₂ yoğunluğunu (g CO₂/kWh) hesaplar; yarın için "yeşil saatleri" önerir.
 - **Kullanıcıya ne söyler:** "Çamaşır makinesini 19.00 yerine 13.00'te çalıştırırsan ~X g CO₂ ve ~Y TL tasarruf" (X, Y veriden hesaplanır).
-- **Davranış değişimi (oyunlaştırma):** yeşil saatte yapılan iş için puan, seri (streak) ve rozet. Okul/sınıf ölçeğinde toplam tasarruf panosu.
+- ~~**Davranış değişimi (oyunlaştırma):** yeşil saatte yapılan iş için puan, seri (streak) ve rozet. Okul/sınıf ölçeğinde toplam tasarruf panosu.~~ → Kesin kurallar §15 Sayfa 3. Okul panosu prototipte yok.
 - **Ayrıntılar:** Problem ve kullanıcı hikâyeleri §10, alışkanlıkları dinleyen YZ asistanı §11, doğrulanacak iddialar §12.
 - **Hedef kullanıcı:** ~~okul ve ev; lise öğrencisi ve ailesi, okul yönetimi~~ → takım kararıyla **vatandaşlar** (bkz. "Fikrin net tanımı"). Okul, ileride bir kullanım alanı olarak kalabilir.
 
@@ -54,7 +54,7 @@ Elektriğin hangi kaynaktan geldiği gün içinde saat saat değişir. Güneşli
 1. Saat başına yeşillik oranı = (güneş + rüzgâr + hidro + jeotermal + biyokütle) ÷ toplam üretim.
 2. Saat başına CO₂ yoğunluğu = Σ(kaynak üretimi × katsayı) ÷ toplam üretim.
 3. **Yeşil saat** = günün en düşük CO₂ yoğunluklu N saati (veya eşik altı).
-4. Tasarruf = cihaz kWh × (seçilen saat yoğunluğu − önerilen saat yoğunluğu); TL için aynı hesap PTF ile.
+4. Tasarruf = cihaz kWh × (seçilen saat yoğunluğu − önerilen saat yoğunluğu). ~~TL için aynı hesap PTF ile.~~ → PTF vatandaşın ödediği fiyat değildir; TL hesabı konut tarifesiyle yapılır (§15 Sayfa 1).
 5. Yarın tahmini (basit, açıklanabilir): aynı saat + aynı haftanın günü için son 4 haftanın ortalaması.
 
 ## 5. Doğrulama (jüri bunu soracak)
@@ -278,3 +278,82 @@ D. Yayın: Oracle ARM sunucu + myRouter + ücretsiz adres (yedek: GitHub Pages)
 **Sunumda cümle:** "Gerçek veride yeşil saatleri bulduk ve tahminimizi test ettik. Bu saatlere kaydırmanın etkisini görmek için gerçek üretim eğrileriyle bir kasaba simülasyonu kurduk."
 
 **Dikkat:** İlk gerçek veri koşusunda (commit `e2eabeb`) tahmin modelinin MAE'si (34,1) "dünkü aynı saat" kıyasından (25,6) kötü; yeşil saat isabeti ise daha iyi (0,83 / 0,73). Sunumda ikisi de dürüstçe yazılır (§5).
+
+## 15. Sayfa planı (kesin kapsam, 14.12.2026 12.10)
+
+Site 3 sayfadır. Bütün özellikler bu üç sayfadan birinin altındadır; hiçbir yerde "sayfası belirsiz" özellik kalmaz. Bu bölümde yazmayan bir özellik prototipte yoktur.
+
+Öncelik: **Z** = zorunlu (Minimum Başarı Çıktısı, demo bunsuz olmaz) · **E** = eklenecek (Z bitince) · **S** = sonra (prototipte yok, sunumda "sonraki adım").
+
+### Sayfa 1 · Evim (başlık A)
+
+| # | Özellik | Öncelik | Kesin tanım |
+|---|---|---|---|
+| 1.1 | Konum | Z | İl listesinden seçim. Yanında "Konumumu bul" düğmesi: tarayıcı konumu alır, **tarayıcı içinde** en yakın il merkezine çevirir ve yalnızca il adı kullanılır. Koordinat sunucuya gönderilmez, saklanmaz, kaydedilmez. İzin verilmezse liste kullanılır. |
+| 1.2 | Cihaz ve alışkanlık formu | Z | Cihaz listesinden seç + başlangıç saati + süre. Cihaz güçleri A3 tablosundan (kaynaklı). Demo için 2 hazır "örnek/sentetik" ev profili. |
+| 1.3 | Saatlik grafik | Z | Evin saatlik kWh'si (çubuk) + şebekenin saatlik yenilenebilir payı (çizgi), 24 saat. |
+| 1.4 | Özet kartları | Z | Günlük: toplam kWh, yeşil pay (%), CO₂ (g). Haftalık ve aylık = günlük × 7 ve × 30 (aynı alışkanlık varsayımı, sayfada yazar). |
+| 1.5 | TL kartı | E | Konut **üç zamanlı tarife** (gündüz / puant / gece) ile mevcut ve kaydırılmış maliyet. Tek zamanlı tarifede saat kaydırmak TL kazandırmaz; kart bunu açıkça yazar. Tarife değerleri EPDK kaynağından (araştırma A5). |
+| 1.6 | Akıllı sayaç bağlantısı | S | Sunumda "sonraki adım". |
+
+**Neden "bölgedeki kullanım" yok:** İl veya ilçe düzeyinde saatlik tüketim/üretim verisi bulunamadı (A4). Kaynak dağılımı Türkiye geneli olarak gösterilir ve sayfada "Türkiye şebekesi" yazar. İl seçimi Sayfa 2'nin hava verisi ve Sayfa 3'ün planı için kullanılır.
+
+### Sayfa 2 · Yeşil saatler ve bölgeler (başlık B)
+
+| # | Özellik | Öncelik | Kesin tanım |
+|---|---|---|---|
+| 2.1 | Saatlik kaynak grafiği | Z | Grafik 1: Türkiye'nin saatlik kaynak dağılımı (gerçek veri). Hazır: `analysis/cikti/grafik1_saatlik_kaynak.png`. |
+| 2.2 | Yeşil saatler | Z | Grafik 2: saatlik CO₂ yoğunluğu, en düşük 4 saat vurgulu. Hazır: `grafik2_saatlik_co2.png`. |
+| 2.3 | Yarın tahmini ve doğrulama | Z | `data.json` → `yarin_tahmini`, `dogrulama` (MAE ve isabet, kıyasla birlikte). |
+| 2.4 | Seçilen ilin hava tahmini | E | Open-Meteo: yarın saatlik güneş ışınımı ve rüzgâr hızı. "Yarın 11–14 arası güneşli, panellerden yüksek üretim beklenir." |
+| 2.5 | İller arası karşılaştırma | E | 81 il merkezi için yarının toplam güneş ışınımı ve ortalama rüzgâr hızı; ilk 10 il listesi. Bu **üretim değil, potansiyel** göstergesidir; sayfada böyle yazar. |
+| 2.6 | Kurulu güç haritası | S | İl bazında kaynaklı kurulu güç verisi bulunursa (B3). |
+
+### Sayfa 3 · Planlayıcı (başlık C) + puan + kasaba
+
+| # | Özellik | Öncelik | Kesin tanım |
+|---|---|---|---|
+| 3.1 | Görev girişi | Z | Kullanıcı bugünkü yüksek tüketimli işleri (cihaz listesinden) ve müsait olmadığı saat aralıklarını girer. Serbest metin kutusu YZ içindir; yanında "ad, adres, telefon yazmayın" uyarısı. |
+| 3.2 | Kural tabanlı plan | Z | Her işi, müsait olunan en düşük CO₂'li saate yerleştirir. YZ yokken de çalışır. |
+| 3.3 | YZ planı | E | NIM modeli serbest metni görev listesine çevirir ve planı açıklar. Saat ve sayılar 3.2'nin hesabından gelir. |
+| 3.4 | Plan tablosu | Z | İş · önerilen saat · eski saat · kaçınılan CO₂ (g) · [Yaptım] kutusu. |
+| 3.5 | Puan ve rozet | E | Aşağıdaki kurallar. |
+| 3.6 | Kasaba simülasyonu | E | §14: aynı görevler rastgele saatlerde vs plandaki saatlerde; termik kWh, CO₂, boşa giden yenilenebilir. "Örnek/sentetik veri" etiketli. |
+| 3.7 | Rozeti CV'ye koyma | E | Rozet kartı PNG olarak indirilir. Üzerinde: rozet adı, toplam kaçınılan CO₂, tarih ve "kullanıcının kendi beyanı" ibaresi. Doğrulanmış sertifika değildir. |
+| 3.8 | Ödüller, okul panosu, hesap sistemi | S | Prototipte hesap yok, sunucu kişisel veri tutmaz. |
+
+**Puan kuralları (tek kural, veriden):**
+- Bir işi plandaki yeşil saatte yaptığında [Yaptım] işaretlersin.
+- **Puan = kaçınılan CO₂ (g) ÷ 10**, en yakın tam sayıya yuvarlanır; en az 1.
+- Kaçınılan CO₂ = cihaz kWh × (eski saatin CO₂ yoğunluğu − yeni saatin CO₂ yoğunluğu), g/kWh `data.json`'dan.
+- Eski saat zaten en yeşil saatse kaçınılan CO₂ 0'dır, puan 1'dir (doğru alışkanlığı sürdürmek de sayılır).
+- Planı kabul etmek ya da işaretlemeyi geri almak puan vermez; geri alınan işaretin puanı silinir.
+- Bir iş günde bir kez puan verir.
+
+**Rozetler (4 tane):**
+
+| Rozet | Koşul |
+|---|---|
+| İlk Yeşil Saat | İlk [Yaptım] işareti |
+| Yeşil Hafta | 7 gün üst üste her gün en az 1 işaret |
+| 1 kg CO₂ | Toplam kaçınılan CO₂ ≥ 1.000 g |
+| 10 kg CO₂ | Toplam kaçınılan CO₂ ≥ 10.000 g |
+
+**Saklama:** Puan, rozet ve işaretler yalnızca kullanıcının tarayıcısında (`localStorage`) durur. Sunucuya gitmez. "Sıfırla" düğmesi hepsini siler.
+
+**Dürüstlük notu (sayfada yazar):** [Yaptım] işareti kullanıcının beyanıdır, uygulama doğrulayamaz. Bu yüzden rozet "kendi beyanı" diye etiketlenir.
+
+### Gizlilik (sayfa altında ve README'de tek paragraf)
+
+Site ad, adres, telefon, e-posta ya da konum koordinatı toplamaz. Konum yalnızca tarayıcıda il adına çevrilir. YZ'ye yalnızca görev metni ve saat tablosu gider. Sunucu istek içeriğini kaydetmez. Puanlar yalnızca kullanıcının cihazındadır. Sunucunun teknik ayrıntıları (adres, yapılandırma) yayımlanmaz.
+
+### Kesinleşmesi için eksik olanlar
+
+| Eksik | Neyi bekletiyor | Nasıl kapanır |
+|---|---|---|
+| A3 cihaz güçleri (kaynaklı) | 1.2, 1.4, puan örnekleri | Üretici ya da resmî kaynaktan 6 cihaz için kW ve süre |
+| A5 konut üç zamanlı tarife değerleri | 1.5 TL kartı | EPDK güncel tarife tablosu |
+| C1–C2 NIM kotası ve model | 3.3 | Hesap açılıp 3 deneme |
+| 81 il merkezi koordinatları | 1.1 "konumumu bul", 2.5 | Kaynaklı açık liste |
+| Sorumlular | Her şey | §13 tablosu |
+| Görev Kartı içeriği | Kapsamın karta uyması | Kart repoya yazılır |
