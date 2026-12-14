@@ -1933,3 +1933,193 @@ instangramdan örnekk alll hızlı ollllllllll
 İlk ekranı korudum. Evim ve etki hesabında gönderdiğin Instagram örneğinden ilham aldım. Cihazı seçip saati ve süreyi kaydırınca önerilen saatle tahmini CO₂ farkı anında görünüyor. Liste boş başlıyor, teknik ayrıntılar kapalı geliyor.
 
 Derleme ve beş ekran genişliğindeki tarayıcı testleri geçti. Fiziksel telefonda denemedim.
+
+<!-- E80–E82 OpenAI Codex kayıtlarıdır, yukarıda. E83'ten sonrası Claude sohbetleri. -->
+
+## E83
+
+**Prompt** · 14.12 14.21.34 · Emir · proje sohbeti
+
+> web sitesini codex e yaptıracağım bana bir mega promt lazım web sitesi hakkında konuştuklarım haricinde proje nasıl web nasıl bunları konuşuyoruz sadece bu megha promptta nasıl bir web sitesi olması gerektiğini anlatacaksın codex e sivil havacılık kurallarına uygun olarak net olsun
+
+**Cevap 1** · 14.12 14.22.14 · Claude · proje sohbeti
+
+> Codex için prompt hazır, dosya ekte. Kopyala ve yapıştır.
+>
+> İçinde 8 bölüm var: önce okunacak repo dosyaları, ürün tanımı, 3 sayfa (Yeşil saatler, Evim, Planlayıcı), veri ve dürüstlük kuralları, teknik kurallar, tasarım yönü, yazım dili ve çalışma kuralları. Sivil havacılık yazım kuralına uygun: kısa cümle, tek anlam, etken fiil.
+>
+> İki not:
+> - Tasarım yönünü en son beğendiğin gibi yazdım (koyu gece şebekesi, veriden gelen renkler). Rehber dosyan varsa Codex'e de ver, prompt "rehber kazanır" diyor.
+> - Codex'te yazdığın promptlar da Prompt Book'a girmeli. Bana haber ver, o kayıtları da eklettireyim.
+
+
+## E84
+
+**Prompt** · 14.12 14.22.41 · Emir · proje sohbeti
+
+> repoyu okayamayabilir
+
+**Cevap 1** · 14.12 14.22.53 · Claude · proje sohbeti
+
+> Haklısın, ilk prompt repoyu okumayı varsayıyordu. Web ajanına tek başına yeten sürümü yazdırıyorum: veri şeması, örnek satırlar, dosya yapısı, tarife değerleri ve kuralların hepsi metnin içine gömülecek. Hazır olunca atarım. İlk sürümü bu arada kullanma.
+
+**Cevap 2** · 14.12 14.22.55 · Claude · web sitesi sohbeti
+
+> Codex için kendi kendine yeten prompt'u hazırlıyorum. Önce koordinatörün dosyasını ve repodaki güncel veriyi okuyorum.
+
+**Cevap 3** · 14.12 14.24.22 · Claude · web sitesi sohbeti
+
+> Codex için kendi kendine yeten prompt hazır: yaklaşık 2.100 kelime, repoyu okumaya gerek bırakmıyor. Koordinatörün sürümüne ek olarak şunları gömdüm:
+> - `data.json` alan şeması, 24 saatlik gerçek tablo, doğrulama ve etki sayıları
+> - web/ dosya ağacı ve üç sayfanın amacı
+> - `cihazlar.json` tam içeriği
+> - tarife değerleri ve kaynak linkleri ("doğrulanmadı" notuyla)
+> - puan, rozet ve YZ sunucusu kuralları
+> - commit ve Prompt Book kuralları, README komutları
+>
+> **Dikkat:** Dosya `/mnt/project-files/research/` yerine proje klasörünün köküne düştü: `/mnt/project-files/codex_web_mega_prompt_tam.md`. Dosyayı repoya koymadım.
+>
+> **İki çelişki:** Repodaki güncel palet bej zemin ve turkuaz, benim son koyu temam repoda değil. Başka bir üye araya girip paleti değiştirmiş. Prompt bunu açıkça yazıyor, "Emir'in rehberi kazanır" diyor. Ayrıca `fiyat_ozeti` `data.json`'da yok, Hasan'ın iskeleti ona bağlı. Prompt, o alana kod yazılmamasını söylüyor.
+
+**Cevap 4** · 14.12 14.24.28 · Claude · proje sohbeti
+
+> Codex için kendi kendine yeten prompt hazır, dosya ekte (~2.100 kelime). Repoyu okumaya gerek bırakmıyor: veri şeması, 24 saatlik gerçek tablo, dosya ağacı, cihazlar, tarife değerleri ve kaynakları, puan ve rozet kuralları, commit ve Prompt Book kuralları içinde.
+>
+> **İki çelişki, dikkat:**
+> - Repodaki güncel palet bej zemin ve turkuaz. Başka biri araya girip son koyu temayı değiştirmiş. Prompt bunu açıkça yazıyor ve "senin rehberin kazanır" diyor. Hangi paleti istediğini Codex'e ayrıca söyle.
+> - `fiyat_ozeti` alanı `data.json`'da yok, Hasan'ın iskeleti ona bağlı. Prompt o alana kod yazılmamasını söylüyor.
+>
+> Önceki kısa prompt'u kullanma, bunu kullan.
+
+
+## E85
+
+**Prompt** · 14.12 15.31.18 · Emir · proje sohbeti → sunum sohbetini açtı
+
+> Şimdi işte sorunlu olan kitap sadece olay şu. Sonrasında klasik her şeyi kitapta ve publish olduğunu emin olmamız lazım. Lütfen kontrol eder misin? GitHub sunum olması gerekiyor her şey. Kodlarımızı kontrol edip yapay zeka testi yap, sentez oranını bul, böyle promptlar bayağı önemli olması.
+
+**Cevap 1** · 14.12 15.31.50 · Claude · proje sohbeti
+
+> Sunum PDF'ini de paralel başlatıyorum, zaman kısıtlı.
+
+**Cevap 2** · 14.12 15.31.51 · Claude · web sitesi sohbeti
+
+> Teslim denetimine başlıyorum: git, build, yayın, belgeler, sızıntı ve sahte içerik taraması. Bulguları madde madde vereceğim.
+
+**Cevap 3** · 14.12 15.32.00 · Claude · proje sohbeti
+
+> Saat 15.32, teslim 16.00. İki iş paralel başladı:
+>
+> 1. **Teslim denetimi** (web ajanı): build ve README komutları, canlı yayın (GitHub Pages linki), Prompt Book, YZ Beyanı, anahtar ve kişisel veri sızıntısı, sahte ya da kaynaksız içerik taraması. Eksikleri küçük commitle kapatıp sana madde madde bildirecek.
+> 2. **5 slaytlık sunum PDF'i** (yeni thread): repodaki doğrulanmış sayılarla, konuşma notlarıyla.
+>
+> **"Yapay zekâ sentez oranı":** Güvenilir bir dedektör yok ve sahte bir skor üretmeyeceğim. Onun yerine beyanla koddaki uyumsuzluğu, hazır şablon kodu ve açıklanamayan dosyaları tarıyorum.
+>
+> **Senden:** Siteyi canlı yayınlayacak hesap kararı gerekirse (GitHub Pages) sana sorulacak, hızlı cevap ver. Sunumda her üyenin konuşma payını sen doğrula.
+
+**Cevap 4** · 14.12 15.32.43 · Claude · sunum sohbeti
+
+> Repoda 5 slaytlık PDF zaten hazırdı (`docs/sunum/Yesil_Saat_Sunum.pdf`, 14.59, akış istediğin sırayla). Yeniden üretmedim, o PDF'i ve konuşma notlarını ekledim. PDF'i görsel olarak açıp kontrol edemedim (render aracı yok), HTML metninden okudum.
+>
+> **Metinle doğruladıklarım:**
+> - 24.840 saat, 323/377 g, MAE 30,4/26,5 (28 gün), 23,7/24,6 (365 gün), 19 kg/yıl ve 1,80 TL repo sayılarıyla uyuşuyor.
+> - 52 g ve 1,73 TL slaytta yok. Slayt 3 "≈50 g" diyor, slayt 5 üç zamanlı tarifeyle 1,80 TL veriyor. İstersen 52 g ve "PTF ile 1,73 TL, konut tarifesi değil" eklenir.
+>
+> **Eksikler (15.45'ten önce karar ver):**
+> 1. Slayt 3'te site ekran görüntüsü yok. Canlı adres yesilsaat.citadel3d.com yazılı.
+> 2. Slayt 5'te KVKK ve YZ beyanı tek satır ("kişisel veri yok" slayt 3 altında). İstersen slayt 5'e açık bir satır eklenir.
+> 3. Rol payı: notlarda öneri olarak yazdım (Emir problem, Hasan veri ve doğrulama, Enes prototip, Eren sınırlar). Slayt 5'te kişilerin rolleri var, ama konuşma payını uydurmadım. Emir doğrulasın.
+>
+> Repoya push etmedim. YZ beyanı için: Claude (Anthropic) bu kontrol ve notlar için kullanıldı, `konusma_notlari.md` sonunda yazılı. Bu satırı Prompt Book'a girmen gerekir, ben girmedim.
+
+**Cevap 5** · 14.12 15.32.52 · Claude · proje sohbeti
+
+> Repoda 5 slaytlık PDF zaten varmış: [Yesil_Saat_Sunum.pdf](https://github.com/PlanckOasis/ISU/blob/main/docs/sunum/Yesil_Saat_Sunum.pdf) (14.59 saatli). Sayıları repoyla karşılaştırdık, uyuşuyor. PDF'i görsel olarak açıp kontrol edemedik, metinden okuduk. Sen bir kez aç ve bak.
+>
+> **Üç eksik, 15.45'ten önce karar ver:**
+> 1. Slayt 3'te site ekran görüntüsü yok, yalnız canlı adres yazılı.
+> 2. KVKK ve YZ beyanı slayt 5'te tek satır. Açık bir satır eklenebilir.
+> 3. Slayt 3 "≈50 g" diyor. Doğrusu 52,3 g ve "PTF ile 1,73 TL, konut tarifesi değil" diye netleştirilebilir.
+>
+> Önerim: üçünü de yapalım, 10 dakika sürer. Konuşma payını (kim hangi slaytı anlatacak) sen doğrula, biz uydurmadık. "Yap" dersen düzeltip PDF'i yenilerim.
+
+**Cevap 6** · 14.12 15.33.11 · Claude · web sitesi sohbeti
+
+> Teslim denetimi bitti. Tek büyük eksik: **repo hâlâ private görünüyor.** Diğer maddeler tamam. Küçük bir commit attım: `5018caf`.
+>
+> 1. **Git ve build: tamam.** `origin/main` güncel (son commit `5018caf`). `web/`'de `npm ci`, `tsc --noEmit` ve `npm run build` temiz geçti. `.gitignore`'da `web/.vite/` eksikti, **kapatıldı**. Python testlerini çalıştıramadım: bu bilgisayarda pandas kurulu değil. Bunu doğrulanmadı say.
+> 2. **Yayın: canlı link var, ama repo kapalı.** https://yesilsaat.citadel3d.com açılıyor (HTTP 200). Sitenin `data.json`'ı geliyor, derleme dosyası (`index-BT3PyHAO.js`) benim temiz build'imle aynı, yani canlı site `main` ile uyumlu. GitHub'da repo ve Pages adresi giriş yapmadan **404** veriyor. Yani repo private. README "teslimden önce public yapılacak" diyor. Bunu yalnızca repo sahibi (Eren) yapabilir. **15.45'ten önce public yapılmalı.** GitHub Pages private repoda çalışmaz, o yüzden kurmadım; canlı link zaten var.
+> 3. **Belgeler: tamam, tek not var.** `requirements.txt`, `LICENSE` (MIT), `docs/veri_kaynaklari.md`, YZ Kullanım Beyanı ve Prompt Book duruyor. Prompt Book'ta yüzlerce kayıt var, 5 alan (araç, amaç, prompt, çıktı özeti, doğrulama) dolu. **Numara çakışması var:** `prompt_book/eren.md`'de **R28 ve R29 ikişer kez** geçiyor (R28: 13.30 ve 13.25; R29: 13.50 ve 14.00). Kural gereği eski kayıt değişmez, bu yüzden dokunmadım. Eren bir düzeltme kaydı eklemeli.
+> 4. **Sızıntı: temiz.** Gerçek anahtar, parola ya da `.env` repoda yok. `nvapi-…(gizlendi)` ifadeleri maskeli. Telefon ve ad-soyad olarak görünenler kurgusal test verisi (`Ahmet Kaya`, `0555 000 00 00`). Bir uyarı: `docs/KILAVUZ.md` 295. satırda organizatörün bir e-posta adresi var. O belge kaynak belge, değiştirilmiyor. Public yapmadan önce Eren'in bilmesi iyi olur.
+> 5. **Sahte içerik: temiz.** Koda gömülü sayı yok, ekrandaki rakamlar `data.json`'dan hesaplanıyor, TODO yok. Sentetik profil ve tahmini cihaz gücü ekranda etiketli. `[DOLDURULACAK]` kalmadı. Tarife değerleri `tarife.ts`'te sabit ve "doğrulanmadı" notlu.
+> 6. **"YZ testi / sentez oranı": yapmadım ve sahte skor üretmedim.** Güvenilir bir dedektör yok. Bunun yerine beyanla uyumu baktım: Prompt Book'ta Codex, Claude ve Antigravity kullanımı yazılı, koddaki üçüncü taraf dosyalar (`gsap.min.js`) açık kütüphane ve lisanslı. Açıklanamayan dosya görmedim. Her üye kendi koduna ait promptu açıklayabilmeli, jüri bunu soracak.
+
+**Cevap 7** · 14.12 15.33.21 · Claude · proje sohbeti
+
+> Teslim denetimi bitti. **Tek büyük sorun: repo private.** Teslimden önce public olması gerekiyor. Sadece repo sahibi yapabilir, Eren ya da PlanckOasis hesabı: Settings → General → en altta "Change visibility" → Public. 15.45'ten önce yaptırın.
+>
+> **Public yapmadan önce önemli:** `docs/KILAVUZ.md` organizatörün şifreli kılavuz sayfasından alınmış içerik ve içinde organizatörün bir e-posta adresi var. Public repoda herkese açık olur. Önerim: bu dosyayı repodan kaldırın ya da kısa bir özetle değiştirin. Karar sizin, istersen ajana yaptırırım.
+>
+> **Diğer sonuçlar:**
+> - **Tamam:** Build ve tür denetimi temiz. Canlı site açılıyor ([yesilsaat.citadel3d.com](https://yesilsaat.citadel3d.com)) ve `main` ile aynı sürüm. `requirements.txt`, LICENSE, veri notu, YZ Beyanı ve Prompt Book duruyor.
+> - **Sızıntı yok:** Gerçek anahtar, parola ve kişisel veri yok. Telefon ve ad-soyad kurgusal test verisi.
+> - **Sahte içerik yok:** Ekrandaki sayılar `data.json`'dan geliyor, TODO yok.
+> - **Küçük eksik:** `prompt_book/eren.md`'de R28 ve R29 numaraları ikişer kez geçiyor. Eren bir düzeltme kaydı eklemeli, eski kayıtlar değişmez.
+> - **Doğrulanamadı:** Python testleri, bu bilgisayarda pandas yok.
+>
+> Slayt PDF'i ayrı mesajda.
+
+**Cevap 8** · 14.12 15.33.21 · Claude · sunum sohbeti
+
+> Mesajın ses yazımından bozuk geldi. "Kitap" derken Prompt Book'u, "sentez oranı" derken de sentetik veri oranını mı kastettin? Öyle varsayıp kontrol ettim.
+>
+> **GitHub durumu:** `main`, `origin/main` ile aynı. Gönderilmemiş commit yok. Tek yerel dosya benim `docs/sunum/konusma_notlari.md`, push etmedim. Repo public mi, bunu `gh` olmadığı için kontrol edemedim. Kaptan GitHub'da elle bakmalı. `.env` ve `data/ham` git'te yok. Koddaki anahtar taramasında bulgu çıkmadı.
+>
+> **Testler:**
+> - `tsc --noEmit` hatasız.
+> - YZ planlayıcı testi (`server/yz/test.mjs`) anahtarsız çalıştı ve kural tabanlı yedek ile geçti. Gerçek modelleri sınamadım. Kişisel veri ve talimat saldırısı vakaları yedekte geçti.
+> - `analysis/test_hesapla.py` çalışmadı, bu makinede pytest kurulu değil.
+>
+> **Prompt Book sorunları:**
+> 1. `prompt_book/tam/enes.md` yok. Kurala göre birebir tam metin orada olmalı. Enes'in ham dosyası da kısa (45 satır).
+> 2. Eren'in tam metin dosyasında yalnız 2 başlık var, ham dosyası 329 satır. Büyük ihtimalle tam metin eksik.
+> 3. Emir 95, Hasan 49 kayıtla tamam görünüyor.
+> 4. YZ Beyanı tablosunda Claude Sonnet 5.5 satırı var. Bu sunum kontrolü için ayrı bir kayıt eklenmedi.
+>
+> **Sentetik oran:** `web/src` içinde sentetik etiketi 4 dosyada var (sayfa1, sayfa2, sayfa3, simulasyon). Oranı sayısal hesaplamadım. Kastettiğin bu mu, yoksa kodun ne kadarının YZ yazdığını mı bulmamı istiyorsun? YZ payı için commit mesajlarındaki "YZ:" satırlarından sayabilirim.
+
+**Cevap 9** · 14.12 15.33.31 · Claude · proje sohbeti
+
+> Sunum thread'inin kontrolünden iki ek bulgu var, ikisi de Prompt Book'la ilgili:
+>
+> 1. **Enes'in tam metin dosyası yok** (`prompt_book/tam/enes.md`). Ham dosyası da kısa (45 satır).
+> 2. **Eren'in tam metin dosyasında yalnız 2 başlık var**, ham dosyası 329 satır. Büyük ihtimalle tam metin eksik.
+>
+> Kurala göre prompt ve cevap birebir olmalı. Enes ve Eren'e söyle: kendi yapay zekâlarına "Prompt Book tam metinlerini `prompt_book/tam/<isim>.md` dosyasına ekle ve push et" desinler. Emir (95) ve Hasan (49) kayıtları tamam görünüyor.
+>
+> **"Sentetik oran":** Sayısal bir oran hesaplanmadı, güvenilir yöntem yok. Kodun ne kadarını yapay zekâ yazdı sorusunu kastediyorsan, commit mesajlarındaki "YZ:" satırlarından sayılabilir. İstiyorsan söyle. Beyanda zaten hepsi kayıtlı.
+
+
+## E86
+
+**Prompt** · 14.12 15.32.19 · Emir · proje sohbeti
+
+> Bu arada sen devam et, aşağı bir şey söyleyeceğim. 5 şunun bir defolayı başka bir şey çevrildi. İstediği şekilde, istediği formatta, istediği sayfada seçin yapabiliyorsun.
+
+**Cevap 1** · 14.12 15.32.23 · Claude · proje sohbeti
+
+> Devam ediyorum, iki iş de çalışıyor. Mesajın biraz bozuk geldi. "5 slayt" için format ve sayfa düzenini serbest seçebileceğimizi anladım. Yanlışsa tek cümleyle yaz.
+
+
+## E87
+
+**Prompt** · 14.12 15.34.10 · Emir · proje sohbeti
+
+> Sadece dediğim şeyi yap. GitHub'ımızı kontrol et. Her şeyimizin takip bir şekilde online olmasını istiyorlar. Yani publish olmasını istiyorlar. Bu kadar basit. Lütfen sadece dediklerimi yap. Prompt'umuzu kontrol et. Yaptığımız her şeyin oraya pushlandığından, kömürlendiğinden emin ol. Olay bu.
+
+**Cevap 1** · 14.12 15.34.41 · Claude · sunum sohbeti
+
+> Emir, push edildi: `main` ile GitHub aynı, yerelde gönderilmemiş bir şey kalmadı. Son commit `bc95870` (konuşma notları). Eksik olarak kalan Prompt Book kayıtları (`prompt_book/tam/enes.md` yok, `tam/eren.md` kısa) onları yazan kişilerin işi. Repo public mi, GitHub'da kaptan baksın.
+
+Bu prompta proje sohbetinde verilen son cevap, bu güncelleme yayımlandıktan sonra yazıldığı için bir sonraki güncellemede eklenecek.
+

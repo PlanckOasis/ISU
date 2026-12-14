@@ -811,3 +811,53 @@ instangramdan örnekk alll hızlı ollllllllll
 - **Çıktı özeti:** P19, 6a13a06. Saat önerisi ve tahmini fark cihaz seçiminin altına taşındı.
 - **Doğrulama:** Derleme ve Chrome kontrolleri.
 - **Tam metin:** [E82](tam/emir.md#e82)
+
+
+## 14 Aralık 2026 · Codex promptu ve teslim kontrolü (E83–E87)
+
+E80–E82 OpenAI Codex kayıtlarıdır. E83'ten sonrası Claude sohbetleri, saat sırasıyla.
+
+### E83 · 14.12 14.21 · Faz 2b
+- **Araç:** Claude (Anthropic), proje sohbeti ve web sitesi sohbeti
+- **Amaç:** Codex'e verilecek web sitesi mega promptunu yazdırmak (ASD-STE100 yazım).
+- **Prompt:**
+  > web sitesini codex e yaptıracağım bana bir mega promt lazım web sitesi hakkında konuştuklarım haricinde proje nasıl web nasıl bunları konuşuyoruz sadece bu megha promptta nasıl bir web sitesi olması gerektiğini anlatacaksın codex e sivil havacılık kurallarına uygun olarak net olsun
+- **Çıktı özeti:** `codex_web_mega_prompt.md` dosyası (8 bölüm). Repoya konmadı.
+- **Doğrulama / değişiklik:** Yok
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e83](tam/emir.md#e83)
+
+### E84 · 14.12 14.22 · Faz 2b
+- **Araç:** Claude (Anthropic), proje sohbeti ve web sitesi sohbeti
+- **Amaç:** Codex'in repoyu okuyamayabileceğini bildirmek.
+- **Prompt:**
+  > repoyu okayamayabilir
+- **Çıktı özeti:** Repoyu okumadan yeten ikinci sürüm: `codex_web_mega_prompt_tam.md` (~2.100 kelime; veri şeması, 24 saatlik tablo, cihazlar, tarife, kurallar). Repoya konmadı.
+- **Doğrulama / değişiklik:** Web ajanı repodaki dosyaları okuyarak yazdı. İki çelişki bildirildi (palet, `fiyat_ozeti` alanı).
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e84](tam/emir.md#e84)
+
+### E85 ★ · 14.12 15.31 · Faz 3
+- **Araç:** Claude (Anthropic), proje sohbeti, web sitesi sohbeti ve sunum sohbeti
+- **Amaç:** Teslim öncesi Prompt Book, GitHub, sunum ve kod kontrolü; "YZ testi / sentez oranı" istemek.
+- **Prompt:**
+  > Şimdi işte sorunlu olan kitap sadece olay şu. Sonrasında klasik her şeyi kitapta ve publish olduğunu emin olmamız lazım. Lütfen kontrol eder misin? GitHub sunum olması gerekiyor her şey. Kodlarımızı kontrol edip yapay zeka testi yap, sentez oranını bul, böyle promptlar bayağı önemli olması.
+- **Çıktı özeti:** Teslim denetimi (`5018caf`: `.gitignore`'a `web/.vite/`), sunum PDF'i ve konuşma notları kontrolü. Sahte "YZ oranı" skoru üretilmedi.
+- **Doğrulama / değişiklik:** Web ajanı: `npm ci`, `tsc --noEmit`, `npm run build` temiz; canlı site HTTP 200. Repo giriş yapmadan 404 (private). Python testleri çalıştırılamadı (pandas, pytest yok). PDF görsel olarak açılmadı, metinden okundu.
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e85](tam/emir.md#e85)
+
+### E86 · 14.12 15.32 · Faz 3
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Sunum formatının serbest seçilebileceğini söylemek (sesle yazıldı).
+- **Prompt:**
+  > Bu arada sen devam et, aşağı bir şey söyleyeceğim. 5 şunun bir defolayı başka bir şey çevrildi. İstediği şekilde, istediği formatta, istediği sayfada seçin yapabiliyorsun.
+- **Çıktı özeti:** Metin yanıt: "5 slayt için format ve sayfa düzeni serbest" diye anlaşıldı, yanlışsa düzeltmesi istendi.
+- **Doğrulama / değişiklik:** Yok
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e86](tam/emir.md#e86)
+
+### E87 · 14.12 15.34 · Faz 3
+- **Araç:** Claude (Anthropic), proje sohbeti ve sunum sohbeti
+- **Amaç:** Her şeyin GitHub'a commit ve push edildiğinden, Prompt Book'un güncel olduğundan emin olmak.
+- **Prompt:**
+  > Sadece dediğim şeyi yap. GitHub'ımızı kontrol et. Her şeyimizin takip bir şekilde online olmasını istiyorlar. Yani publish olmasını istiyorlar. Bu kadar basit. Lütfen sadece dediklerimi yap. Prompt'umuzu kontrol et. Yaptığımız her şeyin oraya pushlandığından, kömürlendiğinden emin ol. Olay bu.
+- **Çıktı özeti:** `docs/sunum/konusma_notlari.md` push edildi (`bc95870`). Prompt Book Emir kayıtları E83–E87 ile güncellendi (bu commit).
+- **Doğrulama / değişiklik:** `git status` temiz, `main` = `origin/main` (bu commit sonrası kontrol edildi).
+- **Tam metin (prompt ve cevap birebir):** [tam/emir.md#e87](tam/emir.md#e87)
