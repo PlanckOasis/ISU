@@ -336,6 +336,14 @@
 - **Doğrulama / değişiklik:** /sunum/, sunum.js, gsap ve QR 200; eski /sunum/sunum.html 404; tarayıcıda ilk slayt açıldı, konsol hatası yok.
 - **Commit:** bu kayıtla aynı commit
 
+### R41 · 14.12 16.15 · Faz 3
+- **Amaç:** Sitedeki sunumun son slaytına QR kodu.
+- **Prompt:**
+  > web sitesindeki sunum sonunda qr kod ekle
+- **Çıktı özeti:** `docs/sunum/animasyonlu/v1` son slaytına (16, Kapanış) site adresinin yanına 180 px QR eklendi; QR dosyası v1 klasörüne kopyalandı, Containerfile'daki ayrı QR kopyalama satırı kaldırıldı. Site yeniden kuruldu.
+- **Doğrulama / değişiklik:** Canlı /sunum#16 açıldı, QR adresin solunda görünüyor.
+- **Commit:** bu kayıtla aynı commit
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
 
 ### R32 · 14.12 · Faz 3 · ★ Yerel geliştirme
