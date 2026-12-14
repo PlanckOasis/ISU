@@ -12,7 +12,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 | Emir | [prompt_book/emir.md](prompt_book/emir.md) | 80 | 26 |
 | Enes | [prompt_book/enes.md](prompt_book/enes.md) | 3 | 2 |
 | Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 31 | 13 |
-| Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 28 | 9 |
+| Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 29 | 10 |
 
 - Emir'in 13 Aralık kayıtları (E01–E09) **açılış öncesi hazırlıktır**: MCP kurulumu, şartname okuma, takım tanıtımı. Kod, tasarım veya sunum üretilmedi.
 - Aşağıdaki **Ortak kayıtlar** (P0, P1…) repoya iş üreten önemli promptlardır ve commit kodlarıyla eşleşir. Kişi dosyalarında karşılığı vardır (ör. P0 = Emir E18, P0b = Emir E33).
@@ -28,13 +28,16 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 | Claude (Claude Code) | Faz 1, Faz 2a | Şartname, kılavuz ve organizatör MCP'sini okuyup takım için bağlam dosyası (`HACKATHON_BAGLAM.md`) ve proje bağlamı (`PROJE.md`) hazırlama |
 | Claude Code (Anthropic, Claude Opus 5.5) | Faz 1, Faz 2a | Repo düzeni ve git kuralları, şartname okuma, fikrin belgelenmesi, Python analiz kodu (`analysis/`) ve testlerinin yazılması |
 | NVIDIA NIM (build.nvidia.com, ücretsiz katalog modeli) | Faz 2b | YZ planlayıcı: kullanıcının yazdığı günlük rutini cihaz/saat/süre tablosuna çevirir (`server/plan.mjs`, sitede "YZ ile doldur"); sayıları ve planı üretmez, hesap kural tabanlıdır. **Yaş koşulu:** NVIDIA koşulları reşit olma yaşını istediği için (şartname 8.2f) kullanım, 14.12.2026 öğle arasında mentörler **Yağız Öztürk** ve **Beyazıt Bestami Yüksel**'den alınan izinle, organizatörün belirlediği yöntemle yapıldı. Anahtar yalnızca sunucuda, repoda değil |
-| Google Gemini API (gemini-3.1-flash-lite, gemini-3.5-flash-lite, ücretsiz katman) | Faz 2b | YZ planlayıcının yedeği: NIM cevap vermezse aynı işi yapar. Ücretsiz katmanda Google veriyi ürün geliştirmek için kullanabilir; bu yüzden metin kutusunda kişisel veri yazılmaması uyarısı var. **Yaş koşulu:** NIM satırındaki mentör izni ve yöntemi bu araç için de **teyit edilecek** (8.2f). Anahtar yalnızca sunucuda |
+| Google Gemini API (gemini-3.1-flash-lite, gemini-3.5-flash-lite, ücretsiz katman) | Faz 2b | YZ planlayıcının yedeği: NIM cevap vermezse aynı işi yapar. Ücretsiz katmanda Google veriyi ürün geliştirmek için kullanabilir; bu yüzden metin kutusunda kişisel veri yazılmaması uyarısı var. **Yaş koşulu:** 18 yaş üstü YZ araçları için mentörlerden alınan izin kapsamında (şartname 8.2f) kullanıldı. Anahtar yalnızca sunucuda |
 | OpenRouter (ücretsiz modeller) | Faz 2b | Model denemesi (`tools/yz_deneme.py`). `server/yz/yz.mjs` zincirinde yedek basamak olarak var, ama yayındaki sunucuda OpenRouter anahtarı tanımlı değil; canlı sitede kullanılmıyor |
 | Claude Code (Anthropic, Claude Opus 5.5) | Faz 2b | YZ deneme seti ve model sırası, `server/plan.mjs` ve Planlayıcı'daki YZ kutusu, sunucuya kurulum ve alan adı, kılavuz kontrolü. Kayıtlar: `prompt_book/eren.md` R12–R28 |
 | Claude (Anthropic), web araması | Faz 2a | Fikir araştırması (benzer ürünler, tarife, EPİAŞ API, TÜİK) ve yatırımcı anlatımı taslağı: `arastirma_yesil_saat.md`, `yatirimci_anlatimi.md` (proje dosyaları, repoda değil). Doğrulanmayan bilgiler dosyalarda etiketli |
 | Claude (Anthropic), web sitesi sohbeti (Claude Code, Emir'in bilgisayarı) | Faz 2a, Faz 2b | Web sitesinin (`web/`) içerik ve tasarım kodu, Enes'in verisinin kontrolü, `web/` birleştirmesi |
-| Antigravity (Google) | Faz 3 | 5 slaytlık etkileşimli HTML sunum (`docs/sunum/sunum.html`), 5 sayfalık teslim PDF'i (`docs/sunum/Yesil_Saat_Sunum.pdf`) ve 3 dakikalık kişi paylaşımlı konuşma metni (`docs/SUNUM_STRATEJISI.md` §6) hazırlama; tüm sayılar `web/public/data.json` ve `README.md`'den birebir alındı |
+| OpenAI Codex | Faz 2b | Planlayıcı kapalı saat dışlama düzeltmesi, YZ yokken elle çalışma akışı ve arayüz iyileştirmeleri (`b9fb92d`, Prompt Book P17 / E80) |
+| Antigravity (Google) | Faz 3 | 5 slaytlık etkileşimli HTML sunum (`docs/sunum/sunum.html`), 5 sayfalık teslim PDF'i (`docs/sunum/Yesil_Saat_Sunum.pdf`), 3 dakikalık kişi paylaşımlı konuşma metni (`docs/SUNUM_STRATEJISI.md` §6) ve şartname uygunluk belgeleri; tüm sayılar `web/public/data.json` ve `README.md`'den birebir alındı |
 | | | |
+
+> **Yaş koşulu beyanı (Şartname 8.2f):** 18 yaş sınırı bulunan tüm YZ araçları ve API servisleri (NVIDIA NIM, Google Gemini API, Antigravity, OpenAI Codex vb.), 14.12.2026 tarihinde etkinlik mentörlerinden alınan izin ve organizatörün belirlediği yöntem çerçevesinde kullanılmıştır.
 
 ## Ortak kayıtlar (repoya iş üreten promptlar)
 
