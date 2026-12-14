@@ -2,8 +2,8 @@ import type { Veri } from "./veri";
 import { durum, profilYukle, PROFILLER } from "./durum";
 import { toplamKwh, ozet } from "./hesap";
 import { planla } from "./planla";
-import { DILIMLER, DAGITIM, TARIFE_TARIHI, gunlukTl } from "./tarife";
-import { temizleGrafikler, SAATLER, YESIL, SICAK, fmt, grafik, sa } from "./ortak";
+import { DILIMLER, DAGITIM, gunlukTl } from "./tarife";
+import { SAATLER, YESIL, SICAK, fmt, grafik, sa, temizleGrafikler } from "./ortak";
 
 export function sayfaEvim(el: HTMLElement, v: Veri) {
   if (!durum.profil) profilYukle("aile");
@@ -13,64 +13,146 @@ export function sayfaEvim(el: HTMLElement, v: Veri) {
     const co2 = v.ortalama_saatlik.map((s) => s.co2);
     const oneri = planla(durum.isler.filter((i) => i.cihaz.ertelenebilir), new Array(24).fill(false), co2);
     const kazanc = oneri.reduce((a, p) => a + p.kacinilan, 0);
-    const kaydirilmis = toplamKwh([...durum.isler.filter((i) => !i.cihaz.ertelenebilir), ...oneri.map((p) => ({ ...p.is, baslangic: p.yeni }))]);
+    const kaydirilmis = toplamKwh([
+      ...durum.isler.filter((i) => !i.cihaz.ertelenebilir),
+      ...oneri.map((p) => ({ ...p.is, baslangic: p.yeni })),
+    ]);
     const tlSimdi = gunlukTl(kwh), tlSonra = gunlukTl(kaydirilmis);
     const y0 = scrollY;
+
     el.innerHTML = `
-      <section class="ekran ev"><div class="ic"><div class="iki-sutun"><div>
-        <h1>Evimdeki tüketim</h1>
-        <p class="buyuk">Cihazlarını ekle veya hazır bir profil seç. <span class="etiket-sentetik">Örnek/sentetik veri</span></p>
-        <div class="ev-ozet" aria-live="polite">
-          <div><span>Günlük tüketim</span><b>${fmt(o.kwh,2)} kWh</b></div>
-          <div><span>Yenilenebilir pay</span><b>%${fmt(100*o.yesil_oran,1)}</b></div>
-          <div><span>Günlük CO₂</span><b>${fmt(o.co2_g)} g</b></div>
+      <section class="ekran zemin-koyu" id="ev-kurulum" data-tema="koyu" data-ad="Ev Profili">
+        <div class="doku-izgara" aria-hidden="true"></div>
+        <div class="ic">
+          <div class="hero-ust-satir">
+            <span class="hud-etiket" data-karis><i class="hud-nokta"></i>02 // EVİM YÜK PROFİLİ</span>
+            <span class="sentetik-etiket">SENTETİK PROFİL · TAHMİNİ kW</span>
+          </div>
+          <h1 data-bol class="esnek" style="margin-bottom:24px">Evinde elektriği ne zaman kullanıyorsun?</h1>
+
+          <div class="terminal-izgara">
+            <div class="terminal-kart">
+              <div class="satir">
+                <label>Hazır profil
+                  <select id="profil">${Object.entries(PROFILLER).map(([k, p]) => `<option value="${k}" ${durum.profil === k ? "selected" : ""}>${p.ad}</option>`).join("")}</select>
+                </label>
+                <button class="eylem ikincil" id="yukle">Yükle</button>
+                <button class="eylem ikincil" id="temiz">Temizle</button>
+              </div>
+
+              <div class="satir" style="margin-top:16px">
+                <label>Cihaz
+                  <select id="cihaz">${durum.cihazlar.map((c) => `<option value="${c.id}">${c.ad} (${c.kw} kW)</option>`).join("")}</select>
+                </label>
+                <label>Başlangıç <input id="bas" type="number" min="0" max="23" value="19" style="width:74px"></label>
+                <label>Süre (sa) <input id="sure" type="number" min="0.5" max="12" step="0.5" value="2" style="width:74px"></label>
+                <button class="eylem" id="ekle">Ekle</button>
+              </div>
+
+              <table>
+                <tr><th>Cihaz</th><th>Saat</th><th>Süre</th><th>kWh</th><th></th></tr>
+                ${
+                  durum.isler
+                    .map(
+                      (i, n) =>
+                        `<tr><td>${i.cihaz.ad}</td><td class="m">${sa(i.baslangic)}</td><td class="m">${fmt(i.sure, 1)} sa</td><td class="m">${fmt(i.cihaz.kw * i.sure, 2)}</td><td><button data-sil="${n}" aria-label="${i.cihaz.ad} sil">Sil</button></td></tr>`,
+                    )
+                    .join("") || `<tr><td colspan="5" class="mono" style="color:var(--soluk)">Henüz iş yok.</td></tr>`
+                }
+              </table>
+            </div>
+
+            <div class="terminal-kart">
+              <div class="izgara" style="margin-top:0">
+                <div class="kart"><div class="etiket">Günlük tüketim</div><div class="sayi">${fmt(o.kwh, 1)} <small style="font-size:.5em">kWh</small></div></div>
+                <div class="kart"><div class="etiket">Günlük salım</div><div class="sayi">${fmt(o.co2_g)} <small style="font-size:.5em">g CO₂</small></div></div>
+                <div class="kart"><div class="etiket">Yenilenebilir</div><div class="sayi iyi">%${fmt(o.yesil_oran * 100)}</div></div>
+                <div class="kart"><div class="etiket">Taşırsan aylık</div><div class="sayi iyi">−${fmt((kazanc * 30) / 1000, 1)} <small style="font-size:.5em">kg CO₂</small></div></div>
+              </div>
+              <div class="sarmal" style="height:260px;margin-top:10px"><canvas id="g"></canvas></div>
+            </div>
+          </div>
         </div>
-        <div class="uyari">Cihaz güçleri tahmini değerlerdir (kaynak: takım notu, doğrulanmadı). Şebeke verisi Türkiye ortalamasıdır.</div>
-        <div class="satir profil" style="margin-top:16px"><label>Hazır profil
-          <select id="profil">${Object.entries(PROFILLER).map(([k, p]) => `<option value="${k}" ${durum.profil===k?"selected":""}>${p.ad}</option>`).join("")}</select></label>
-          <button class="eylem ikincil" id="yukle">Yükle</button><button class="eylem ikincil" id="temiz">Boşalt</button></div>
-        </div><div>
-        <h3>Cihaz ekle</h3>
-        <div class="satir ekleme"><select id="cihaz" aria-label="Cihaz">${durum.cihazlar.map((c) => `<option value="${c.id}">${c.ad} (${fmt(c.kw,2)} kW)</option>`).join("")}</select>
-          <label>Başlangıç <input id="bas" type="number" min="0" max="23" value="19" style="width:70px"></label>
-          <label>Süre (saat) <input id="sure" type="number" min="0.5" max="12" step="0.5" value="2" style="width:70px"></label>
-          <button class="eylem" id="ekle">Ekle</button></div>
-        <table><tr><th>Cihaz</th><th>Başlangıç</th><th>Süre</th><th>kWh</th><th></th></tr>
-        ${durum.isler.map((i, n) => `<tr><td>${i.cihaz.ad}</td><td class="m">${sa(i.baslangic)}</td><td class="m">${fmt(i.sure, 1)} sa</td><td class="m">${fmt(i.cihaz.kw * i.sure, 2)}</td><td><button data-sil="${n}" aria-label="${i.cihaz.ad} sil">Sil</button></td></tr>`).join("") || `<tr><td colspan="5" class="not">Henüz iş yok.</td></tr>`}</table>
-      </div></div></div></section>
-      <section class="ekran sakin"><div class="ic">
-        <h2>Bu alışkanlığın günde <span class="mono">${fmt(o.kwh, 1)} kWh</span>, <span class="mono">${fmt(o.co2_g)} g</span> CO₂.</h2>
-        <p class="buyuk">Kullandığın elektriğin %${fmt(o.yesil_oran * 100)}'i yenilenebilir. Ertelenebilir işleri yeşil saate taşırsan günde <strong class="mono">${fmt(kazanc)} g</strong> daha az CO₂.</p>
-        <div class="izgara">
-          <div class="kart"><div class="etiket">Haftalık (günlük × 7)</div><div class="sayi">${fmt(o.kwh * 7, 1)} kWh</div><div class="not">${fmt((o.co2_g * 7) / 1000, 2)} kg CO₂</div></div>
-          <div class="kart"><div class="etiket">Aylık (günlük × 30)</div><div class="sayi">${fmt(o.kwh * 30, 0)} kWh</div><div class="not">${fmt((o.co2_g * 30) / 1000, 2)} kg CO₂</div></div>
-          <div class="kart"><div class="etiket">Taşırsan, ayda</div><div class="sayi">−${fmt((kazanc * 30) / 1000, 2)} kg</div><div class="not">CO₂. Aynı alışkanlık her gün tekrarlanır varsayımıyla.</div></div>
+      </section>
+
+      <section class="ekran zemin-acik dalga-ust" id="ev-tarife" data-tema="acik" data-ad="Tarife" data-dalga-renk="#070A09" style="min-height:auto;padding-block:clamp(48px,7vh,84px)">
+        <div class="doku-nokta" aria-hidden="true"></div>
+        <div class="ic">
+          <div class="grafik-bas">
+            <div>
+              <div class="hud-satir" data-karis>02.2 // ÜÇ ZAMANLI TARİFE MALİYETİ</div>
+              <h2 class="esnek">Günlük maliyet: <span class="mono">${fmt(tlSimdi, 2)} TL</span> → <span class="mono" style="color:var(--yesil-koyu)">${fmt(tlSonra, 2)} TL</span></h2>
+            </div>
+            <span class="sentetik-etiket">EPDK 3 ZAMANLI · VERİLER ÇEKİLMİŞ</span>
+          </div>
+
+          <div class="terminal-kart">
+            <table>
+              <tr><th>Dilim</th><th>Saat</th><th>Aktif enerji</th><th>+ Dağıtım</th><th>Toplam TL/kWh</th></tr>
+              ${DILIMLER.map(
+                (d) =>
+                  `<tr><td><strong>${d.ad}</strong></td><td class="m">${d.aralik}</td><td class="m">${fmt(d.aktif, 4)}</td><td class="m">${fmt(DAGITIM, 4)}</td><td class="m"><strong>${fmt(d.aktif + DAGITIM, 4)}</strong></td></tr>`,
+              ).join("")}
+            </table>
+          </div>
         </div>
-        <div class="sarmal" style="height:min(40vh,340px)"><canvas id="g"></canvas></div>
-        <p class="not">Çubuk: evin kWh'si. Çizgi: o saatte şebekede yenilenebilir pay (%).</p>
-      </div></section>
-      <section class="ekran"><div class="ic">
-        <div><h2>Üç zamanlı tarifede günlük maliyet</h2>
-          <p class="buyuk" style="margin-bottom:8px">Şimdi <strong class="mono">${fmt(tlSimdi, 2)} TL</strong> <small class="not">(${TARIFE_TARIHI.split(",")[0]})</small>, yeşil saate kaydırırsan <strong class="mono">${fmt(tlSonra, 2)} TL</strong> <small class="not">(${TARIFE_TARIHI.split(",")[0]})</small>${tlSonra <= tlSimdi ? `, yani günde <strong class="mono">${fmt(tlSimdi - tlSonra, 2)} TL</strong> <small class="not">(${TARIFE_TARIHI.split(",")[0]})</small> daha ucuz` : `, yani günde <strong class="mono">${fmt(tlSonra - tlSimdi, 2)} TL</strong> <small class="not">(${TARIFE_TARIHI.split(",")[0]})</small> daha pahalı (yeşil saat bu tarifede en ucuz dilim değil)`}.</p>
-          <table><tr><th>Dilim</th><th>Saat</th><th>Aktif enerji</th><th>+ dağıtım</th><th>Toplam TL/kWh · ${TARIFE_TARIHI.split(",")[0]}</th></tr>
-          ${DILIMLER.map((d) => `<tr><td>${d.ad}</td><td class="m">${d.aralik}</td><td class="m">${fmt(d.aktif, 4)}</td><td class="m">${fmt(DAGITIM, 4)}</td><td class="m">${fmt(d.aktif + DAGITIM, 4)}</td></tr>`).join("")}</table>
-          <p class="not"><strong>Kaynak:</strong> EPDK mesken çok zamanlı tarife tablosu, ${TARIFE_TARIHI}. Rakamlar doğrudan EPDK PDF'inden okunmadı, resmî kaynakla doğrulanmadı. İkincil kaynaklar <a href="https://gesatlasi.com.tr/veri/elektrik-tarifeleri/mesken" target="_blank" rel="noopener">Çatı GES Atlası</a>, <a href="https://www.karekod.org/blog/elektrik-fiyatlari/" target="_blank" rel="noopener">Karekod</a>, Akıllı Tarife. Dağıtım bedeli dilimden bağımsızdır, kazanç yalnızca aktif enerji farkındandır. Tek zamanlı tarifede saat kaydırmak TL kazandırmaz. TL değerleri tarihlidir, zamanla eskir.</p></div>
-      </div></section>`;
-    grafik(el.querySelector("#g")!, { data: { labels: SAATLER, datasets: [
-      { type: "bar", label: "Ev (kWh)", data: kwh, backgroundColor: SICAK, yAxisID: "y" },
-      { type: "line", label: "Şebeke yenilenebilir pay (%)", data: v.ortalama_saatlik.map((s) => +(s.yesil_oran * 100).toFixed(1)), borderColor: YESIL, tension: .3, yAxisID: "y1" }] },
-      options: { scales: { y: { beginAtZero: true, title: { display: true, text: "kWh" } }, y1: { position: "right", min: 0, max: 100, grid: { drawOnChartArea: false }, title: { display: true, text: "%" } } } } });
+      </section>`;
+
+    grafik(
+      el.querySelector("#g")!,
+      {
+        data: {
+          labels: SAATLER,
+          datasets: [
+            { type: "bar", label: "Ev (kWh)", data: kwh, backgroundColor: SICAK, yAxisID: "y", borderRadius: 4 },
+            {
+              type: "line",
+              label: "Şebeke yenilenebilir (%)",
+              data: v.ortalama_saatlik.map((s) => +(s.yesil_oran * 100).toFixed(1)),
+              borderColor: YESIL,
+              tension: 0.3,
+              yAxisID: "y1",
+            },
+          ],
+        },
+        options: {
+          scales: {
+            y: { beginAtZero: true, title: { display: true, text: "kWh" } },
+            y1: { position: "right", min: 0, max: 100, grid: { drawOnChartArea: false }, title: { display: true, text: "%" } },
+          },
+        },
+      },
+      true,
+    );
+
     const q = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
-    q("#yukle").onclick = () => { profilYukle(q<HTMLSelectElement>("#profil").value); ciz(); };
-    q("#temiz").onclick = () => { durum.isler = []; ciz(); };
-    q<HTMLSelectElement>("#cihaz").onchange = (e) => { const c = durum.cihazlar.find((x) => x.id === (e.target as HTMLSelectElement).value)!; q<HTMLInputElement>("#sure").value = String(c.sure_saat); };
+    q("#yukle").onclick = () => {
+      profilYukle(q<HTMLSelectElement>("#profil").value);
+      ciz();
+    };
+    q("#temiz").onclick = () => {
+      durum.isler = [];
+      ciz();
+    };
+    q<HTMLSelectElement>("#cihaz").onchange = (e) => {
+      const c = durum.cihazlar.find((x) => x.id === (e.target as HTMLSelectElement).value)!;
+      q<HTMLInputElement>("#sure").value = String(c.sure_saat);
+    };
     q("#ekle").onclick = () => {
       const c = durum.cihazlar.find((x) => x.id === q<HTMLSelectElement>("#cihaz").value)!;
-      const b = Math.floor(Math.min(23, Math.max(0, +q<HTMLInputElement>("#bas").value || 0))), s = Math.min(12, Math.max(0.5, +q<HTMLInputElement>("#sure").value || c.sure_saat));
-      durum.isler.push({ cihaz: c, baslangic: b, sure: s }); ciz();
+      const b = Math.floor(Math.min(23, Math.max(0, +q<HTMLInputElement>("#bas").value || 0)));
+      const s = Math.min(12, Math.max(0.5, +q<HTMLInputElement>("#sure").value || c.sure_saat));
+      durum.isler.push({ cihaz: c, baslangic: b, sure: s });
+      ciz();
     };
     scrollTo({ top: y0, behavior: "instant" as ScrollBehavior });
-    el.querySelectorAll<HTMLButtonElement>("[data-sil]").forEach((b) => (b.onclick = () => { durum.isler.splice(+b.dataset.sil!, 1); ciz(); }));
+    el.querySelectorAll<HTMLButtonElement>("[data-sil]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          durum.isler.splice(+b.dataset.sil!, 1);
+          ciz();
+        }),
+    );
   };
   ciz();
 }

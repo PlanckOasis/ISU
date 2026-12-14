@@ -1,40 +1,68 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" class="no-js">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Yeşil Saat</title>
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=general-sans@400,500,600&display=swap" />
-  <meta name="theme-color" content="#F3ECDF" />
-  <link rel="stylesheet" href="/src/style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Yeşil Saat · Şebeke Karbon Telemetrisi</title>
+  <meta name="description" content="Türkiye elektrik şebekesinde en düşük CO₂ ve en ucuz toptan saatleri canlı EPİAŞ verisiyle gösterir; ev işlerini yeşil saatlere planlar." />
+  <meta name="theme-color" content="#070A09" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070A09'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%2300E58F' stroke-width='2.6' stroke-dasharray='46 18' stroke-linecap='round' transform='rotate(-90 16 16)'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%2300E58F'/%3E%3C/svg%3E" />
+  <script>document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js");</script>
 </head>
 <body>
-  <header class="ust">
-    <a href="#yesil" class="marka"><svg viewBox="0 0 42 42" aria-hidden="true">
-      <path d="M36 18A16 16 0 1 1 21 5M21 12v10l7 4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M24 16Q21 3 40 2Q39 18 26 17L35 7Z" fill="currentColor"/></svg><span>Yeşil Saat</span></a>
-    <nav id="sekmeler" role="tablist" aria-label="Sayfalar">
-      <button role="tab" data-s="yesil"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>Yeşil saatler</button>
-      <button role="tab" data-s="evim"><svg viewBox="0 0 24 24"><path d="M3 10l9-8 9 8v11h-7v-7h-4v7H3Z"/></svg>Evim</button>
-      <button role="tab" data-s="plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg>Planlayıcı</button>
+  <!-- Açılış perdesi: 0.9 sn telemetri çizimi ve iris geçişi -->
+  <div id="giris" aria-hidden="true">
+    <div class="giris-ic">
+      <svg viewBox="0 0 100 100">
+        <circle class="g-ray" cx="50" cy="50" r="38" />
+        <circle class="g-yay" cx="50" cy="50" r="38" />
+        <circle class="g-cek" cx="50" cy="50" r="7" />
+      </svg>
+      <div class="g-etiket mono">YEŞİL SAAT // 24.840H</div>
+    </div>
+  </div>
+
+  <!-- Özel manyetik imleç ve köşe kilit çerçevesi -->
+  <div class="imlec" id="imlec" aria-hidden="true"></div>
+  <div class="tik" id="tik" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <header class="ust" id="ust" data-tema="koyu">
+    <a class="marka miknatis" href="#yesil" id="marka-link">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="52 24" stroke-linecap="round" transform="rotate(-90 16 16)" />
+        <circle cx="16" cy="16" r="3.4" class="marka-cekirdek" />
+      </svg>
+      <span class="marka-ad">YEŞİL SAAT</span>
+      <span class="marka-kod mono">TR-GRID</span>
+    </a>
+
+    <nav id="sekmeler" role="tablist" aria-label="Uygulama görünümleri">
+      <button role="tab" data-s="yesil" class="miknatis"><span class="sek-no mono">01</span>Yeşil saatler</button>
+      <button role="tab" data-s="evim" class="miknatis"><span class="sek-no mono">02</span>Evim</button>
+      <button role="tab" data-s="plan" class="miknatis"><span class="sek-no mono">03</span>Planlayıcı</button>
     </nav>
-    <button class="bilgi" id="bilgi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3v.1"/></svg>Nasıl çalışır?</button>
+
+    <button type="button" class="met-btn mono miknatis" id="met-ac" aria-haspopup="dialog" aria-controls="metodoloji-cekmecesi">
+      <i aria-hidden="true"></i><span>METODOLOJİ</span>
+    </button>
   </header>
-  <dialog aria-labelledby="baslik"><form method="dialog"><button aria-label="Kapat">×</button></form>
-    <h2 id="baslik">Nasıl çalışır?</h2>
-    <p>Yeşil Saat, Türkiye genelinde bir kilovatsaat elektrik üretirken açığa çıkan ortalama CO₂ miktarını hesaplar.</p>
-    <p>Kadranda bir saat seç. Yeşil dilimler düşük, kızıl dilimler yüksek karbon yoğunluğunu gösterir.</p>
-    <p>Evindeki cihazları Evim’e ekle. Planlayıcı, müsait olduğun saatler arasından en düşük emisyonlu zamanı önerir.</p>
-    <p class="not" id="veri-notu"></p>
-  </dialog>
+
+  <nav class="ray-nav" id="rayNav" aria-label="Bölümler" data-tema="koyu" hidden></nav>
+
   <main id="icerik"></main>
+
   <footer class="alt">
-    <p><strong>Gizlilik.</strong> Site ad, adres, telefon, e-posta ya da konum koordinatı toplamaz. Puan ve rozetler yalnızca bu cihazın tarayıcısında durur.</p>
-    <p id="kaynak-notu"></p>
-    <p>Temsili fotoğraf · <a href="https://commons.wikimedia.org/wiki/File:Panorama-_Pencader_wind_farm,_Wales.jpg">Pencader Rüzgâr Çiftliği, Galler</a> · Takver, 2015.
-      <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. WebP sürümünde boyut, görünür alan ve renk tonu değişti. Aynı lisans geçerlidir.</p>
+    <div class="alt-ic mono">
+      <span>YEŞİL SAAT // A-EYE · İSTANBUL ATATÜRK FEN LİSESİ</span>
+      <span id="kaynak-notu">EPİAŞ 2024–2026</span>
+      <button type="button" class="alt-link mono" id="met-ac-alt">VERİ &amp; SINIRLAR ↗</button>
+    </div>
   </footer>
+
+  <!-- Metodoloji, Doğrulama ve Veri Şeffaflığı Çekmecesi -->
+  <div class="cekmece-perde" id="metodoloji-perde" hidden></div>
+  <aside class="cekmece" id="metodoloji-cekmecesi" role="dialog" aria-modal="true" aria-labelledby="met-baslik" hidden></aside>
+
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
