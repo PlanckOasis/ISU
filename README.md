@@ -60,7 +60,7 @@ Her rakamın formülü ve kaynağı yanında. Hepsi **ortalama emisyon faktörü
 |---|---|
 | [@PlanckOasis](https://github.com/PlanckOasis) | **Yağız Eren Yitik** · Web sitesi: geliştirme ve yayın, YZ API anahtarları, sunucu, alan adı |
 | [@mhdkr2012-ai](https://github.com/mhdkr2012-ai) | **Muhammed Enes Kara** · **Takım kaptanı** (teslimi yapar) · Veri setleri: EPİAŞ verisi, analiz, tahmin modeli, otomatik güncelleme |
-| [@hasanemirkul9-coder](https://github.com/hasanemirkul9-coder) | **Hasan Emir Kul** · Sunum hazırlığı ve sunum; veri doğrulama, kod birleştirme ve çakışmalar |
+| [@hasanemirkul9-coder](https://github.com/hasanemirkul9-coder) | **Hasan Emir Kul** · Sunum hazırlığı ve sunum; veri doğrulama, kod birleştirme ve çakışmalar,genel denetim |
 | [@emirselahattindemirci78-max](https://github.com/emirselahattindemirci78-max) | **Emir Selahattin Demirci** · Uygulama ve fikir: proje fikri, uygulamanın içerik ve kullanım akışı |
 
 Kılavuzun önerdiği roller (problem sahibi, veri sorumlusu, YZ ve yazılım, tasarım ve anlatım) takımda yukarıdaki iş bölümüyle karşılandı. Takım kaptanı teslimi yapar.
