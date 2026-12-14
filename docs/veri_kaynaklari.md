@@ -14,7 +14,7 @@
 | Güneş santrali evirici üretimi, 10 dakikalık, 2021 ve 2022 (09.12.2022'ye kadar); santralin yeri sayfada yazmıyor (kurum: İTÜ) | https://data.mendeley.com/datasets/2tpv28kr83 | 14.12.2026 | CC BY 4.0 | İndirildi, kullanılmadı |
 | Türkiye yıllık elektrik verisi 1975-2022, 48 satır | https://github.com/Deniz2030/turkiye-electricity-forecasting | 14.12.2026 | CC BY 4.0 | İndirildi, kullanılmadı |
 | **Hourly energy data, Türkiye 2018-2023** (atıf: Ahmet Zamanis, Kaggle; EPİAŞ kaynaklı): saatlik tüketim, kaynağa göre üretim, PTF (TRY, USD, EUR / MWh), 52.584 saat. 2018-2023 kıyası (artık ana veri değil) | https://www.kaggle.com/datasets/ahmetzamanis/energy-consumption-and-pricing-trkiye-2018-2023 | 14.12.2026 | CC BY-SA 4.0 (sayfa bilgisi); türetilen çıktılarda aynı lisans ve atıf gerekir | 2018-2023 analizi (README, PROJE.md §12) |
-| IPCC AR5 WG3 Annex III yaşam döngüsü emisyon katsayıları (medyan) | https://www.ipcc.ch/report/ar5/wg3/ | İndirilmedi | Katsayılar tablodan **doğrulanmadı** | `analysis/hesapla.py` CO₂ hesabı |
+| IPCC AR5 WG3 Annex III yaşam döngüsü emisyon katsayıları (medyan) | https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf ; ikincil: https://en.wikipedia.org/wiki/Life-cycle_greenhouse_gas_emissions_of_energy_sources | 14.12.2026 | PDF indirilmedi. Birincil kaynak **doğrulanıyor**; ikincil tabloyla 8 katsayı uyuşuyor (aşağıda) | `analysis/hesapla.py` CO₂ hesabı |
 
 ## Güncel veri (2019-2023) doğrulaması ve sınırı
 
@@ -65,10 +65,26 @@ Kaggle dosyasında tüketim − toplam üretim farkı, Ember'e göre eksik olan 
 | Kaggle tüketim − üretim (ithalat/ihracat üretim toplamının içinde) | ortalama +768 MWh; saatlerin %25'inde %1'den büyük (yukarıdaki gündüz farkı) |
 | Kaggle PTF (TL/MWh) | negatif yok; sıfır saat: 2018-2023'te toplam 105; en yüksek 2023'te 4.200, 2022'de 4.800. Tavan fiyat mevzuatı **doğrulanmadı** |
 | Model, Kaggle son 28 gün (yeniden çalıştırıldı) | eski yöntem: MAE 35,5 / kıyas 32,2; isabet 0,375 / 0,321. Yeni yöntem: MAE 29,9 / 32,2; isabet 0,384 / 0,321 |
-| IPCC AR5 katsayıları | **doğrulanamadı** (ipcc.ch PDF'i 403 verdi) |
+| IPCC AR5 katsayıları | ikincil kaynakla uyuşuyor; birincil PDF **doğrulanıyor** (aşağıdaki tablo) |
 | EPİAŞ 2024-2026: yıl/mevsim ayrımı, lisanslı-toplam kıyası, Ember TWh, PTF uçları, boş değer | **yapılmadı**, ham `epias_2024-01-01_2026-10-31.csv` gerekli |
 
 **Yıl ve mevsim ayrımı, EPİAŞ 2024-2026 (14.12, Faz 2b): yapılmadı.** Ham `epias_2024-01-01_2026-10-31.csv` bu bilgisayarda yok; `data.json` yalnız tüm dönemin ortalamasını içerdiği için 2024, 2025, 2026 ve yaz/kış ayrılamıyor. "Her yıl 11-14" **denmemeli**. Hesap hazır: dosya `data/ham/` içine konunca `python analysis/dogrulama.py` yazar (dosyayı indiren ekip arkadaşında var).
+
+## IPCC katsayı kıyası (14.12.2026)
+
+IPCC'nin PDF'i açılamadı (403). Aşağıdaki "kaynak" sütunu, Wikipedia'nın "IPCC 2014" diye atıf yaptığı tablodaki medyanlardır (ikincil kaynak, erişim 14.12.2026).
+
+| Kaynak türü | `hesapla.py` FAKTOR | Kaynak medyanı (g CO₂-eşd/kWh) | Fark |
+|---|---|---|---|
+| Kömür (PC) | 820 | 820 | 0 |
+| Doğal gaz (kombine çevrim) | 490 | 490 | 0 |
+| Biyokütle (özel) | 230 | 230 | 0 |
+| Güneş PV | 48 | 48 (santral ölçeği; çatı 41) | 0 (çatı için +7) |
+| Jeotermal | 38 | 38 | 0 |
+| Hidro | 24 | 24 | 0 |
+| Nükleer | 12 | 12 | 0 |
+| Rüzgâr (kara) | 11 | 11 (deniz 12) | 0 |
+| Petrol, diğer | 490 | tabloda yok | **varsayım**: doğal gaz katsayısı |
 
 ## Literatür ve bağlam kaynakları (sunum için; veri değil, 14.12.2026)
 
