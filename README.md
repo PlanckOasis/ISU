@@ -14,19 +14,19 @@ Açık iklim verisini analiz edip yapay zekâyı sorumlu kullanarak, Görev Kart
 - Ürün: **Yeşil Saat**. Ayrıntılar [PROJE.md](PROJE.md)'de.
 - Tematik alan: TA-1 Temiz Enerji Dönüşümü
 - Görev Kartı: **İSÜ tarafından iptal edildi** (yarışma günü son güncelleme). Problem, TA-1 kapsamında takımın kendi tanımıdır ([PROJE.md](PROJE.md)).
-- Problem cümlesi: Elektriğin en ucuz saati ile en az CO₂ salan saati aynı değil: veriye göre 2023'te en ucuz saat öğlen (12.00), en düşük CO₂ saatleri akşam. Evler ve okullar hangisini seçtiğini bilmiyor.
+- Problem cümlesi: Elektriğin hem en az CO₂ salan hem de toptan fiyatı en ucuz saatleri öğlen (2024–2026 verisi), ama çamaşır, bulaşık, şarj gibi işler çoğu zaman pahalı ve daha kirli akşam saatlerine kalıyor. Evler ve okullar bunu görmüyor.
 - Esas sorun: Yenilenebilir enerji depolanamıyor ve şebekede arz-talep dengesi her an sağlanmak zorunda. Bu yüzden yenilenebilir enerjiden tam verimle yararlanılamıyor ([PROJE.md](PROJE.md), "Fikrin net tanımı").
 - Hedef kitle: vatandaşlar. İlk örnek kullanıcı: lise öğrencisi ve ailesi; ikinci kullanıcı okul yönetimi.
 - Çözüm (takım tanımı): Vatandaşlara, enerji kullanımlarını hangi saatlerde düzenlerlerse yenilenebilir enerjinin daha verimli kullanılacağını gösteren site. Site üç şey gösterir: evin saatlik kullanımı (anlatılan alışkanlıklardan çıkarılır), her saatte elektriğin yenilenebilir ve fosil payı (gerçek veriden), yenilenebilir üretimin en yüksek olduğu saatler. Bir YZ asistanı alışkanlıkları eleştirip daha yeşil saatler önerir.
 - Prototipte şu an çalışan: saat bazında CO₂ yoğunluğunu ve toptan elektrik fiyatını (PTF) yan yana gösteren, kullanıcıya işini hangi ölçüte göre (CO₂ / fiyat) kaydıracağını seçtiren tek ekran.
-- Demoda gösterilecek akış: (1) üstteki bulgu cümlesi, (2) 2023 CO₂ + PTF grafiği, (3) cihaz hesabında 19.00 için "Fiyat" seçilir: 1 kWh'yi 12.00'ye almak toptan fiyatla 0,95 TL ucuz ama 21 g CO₂ fazla, (4) sınır notları ve doğrulama kartı.
+- Demoda gösterilecek akış: (1) üstteki bulgu cümlesi, (2) 2024–2026 CO₂ + PTF grafiği, (3) cihaz hesabında 19.00 için 1 kWh'yi 12.00'ye almak: 52 g CO₂ daha az ve toptan fiyatla 1,73 TL daha ucuz, (4) sınır notları ve doğrulama kartı.
 
 ## Sonuçlar ve sınırlar
-Veri: Kaggle "Hourly energy data, Türkiye 2018-2023" (CC BY-SA 4.0, Ahmet Zamanis).
-- 2023 saatlik ortalama: en ucuz saat 12.00 (1.731 TL/MWh), en pahalı 20.00 (2.681 TL/MWh); en düşük CO₂ saatleri 18, 19, 20, 22. CO₂ farkı küçük (417-477 g/kWh).
-- Son 28 gün tahmini: model MAE 35,5 g/kWh, "dünkü aynı saat" kıyası 32,2. **Model kıyastan iyi değil.** Yeşil saat isabeti 0,375 / 0,321.
-- Veride çatı/lisanssız güneş yok (2023: 3,8 TWh; Ember 18,4 TWh).
-- PTF toptan fiyattır; tek zamanlı tarifedeki ev bu farkı kazanmaz.
+Veri: EPİAŞ Şeffaflık Platformu, 01.01.2024 – 31.10.2026 saatlik lisanslı + lisanssız üretim ve PTF (ekip arkadaşı indirdi, `analysis/epias_indir.py`; bkz. [docs/veri_kaynaklari.md](docs/veri_kaynaklari.md)).
+- Saatlik ortalama: en ucuz saat 12.00 (1.357 TL/MWh), en pahalı 20.00 (3.118 TL/MWh); en düşük CO₂ saatleri 11.00–14.00 (12.00: 323 g/kWh, 19.00: 376 g/kWh). **Ucuz saat ile yeşil saat örtüşüyor.**
+- Son 28 gün tahmini: model MAE 39,8 g/kWh, "dünkü aynı saat" kıyası 26,5. **Model MAE'de kıyastan iyi değil.** Yeşil saat isabeti 0,839 / 0,732 (model daha iyi).
+- Önceki sonuç (Kaggle 2023, yalnız lisanslı santraller): en ucuz saat 12.00, en düşük CO₂ saatleri akşamdı. Lisanssız güneş eklenince bu bulgu tersine döndü.
+- PTF toptan fiyattır; tek zamanlı tarifedeki ev bu farkı kazanmaz. TL değerleri birkaç yılın ortalamasıdır, enflasyondan etkilenir.
 
 > Repo şimdilik gizli; teslimden önce public yapılacak.
 

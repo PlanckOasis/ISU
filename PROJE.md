@@ -30,7 +30,7 @@
 
 Elektriğin hangi kaynaktan geldiği gün içinde saat saat değişir. Güneşli öğlen ya da rüzgârlı gece saatlerinde şebekedeki elektriğin büyük kısmı yenilenebilirdir ("yeşil saat"); akşam pik saatlerinde ise doğal gaz ve kömür payı artar. Para gibi düşün: aynı kWh'yi **doğru saatte** harcarsan hem daha az CO₂ salarsın hem de çoğu zaman daha ucuza gelir.
 
-- **Veri bulgusu (14.12, Kaggle 2023):** en ucuz saat ile en düşük CO₂ saati aynı değil (§12). Ürünün ana mesajı bu çelişki; aşağıdaki "öğlen/rüzgârlı gece yeşil, akşam fosil" varsayımı bu veride doğrulanmadı.
+- **Veri bulgusu (güncel, EPİAŞ 2024–2026, lisanssız güneş dahil):** en ucuz saat 12.00 ve en düşük CO₂ saatleri 11.00–14.00; ikisi örtüşüyor (§12). Yukarıdaki "öğlen yeşil" varsayımı bu veride doğrulandı. Daha önceki "örtüşmüyor" sonucu (Kaggle 2023) yalnız lisanslı santralleri içeriyordu.
 - **Ne yapar:** Türkiye'nin saatlik üretim verisinden her saatin yeşillik oranını ve tahmini CO₂ yoğunluğunu (g CO₂/kWh) hesaplar; yarın için "yeşil saatleri" önerir.
 - **Kullanıcıya ne söyler:** "Çamaşır makinesini 19.00 yerine 13.00'te çalıştırırsan ~X g CO₂ ve ~Y TL tasarruf" (X, Y veriden hesaplanır).
 - ~~**Davranış değişimi (oyunlaştırma):** yeşil saatte yapılan iş için puan, seri (streak) ve rozet. Okul/sınıf ölçeğinde toplam tasarruf panosu.~~ → Kesin kurallar §15 Sayfa 3. Okul panosu prototipte yok.
@@ -41,7 +41,7 @@ Elektriğin hangi kaynaktan geldiği gün içinde saat saat değişir. Güneşli
 
 | Veri | İçerik | Not |
 |------|--------|-----|
-| Hourly energy data, Türkiye 2018-2023 (Kaggle) | Saatlik tüketim, kaynak türüne göre üretim, fiyat (PTF) | Ana veri. Organizatör ortak klasöründe olabilir |
+| Hourly energy data, Türkiye 2018-2023 (Kaggle) | Saatlik tüketim, kaynak türüne göre üretim, fiyat (PTF) | 2018-2023 kıyası (yalnız lisanslı santraller). Güncel ana veri: EPİAŞ 2024–2026, aşağıdaki satır |
 | EPİAŞ Şeffaflık Platformu | Saatlik gerçek zamanlı üretim, PTF | Canlıya alma için kaynak. Kullanım koşulları kontrol edilecek |
 | IPCC AR5 (WG3, Annex III) yaşam döngüsü emisyon katsayıları | g CO₂-eşd/kWh, medyan: kömür 820, doğal gaz 490, biyokütle 230, güneş 41–48, jeotermal 38, hidro 24, nükleer 12, rüzgâr 11–12 | Kaynak tabloda doğrulanıp `docs/veri_kaynaklari.md`'ye yazılacak |
 
@@ -63,7 +63,8 @@ Elektriğin hangi kaynaktan geldiği gün içinde saat saat değişir. Güneşli
 - Verinin **son 2–4 haftası test** olarak ayrılır, tahmin yalnızca önceki veriden yapılır.
 - Ölçüt: **MAE** (CO₂ yoğunluğu, g/kWh) ve "yeşil saat isabeti" (önerilen saatlerin gerçekten en yeşil saatler arasında olma oranı).
 - Basit bir kıyas (baseline): "dünkü aynı saat". Model bundan iyi değilse açıkça söylenir.
-- **Sonuç (Kaggle 2018-2023, son 28 gün):** §4.5 tahmini kıyastan **iyi değil** (MAE 35,5 / 32,2 g/kWh; isabet 0,375 / 0,321).
+- **Sonuç (EPİAŞ 2024–2026, son 28 gün):** §4.5 tahmini MAE'de kıyastan **iyi değil** (39,8 / 26,5 g/kWh); yeşil saat isabeti daha iyi (0,839 / 0,732).
+- **Önceki sonuç (Kaggle 2018-2023, son 28 gün):** §4.5 tahmini kıyastan **iyi değil** (MAE 35,5 / 32,2 g/kWh; isabet 0,375 / 0,321).
 - Sonuç sayıları sunuma ve README'ye girer; uydurulmaz, çalıştırılmadıysa "doğrulanmadı" yazılır.
 
 ## 6. Mimari
@@ -153,8 +154,8 @@ Kesin eşleşme README "Ekip" tablosuna yazılır.
 ## 12. Veriyle doğrulanacak iddialar
 
 Sunumda bu iddialar ancak doğrulanırsa ve kaynağı `docs/veri_kaynaklari.md`'ye yazılırsa kullanılır (8.2d):
-- [x] **"Sabah daha yeşil."** **Çürütüldü** (Kaggle 2023): 06-10 arası 455, 11-15 arası 433, 17-21 arası 418 g CO₂/kWh. Sınır: veride çatı güneşi yok.
-- [x] **"Akşam pikinde fosil payı artar."** **Çürütüldü** (Kaggle 2023): fosil payı 06-10 %62,1, 11-15 %59,5, 17-21 %58,7. Aynı sınır: çatı güneşi yok.
+- [x] **"Sabah daha yeşil."** **Çürütüldü, en yeşil dilim öğlen** (EPİAŞ 2024–2026): 06-10 arası 381, 11-15 arası 328, 17-21 arası 373 g CO₂/kWh. (Kaggle 2023, lisanssız güneş yok: 455 / 433 / 418.)
+- [x] **"Akşam pikinde fosil payı artar."** **Öğlene göre doğrulandı** (EPİAŞ 2024–2026): yenilenebilir payı 06-10 %49,5, 11-15 %57,3, 17-21 %48,0. (Kaggle 2023, lisanssız güneş yok: fosil payı %62,1 / %59,5 / %58,7, yani çürütülmüştü.)
 - [ ] **"Fazla yenilenebilir enerji boşa gidiyor."** Kaynak gerekir. Aday: EPİAŞ'ın yük atma (YAT) talimatları ya da ilgili bir rapor. Bulunamazsa "boşa gidiyor" yerine "en çok bu saatlerde var" denir.
 - [ ] **Sancaktepe'deki rüzgâr türbinleri:** Kaynakla doğrulanmadan sunuma girmez. Ayrıca veri **Türkiye geneli**dir; ilçe düzeyinde üretim verisi yoktur. İlçe yalnızca kullanıcı bağlamı ve pilot bölge olarak kullanılır.
 
