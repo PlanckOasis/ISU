@@ -26,14 +26,18 @@ export function sayfaEvim(el: HTMLElement, v: Veri) {
           <div><span>Günlük CO₂</span><b>${fmt(o.co2_g)} g</b></div>
         </div>
         <div class="uyari">Cihaz güçleri tahmini değerlerdir (kaynak: takım notu, doğrulanmadı). Şebeke verisi Türkiye ortalamasıdır.</div>
-        <div class="satir profil" style="margin-top:16px"><label>Hazır profil
-          <select id="profil">${Object.entries(PROFILLER).map(([k, p]) => `<option value="${k}" ${durum.profil===k?"selected":""}>${p.ad}</option>`).join("")}</select></label>
-          <button class="eylem ikincil" id="yukle">Yükle</button><button class="eylem ikincil" id="temiz">Boşalt</button></div>
+        <div class="satir profil" style="margin-top:16px">
+          ${Object.entries(PROFILLER).map(([k,p])=>`<button data-profil="${k}">${p.ad.replace("Örnek: ","")}</button>`).join("")}
+          <button id="temiz">Boşalt</button>
+        </div>
         </div><div>
         <h3>Cihaz ekle</h3>
-        <div class="satir ekleme"><select id="cihaz" aria-label="Cihaz">${durum.cihazlar.map((c) => `<option value="${c.id}">${c.ad} (${fmt(c.kw,2)} kW)</option>`).join("")}</select>
-          <label>Başlangıç <input id="bas" type="number" min="0" max="23" value="19" style="width:70px"></label>
-          <label>Süre (saat) <input id="sure" type="number" min="0.5" max="12" step="0.5" value="2" style="width:70px"></label>
+        <div class="cihaz-sec" role="group" aria-label="Cihaz seç">
+          ${durum.cihazlar.map((c,i)=>`<button data-cihaz="${c.id}" aria-pressed="${i===0}">${c.ad}<small>${fmt(c.kw,2)} kW</small></button>`).join("")}
+        </div>
+        <div class="satir ekleme">
+          <label>Başlangıç <output for="bas"></output><input id="bas" type="range" min="0" max="23" value="19"></label>
+          <label>Süre <output for="sure"></output><input id="sure" type="range" min="0.5" max="12" step="0.5" value="${durum.cihazlar[0].sure_saat}"></label>
           <button class="eylem" id="ekle">Ekle</button></div>
         <table><tr><th>Cihaz</th><th>Başlangıç</th><th>Süre</th><th>kWh</th><th></th></tr>
         ${durum.isler.map((i, n) => `<tr><td>${i.cihaz.ad}</td><td class="m">${sa(i.baslangic)}</td><td class="m">${fmt(i.sure, 1)} sa</td><td class="m">${fmt(i.cihaz.kw * i.sure, 2)}</td><td><button data-sil="${n}" aria-label="${i.cihaz.ad} sil">Sil</button></td></tr>`).join("") || `<tr><td colspan="5" class="not">Henüz iş yok.</td></tr>`}</table>
@@ -61,11 +65,29 @@ export function sayfaEvim(el: HTMLElement, v: Veri) {
       { type: "line", label: "Şebeke yenilenebilir pay (%)", data: v.ortalama_saatlik.map((s) => +(s.yesil_oran * 100).toFixed(1)), borderColor: YESIL, tension: .3, yAxisID: "y1" }] },
       options: { scales: { y: { beginAtZero: true, title: { display: true, text: "kWh" } }, y1: { position: "right", min: 0, max: 100, grid: { drawOnChartArea: false }, title: { display: true, text: "%" } } } } });
     const q = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
-    q("#yukle").onclick = () => { profilYukle(q<HTMLSelectElement>("#profil").value); ciz(); };
+    el.querySelectorAll<HTMLButtonElement>("[data-profil]").forEach(b=>b.onclick=()=>{profilYukle(b.dataset.profil!);ciz();});
     q("#temiz").onclick = () => { durum.isler = []; ciz(); };
-    q<HTMLSelectElement>("#cihaz").onchange = (e) => { const c = durum.cihazlar.find((x) => x.id === (e.target as HTMLSelectElement).value)!; q<HTMLInputElement>("#sure").value = String(c.sure_saat); };
+    const bas=q<HTMLInputElement>("#bas"), sure=q<HTMLInputElement>("#sure");
+    const goster=()=>{
+      const saat=sa(+bas.value), uzunluk=fmt(+sure.value,Number.isInteger(+sure.value)?0:1)+" saat";
+      q("output[for=bas]").textContent=saat;
+      q("output[for=sure]").textContent=uzunluk;
+      bas.setAttribute("aria-valuetext",saat);
+      sure.setAttribute("aria-valuetext",uzunluk);
+    };
+    bas.oninput=sure.oninput=goster;
+    goster();
+    const dugmeler=el.querySelectorAll<HTMLButtonElement>("[data-cihaz]");
+    let cihaz=durum.cihazlar[0];
+    dugmeler.forEach((b,i)=>b.onclick=()=>{
+      cihaz=durum.cihazlar[i];
+      dugmeler.forEach(d=>d.setAttribute("aria-pressed",String(b===d)));
+      sure.value=String(cihaz.sure_saat);
+      b.scrollIntoView({block:"nearest",inline:"center"});
+      goster();
+    });
     q("#ekle").onclick = () => {
-      const c = durum.cihazlar.find((x) => x.id === q<HTMLSelectElement>("#cihaz").value)!;
+      const c = cihaz;
       const b = Math.floor(Math.min(23, Math.max(0, +q<HTMLInputElement>("#bas").value || 0))), s = Math.min(12, Math.max(0.5, +q<HTMLInputElement>("#sure").value || c.sure_saat));
       durum.isler.push({ cihaz: c, baslangic: b, sure: s }); ciz();
     };

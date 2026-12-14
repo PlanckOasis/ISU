@@ -1,6 +1,7 @@
 import type { Veri } from "./veri";
 import { SAATLER, YESIL, SICAK, MENEKSE, fmt, grafik, sa, co2Renk } from "./ortak";
 import { kadranCiz } from "./kadran";
+import { reduce } from "./ortak";
 import { animasyon } from "./hareket";
 import { sinirlarHtml } from "./sinirlar";
 import { hikayeHtml, hikayeKur } from "./hikaye";
@@ -17,31 +18,32 @@ export function sayfaYesil(el: HTMLElement, v: Veri) {
   const satir = (ad: string, d: typeof d28) =>
     `<tr><td>${ad}</td><td class="m">${fmt(d.model.mae_g_kwh, 1)}</td><td class="m">${fmt(d.baseline.mae_g_kwh, 1)}</td><td class="m">%${fmt(d.model.yesil_saat_isabeti * 100)}</td><td class="m">%${fmt(d.baseline.yesil_saat_isabeti * 100)}</td></tr>`;
   el.innerHTML = `
-    <section class="ekran hero"><div class="manzara" aria-hidden="true"></div><div class="ic hero-ic">
-      <div class="ana-metin">
-        <h1>En yeşil saatler<span class="zaman"><span id="aralik" aria-live="polite"></span>
-          <svg class="kalem" viewBox="0 0 500 34" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M4 24Q192 -5 495 12Q292 3 65 30M55 22Q217 0 454 11"/>
-          </svg></span></h1>
-        <p class="buyuk" id="aciklama"></p>
-        <div class="eylemler">
-          <button class="eylem" id="etki">Etkiyi hesapla</button>
-          <button id="eve"><svg viewBox="0 0 24 24"><path d="M3 10l9-8 9 8v11h-7v-7h-4v7H3Z"/></svg>Evimi incele</button>
+    <section class="ekran radyo">
+      <div id="kadran"></div>
+      <div class="istasyon">
+        <div class="istasyon-bas">
+          <h1>En temiz aralık <strong id="aralik" aria-live="polite"></strong></h1>
+          <div class="mod" role="group" aria-label="Grafik verisi"><button data-mod="ort" aria-pressed="true">Genel ortalama</button><button data-mod="yarin" aria-pressed="false">Tahmin</button></div>
         </div>
-        <p class="kaynak"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg><span id="donem"></span></p>
+        <div id="serit-yeri"></div>
+        <div class="istasyon-alt">
+          <div><p id="aciklama"></p><p id="donem"></p></div>
+          <div class="radyo-aksiyon"><button id="eve">Evimi incele</button><button class="eylem" id="etki">Etkiyi hesapla</button></div>
+        </div>
       </div>
-      <div class="saat-alani">
-        <div class="grafik-bas"><h2>Karbon yoğunluğu</h2><div class="mod" role="group" aria-label="Grafik verisi"><button data-mod="ort" aria-pressed="true">Genel ortalama</button><button data-mod="yarin" aria-pressed="false">Tahmin</button></div></div>
-        <div class="kadran" id="kadran"></div>
-        <div class="lejant"><span>Düşük CO₂</span><span>Orta</span><span>Yüksek CO₂</span></div>
-      </div>
-    </div></section>
+    </section>
     <section class="ekran etki" id="hesap"><div class="ic">
       <h2>Saati değiştirince ne olur?</h2>
       <div class="iki-sutun"><div>
-          <div class="satir"><label>kWh <input id="kwh" type="number" min="0.1" step="0.1" value="1" style="width:80px"></label>
-            <label>Şu an <select id="sec">${ort.map((s) => `<option value="${s.saat}" ${s.saat === 19 ? "selected" : ""}>${sa(s.saat)}</option>`).join("")}</select></label>
-            <label>Ölçüt <select id="olcut"><option value="co2">En düşük CO₂</option><option value="fiyat">En ucuz (PTF)</option></select></label></div>
+          <div class="ayarlar">
+            <label>Ne zaman kullanıyorsun?<output for="sec"></output>
+              <input id="sec" type="range" min="0" max="23" step="1" value="${v.etki_1_kwh?.eski_saat ?? 19}">
+            </label>
+            <label>Ne kadar elektrik?<input id="kwh" type="number" min="0.1" step="0.1" value="1" aria-label="Tüketim, kWh"><span>kWh</span>
+              <input id="miktar" type="range" min="0.1" max="10" step="0.1" value="1" aria-label="Tüketimi kaydır">
+            </label>
+            <div class="olcutler"><label><input type="radio" name="olcut" value="co2" checked>Daha az CO₂</label><label><input type="radio" name="olcut" value="fiyat">Düşük toptan fiyat</label></div>
+          </div>
           <p id="sonuc" aria-live="polite" class="buyuk"></p>
           <p class="not">TL toptan piyasa fiyatıdır (PTF), faturan değil. ${v.veri_araligi[0].slice(0, 4)}–${v.veri_araligi[1].slice(0, 4)} saatlik ortalamasıyla hesaplanır.</p>
       </div><div>
@@ -81,16 +83,13 @@ export function sayfaYesil(el: HTMLElement, v: Veri) {
     el.querySelectorAll<HTMLButtonElement>("[data-mod]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mod === m)));
     const saatler = tahmin ? y.yesil_saatler : v.ortalama_yesil_saatler;
     el.querySelector("#aralik")!.textContent = aralik(saatler).replace("–"," – ");
-    el.querySelector("#aciklama")!.textContent = tahmin
-      ? `${tarih(y.tarih)} tahminine göre Türkiye’de elektrik üretiminin karbon yoğunluğu bu saatlerde en düşük.`
-      : "Türkiye’de elektriğin karbon yoğunluğu bu aralıkta en düşük. Çamaşır makinenin zamanlayıcısını bu saatlere ayarlayabilirsin.";
     el.querySelector("#donem")!.textContent = tahmin ? `EPİAŞ verileriyle tahmin · ${tarih(y.tarih)}` : `EPİAŞ · ${v.veri_araligi.map(tarih).join(" – ")}`;
     kadranCiz(kad, { co2: tahmin ? y.co2 : ort.map(s => s.co2), yesil: tahmin ? [] : ort.map(s => s.yesil_oran), yesilSaatler: saatler });
   };
   el.querySelector<HTMLButtonElement>("#eve")!.onclick = () => document.querySelector<HTMLButtonElement>("[data-s=evim]")!.click();
   el.querySelector<HTMLButtonElement>("#etki")!.onclick = () => {
-    el.querySelector("#hesap")!.scrollIntoView();
-    el.querySelector<HTMLInputElement>("#kwh")!.focus({preventScroll:true});
+    el.querySelector("#hesap")!.scrollIntoView({behavior:reduce()?"instant":"smooth"});
+    el.querySelector<HTMLInputElement>("#sec")!.focus({preventScroll:true});
   };
   modCiz(durum.tahmin ? "yarin" : "ort");
   el.querySelectorAll<HTMLButtonElement>("[data-mod]").forEach((b) => (b.onclick = () => {
@@ -98,9 +97,11 @@ export function sayfaYesil(el: HTMLElement, v: Veri) {
   }));
 
   const hesapla = () => {
-    const kwh = +(el.querySelector<HTMLInputElement>("#kwh")!.value) || 0, sec = +el.querySelector<HTMLSelectElement>("#sec")!.value;
+    const kwh = +(el.querySelector<HTMLInputElement>("#kwh")!.value) || 0, sec = +el.querySelector<HTMLInputElement>("#sec")!.value;
+    el.querySelector("output[for=sec]")!.textContent=sa(sec);
+    el.querySelector("#sec")!.setAttribute("aria-valuetext",sa(sec));
     if (kwh <= 0) { el.querySelector("#sonuc")!.textContent = "Sıfırdan büyük bir tüketim gir."; return; }
-    const olcut = el.querySelector<HTMLSelectElement>("#olcut")!.value;
+    const olcut = el.querySelector<HTMLInputElement>("[name=olcut]:checked")!.value;
     const hedef = ort.reduce((a, b) => ((olcut === "fiyat" ? b.fiyat < a.fiyat : b.co2 < a.co2) ? b : a));
     const donem = v.veri_araligi.map(t => t.slice(0,4)).join("–");
     const g = kwh * (ort[sec].co2 - hedef.co2), tl = (kwh * (ort[sec].fiyat - hedef.fiyat)) / 1000;
@@ -109,7 +110,10 @@ export function sayfaYesil(el: HTMLElement, v: Veri) {
       ? `${sa(sec)} zaten ${olcut === "fiyat" ? "en ucuz" : "en düşük CO₂'li"} saat.`
       : `${sa(sec)} yerine ${sa(hedef.saat)}: <strong class="mono">${fmt(Math.abs(g), 1)} g</strong> CO₂ ${g >= 0 ? "daha az" : "DAHA FAZLA"}, toptan fiyatla <strong class="mono">${fmt(Math.abs(tl), 2)} TL</strong> <small class="not">(${donem})</small> ${tl >= 0 ? "daha ucuz" : "DAHA PAHALI"}.${c}`;
   };
-  ["#kwh", "#sec", "#olcut"].forEach((s) => el.querySelector(s)!.addEventListener("input", hesapla));
+  const miktar = el.querySelector<HTMLInputElement>("#miktar")!, sayi = el.querySelector<HTMLInputElement>("#kwh")!;
+  miktar.oninput=()=>{ sayi.value=miktar.value; hesapla(); };
+  sayi.oninput=()=>{ miktar.max=String(Math.max(10,+sayi.value)); miktar.value=sayi.value; hesapla(); };
+  el.querySelectorAll("#sec, [name=olcut]").forEach(b=>b.addEventListener("input",hesapla));
   hesapla();
   animasyon(el);
   hikayeKur(el);

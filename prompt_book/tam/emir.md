@@ -1885,3 +1885,33 @@ A very wide panoramic 3:1 editorial photographic landscape for a website footer,
 Saat grafiği, cam sekmeler ve gerçek fotoğraf hazır. Planlayıcı’yı arayüzden gizledim. Kod GitHub’a gönderildi.
 
 Derleme ve 320–1440 px arasındaki beş ekran testi geçti. Fiziksel telefon titreşimini ve canlı yayını doğrulamadım.
+
+## E81
+
+**Prompt**
+
+sayfalar arası geçişler yok ayrıca renk seçimleri çok kötü unutulmaz olmalı gerçekten rehberde sana 137 derece hikayesi anlatılmıştır ayrıca bunu halk kullanacak kullanım çok kolay iyi olmalı seçenek değil de kaydırma falan
+
+renkler kötüüü
+
+yeşile bağlı kalamayabilirsin
+
+tamamen yeniden yap artık her ai aynı tasarımı yapıyor
+
+insanların gözüne itap etmiyor kullanım kolaylığı sağlamamışsın bu sıkıntı ayrıca artık şöyle yerleşimlerden böyle fontlardan kurtulabailirsin direk kurtul lütfen
+
+cesur ol
+
+direk kafana kontak atıp sadece repodan yeniden öğrenip sonra tasarımın nasıl yapılacağını öğrenip de yapabilirsin
+
+instangram dan çok bak ordakiler iyi yapıyor
+
+hızlıı oll
+
+**Nihai yanıt**
+
+[**Yeni Yeşil Saat’i aç**](http://localhost:5274/)
+
+Saat şeridini kaydırınca en temiz saatle aradaki CO₂ farkını görebilirsin. Evim’de başlangıç saatini ve süreyi de kaydırarak ayarlayabilirsin.
+
+Derleme ve beş ekran genişliğindeki kontroller geçti. GitHub güncel. Instagram profillerine erişemediğim için gönderdiğin ekran görüntüsünü kullandım.

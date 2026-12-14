@@ -19,7 +19,7 @@ Açık iklim verisini analiz edip yapay zekâyı sorumlu kullanarak, Görev Kart
 - Esas sorun: Yenilenebilir enerji depolanamıyor ve şebekede arz-talep dengesi her an sağlanmak zorunda. Bu yüzden yenilenebilir enerjiden tam verimle yararlanılamıyor ([PROJE.md](PROJE.md), "Fikrin net tanımı").
 - Hedef kitle: vatandaşlar, yani evinde elektrik kullanan herkes (takım kararı; okul yönetimi hedef kitleden çıkarıldı).
 - Çözüm (takım tanımı): Vatandaşlara, enerji kullanımlarını hangi saatlerde düzenlerlerse yenilenebilir enerjinin daha verimli kullanılacağını gösteren site. Site üç şey gösterir: evin saatlik kullanımı (anlatılan alışkanlıklardan çıkarılır), her saatte elektriğin yenilenebilir ve fosil payı (gerçek veriden), yenilenebilir üretimin en yüksek olduğu saatler. Bir YZ asistanı alışkanlıkları eleştirip daha yeşil saatler önerir.
-- Prototipte çalışan: 3 sekmeli site. **Yeşil saatler:** 24 saatlik CO₂ kadranı, yarının tahmini, CO₂ ve toptan fiyat grafiği, doğrulama kartı, 40 evlik kasaba simülasyonu (sentetik). **Evim:** alışkanlıktan saatlik tüketim ve üç zamanlı tarife. **Planlayıcı:** iş listesi, müsait olunmayan saatler, YZ ile doldurma kutusu, anlık plan, puan ve rozetler.
+- Prototipte iki sekme açık. **Yeşil saatler** etkileşimli saat şeridini, tarihli tahmini, etki hesabını, grafikleri ve kasaba simülasyonunu gösterir. **Evim** cihaz kullanımını ve üç zamanlı tarifeyi hesaplar. Planlayıcı kodu korunuyor, arayüzde kapalı.
 - Demoda gösterilecek akış: (1) kadranda yarının yeşil saatleri, (2) 19.00 yerine 12.00: 1 kWh başına 52 g CO₂ ve toptan fiyatla 1,73 TL daha az, (3) Planlayıcı'da günü bir cümleyle yazıp planı görmek, (4) doğrulama kartı ve sınır notları.
 
 ## Sonuçlar ve sınırlar
