@@ -187,4 +187,12 @@
 - **Doğrulama / değişiklik:** API anahtarları bilerek GitHub'a konmadı; özel mesajla paylaşılacak.
 - **Commit:** `3155089`
 
+### R23 ★ · 14.12 13.00 · Faz 2b
+- **Amaç:** myRouter ile siteyi yayınlamanın yöntemini netleştirmek, sunucuyu bir deneme servisiyle sınamak, alan adını çözmek.
+- **Prompt:**
+  > bi de myrouter için nasıl bir sistem ile hazırlaması gerektiğini açıla rust zorunlu değil. biz de sunucuyu kullanabiliyor muyuz diye kontrol edelim. bir deneme servisi yükle. bi de domain konusunu nasıl yapabiliriz?
+- **Çıktı özeti:** myRouter servis şartnamesi okundu. Okul ağında SSH (22) kapalıydı; myRouter'ın 443 tüneliyle bağlanıldı. Önce basit bir HTTP deneme servisi, sonra Caddy ile HTTPS kuruldu; sslip.io adıyla Let's Encrypt sertifikası alındı ve site dışarıdan açıldı. PROJE.md §17: Caddy + Node tek kapsayıcı, Containerfile, manifest, alan adı seçenekleri.
+- **Doğrulama / değişiklik:** İlk kurulum "isolated network" ve "Unsafe unit directory" hatası verdi; ağ satırı eklendi, dizin izinleri 700 yapıldı. HTTP-01 doğrulaması kapıcı yüzünden çalışmayacağı için TLS-ALPN seçildi. Sunucu IP'si repoya yazılmadı.
+- **Commit:** `0d03b47`
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
