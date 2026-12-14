@@ -36,6 +36,12 @@ def test_mendeley_sutunlari():
                  "rsh_market": "hidro", "ror_market": "hidro", "solar_resm": "gunes", "MCP_TL": "fiyat"}
 
 
+def test_epias_gercek_zamanli_sutunlari():
+    """EPİAŞ realtime-generation alan adları: güneş "sun", ithal kömür "importCoal"."""
+    e = sutun_esle(["date", "total", "naturalGas", "dammedHydro", "importCoal", "sun", "importExport"])
+    assert e == {"naturalGas": "dogalgaz", "dammedHydro": "hidro", "importCoal": "komur", "sun": "gunes"}
+
+
 def test_turkce_csv_okuma():
     metin = "Tarih;Saat;Doğal Gaz;Rüzgar;Toplam\n01.01.2023;00:00;1.000,5;500,5;1.501\n01.01.2023;01:00;800;700;1500\n"
     with tempfile.TemporaryDirectory() as d:

@@ -11,7 +11,7 @@ import pandas as pd
 
 # Sıra önemli: "biogas" önce biyokütleye, "natural gas" sonra doğal gaza düşmeli.
 KURALLAR = [
-    ("komur", ["importedcoal", "imported coal"]),  # "import" (ithalat) kuralından önce
+    ("komur", ["importedcoal", "imported coal", "importcoal"]),  # "import" (ithalat) kuralından önce
     ("hidro", ["rsh_", "ror_"]),  # Mendeley: barajlı (rsh) ve akarsu (ror)
     ("_atla", ["toplam", "total", "uluslararasi", "international", "ithalat", "ihracat", "import", "export"]),
     ("tuketim", ["tuketim", "consumption", "demand", "talep", "load"]),
@@ -45,6 +45,9 @@ def sutun_esle(sutunlar):
     piyasa_var = any(n.endswith("_market") for n in adlar)
     for s, n in zip(sutunlar, adlar):
         if piyasa_var and n.endswith("_resm") and "solar" not in n:
+            continue
+        if n == "sun":  # EPİAŞ realtime-generation güneş alanı
+            esleme[s] = "gunes"
             continue
         for hedef, anahtarlar in KURALLAR:
             if any(k in n for k in anahtarlar):
