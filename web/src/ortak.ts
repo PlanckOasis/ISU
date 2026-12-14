@@ -17,3 +17,12 @@ export function grafik(canvas: HTMLCanvasElement, cfg: any) {
   const c = new Chart(canvas, { ...cfg, options: { responsive: true, maintainAspectRatio: false, ...cfg.options } });
   acik.push(c); return c;
 }
+
+/** CO₂ değerini yeşil → kehribar → kızıl renge çevirir (0 = en temiz). Kadranla aynı ölçek. */
+const hexRgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+export function co2Renk(c: number, mn: number, mx: number) {
+  const t = Math.min(1, Math.max(0, (c - mn) / (mx - mn || 1)));
+  const [a, b, u] = t < 0.5 ? [css("--yesil"), css("--kehribar"), t * 2] : [css("--kehribar"), css("--kizil"), (t - 0.5) * 2];
+  const A = hexRgb(a), B = hexRgb(b);
+  return `rgb(${A.map((x, i) => Math.round(x + (B[i] - x) * u)).join(",")})`;
+}

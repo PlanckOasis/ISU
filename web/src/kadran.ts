@@ -14,7 +14,12 @@ function dilimYolu(h: number) {
 export interface KadranDurum { co2: number[]; yesil: number[]; yesilSaatler: number[] }
 export function kadranCiz(el: HTMLElement, d: KadranDurum) {
   const mn = Math.min(...d.co2), mx = Math.max(...d.co2), simdi = new Date().getHours();
-  const renk = (c: number) => `color-mix(in oklch, var(--yesil) ${Math.round((1 - (c - mn) / (mx - mn || 1)) * 100)}%, var(--fosil))`;
+  const renk = (c: number) => {
+    const t = (c - mn) / (mx - mn || 1); // 0 = en temiz, 1 = en kirli
+    return t < 0.5
+      ? `color-mix(in oklch, var(--kehribar) ${Math.round(t * 200)}%, var(--yesil))`
+      : `color-mix(in oklch, var(--kizil) ${Math.round((t - 0.5) * 200)}%, var(--kehribar))`;
+  };
   const ys = new Set(d.yesilSaatler);
   const aralik = `${sa(Math.min(...d.yesilSaatler))}–${sa(Math.max(...d.yesilSaatler) + 1)}`;
   const etiket = [0, 3, 6, 9, 12, 15, 18, 21].map((h) => { const [x, y] = pt(R1 + 20, rad(h * 15 - 90 + 7.5)); return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle">${String(h).padStart(2, "0")}</text>`; }).join("");

@@ -1,5 +1,5 @@
 import type { Veri } from "./veri";
-import { SAATLER, YESIL, GRI, SICAK, MENEKSE, fmt, grafik, sa } from "./ortak";
+import { SAATLER, YESIL, SICAK, MENEKSE, fmt, grafik, sa, co2Renk } from "./ortak";
 import { kadranCiz } from "./kadran";
 import { animasyon } from "./hareket";
 import { sinirlarHtml } from "./sinirlar";
@@ -33,7 +33,7 @@ export function sayfaYesil(el: HTMLElement, v: Veri) {
       <h2>Saat saat CO₂ ve fiyat</h2>
       <div class="grafik-izgara">
         <div><div class="sarmal buyuk-grafik"><canvas id="g1"></canvas></div>
-          <p class="not">Yeşil çubuklar en düşük CO₂'li 4 saat. Çizgi: toptan fiyat (TL/MWh). EPİAŞ Şeffaflık Platformu, ${v.veri_araligi[0].slice(0, 10)} – ${v.veri_araligi[1].slice(0, 10)} saatlik ortalaması.</p></div>
+          <p class="not">Çubuk rengi CO₂'ye göre: yeşil temiz, kızıl kirli. Kesikli çizgi: toptan fiyat (TL/MWh). EPİAŞ Şeffaflık Platformu, ${v.veri_araligi[0].slice(0, 10)} – ${v.veri_araligi[1].slice(0, 10)} saatlik ortalaması.</p></div>
         <div class="yan-grafik">
           <div><h3>Yarın tahmini ve son gün</h3><div class="sarmal kucuk-grafik"><canvas id="g3"></canvas></div></div>
           <div><h3>Yenilenebilir pay (%)</h3><div class="sarmal kucuk-grafik"><canvas id="g2"></canvas></div><p class="not">Güneş, rüzgâr, hidro, jeotermal, biyokütle.</p></div>
@@ -76,8 +76,8 @@ export function sayfaYesil(el: HTMLElement, v: Veri) {
   animasyon(el);
 
   grafik(el.querySelector("#g1")!, { data: { labels: SAATLER, datasets: [
-      { type: "bar", label: "CO₂ (g/kWh)", data: ort.map((s) => s.co2), yAxisID: "y", backgroundColor: ort.map((s) => (v.ortalama_yesil_saatler.includes(s.saat) ? YESIL : GRI)) },
-      { type: "line", label: "PTF (TL/MWh)", data: ort.map((s) => s.fiyat), yAxisID: "y1", borderColor: SICAK, backgroundColor: SICAK, pointRadius: 2, tension: .3 }] },
+      { type: "bar", label: "CO₂ (g/kWh)", data: ort.map((s) => s.co2), yAxisID: "y", backgroundColor: ort.map((s) => co2Renk(s.co2, Math.min(...ort.map((x) => x.co2)), Math.max(...ort.map((x) => x.co2)))), borderRadius: 4 },
+      { type: "line", label: "PTF (TL/MWh)", data: ort.map((s) => s.fiyat), yAxisID: "y1", borderColor: "#C9D6CF", backgroundColor: "#C9D6CF", borderDash: [4, 4], pointRadius: 2, tension: .3 }] },
     options: { scales: { y: { beginAtZero: true, title: { display: true, text: "g CO₂/kWh" } }, y1: { beginAtZero: true, position: "right", grid: { drawOnChartArea: false }, title: { display: true, text: "TL/MWh" } }, x: { ticks: { maxTicksLimit: 12 } } } } });
   grafik(el.querySelector("#g2")!, { type: "line",
     data: { labels: SAATLER, datasets: [{ label: "Yenilenebilir pay (%)", data: ort.map((s) => +(s.yesil_oran * 100).toFixed(1)), borderColor: YESIL, backgroundColor: "oklch(52% 0.14 152 / 14%)", fill: true, tension: .3 }] },
