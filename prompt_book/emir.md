@@ -1,0 +1,440 @@
+# Prompt Book · Emir
+
+[← İçindekiler](../PROMPT_BOOK.md)
+
+- **Araç:** Claude (Anthropic) · Claude uygulaması proje sohbeti; işler Claude Code oturumlarına dağıtıldı.
+- **Kaynak:** promptlar Claude proje sohbetinin kaydından **birebir** kopyalandı; yazım hataları düzeltilmedi. Saatler İstanbul saati.
+- **Gizleme:** kişisel veri (ad-soyad) şartname 8.2ç gereği `[ad-soyad gizlendi]` ile değiştirildi. Başka değişiklik yok.
+- **★** = önemli prompt (şartname 8.2b'nin istediği en az 5 kayıt bunlardan seçilir).
+- Doğrulama alanında yapılmayan kontrol yazılmaz; "Yok" yazar.
+- Çıktı özetleri YZ'nin sohbetteki gerçek yanıtlarından kısaltıldı; tam metinler sohbet kaydındadır.
+
+## 13 Aralık 2026 · Açılış öncesi hazırlık
+
+**Açılış öncesi hazırlık (13.12.2026): kod, tasarım veya sunum üretilmedi.** Şartname 7.1ç ve kılavuz "konuyu önceden incelemek, kurulum ve deneme serbest" der.
+
+### E01 ★ · 13.12 20.54 · Hazırlık
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Organizatörün MCP sunucusunu kurmak, şartnameyi okumak, COP31 bağlamını araştırmak.
+- **Prompt:**
+  > selam olayı öğrenmen için söylüyorum biz A-Eye takımı olarak yarın yani 14 aralık pazartesigünü İstinye Üniversitesine gideceğiz kadıköy ilçe milli eğitim eğitim müdürlüğünün düzenlediği Cop31 temalı öğrenci hackathonuna katılacağız sana yarışma şartnamesini ve görevlilerin hazırladığı mcp belgesini klasörün içine koydum mcp yi kuruyonmu napıyorsun bilmiyorum ama yapman lazım sana yarışmadaki görevini şöyle açıklayım bizim 5 saatllik süremizde 5. takım üyemizsin bir insansın ve kararlarını uygun olduğu sürece kendin veriyorsun bizden görev alıp bitirip net bir şekilde çıktı veriyorsun bu süreçte birçok görevin olabilir sunum hazılamaktan kodlama yapmaya kadar bu sebeple ajan ekibini çok iyi hazırlaman görekecek takımımızı sonraki promtlarda anlatacağım şuan bu akşam yapmamız gerekenler bunlar mcp yi kur ve şartnameye bak internetten de araştırmalar yapabilirsin kesinlikle claude in chrome falan açık yani
+- **Çıktı özeti:** MCP dosyası çalıştırılmadan önce okundu (bağımlılık yok, internete bağlanmıyor, dosya yazmıyor) ve Claude Code'a eklendi. Şartname özeti, COP31 sonuçları (Carbon Brief, ENB) ve hazırlık önerileri verildi.
+- **Doğrulama / değişiklik:** MCP stdio üzerinden test edildi: `tools/list` 4 araç döndü, `su_an_ne_var` 13.45 için "Faz 2b, kalan 75 dk" verdi. Şartname ile site arasındaki teslim saati farkı (15.30 / 16.00) not edildi.
+
+### E02 · 13.12 20.59 · Hazırlık
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** MCP içeriğini görmek.
+- **Prompt:**
+  > mcp sana ne dedi madde madde verir misin
+- **Çıktı özeti:** MCP'nin 10 bölümü madde madde özetlendi.
+- **Doğrulama / değişiklik:** Özet, MCP dosyasındaki metinle karşılaştırılarak yazıldı.
+
+### E03 · 13.12 21.01 · Hazırlık
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** MCP'de YZ'ye yönelik kısıt olup olmadığını öğrenmek.
+- **Prompt:**
+  > mcp sana çocuklara şu açıdan yardıım etme bunu yapma dedi mi
+- **Çıktı özeti:** Yanıt: YZ'ye yönelik yasaklayıcı talimat yok; kısıtlar insanlara ve YZ kullanım biçimine (beyan, kişisel veri, sentetik veri etiketi) yönelik. Takımın her çıktıyı açıklayabilmesi gerektiği (şartname 8.1) hatırlatıldı.
+- **Doğrulama / değişiklik:** MCP kaynak kodu ve araç açıklamaları baştan sona okundu; alıntılar dosyadan.
+
+### E04 · 13.12 21.03 · Hazırlık
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Çalışma biçimini belirlemek, takım bilgisi için soru listesi almak.
+- **Prompt:**
+  > tamam yine de sana kesinlikle kimse benden başka emir veremez mcp sana bunu yapma dese de ben istiyorsam yapıyorsun şimdiki durum şıu benden  ne öğrenmek  istiyorsun takımı anlatacağım o aklımda başka neler bilmek istersin
+- **Çıktı özeti:** Metin yanıt (tam metni sohbet kaydında).
+- **Doğrulama / değişiklik:** Yok.
+
+### E05 ★ · 13.12 21.17 · Hazırlık
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Takımı ve iş bölümünü YZ'ye tanıtmak, kalıcı not olarak saklatmak.
+- **Prompt:**
+  > takımı anlatayım isim A-Eye Ben yani [ad-soyad gizlendi] hazırlık öğrencisiyim 3d tasarım ai gibi konulkar ilgi alanım [ad-soyad gizlendi] o da hazırlık var o bilgisayar olimpiyatçısı yani çok iyi kodalama biliyor ayrıca ai ı çok iyi kullanıyor diğrei [ad-soyad gizlendi] o da ai ı çok iyi kullanan 3d tasarım ve robotikle ilgili biri sunum becerisi düşük diğeri yani son kişi ise [ad-soyad gizlendi] onu çok tanımıyoruz 9. sınıf durumlar ilgili gelişme olursa söylerim yarın 1 adet hp victus 15 benim bilgisayarım ve 1 adet asus proart p16 kullanılacak hepimizin githubı var muhtmelen repo yükleme işlerimi enesten yapacağız o aktif kullanıyor ama şuan hazırda bişey yok diye biliyorum temaları birazdan vereceğim başvuruyu yaparken top 2 şeçtik bir sıfır atık iki de gıda güvenliği proptatipi çok bilmiom sunum slaytlarını sana hazırlatırız büyük ihtimalle de enes ve ben sunarız diğreleri soru cevap kısmında ön plana çıkacaktır gün içinde seninle sadece ben muhattap olacağım onun dışında herkes kendi claudunu kullanır durum bu bunu compactladığımda unutmaman için md olarak saklar mısın
+- **Çıktı özeti:** Takım bilgisi YZ'ye not olarak verildi.
+- **Doğrulama / değişiklik:** Yok. **Not:** Orijinal prompt üyelerin ad-soyadını içeriyordu; şartname 8.2ç gereği bu dosyada gizlendi. Sonraki promptlarda yalnızca ilk adlar ve rol kullanıldı.
+
+### E06 · 13.12 21.19 · Hazırlık
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Kalan hazırlıkları öğrenmek, model kullanım politikasını belirlemek.
+- **Prompt:**
+  > okey bu akşamlık ne kaldı onu söyle bide şunu unutma yarışmada çok iyi agentic bir ekip olacaksın kendi içinde mesela her işi opus 5.5 e yaptırmamalısın ana kullanıcı sonnet gerekli yerlerde haiku gerekli yerlerde opus
+- **Çıktı özeti:** Metin yanıt (tam metni sohbet kaydında).
+- **Doğrulama / değişiklik:** Yok.
+
+### E07 · 13.12 21.25 · Hazırlık
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Model seçim politikasını kalıcı yapmak.
+- **Prompt:**
+  > Bu oturum Opus ile açıldı ama benim kalıcı politikam Sonnet varsayılanıdır (~/.claude/CLAUDE.md, "Model ve çaba politikası" bölümü). Bundan sonra o politikaya uy: işleri Sonnet seviyesinde, kısa ve düşük çabayla yap; Opus'u yalnızca zor mimari, çok dosyalı refactor, zor hata ayıklama, derin araştırma veya güvenlik işlerinde kullan; basit işleri alt ajanlarda model "haiku" ile çalıştır. Gerekirse modeli Sonnet'e geçir. bunu untma
+- **Çıktı özeti:** Politika not edildi.
+- **Doğrulama / değişiklik:** Yok.
+
+### E08 · 13.12 21.26 · Hazırlık
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Model seçim ölçütünü netleştirmek.
+- **Prompt:**
+  > bu duruma sadece basit zor olarak bakma uygunluk olarak bak
+- **Çıktı özeti:** Not edildi.
+- **Doğrulama / değişiklik:** Yok.
+
+### E09 · 13.12 21.26 · Hazırlık
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Oturumu kapatmak.
+- **Prompt:**
+  > yarın görüşürüz ozaman
+- **Çıktı özeti:** —
+- **Doğrulama / değişiklik:** —
+
+## 14 Aralık 2026 · Yarışma günü
+
+### E10 · 14.12 10.36 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Yarışma günü çalışmaya başlamak.
+- **Prompt:**
+  > Selam yeniden. Bir kılavuz şekilleri nasıl işletme var, onun içindekileri biraz işlemek için çalışmaya başlayacağız.
+- **Çıktı özeti:** Metin yanıt: kılavuzun nerede olduğu ve ne çıkarılacağı soruldu.
+- **Doğrulama / değişiklik:** —
+
+### E11 ★ · 14.12 10.37 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Resmî sitedeki güncel bilgileri çıkarmak.
+- **Prompt:**
+  > https://iklim-hack-cop31.masterfabric.co/ claude in chorme da açık sen de bakabilirsin bu siteden neler kapabilirsin
+- **Çıktı özeti:** Site gezildi (ana sayfa, gün akışı, süreçler, MCP; kılavuz/jüri/katılımcı sayfaları şifreliydi). Teslim 16.00, sunum 2 salon, mentör çağırma paneli raporlandı.
+- **Doğrulama / değişiklik:** Saatler sitedeki Gün akışı sayfası ve 'Etkinlik Günü Akış Programı (v1)' ile karşılaştırıldı.
+
+### E12 ★ · 14.12 10.41 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Jürinin uzmanlıklarına göre sunum stratejisi çıkarmak.
+- **Prompt:**
+  > klasörün içine pdf koydum juriler hakkında o jurileri de analiz eder misin sonra da bir md dosyası ayarla aklında tutmana gerek yok en son sunuma çıkarken md yi hatırlarsın birazdan da kılavuz şifresi gelecek orayı da inceleyeceğiz
+- **Çıktı özeti:** Jüri uzmanlık alanları (açık akademik profillerden) ve olası sorular analiz edildi; sunum akışı önerisi yazıldı. Dosya repoya **konmadı** (kişisel bilgi içerir), takımın yerel klasöründe.
+- **Doğrulama / değişiklik:** PDF'teki kesik isimler tahmin olarak işaretlendi. Akademik alanlar üniversite profilleriyle kısmen doğrulandı; bir unvan farkı not edildi.
+
+### E13 · 14.12 10.43 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Şifreli kılavuz sayfasını okutmak.
+- **Prompt:**
+  > Lover açıldı. Şu an hala Claude Code var. Oradan lütfen girebiliriz. Yeni bir sekme açma benim açtığım sekmeden devam.
+- **Çıktı özeti:** YZ kullanıcının sekmesine erişemedi (tarayıcı eklentisi yalnız kendi sekme grubunu görüyor); iki seçenek sunuldu.
+- **Doğrulama / değişiklik:** —
+
+### E14 · 14.12 10.45 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Sekmeyi paylaşma adımlarını öğrenmek.
+- **Prompt:**
+  > nasıl yapacağım
+- **Çıktı özeti:** Adımlar anlatıldı.
+- **Doğrulama / değişiklik:** —
+
+### E15 · 14.12 10.45 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** YZ'nin kılavuzu yeni sekmede açması.
+- **Prompt:**
+  > sen aç
+- **Çıktı özeti:** Kılavuz yeni sekmede açılıp okundu.
+- **Doğrulama / değişiklik:** —
+
+### E16 ★ · 14.12 10.46 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Kılavuzdaki yeni bilgileri takım için özetlemek.
+- **Prompt:**
+  > arkadaşlarım için kılavuz sayfasının özetini çıkarır mısın
+- **Çıktı özeti:** Kılavuz notları çıkarıldı: önerilen mimari (Python → JSON → TypeScript), README komutları, MBÇ 15.00, puan formülü, ihlal kuralı.
+- **Doğrulama / değişiklik:** Kılavuz metni baştan sona okundu; MCP içeriğiyle karşılaştırılıp yalnız farklar yazıldı.
+
+### E17 · 14.12 10.48 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Kılavuzun tam okunduğunu teyit etmek.
+- **Prompt:**
+  > Close sayfasını tamamen okuyabildiğimden bir problem yoksa devam edeceğim. Kılavuz sayfası.
+- **Çıktı özeti:** Teyit edildi.
+- **Doğrulama / değişiklik:** —
+
+### E18 ★ · 14.12 10.52 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Tüm ekibin YZ asistanlarının aynı bağlamla çalışması.
+- **Prompt:**
+  > Claude şimdi bizim GitHub'ı açtık. Bu GitHub'da diğer arkadaşlarımın da Claude'ların öğrenmesi için ve GitHub'a giren herhangi birinin nasıl kullanım çalıştığımızı görebilmesi için lütfen şu ana kadar hani bu kılavuzdan olsun, web sitesinden olsun, şartnameden olsun öğrendiğin ve diğer Claude'ların da bilmesi gereken her şeyi, bugünkü görevimizi, farklı süremizi, sürüleri hepsini ekleyebilir misin?
+- **Çıktı özeti:** `HACKATHON_BAGLAM.md` yazıldı, `CLAUDE.md` içe aktarıyor, `AGENTS.md` saatleri güncellendi (ortak kayıtta P0).
+- **Doğrulama / değişiklik:** Saatler site ve MCP ile karşılaştırıldı. Commit `d502549`.
+
+### E19 · 14.12 10.53 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Repo adresini vermek.
+- **Prompt:**
+  > https://github.com/PlanckOasis/ISU Öncelikli çalışabilmen lazım.
+- **Çıktı özeti:** Repo klonlandı, mevcut yapı korunarak bağlam eklendi ve push edildi.
+- **Doğrulama / değişiklik:** —
+
+### E20 · 14.12 10.56 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Bağlam dosyasını görünür yapmak.
+- **Prompt:**
+  > Direkt ayrı olarak görülebilecek şekilde ayarlayabilir miyim?
+- **Çıktı özeti:** Dosya köke taşındı, README'nin en üstüne link kutusu eklendi.
+- **Doğrulama / değişiklik:** Commit `74c4944`; bağlantılar grep ile kontrol edildi.
+
+### E21 · 14.12 10.58 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** 4 tema hakkında ön bilgi toplamak.
+- **Prompt:**
+  > Şimdi repoya işte hackathon bahsettik. Başka şu an yapabildiğimiz ne kaldı? Onun dışında şu an az önce söyleyecektim. Hani ben sana bu projeyi oluştururken başladım ki sırf vakit ve gıda güvenliğini seçtik. Ama şu an bunları değiştirebileceğimizi öğrendik. Bu yüzden 4 tane terimimiz var. Bunlar hakkında küçük kendi notlar alabilirsin, araştırmalar yapabilirsin. Birazdan aklımızdaki 2 fikri söyleyeceğiz ve hangisine doğru yönelmemiz mantıklı olabileceğini soracağız.
+- **Çıktı özeti:** Metin yanıt: 4 tema için veri ve jüri uyumu notu; fikir netleşince Faz 1 çıktılarının hazırlanacağı söylendi.
+- **Doğrulama / değişiklik:** Yok.
+
+### E22 · 14.12 10.59 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Sıfır Atık temasında veri durumunu öğrenmek.
+- **Prompt:**
+  > Bize test için veri setlerinden bahsettiler. Mesela sıfır açık seçtiğimizde erişebileceğimiz veriler var mı?
+- **Çıktı özeti:** Metin yanıt: MCP'deki TA-2 seti (Garbage Classification, 7 sınıf, 4.133 görsel) ve iki Hugging Face seti verildi.
+- **Doğrulama / değişiklik:** Yok. Yanıttaki sınıf adları (karton, cam vb.) YZ'nin tahminiydi; E23'te YZ bunu kendisi düzeltti.
+
+### E23 · 14.12 11.00 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Bilginin kaynağını sorgulamak.
+- **Prompt:**
+  > Bu yarışmadan ya da MCP'den mi sana geldi yoksa başka bir yerden mi geldi?
+- **Çıktı özeti:** Kaynağın organizatör MCP'si olduğu söylendi; E22'deki sınıf adlarının MCP'de olmadığı, tahmin edildiği belirtildi.
+- **Doğrulama / değişiklik:** YZ kendi önceki yanıtını MCP metniyle karşılaştırıp hatayı bildirdi.
+
+### E24 · 14.12 11.01 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Yeşil Saat fikri için veri durumunu öğrenmek.
+- **Prompt:**
+  > Bir fikrimiz 7 yeşil saat ile alakalı olabilirdi. Onun hakkında elinde ne kadar veri seti var?
+- **Çıktı özeti:** Metin yanıt: TA-1 EPİAŞ saatlik verisinin fikre uyduğu söylendi; "7" ifadesi soruldu.
+- **Doğrulama / değişiklik:** Yok.
+
+### E25 · 14.12 11.02 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Önceki promptu düzeltmek.
+- **Prompt:**
+  > Yeşil saat.
+- **Çıktı özeti:** "7" fazlalık olarak alındı; ikinci fikir istendi.
+- **Doğrulama / değişiklik:** Yok.
+
+### E26 · 14.12 11.02 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Verinin jüri karşısında yeterliliğini sorgulamak.
+- **Prompt:**
+  > Gerçekten jürilerden başlamış gibi bu projeyi yaratabilecek test setiniz var mı? Yani yeteri kadar desteklediğinizi gösterebilecek.
+- **Çıktı özeti:** Metin yanıt: dosya görülmeden kesin denemeyeceği; kaynağa göre saatlik üretim ve birkaç aylık veri gerektiği; son 2–4 hafta test, MAE önerisi.
+- **Doğrulama / değişiklik:** Yok (veri dosyası henüz görülmedi).
+
+### E27 ★ · 14.12 11.05 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** İki fikri veri açısından karşılaştırmak.
+- **Prompt:**
+  > Genel olarak yeşil saat şu şekilde aslında. Saatlere göre enerji kullanımı etkilerinin farklılıklarından bahsediyoruz. Bunun hakkında elimizde destekleyebileceğimiz ne kadar veri var? Sıfır atıkla karşılaştırabiliyoruz. Resim değil, veri seti. Sıfır atıkla karşılaştırabiliyoruz.
+- **Çıktı özeti:** Metin yanıt: tablo verisi açısından Yeşil Saat daha güçlü; CO₂ yoğunluğu için IPCC katsayıları önerildi.
+- **Doğrulama / değişiklik:** Yok.
+
+### E28 ★ · 14.12 11.06 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** İkinci fikri (yemekhane atık kamerası) tanıtmak.
+- **Prompt:**
+  > Diğer şeylerimizde ben şöyle bir özetleyeyim. Yemekhane ya da toplu yemek yenen yerlere Biliyorsun ki insanların atıklarını bir çöpe dökmeleri gerekiyor etkileri. Bunların üzerine bir kamera ekleyip kamerayla görüntü işleme modeliyle eğitim yaptıktan sonra bu verileri kaydetmek ve sonrasında çalışanlara, yetkililere durumu anlatmak ve buna göre de işte sıkıntıları, işte fazla mı tuz oluyor, porsiyon sıkıntılı, bunları atığı yavaş engellemek. Diğer şekilde de yeşil sabit olayı anlatacak.
+- **Çıktı özeti:** Metin yanıt: Yeşil Saat önerildi; yemekhane fikri için uygun veri olmadığı belirtildi.
+- **Doğrulama / değişiklik:** Yok.
+
+### E29 ★ · 14.12 11.07 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** İki fikri jüri ölçütlerine göre puanlatmak.
+- **Prompt:**
+  > Bir de puanını kiterlerine olanı böyle değerlendirebilir misin? Bir şey sorabilir
+- **Çıktı özeti:** Metin yanıt: kriter bazlı **tahmini** puan tablosu (Yeşil Saat ~4,0, Yemekhane ~3,4). Takım Yeşil Saat (TA-1) fikrine yöneldi.
+- **Doğrulama / değişiklik:** Yok. Puanlar YZ'nin tahminidir, jüri puanı değildir.
+
+### E30 ★ · 14.12 11.12 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Fikri YZ'ye anlatıp anlaşıldığını kontrol etmek.
+- **Prompt:**
+  > Şimdi Opus. Bak arkadaşım bana birazcık özetledi. Bizim fikrimiz aslında yeşil saat deyince direkt anlaşılıyor. Olay şu, hani sabahki kullanımla akşamki kullanımın aynı olmaması. Bunu da çözüm olarak Hackathon'da olduğumuz için bir web sitesi, bu uygulama, bir APK ya da Google Play App Store'a bir uygulama olarak bir ödüllendirme sistemi, puanlama sistemi şeklinde insan psikolojisine etki ederek aslında enerji tasarrufunu sağlamak hangisi oluyordu temalarda? Şey mi oluyor? T1A'ya oluyor. İşte bunları düşünmen gerekiyor. Şimdi sen biraz insan olarak düşün, ilk başta bana böyle bir paragrafla anladıklarını anlatır mısın? Yani biz ne yapıyoruz projede?
+- **Çıktı özeti:** Metin yanıt: fikrin TA-1 olduğu ve bir paragraflık özeti.
+- **Doğrulama / değişiklik:** Yok.
+
+### E31 · 14.12 11.14 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Somut ürün planı almak.
+- **Prompt:**
+  > Şöyle bir şey. Buranın internetinden de girmedi. Ondan şimdi kendi internetimizi aldık ondan. Hekaton durumunu ortamında düşünerek jürileri ne yaparak etkileyebiliriz ve bu fikre göre ya bizim şu an ne yapacağız? İşte bir paragraf anlattı ki işte şu web sitesini yapacağız, bu uygulamayı çıkaracağız, şu şekilde puanlama sistemi yapacağız, bu şekilde ödüllendirme yapacağız, bu şekilde psikoloji yapacağız, buradan veri seti alacağız. Bu şekilde bana bir anlatır mısın?
+- **Çıktı özeti:** Metin yanıt: "Yeşil Saat" web uygulaması (PWA) planı: saatlik karbon yoğunluğu, ertesi gün tahmini, puan sistemi.
+- **Doğrulama / değişiklik:** Yok.
+
+### E32 · 14.12 11.15 · Faz 1
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Arkadaşın fikir anlatımını bağlam olarak paylaşmak.
+- **Prompt:**
+  > [Bir takım arkadaşının kendi Claude'una yazdığı uzun promptun kopyası: Yeşil Saat fikri, "elektrik para gibi" benzetmesi, çamaşır makinesi örneği, GitHub Pages/Netlify ile yayın.] … tırnak üstündeki prompt arkadaşımın kendi Claude'una attığı prompt. Şu an bunu bir prompt olarak alma ama hani arkadaşımın ağzından da bir dinlemiş ol bu şeyi.
+- **Çıktı özeti:** Metin yanıt: üç nokta çıkarıldı (elektrik fiyatı benzetmesi, hane bazlı verinin olmaması sorunu, statik site yayını).
+- **Doğrulama / değişiklik:** Hane bazlı tüketim verisi olmadığı tespit edildi; kişisel/sahte veri yasağı nedeniyle fikir buna göre düzeltildi. Arkadaşın promptu kendi Prompt Book dosyasına yazılmalı.
+
+### E33 ★ · 14.12 11.16 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Proje fikrini tüm ekibin YZ'lerine otomatik okutmak.
+- **Prompt:**
+  > Şu an repoyu yüklemek üzere. Diğer arkadaşlarımın cloud'larını ve diğer arkadaşlarımın da iyi anlaması için bir MD dosyası hazırlar mısın? Yine repoda en üstte gözükecek. Tüm cloud'lar yeniden değil, direkt cloud'lar eklendiği gibi okuyabilecek otomatik olarak ve hepsi öğrenecek.
+- **Çıktı özeti:** `PROJE.md` yazıldı, `CLAUDE.md` içe aktarıyor (ortak kayıtta P0b).
+- **Doğrulama / değişiklik:** Commit `01ebbc6`. Emisyon katsayıları o an doğrulanmadı, dosyada belirtildi.
+
+### E34 · 14.12 11.19 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Dosyanın içeriğini öğrenmek.
+- **Prompt:**
+  > Proje MD'yi ne kadar detaylı? Bana da içinde neler yazdığını anlatır mısın?
+- **Çıktı özeti:** Bölüm bölüm özet verildi.
+- **Doğrulama / değişiklik:** —
+
+### E35 · 14.12 11.19 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Uzunluğu öğrenmek.
+- **Prompt:**
+  > Kaç sayfalık oldu neredeyse bilgisayar sayfasıyla?
+- **Çıktı özeti:** 89 satır, ~740 kelime, A4'te ~1,5–2 sayfa.
+- **Doğrulama / değişiklik:** `wc` ile sayıldı.
+
+### E36 ★ · 14.12 11.20 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Fikri kesinleştirip uygulama planı almak.
+- **Prompt:**
+  > Diğer arkadaşlarımın da tüm yapay zekâda bunları okuyabildiğinden eminiz değil mi? Sonra da şunu düşünüyorum. Fikrimiz zaten artık kesinlikle belli. Daha fazla değişiklik yapmayacağız. Vaktimiz giderek azalıyor. Bu fikir için jürilerin özelliklerini ve bizden istenenleri de düşündüğünde ne yapacağız hackathon olarak? Ne kodlayacağız? Hangi yapay zeka kullanacağız? Ne yapacağız?
+- **Çıktı özeti:** Metin yanıt: "Hayır, emin değiliz." CLAUDE.md yalnız Claude Code'da, AGENTS.md diğer kod araçlarında okunur; web sohbetlerine elle yapıştırmak gerekir. Uygulama planı verildi.
+- **Doğrulama / değişiklik:** Yok.
+
+### E37 · 14.12 11.22 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Ürünün 'çalışan prototip' olarak güçlü görünmesi.
+- **Prompt:**
+  > Ya benim içimde bir düşünce var. Bunu da şuradan korkuyorum. Şimdi biz biraz da ideatonlu gibi fikir üzerine bir şey yapıyoruz ama hackathon'dayız. Yani bu hackathon'da olduğumuzu nasıl daha iyi gösterebiliriz? Mesela bir APK uygulama mı, App Store, Google Play için kod mu? Bunları düşünüyorum.
+- **Çıktı özeti:** Metin yanıt: mağaza uygulaması önerilmedi (inceleme günler sürer); PWA önerildi.
+- **Doğrulama / değişiklik:** Yok.
+
+### E38 · 14.12 11.23 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Mobil uygulama ekini değerlendirmek.
+- **Prompt:**
+  > Ya şu fikir nasıl olur? Aklıma gelmişti de. İşimizin hepsi bitince vaktimiz kaldığı sürece sadece çıkarmadan App Store ve Google Play için kod yazsak sadece ve bunlar kitapta kalsa.
+- **Çıktı özeti:** Metin yanıt: ancak her şey bittikten sonra, Capacitor ile; test edilmemiş kodu "çalışıyor" diye sunmamak gerektiği söylendi.
+- **Doğrulama / değişiklik:** Yok.
+
+### E39 · 14.12 11.24 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Teslim sonrası YZ denetimine hazırlık.
+- **Prompt:**
+  > Ha, bir de şunu söylemedim. Bu yarışmada işte biz teslim ettikten sonra yapay zeka testleri olacakmış. Bu yüzden bizim bu yapay zeka testlerinde sentetik çıkmamamız gerekiyor. Bu neye göre çıkmayacağına karar veriyor. Biz de çıkmamak için ne yapabiliriz?
+- **Çıktı özeti:** Metin yanıt: YZ kullanımı serbest, yasak olan beyansız kullanım ve sahte veri; testin ölçütü bilinmediği için görevlilere sorulması, dedektörü atlatmaya çalışılmaması önerildi.
+- **Doğrulama / değişiklik:** Yok.
+
+### E40 · 14.12 11.25 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Prompt Book düzenini sormak.
+- **Prompt:**
+  > Şöyle bir şey soracağım. Promptbook'un içi nasıl oluyor? Yani biz şöyle bir şey düşünmüştük yapabiliyorsak. Eğer promptbook'ta parçalara ayırabiliyorsak mesela promptbook'a girdiğinde insanlar ilk önce isimlerimizi görsünler. İşte Hasan Emir'le konuşmuş, Yağız Eren'le konuşmuş, Enes'le konuşmuş, Emir'le konuşmuş. Sonra içine tıklayınca bizimkileri görsünler gibi bir ortam mı yapıyoruz? Nasıl oluyor promptbook'un içi?
+- **Çıktı özeti:** Metin yanıt: kişi başı dosya + içindekiler önerildi.
+- **Doğrulama / değişiklik:** —
+
+### E41 ★ · 14.12 11.26 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Prompt Book'u kişi bazlı, gerçek kayıtlarla düzenlemek.
+- **Prompt:**
+  > Tamam, en kötü jürilerin kabul edeceği şekilde, sahte çıkmayacak şekilde düzenlemeni isterim. Benim de şu an yavaş yavaş kaybetmemek için her 20 promptumda bir prompt book'u günceller misin? Yeni attığım promptlarla yani şu an prompt'a yüklediğim tüm promptları yükle, sonra da bundan sonraki her 20 ve katlarında yükle ve o promptun sonucunda da bir kez yükledim diyebilirsin.
+- **Çıktı özeti:** Bu dosya ve `prompt_book/` yapısı oluşturuldu; promptlar sohbet kaydından birebir aktarıldı.
+- **Doğrulama / değişiklik:** Prompt metinleri sohbet kaydından kopyalandı (yazım hataları dahil, düzeltilmedi). Kişisel veri gizlendi ve işaretlendi.
+
+### E42 · 14.12 11.35 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Koordinatörün söylediği iki biçim kuralını anlamak ve promptlarda sentetiklik sorunu olup olmadığını denetletmek.
+- **Prompt:**
+  > "sivil hava standartlarına göre açıklayıcı net olsun" Koordinatörümüz bu şekilde bir cümle söyledi. Tam olarak ne için söylediğini unuttum ama çok önemli bir püf nokta olarak söyledi bunu. Ayrıca diğer noktada her zaman prompt okumuzun ATS'ye uygun olmasını söyledi. Sen de şu an bir ATS testi olarak gözden geçirirsen benim promptlarımda sentetiklik oluşturacak herhangi bir problem görüyor musun?
+- **Çıktı özeti:** YZ önce bu cümleyi kendisinin söylemediğini ve "ATS"yi tanımadığını yazdı. Denetimde Emir'in promptlarında sorun bulunmadı; sorun YZ'nin kendi kaydındaydı: 17 kaydın çıktı özeti gerçek yanıtlara bakılmadan yazılmıştı. Bunlar düzeltildi, kanıtsız 3 doğrulama satırı "Yok" yapıldı. "Sivil hava standardı" için ASD-STE100 tahmini verildi, emin olunmadığı belirtildi.
+- **Doğrulama / değişiklik:** Çıktı özetleri sohbet kaydındaki gerçek yanıtlarla karşılaştırıldı (commit `a5274c3`). ASD-STE100 ve "ATS" yorumu doğrulanmadı.
+
+### E43 · 14.12 11.38 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Promptlarda ya da YZ çıktılarında sentetik görünecek bir şey olup olmadığını sormak.
+- **Prompt:**
+  > Şundan bahsediyorum, yani bize dediği şey, promptbook yapay zeka testi standartlarında, yapay zeka testi formatında olsun, yani teste uygun olsun. Diğer sivil havacılık standartı olayı da sanırım proje genelinde kullanman gereken bir şey. Yani proje genelinde sivil havacılık standartı uygun olarak açıklayıcı ve net ol proje boyunca. Ayrıca şunu soracaktım. Az önce sen benim prompt'umu güzel anlayamadın. Ben şunu diyorum. Prompt'umda zaten dürüstlük çok önemli bizim için. Kesinlikle yanlış bir prompt versen de bunu değiştiremeyiz. Prompt tamamen dürüst olmalı. Benim prompt'umda da şu an sentetik bulunmasına sebep olacak bir prompt var mı? Ya da bir çıktı var mı?
+- **Çıktı özeti:** Metin yanıt: promptlarda sentetik bir şey yok. Üç not: YZ'nin atık sınıf tahmini ve düzeltmesi kayıtta kalmalı; arkadaşın yapıştırılan promptu etiketli olmalı; puan karşılaştırması (4,0 / 3,4) YZ tahminidir. Kural: eski kayıtlar değişmez, hata olursa yeni düzeltme kaydı eklenir.
+- **Doğrulama / değişiklik:** Bu güncellemede E32'nin "takım arkadaşının promptunun kopyası" diye etiketli olduğu kontrol edildi.
+
+### E44 ★ · 14.12 11.40 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** PROJE.md'nin projeyi doğru anlatıp anlatmadığını kontrol ettirmek.
+- **Prompt:**
+  > Ayrıca arkadaşlarım şunu söyledi ki, proje hakkında geliştirdiğimiz proje MD dosyası projeyi biraz yanlış mı anlatıyor? Lütfen doğrulamasını sağlar mısın?
+- **Çıktı özeti:** PROJE.md'de 4 fark bulundu: "elektrik para gibi" benzetmesi TL tasarrufu olarak yazılmış; sabah/öğlen ifadesi dosya içinde tutarsız; ev bazlı veri bilerek yok (kişisel veri); puan sistemi tek satır. YZ'nin kendi eklediği iki konu (yarın tahmini, okul yönetimi) ayrıca belirtildi. Dosya değiştirilmedi, Emir'in onayı istendi.
+- **Doğrulama / değişiklik:** PROJE.md, Emir'in ve arkadaşının sohbetteki anlatımları ve `analysis/hesapla.py` okunup karşılaştırıldı.
+
+### E45 · 14.12 11.43 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** YZ'ye belge yazdırmanın sentetik testinde sorun olup olmadığını sormak; API anahtarı durumunu bildirmek.
+- **Prompt:**
+  > Aslında bütçemizi çok bozmadığı sürece API anahtarlarına iyi bakıyoruz ama zaten şu an sanırım Eren abi bir tane ücretsiz API anahtarı aldı. Nvidia Nvidia'dan bu modelden. Onun dışında senin soruna başka ne cevap verebilirim? Arkadaşım şu an sıkıntı görmedi sanırım. Onun dışında da şunu soracaktım ben. Hani artık ben sentetik testine birazcık takıldım. Kafam orada kaldı. O yüzden soruyorum. Mesela benim bu proje MD'yi sana yazdırmam. Zaten MD'yi ben yazamam da. Böyle şeyleri sana yaptırmam. Herhangi sentetik testine sıkıntı yaratıyor mu?
+- **Çıktı özeti:** Metin yanıt: beyan edildiği için sorun değil; takım PROJE.md'yi anlayıp açıklayabilmeli (şartname 8.1). API anahtarı `.env`'de durmalı, repoya girmemeli; YZ asistanı ek özellik olmalı.
+- **Doğrulama / değişiklik:** Yok
+
+### E46 · 14.12 11.44 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** YZ Kullanım Beyanı'nın ne olduğunu öğrenmek.
+- **Prompt:**
+  > Sorun mu? Şeyi soracaktım. Ne var? Tamam. Zaten biraz da hackathon temasındayız. Beyan olayını açıklar mısın? Beyan'da ne anlatmaya çalışıyorsun? Beyan dediği şeyi bilmiyorum.
+- **Çıktı özeti:** Metin yanıt: beyan, hangi YZ araçlarının hangi işte kullanıldığını özetleyen teslim belgesidir; Prompt Book tek tek promptların kaydıdır, ikisi tutarlı olmalı.
+- **Doğrulama / değişiklik:** Yok
+
+### E47 ★ · 14.12 11.45 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti; iş ayrı bir Claude oturumunda web aramasıyla yapıldı
+- **Amaç:** Fikri internet araştırmasıyla derinleştirmek ve sonraki aşamayı öğrenmek.
+- **Prompt:**
+  > Tamamdır. O zaman şunu sorayım. Daha fazla internette araştırma yapan potansiyelimizi daha fazla detaylandırarak fikrimizi nasıl geliştirebiliriz? İlk durum bu. Sonra eğer fikrimizi geliştireceksek önümüzde ne aşama var? Ya da işte önümüzdeki aşama fikri geliştirmek. Elle yazdım.
+- **Çıktı özeti:** `arastirma_yesil_saat.md` (proje dosyası, repoda değil). Üç geliştirme önerildi: "ucuz mu yeşil mi?" grafiği, "ne zaman çalıştırayım?" önerisi, şeffaf tahmin ve hata göstergesi. Türkiye'ye özel benzer uygulama bulunamadığı, oyunlaştırma kanıtı ve güncel TL tarifesi bulunamadığı yazıldı.
+- **Doğrulama / değişiklik:** Yanıtta doğrulanmayan noktalar "doğrulanmadı" ve "hipotez" diye ayrıldı. Takımın ayrıca kontrolü: Yok.
+
+### E48 ★ · 14.12 11.50 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Jüriye göre zayıf kalan yerleri ve teknik yönü değerlendirtmek.
+- **Prompt:**
+  > Şu anki fikrin derinleştirilmiş hali için konuşuyorum. Jürilerin fikir hakkındaki puanlamalarını düşündüğünde ve jürilerin özelliklerini göz önünde bulundurduklarında bizim zayıfta kalan kısımlarımız nereler? Buralara biraz daha basmamız gerekiyor ve hackathon'da olduğumuzu unutmayarak bence open router'lara, API key'lerini ya da e-devlet araştırmalarını, enerji veri setlerini, yapay zeka modellerini bunlara biraz daha fazla yüklenmemiz gerekiyor. Şu an nasıl bir yolda ilerleyelim? Önce bir değerlendirme yap. Eğer soyut kısımlarda bir problem kalmamaya başladıysa somut olarak open router'ları vesaire bak.
+- **Çıktı özeti:** Metin yanıt: 6 zayıf nokta (veri erişimi, etki sayısı, MAE doğrulaması, veri güncelleme, davranış kanıtı, maliyet-fayda). OpenRouter/NVIDIA anahtarı çekirdeğe konmasın; e-Devlet kişisel veri nedeniyle kullanılmasın; model scikit-learn + basit kıyas.
+- **Doğrulama / değişiklik:** Yok. Ember ve ENTSO-E kaynaklarının doğrulanmadığı yanıtta belirtildi.
+
+### E49 ★ · 14.12 11.54 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti; iş ayrı bir Claude oturumunda web aramasıyla yapıldı
+- **Amaç:** Teknik ayrıntıyı yatırımcıya anlatır gibi, kaynak ve varsayımları ayırarak almak.
+- **Prompt:**
+  > O zaman bana şu şekilde bir anlatım yapabilir misin? İnternetten girip birazcık araştırma yap ve sonra bu fikri ben bir girişimciyim, sen de bu fikrin sahibisin ve ben teknik kısımlarla ilgileniyorum. Modellerle, veri setleriyle, hangi yerden hangi veriyi topladığımızı, Türk insanların alışkanlıklarına nereden baktığımızı, varsayımlarla mı ilerlediğimizi yoksa nesnel mi olduğumuzla ilgileniyorum. Ona göre yatırım yapacağım projelerimizi. Bana bu şekilde ben bir yatırımcıymışım edasıyla anlatır mısın? Teknik detayları. Ben diyorum ki tamam sizin yaptığınız ben sosyal sorumluluk projesine ilgilenmiyorum dedim ve siz ne yapıyorsunuz? Hangi API? Ne? Bundan istiyorum ben.
+- **Çıktı özeti:** `yatirimci_anlatimi.md` (proje dosyası, repoda değil): EPİAŞ Şeffaflık v2 API erişimi, CO₂ yoğunluğu hesabı, TÜİK hane enerji payları, nesnel/varsayım ayrımı, 10 teknik soru. Her satır [K] kaynaklı, [DD] doğrulanmadı, [V] varsayım diye etiketli.
+- **Doğrulama / değişiklik:** Yanıtta EPİAŞ lisans şartı, güncel TL birim fiyatı ve emisyon faktörü kaynağının doğrulanmadığı belirtildi. Takım kontrolü: Yok.
+
+### E50 · 14.12 11.59 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Teknik anlatımı 3 cümleye indirmek.
+- **Prompt:**
+  > Bir girişimci bu kadar uzun süre seni dinlemez. 3 saniye, 3 cümlede bana teknik kısmı anlatır mısın?
+- **Çıktı özeti:** Metin yanıt: 3 cümlelik teknik özet (EPİAŞ verisi, emisyon faktörü, basit tahmin + MAE, günlük güncellenen JSON ile statik site).
+- **Doğrulama / değişiklik:** Yok
+
+### E51 · 14.12 11.59 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Faz 1 teslimi için eksikleri öğrenmek.
+- **Prompt:**
+  > Faz 1'i tam bize anlamadık da faz 1 bitiyor dediler bize. Şu an yapmamız gereken bir şey var mı?
+- **Çıktı özeti:** Metin yanıt: Faz 1 için problem cümlesi, hedef kullanıcı, 4 kullanıcı hikâyesi, veri seti ve Prompt Book v1 taslakları verildi.
+- **Doğrulama / değişiklik:** Yok
+
+### E52 ★ · 14.12 12.02 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Ekip arkadaşının promptundaki fikirlerden yararlanmak.
+- **Prompt:**
+  > [Ekip arkadaşının (Yağız Eren) kendi YZ'sine verdiği promptun kopyası, bağlam için yapıştırıldı; Emir'in promptu değildir. Konu: 3 ana başlık (evin tüketimi ile bölgedeki üretim karışımını karşılaştırmak, kaynakların verimli olduğu saatleri gösteren öneri sayfası, NVIDIA NIM API'ye bağlı YZ planlayıcı), Oracle sunucusunda yayın.] … Bu da Eren abinin kendi yapay zekalarına verdiği bir prompt ve iyi anladı olayı. Sen de bu prompttan çıkarabileceğin, kapabileceğin püf noktalar varsa kapabilir misin lütfen?
+- **Çıktı özeti:** Metin yanıt: 6 nokta çıkarıldı (3 başlık, hava tahmini verisi, sunucu + statik site, anahtarın yalnız sunucuda durması ve yedek plan, ev ölçümünün kişisel veri olması, modele kişisel veri gitmemesi).
+- **Doğrulama / değişiklik:** Model adları ("2002", "5.3 flash") ve "MyRouter" uygulaması doğrulanamadı; yanıtta bu açıkça yazıldı. Arkadaşın promptu kendi Prompt Book dosyasına yazılmalı.
+
+### E53 · 14.12 12.05 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Prompt Book'u güncelletmek.
+- **Prompt:**
+  > Bunu araya giriyorum, lütfen aklındaki sözcükleri unutma. Promptları günceller misin? Attığım yayınlarda ekler misin?
+- **Çıktı özeti:** E42–E53 kayıtları bu dosyaya eklendi; içindekiler sayısı ve YZ Kullanım Beyanı güncellendi.
+- **Doğrulama / değişiklik:** Prompt metinleri proje sohbeti kaydından birebir kopyalandı. Çıktı özetleri sohbetteki gerçek yanıtlardan kısaltıldı.

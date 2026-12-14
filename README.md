@@ -6,17 +6,19 @@
 > 💡 **Proje: Yeşil Saat → [PROJE.md](PROJE.md)**  
 > Fikir ("elektrik para gibi"), veri, hesap mantığı, doğrulama, mimari ve açık sorular.
 
-**A-Eye** takımının **"İklim Verisinden Akıllı Çözümlere" Öğrenci Hackathonu** reposu (COP31 Antalya Eylem Gündemi temalı, İstanbul İl MEM, 14 Aralık 2026).
+**A-Eye** takımının **"İklim Verisinden Akıllı Çözümlere" Öğrenci Hackathonu** reposu (COP31 Antalya Eylem Gündemi temalı, İstanbul İl MEM, 14 Aralık 2026). Okul: **İstanbul Atatürk Fen Lisesi**.
 
 ## Amaç
 Açık iklim verisini analiz edip yapay zekâyı sorumlu kullanarak, Görev Kartındaki probleme okul, mahalle ya da şehir ölçeğinde **çalışan, tek ekranlı bir prototip** geliştirmek. Net süre 300 dakika. Kesin teslim günün programında **16.00**, şartnamede **15.30**; **15.30'da hazır olun** (bkz. [HACKATHON_BAGLAM.md](HACKATHON_BAGLAM.md) §11).
 
-- Ürün: **Yeşil Saat / GreenHour** (ad kesinleşmedi). Ayrıntılar [PROJE.md](PROJE.md)'de.
+- Ürün: **Yeşil Saat**. Ayrıntılar [PROJE.md](PROJE.md)'de.
 - Tematik alan: TA-1 Temiz Enerji Dönüşümü
-- Görev Kartı: Görev Kartı kaldırıldı, serbest problem (takımın aktardığı bilgi; organizatör duyurusuyla teyit edilmedi).
+- Görev Kartı: **İSÜ tarafından iptal edildi** (yarışma günü son güncelleme). Problem, TA-1 kapsamında takımın kendi tanımıdır ([PROJE.md](PROJE.md)).
 - Problem cümlesi: Elektriğin en ucuz saati ile en az CO₂ salan saati aynı değil: veriye göre 2023'te en ucuz saat öğlen (12.00), en düşük CO₂ saatleri akşam. Evler ve okullar hangisini seçtiğini bilmiyor.
-- Hedef kullanıcı: lise öğrencisi ve ailesi; ikinci kullanıcı okul yönetimi (taslak).
-- Çözüm: saat bazında CO₂ yoğunluğunu ve toptan elektrik fiyatını (PTF) yan yana gösteren, kullanıcıya işini hangi ölçüte göre (CO₂ / fiyat) kaydıracağını seçtiren tek ekran.
+- Esas sorun: Yenilenebilir enerji depolanamıyor ve şebekede arz-talep dengesi her an sağlanmak zorunda. Bu yüzden yenilenebilir enerjiden tam verimle yararlanılamıyor ([PROJE.md](PROJE.md), "Fikrin net tanımı").
+- Hedef kitle: vatandaşlar. İlk örnek kullanıcı: lise öğrencisi ve ailesi; ikinci kullanıcı okul yönetimi.
+- Çözüm (takım tanımı): Vatandaşlara, enerji kullanımlarını hangi saatlerde düzenlerlerse yenilenebilir enerjinin daha verimli kullanılacağını gösteren site. Site üç şey gösterir: evin saatlik kullanımı (anlatılan alışkanlıklardan çıkarılır), her saatte elektriğin yenilenebilir ve fosil payı (gerçek veriden), yenilenebilir üretimin en yüksek olduğu saatler. Bir YZ asistanı alışkanlıkları eleştirip daha yeşil saatler önerir.
+- Prototipte şu an çalışan: saat bazında CO₂ yoğunluğunu ve toptan elektrik fiyatını (PTF) yan yana gösteren, kullanıcıya işini hangi ölçüte göre (CO₂ / fiyat) kaydıracağını seçtiren tek ekran.
 - Demoda gösterilecek akış: (1) üstteki bulgu cümlesi, (2) 2023 CO₂ + PTF grafiği, (3) cihaz hesabında 19.00 için "Fiyat" seçilir: 1 kWh'yi 12.00'ye almak toptan fiyatla 0,95 TL ucuz ama 21 g CO₂ fazla, (4) sınır notları ve doğrulama kartı.
 
 ## Sonuçlar ve sınırlar
@@ -32,7 +34,7 @@ Veri: Kaggle "Hourly energy data, Türkiye 2018-2023" (CC BY-SA 4.0, Ahmet Zaman
 | GitHub | Rol (şartname/kılavuz iş bölümü) |
 |---|---|
 | [@PlanckOasis](https://github.com/PlanckOasis) | _[DOLDURULACAK]_ |
-| [@mhdkr2012-ai](https://github.com/mhdkr2012-ai) | _[DOLDURULACAK]_ |
+| [@mhdkr2012-ai](https://github.com/mhdkr2012-ai) | **Takım kaptanı** (teslimi yapar) · _[DOLDURULACAK]_ |
 | [@hasanemirkul9-coder](https://github.com/hasanemirkul9-coder) | _[DOLDURULACAK]_ |
 | [@emirselahattindemirci78-max](https://github.com/emirselahattindemirci78-max) | _[DOLDURULACAK]_ |
 
@@ -87,10 +89,13 @@ python analysis/hesapla.py data/ham/<dosya>.csv
 | `tools/iklim-hackathon-mcp.mjs` | Hackathon bilgi MCP'si; `.mcp.json` ile Claude Code'da kendiliğinden açılır |
 
 ## Yapay zekâ kullanımı
-[PROMPT_BOOK.md](PROMPT_BOOK.md) içindeki YZ Kullanım Beyanı'na bakın.
+Kullanılan araçlar: **Claude Code, Claude, Antigravity, Codex**. Hangi aracın hangi fazda ne için kullanıldığı [PROMPT_BOOK.md](PROMPT_BOOK.md) içindeki YZ Kullanım Beyanı'nda.
+
+## Lisans
+[MIT](LICENSE) © 2026 A-Eye takımı, İstanbul Atatürk Fen Lisesi.
 
 ## Public yapmadan önce
 - [ ] Kodda ve git geçmişinde gizli anahtar ya da `.env` yok
 - [ ] `[DOLDURULACAK]` alanı kalmadı
-- [ ] LICENSE eklendi
+- [x] LICENSE eklendi
 - [ ] Demo videosu ya da ekran görüntüsü bağlantısı eklendi

@@ -4,6 +4,24 @@
 >
 > Durum: **taslak (Faz 2a, 14.12.2026)**. Takım onayladıkça güncellenir. Çelişki olursa takıma sor, sessizce silme.
 
+## Fikrin net tanımı (takım kararı, 14.12.2026)
+
+> **Tek cümle:** GreenHour (Yeşil Saat), vatandaşlara elektriklerini hangi saatlerde kullanırlarsa yenilenebilir enerjiden en çok yararlanacaklarını gösteren bir web sitesidir.
+
+- **Hedef kitle:** Vatandaşlar, yani evinde elektrik kullanan herkes.
+- **Esas sorun:** Yenilenebilir enerji büyük ölçüde depolanamıyor. Şebekede üretim ve tüketim her an dengede olmak zorunda. Bu yüzden güneşin ve rüzgârın bol olduğu saatlerde üretilen yenilenebilir enerjiden tam verimle yararlanılamıyor. Talebin en yüksek olduğu akşam saatlerinde ise açık, fosil kaynaklı santrallerle kapatılıyor.
+- **Hangi konuda çözüyoruz:** Talebin zamanlaması. Vatandaşlara, enerji kullanımlarını hangi saatlere kaydırırlarsa yenilenebilir enerjinin daha verimli kullanılacağını gösteriyoruz.
+
+**Ana görevler (sitenin yaptıkları):** Görevler site üzerinde üç ana başlıkta toplanır: A kullanım × kaynak, B yeşil saatler, C YZ planlayıcı. Ayrıntı ve hazırlık planı §13'te.
+1. **Evin saatlik enerji kullanımını gösterir.** Kullanım, kişinin anlattığı alışkanlıklardan çıkarılır. Sayaç ölçümü değildir, tahmindir ve sitede böyle yazar.
+2. **Her saatte şebekedeki elektriğin kaynağını gösterir:** ne kadarı yenilenebilir, ne kadarı fosil. Bu gerçek veriden gelir (§3, §4).
+3. **Yenilenebilir üretimin en yüksek olduğu saatleri ("yeşil saatler") gösterir.** Bugünün ortalaması ve yarının tahmini.
+4. **YZ asistanı alışkanlıkları dinler** (§11). Kullanım şemasını çıkarır, eleştirir ve hangi işin hangi daha yeşil saate kaydırılabileceğini önerir.
+
+**Beklenen etki:** Vatandaş, enerji kullanımını nasıl yöneteceği konusunda bilinçlenir. Yanlış saatte kullanımı azaltır ve sürdürülebilir eylem planına yönelik harekete geçer.
+
+"Fazla yenilenebilir enerji boşa gidiyor" cümlesi sunumda ancak kaynağı bulunursa kullanılır (§12). O zamana kadar "en çok bu saatlerde üretiliyor" denir.
+
 ## 1. Tema
 
 **TA-1 Temiz Enerji Dönüşümü** · COP31 Eylem Gündemi: Temiz Enerji ve Elektrifikasyon (35x35: 2035'e kadar %35 elektrifikasyon).
@@ -15,9 +33,9 @@ Elektriğin hangi kaynaktan geldiği gün içinde saat saat değişir. Güneşli
 - **Veri bulgusu (14.12, Kaggle 2023):** en ucuz saat ile en düşük CO₂ saati aynı değil (§12). Ürünün ana mesajı bu çelişki; aşağıdaki "öğlen/rüzgârlı gece yeşil, akşam fosil" varsayımı bu veride doğrulanmadı.
 - **Ne yapar:** Türkiye'nin saatlik üretim verisinden her saatin yeşillik oranını ve tahmini CO₂ yoğunluğunu (g CO₂/kWh) hesaplar; yarın için "yeşil saatleri" önerir.
 - **Kullanıcıya ne söyler:** "Çamaşır makinesini 19.00 yerine 13.00'te çalıştırırsan ~X g CO₂ ve ~Y TL tasarruf" (X, Y veriden hesaplanır).
-- **Davranış değişimi (oyunlaştırma):** yeşil saatte yapılan iş için puan, seri (streak) ve rozet. Okul/sınıf ölçeğinde toplam tasarruf panosu.
+- ~~**Davranış değişimi (oyunlaştırma):** yeşil saatte yapılan iş için puan, seri (streak) ve rozet. Okul/sınıf ölçeğinde toplam tasarruf panosu.~~ → Kesin kurallar §15 Sayfa 3. Okul panosu prototipte yok.
 - **Ayrıntılar:** Problem ve kullanıcı hikâyeleri §10, alışkanlıkları dinleyen YZ asistanı §11, doğrulanacak iddialar §12.
-- **Hedef kullanıcı (öneri):** okul ve ev; ilk kullanıcı lise öğrencisi ve ailesi, ikinci kullanıcı okul yönetimi (laboratuvar, şarj, klima zamanlaması).
+- **Hedef kullanıcı:** ~~okul ve ev; lise öğrencisi ve ailesi, okul yönetimi~~ → takım kararıyla **vatandaşlar** (bkz. "Fikrin net tanımı"). Okul, ileride bir kullanım alanı olarak kalabilir.
 
 ## 3. Veri
 
@@ -37,7 +55,7 @@ Elektriğin hangi kaynaktan geldiği gün içinde saat saat değişir. Güneşli
 1. Saat başına yeşillik oranı = (güneş + rüzgâr + hidro + jeotermal + biyokütle) ÷ toplam üretim.
 2. Saat başına CO₂ yoğunluğu = Σ(kaynak üretimi × katsayı) ÷ toplam üretim.
 3. **Yeşil saat** = günün en düşük CO₂ yoğunluklu N saati (veya eşik altı).
-4. Tasarruf = cihaz kWh × (seçilen saat yoğunluğu − önerilen saat yoğunluğu); TL için aynı hesap PTF ile.
+4. Tasarruf = cihaz kWh × (seçilen saat yoğunluğu − önerilen saat yoğunluğu). ~~TL için aynı hesap PTF ile.~~ → PTF vatandaşın ödediği fiyat değildir; TL hesabı konut tarifesiyle yapılır (§15 Sayfa 1).
 5. Yarın tahmini (basit, açıklanabilir): aynı saat + aynı haftanın günü için son 4 haftanın ortalaması.
 
 ## 5. Doğrulama (jüri bunu soracak)
@@ -61,7 +79,7 @@ web/                      TypeScript + Vite + Chart.js
   tek ekran: bugünün saatlik CO2 grafiği, yeşil saat önerisi, cihaz tasarruf hesabı, puan/rozet
 ```
 
-- Sunucu yok: statik site, **GitHub Pages** veya Netlify ile yayın.
+- ~~Sunucu yok: statik site, **GitHub Pages** veya Netlify ile yayın.~~ → Takım kararı: Oracle ARM sunucu + myRouter, GitHub Pages yedek. YZ anahtarı sunucuda durur. Ayrıntı §13 D.
 - Canlıya alma hikâyesi: günlük zamanlanmış iş (GitHub Actions cron) EPİAŞ verisini çekip `data.json`'ı yeniler.
 - README komutları: `pip install -r requirements.txt` · `python analysis/hesapla.py` · `cd web && npm install && npm run dev`.
 
@@ -87,15 +105,15 @@ Kesin eşleşme README "Ekip" tablosuna yazılır.
 
 ## 9. Açık sorular
 
-- [ ] Görev Kartı'ndaki hedef kullanıcı ve özel kısıt bu fikre uyuyor mu?
+- [x] Görev Kartı: İSÜ tarafından iptal edildi (14.12.2026 son güncelleme). Özel kısıt yok; hedef kullanıcı takımın kararı (vatandaşlar).
 - [x] Fiyat (PTF) sütunu var mı? Kaggle 2018-2023 dosyasında var (TRY, USD, EUR / MWh).
 - [ ] Ortak klasördeki veri paketi hangisi?
-- [ ] Ürün adı kesin mi: "Yeşil Saat" mi, "GreenHour" mı? (Türkçe arayüz için Yeşil Saat, marka olarak GreenHour düşünülebilir.)
+- [x] Ürün adı: **Yeşil Saat** (karar 14.12.2026; GreenHour kullanılmıyor).
 - [ ] YZ asistanı için hangi ücretsiz model ve anahtar? Kullananların yaşı aracın koşullarına uyuyor mu (şartname 8.2f)? (§11)
 - [ ] Anahtar tarayıcıda açıkta kalmasın diye hangi yol seçilecek: kullanıcı kendi anahtarını girer mi, küçük bir sunucu mu? (§11)
 - [ ] Pilot ilçe Sancaktepe mi? İlçe yalnızca bağlam için mi kullanılacak? (§10, §12)
 
-## 10. Problem ve kullanıcı hikâyeleri (Faz 1 çıktısı, taslak)
+## 10. Problem ve kullanıcı hikâyeleri (Faz 1 çıktısı)
 
 **Ana fikir: "Aynı 10 kWh aynı değil."** Bir ilçe (pilot: Sancaktepe) sabah 10 kWh de harcasa, akşam 10 kWh de harcasa faturadaki sayı aynıdır. Ama o elektriğin nereden geldiği aynı değildir.
 - Yenilenebilir üretimin yüksek olduğu saatlerde şebekede ihtiyaç fazlası yeşil enerji olabilir. Türkiye'de depolama kapasitesi sınırlı olduğu için bu fazla enerjinin bir kısmı kullanılamadan kaybolabilir.
@@ -103,15 +121,15 @@ Kesin eşleşme README "Ekip" tablosuna yazılır.
 
 İki iddia da §12'de veriyle doğrulanacak.
 
-**Problem cümlesi (taslak):** Evler ve okullar, ertelenebilir elektrik işlerini (çamaşır, bulaşık, şarj, klima ön soğutma) şebekenin en fosil yoğun akşam saatlerinde yapıyor. Hangi saatin "yeşil" olduğunu bilmedikleri için yenilenebilir enerjinin bol olduğu saatleri kaçırıyorlar.
+**Problem cümlesi:** Yenilenebilir enerji depolanamadığı ve şebekede arz-talep dengesi her an sağlanmak zorunda olduğu için yenilenebilir enerjiden tam verimle yararlanılamıyor. Vatandaşlar ise elektriği hangi saatte kullanırlarsa yenilenebilir enerjinin daha verimli kullanılacağını bilmiyor. Bu yüzden ertelenebilir işlerini (çamaşır, bulaşık, şarj, klima) çoğunlukla fosil yoğun akşam saatlerinde yapıyorlar.
 
-**Hedef kullanıcı:** Lise öğrencisi ve ailesi (ev). İkinci kullanıcı okul yönetimi. Görev Kartındaki hedef kullanıcıyla karşılaştırılacak (§9).
+**Hedef kullanıcı:** Vatandaşlar, yani evinde elektrik kullanan herkes.
 
 **Kullanıcı hikâyeleri:**
-1. Bir **öğrenci** olarak günlük elektrik alışkanlıklarımı kendi cümlelerimle yazmak istiyorum, böylece hangi saatlerde ne kadar elektrik kullandığımı bir grafikte görebilirim.
-2. Bir **aile** olarak çamaşır ve bulaşık makinesini hangi saate kaydırırsam ne kadar CO₂ ve TL tasarruf edeceğimi görmek istiyorum, böylece akşam pikinden kaçınabilirim.
-3. Bir **kullanıcı** olarak yarının yeşil saatlerini önceden görmek istiyorum, böylece ertelenebilir işlerimi planlayabilirim.
-4. Bir **okul yöneticisi** olarak laboratuvar, şarj ve klima zamanlamasını yeşil saatlere göre ayarlamak istiyorum, böylece okulun karbon ayak izini düşürüp öğrencilere örnek olabilirim.
+1. Bir **vatandaş** olarak günlük elektrik alışkanlıklarımı kendi cümlelerimle yazmak istiyorum, böylece hangi saatlerde ne kadar elektrik kullandığımı bir grafikte görebilirim.
+2. Bir **vatandaş** olarak çamaşır ve bulaşık makinesini hangi saate kaydırırsam ne kadar CO₂ ve TL tasarruf edeceğimi görmek istiyorum, böylece akşam pikinden kaçınabilirim.
+3. Bir **vatandaş** olarak yarının yeşil saatlerini önceden görmek istiyorum, böylece ertelenebilir işlerimi planlayabilirim.
+4. Bir **vatandaş** olarak evimde kullandığım elektriğin o saatte ne kadarının yenilenebilir, ne kadarının fosil kaynaklı olduğunu görmek istiyorum, böylece kendi kullanımımın etkisini anlayabilirim.
 
 ## 11. YZ asistanı: alışkanlıkları dinleyen koç (ekip fikri)
 
@@ -139,3 +157,284 @@ Sunumda bu iddialar ancak doğrulanırsa ve kaynağı `docs/veri_kaynaklari.md`'
 - [x] **"Akşam pikinde fosil payı artar."** **Çürütüldü** (Kaggle 2023): fosil payı 06-10 %62,1, 11-15 %59,5, 17-21 %58,7. Aynı sınır: çatı güneşi yok.
 - [ ] **"Fazla yenilenebilir enerji boşa gidiyor."** Kaynak gerekir. Aday: EPİAŞ'ın yük atma (YAT) talimatları ya da ilgili bir rapor. Bulunamazsa "boşa gidiyor" yerine "en çok bu saatlerde var" denir.
 - [ ] **Sancaktepe'deki rüzgâr türbinleri:** Kaynakla doğrulanmadan sunuma girmez. Ayrıca veri **Türkiye geneli**dir; ilçe düzeyinde üretim verisi yoktur. İlçe yalnızca kullanıcı bağlamı ve pilot bölge olarak kullanılır.
+
+## 13. Üç ana başlık ve hazırlık planı (takım kararı, 14.12.2026 öğle)
+
+Site üç ana başlıktan oluşur. Her başlık ayrı bir ekran bölümüdür ve kendi verisini, araştırmasını ve sorumlusunu taşır. Önceki "4 ana görev" bu üç başlığa dağıldı: görev 1–2 → **A**, görev 3 → **B**, görev 4 → **C**.
+
+```
+A. Evim ne zaman, hangi elektriği kullanıyor?   (kullanım × kaynak karşılaştırması)
+B. Yeşil saatler: hangi kaynak ne zaman en verimli?   (üretim tahmini + öneri sayfası)
+C. YZ planlayıcı: bugün yapacaklarımı yeşil saatlere yerleştir   (NVIDIA NIM)
+            └── C, yalnızca B'nin ürettiği saat tablosunu görür
+D. Yayın: Oracle ARM sunucu + myRouter + ücretsiz adres (yedek: GitHub Pages)
+```
+
+### A. Evim ne zaman, hangi elektriği kullanıyor?
+
+**Ne yapar:** Evin saatlik kullanımını, o saatte şebekeye giren elektriğin kaynak dağılımıyla karşılaştırır. Örnek: "19.00'da 2 kWh kullandın; o saatte elektriğin %70'i termik, %30'u yenilenebilirdi. Öğlen 12.00'de bu oran %40 termik, %60 güneşti." Gün, hafta ve ay için toplar ve "bu kullanımın ne kadarı yeşil saate kaydırılabilir?" sorusunu cevaplar.
+
+| | İçerik |
+|---|---|
+| Girdi | Evin saatlik kullanımı (aşağıya bak) + saatlik kaynak dağılımı (§3) |
+| Çıktı | Saat saat kullanım ve kaynak grafiği, günlük/haftalık/aylık yeşil pay, kaydırılabilir kWh ve CO₂ farkı |
+| Hesap | §4 madde 1, 2 ve 4. Kod hazır: `analysis/hesapla.py` |
+| Grafik | Grafik 1 (saatlik kaynak dağılımı) + kullanım şeması ile CO₂ yoğunluğu üst üste (§11) |
+
+**Ev kullanımı nereden gelir?**
+- **Prototipte:** Kullanıcının girdiği cihaz, saat ve süre (form ya da C'deki YZ). Demo profilleri "örnek/sentetik veri" etiketlidir. Gerçek kişinin sayaç verisi toplanmaz (şartname 8.2ç, 11.3).
+- **Gerçek hayatta:** Akıllı sayaçlar evin saatlik tüketimini dijital olarak ölçebiliyor. Bu, sunumda "zorluklar ve sonraki adım" başlığında anlatılır, prototipe bağlanmaz.
+
+**Gereken araştırma ve veri:**
+- [x] A1. (EPİAŞ kaynaklı 2015–2020 saatlik veri okundu, commit `e2eabeb`; lisans `docs/veri_kaynaklari.md`'de kontrol edilecek) Saatlik kaynak dağılımı verisi indirilip `data/ham/`'a konacak; sütunlar ve lisans kontrol edilecek (§3, Faz 1'in tek eksiği).
+- [ ] A2. Akıllı sayaç: Türkiye'de kimin kurduğu, ne kadar yaygın olduğu ve saatlik veriye vatandaşın nasıl eriştiği (EPDK / dağıtım şirketi kaynağıyla). Yalnızca sunumun "zorluklar" kısmı için.
+- [ ] A3. Örnek ev profilleri için cihaz güçleri (çamaşır, bulaşık, klima, fırın, ütü, şarj; kW ve tipik süre). Kaynaklı tablo `docs/veri_kaynaklari.md`'ye.
+- [ ] A4. Kaynak dağılımı **Türkiye geneli**dir; bölgesel saatlik üretim verisi var mı araştırılacak. Yoksa sitede "Türkiye şebekesi" yazar (§12).
+
+### B. Yeşil saatler: hangi kaynak ne zaman en verimli?
+
+**Ne yapar:** Bölgedeki ve şebekedeki kaynakların (güneş, rüzgâr, hidro, varsa nükleer) en verimli olduğu saatleri gösterir. Örnek: "Yarın 12.00'de hava açık, güneş panellerinden yüksek üretim bekleniyor. Çamaşır ve bulaşık makinesi gibi yüksek tüketimli işleri 11.00–14.00 arasına koy." Hangi işin hangi saatte yapılmasının önerildiği bu sayfada listelenir.
+
+| | İçerik |
+|---|---|
+| Girdi | Geçmiş saatlik üretim (§3) + yarının hava tahmini (bulut, güneş ışınımı, rüzgâr) |
+| Çıktı | Yarın için saat saat "yeşillik" tahmini, en iyi 4 saat, kaynak bazında tepe saatleri, cihaz önerileri |
+| Hesap | Bugün: son 4 haftanın aynı gün ve saatinin ortalaması (`hesapla.py`, hazır). Ek: hava tahminiyle güneş ve rüzgâr düzeltmesi |
+| Doğrulama | Son 28 gün test; MAE ve yeşil saat isabeti, "dünkü aynı saat" kıyasıyla (§5) |
+
+**Gereken araştırma ve veri:**
+- [ ] B1. Hava tahmini kaynağı: Open-Meteo (anahtarsız, saatlik bulut / güneş ışınımı / rüzgâr). Lisansı ve kullanım sınırı yazılacak.
+- [ ] B2. Hava tahmini → üretim ilişkisi: geçmiş güneş üretimi ile geçmiş güneş ışınımı arasında basit oran. Hava verisinin geçmişi Open-Meteo arşivinden alınır.
+- [ ] B3. Türkiye'nin kurulu gücü kaynak bazında (güneş, rüzgâr, hidro, nükleer). Nükleer veride üretim olarak görünüyor mu, kontrol edilecek; görünmüyorsa sitede gösterilmez.
+- [ ] B4. Pilot ilçenin (ör. Sancaktepe) çevresindeki santraller: yalnızca kaynakla doğrulanırsa sayfada anılır (§12).
+- [ ] B5. Yüksek tüketimli ve ertelenebilir cihazların listesi (A3 tablosuyla aynı tablo, ikinci kez yazılmaz).
+
+### C. YZ planlayıcı: bugün yapacaklarımı yeşil saatlere yerleştir
+
+**Ne yapar:** Kullanıcı o gün yapması gereken yüksek tüketimli işleri (çamaşır, bulaşık, ütü, fırın, araç şarjı…) ve **ne zaman müsait olmadığını** yazar. YZ, B'nin ürettiği saat tablosunu alır ve bir plan çıkarır: "Bu saatte bunu yapabilirsin, şu saatte şunu."
+
+| | İçerik |
+|---|---|
+| Girdi | Kullanıcının iş listesi + müsait olmadığı saatler + B'nin saat tablosu (JSON) |
+| Çıktı | Saat saat plan, her işin önerilen saati ve gerekçesi, toplam CO₂ farkı (sayılar §4 hesabından) |
+| Model | NVIDIA NIM, ücretsiz katalogdaki bir model (tam model adı C2'de seçilecek) |
+| Yedek | YZ çalışmazsa aynı planı kural tabanlı yerleştirici yapar: her ertelenebilir işi müsait olunan en yeşil saate koyar. Demo YZ'ye bağlı kalmaz |
+
+**YZ'nin göreceği tek şey:** B'nin tablosu (saat, yeşillik, CO₂) ve kullanıcının metni. Ham veriye, sunucuya ya da başka kaynağa erişimi yoktur. Sayıları YZ uydurmaz; yalnızca yerleştirir ve açıklar (§11).
+
+**Gereken araştırma ve veri:**
+- [ ] C1. NIM uç noktası ve kimlik doğrulama (OpenAI uyumlu API), ücretsiz kota ve istek sınırı. Kota aşılırsa ne olur, para çekilir mi: kaynaktan doğrulanacak.
+- [ ] C2. Model seçimi: Türkçe anlayan, hızlı, ücretsiz bir model. 3 örnek iş listesiyle denenecek, sonuç Prompt Book'a.
+- [ ] C3. NVIDIA hesabının kullanım koşullarındaki yaş sınırı (şartname 8.2f).
+- [ ] C4. Sistem promptu: yalnızca verilen tabloya dayan, sayı uydurma, kişisel bilgi isteme. Prompt Book'a yazılır.
+- [ ] C5. Çıktı biçimi: JSON plan (iş, saat, gerekçe). Site bunu tabloya ve grafiğe çevirir.
+
+**Anahtar kuralı:** Kullanıcı her sayfada anahtar girmez; site doğrudan çalışır. Bu yüzden NIM anahtarı **yalnızca sunucuda**, ortam değişkeninde durur. Tarayıcı anahtarı hiç görmez; istek sitenin kendi `/api/plan` ucuna gider, sunucu NIM'e iletir. Anahtar repoya, `data.json`'a ya da ön yüz koduna girmez (8.2, 11). Kötüye kullanıma karşı istek başına uzunluk sınırı ve IP başına dakikalık sınır konur; kota bitince kural tabanlı yedek devreye girer.
+
+### D. Yayın
+
+| | Karar |
+|---|---|
+| Sunucu | Takımın Oracle ARM (aarch64) sunucusu |
+| Yönetim | **myRouter** (Yağız Eren'in kendi aracı): sunucuya SSH ajanıyla servis kurar, 80/443 trafiğini HAProxy ile servise yönlendirir |
+| Servis | Tek kapsayıcı (Podman): statik site + `/api/plan` ucu (NIM'e ileten küçük sunucu) |
+| Adres | Ücretsiz bir alan adı ya da alt alan (ör. DuckDNS, sslip.io). Adın ne olduğu önemli değil |
+| HTTPS | Let's Encrypt sertifikası |
+| Yedek | GitHub Pages: A ve B statik olarak çalışır; C yalnızca kural tabanlı yedekle çalışır (anahtar Pages'e konamaz) |
+
+**Gereken araştırma ve hazırlık:**
+- [ ] D1. myRouter'ın Oracle sunucusuna servis kurma akışı (Podman servisi + 80/443 yönlendirme) bu proje için denenecek.
+- [ ] D2. Ücretsiz adres seçimi ve sertifika.
+- [ ] D3. Oracle güvenlik listesinde 80/443'ün açık olması.
+- [ ] D4. Sunucu IP'si, kullanıcı adı ve anahtar **repoya yazılmaz** (repo sonunda public olacak).
+- [ ] D5. Şartname 11: prototip yarışma sonunda kapatılabilir olmalı; servis tek komutla durdurulur.
+
+### Kim neyi araştırıyor (doldurulacak)
+
+| Madde | Sorumlu | Durum | Sonucun yazılacağı yer |
+|---|---|---|---|
+| A1, A3, A4, B1–B3 | | | `docs/veri_kaynaklari.md` |
+| A2, B4 | | | Sunum "zorluklar", §12 |
+| C1–C5 | | | Bu bölüm + `PROMPT_BOOK.md` |
+| D1–D5 | | | README "Kurulum" |
+
+## 14. Gösterim yöntemi: gerçek veri + kasaba simülasyonu (öneri, takım onayı bekliyor)
+
+**Soru:** Etkiyi simülasyonla mı, yalnızca gerçek veriyle mi gösterelim?
+
+**Öneri: ikisi birlikte, rolleri ayrı.**
+
+| | Gerçek veri (ana kanıt) | Kasaba simülasyonu (etkiyi görünür kılan demo) |
+|---|---|---|
+| Ne gösterir | Türkiye şebekesinde saat saat kaynak dağılımı, yeşil saatler, tahminin doğrulaması (MAE, isabet) | 1 güneş + 1 rüzgâr + 1 termik santralin beslediği bir kasaba: rastgele kullanım vs YZ planlı kullanım, termik üretimin ne kadar düştüğü |
+| Neden gerekli | Minimum Başarı Çıktısı gerçek veri ve test ister; jüri "nereden biliyorsunuz?" sorusunu buna sorar | Ulusal şebekede tek bir evin kaydırması ölçülemeyecek kadar küçüktür; etkiyi ancak kapalı bir sistemde gösterebiliriz |
+| Etiket | Kaynak ve tarih | Her grafikte **"örnek/sentetik veri (simülasyon)"** (şartname 8.2) |
+
+**Simülasyonun güvenilir olması için kurallar:**
+- Güneş ve rüzgâr üretim **eğrileri gerçek veriden** alınır (seçilen bir bölgenin ya da Türkiye'nin saatlik güneş/rüzgâr profili, kasaba boyutuna ölçeklenir). Sadece ölçek sentetiktir. **Güneş eğrisi için:** Mendeley/EPİAŞ verisinde lisanssız güneş üretimi yok, güneş payı çok düşük görünür (`docs/veri_kaynaklari.md`). Güneşin saatlik şekli bu yüzden Open-Meteo güneş ışınımından alınır; rüzgâr eğrisi veriden ya da Open-Meteo rüzgâr hızından.
+- Termik santral açığı kapatır: termik = max(0, talep − güneş − rüzgâr). Depolama yok; fazla yenilenebilir "kullanılamayan" olarak ayrıca gösterilir (esas sorunumuz tam bu).
+- Rastgele kullanım ile planlı kullanımda **toplam kWh aynıdır**, yalnızca saatler değişir. Aksi hâlde kazanç hileli görünür.
+- Aynı simülasyon birkaç farklı gün (güneşli, bulutlu, rüzgârlı) ve birkaç rastgele tohum ile koşulur; ortalama ve aralık verilir, tek iyi gün seçilmez.
+- Ölçütler: termik kWh düşüşü, CO₂ düşüşü, boşa giden yenilenebilir kWh düşüşü, yenilenebilir payı artışı.
+- Planı YZ yerleştirse de sonuç hesabı koddan gelir (§4, §11).
+
+**Sunumda cümle:** "Gerçek veride yeşil saatleri bulduk ve tahminimizi test ettik. Bu saatlere kaydırmanın etkisini görmek için gerçek üretim eğrileriyle bir kasaba simülasyonu kurduk."
+
+**Dikkat:** İlk gerçek veri koşusunda (commit `e2eabeb`) tahmin modelinin MAE'si (34,1) "dünkü aynı saat" kıyasından (25,6) kötü; yeşil saat isabeti ise daha iyi (0,83 / 0,73). Sunumda ikisi de dürüstçe yazılır (§5).
+
+## 15. Sayfa planı (kesin kapsam, 14.12.2026 12.10)
+
+Site 3 sayfadır. Bütün özellikler bu üç sayfadan birinin altındadır; hiçbir yerde "sayfası belirsiz" özellik kalmaz. Bu bölümde yazmayan bir özellik prototipte yoktur.
+
+Öncelik: **Z** = zorunlu (Minimum Başarı Çıktısı, demo bunsuz olmaz) · **E** = eklenecek (Z bitince) · **S** = sonra (prototipte yok, sunumda "sonraki adım").
+
+### Sayfa 1 · Evim (başlık A)
+
+| # | Özellik | Öncelik | Kesin tanım |
+|---|---|---|---|
+| 1.1 | Konum | Z | İl listesinden seçim. Yanında "Konumumu bul" düğmesi: tarayıcı konumu alır, **tarayıcı içinde** en yakın il merkezine çevirir ve yalnızca il adı kullanılır. Koordinat sunucuya gönderilmez, saklanmaz, kaydedilmez. İzin verilmezse liste kullanılır. |
+| 1.2 | Cihaz ve alışkanlık formu | Z | Cihaz listesinden seç + başlangıç saati + süre. Cihaz güçleri A3 tablosundan (kaynaklı). Demo için 2 hazır "örnek/sentetik" ev profili. |
+| 1.3 | Saatlik grafik | Z | Evin saatlik kWh'si (çubuk) + şebekenin saatlik yenilenebilir payı (çizgi), 24 saat. |
+| 1.4 | Özet kartları | Z | Günlük: toplam kWh, yeşil pay (%), CO₂ (g). Haftalık ve aylık = günlük × 7 ve × 30 (aynı alışkanlık varsayımı, sayfada yazar). |
+| 1.5 | TL kartı | E | Konut **üç zamanlı tarife** (gündüz / puant / gece) ile mevcut ve kaydırılmış maliyet. Tek zamanlı tarifede saat kaydırmak TL kazandırmaz; kart bunu açıkça yazar. Tarife değerleri EPDK kaynağından (araştırma A5). |
+| 1.6 | Akıllı sayaç bağlantısı | S | Sunumda "sonraki adım". |
+
+**Neden "bölgedeki kullanım" yok:** İl veya ilçe düzeyinde saatlik tüketim/üretim verisi bulunamadı (A4). Kaynak dağılımı Türkiye geneli olarak gösterilir ve sayfada "Türkiye şebekesi" yazar. İl seçimi Sayfa 2'nin hava verisi ve Sayfa 3'ün planı için kullanılır.
+
+### Sayfa 2 · Yeşil saatler ve bölgeler (başlık B)
+
+| # | Özellik | Öncelik | Kesin tanım |
+|---|---|---|---|
+| 2.1 | Saatlik kaynak grafiği | Z | Grafik 1: Türkiye'nin saatlik kaynak dağılımı (gerçek veri). Hazır: `analysis/cikti/grafik1_saatlik_kaynak.png`. |
+| 2.2 | Yeşil saatler | Z | Grafik 2: saatlik CO₂ yoğunluğu, en düşük 4 saat vurgulu. Hazır: `grafik2_saatlik_co2.png`. |
+| 2.3 | Yarın tahmini ve doğrulama | Z | `data.json` → `yarin_tahmini`, `dogrulama` (MAE ve isabet, kıyasla birlikte). |
+| 2.4 | Seçilen ilin hava tahmini | E | Open-Meteo: yarın saatlik güneş ışınımı ve rüzgâr hızı. "Yarın 11–14 arası güneşli, panellerden yüksek üretim beklenir." |
+| 2.5 | İller arası karşılaştırma | E | 81 il merkezi için yarının toplam güneş ışınımı ve ortalama rüzgâr hızı; ilk 10 il listesi. Bu **üretim değil, potansiyel** göstergesidir; sayfada böyle yazar. |
+| 2.6 | Kurulu güç haritası | S | İl bazında kaynaklı kurulu güç verisi bulunursa (B3). |
+
+### Sayfa 3 · Planlayıcı (başlık C) + puan + kasaba
+
+| # | Özellik | Öncelik | Kesin tanım |
+|---|---|---|---|
+| 3.1 | Görev girişi | Z | Kullanıcı bugünkü yüksek tüketimli işleri (cihaz listesinden) ve müsait olmadığı saat aralıklarını girer. Serbest metin kutusu YZ içindir; yanında "ad, adres, telefon yazmayın" uyarısı. |
+| 3.2 | Kural tabanlı plan | Z | Her işi, müsait olunan en düşük CO₂'li saate yerleştirir. YZ yokken de çalışır. |
+| 3.3 | YZ planı | E | NIM modeli serbest metni görev listesine çevirir ve planı açıklar. Saat ve sayılar 3.2'nin hesabından gelir. |
+| 3.4 | Plan tablosu | Z | İş · önerilen saat · eski saat · kaçınılan CO₂ (g) · [Yaptım] kutusu. |
+| 3.5 | Puan ve rozet | E | Aşağıdaki kurallar. |
+| 3.6 | Kasaba simülasyonu | E | §14: aynı görevler rastgele saatlerde vs plandaki saatlerde; termik kWh, CO₂, boşa giden yenilenebilir. "Örnek/sentetik veri" etiketli. |
+| 3.7 | Rozeti CV'ye koyma | E | Rozet kartı PNG olarak indirilir. Üzerinde: rozet adı, toplam kaçınılan CO₂, tarih ve "kullanıcının kendi beyanı" ibaresi. Doğrulanmış sertifika değildir. |
+| 3.8 | Ödüller, okul panosu, hesap sistemi | S | Prototipte hesap yok, sunucu kişisel veri tutmaz. |
+
+**Puan kuralları (tek kural, veriden):**
+- Bir işi plandaki yeşil saatte yaptığında [Yaptım] işaretlersin.
+- **Puan = kaçınılan CO₂ (g) ÷ 10**, en yakın tam sayıya yuvarlanır; en az 1.
+- Kaçınılan CO₂ = cihaz kWh × (eski saatin CO₂ yoğunluğu − yeni saatin CO₂ yoğunluğu), g/kWh `data.json`'dan.
+- Eski saat zaten en yeşil saatse kaçınılan CO₂ 0'dır, puan 1'dir (doğru alışkanlığı sürdürmek de sayılır).
+- Planı kabul etmek ya da işaretlemeyi geri almak puan vermez; geri alınan işaretin puanı silinir.
+- Bir iş günde bir kez puan verir.
+
+**Rozetler (4 tane):**
+
+| Rozet | Koşul |
+|---|---|
+| İlk Yeşil Saat | İlk [Yaptım] işareti |
+| Yeşil Hafta | 7 gün üst üste her gün en az 1 işaret |
+| 1 kg CO₂ | Toplam kaçınılan CO₂ ≥ 1.000 g |
+| 10 kg CO₂ | Toplam kaçınılan CO₂ ≥ 10.000 g |
+
+**Saklama:** Puan, rozet ve işaretler yalnızca kullanıcının tarayıcısında (`localStorage`) durur. Sunucuya gitmez. "Sıfırla" düğmesi hepsini siler.
+
+**Dürüstlük notu (sayfada yazar):** [Yaptım] işareti kullanıcının beyanıdır, uygulama doğrulayamaz. Bu yüzden rozet "kendi beyanı" diye etiketlenir.
+
+### Gizlilik (sayfa altında ve README'de tek paragraf)
+
+Site ad, adres, telefon, e-posta ya da konum koordinatı toplamaz. Konum yalnızca tarayıcıda il adına çevrilir. YZ'ye yalnızca görev metni ve saat tablosu gider. Sunucu istek içeriğini kaydetmez. Puanlar yalnızca kullanıcının cihazındadır. Sunucunun teknik ayrıntıları (adres, yapılandırma) yayımlanmaz.
+
+### Kesinleşmesi için eksik olanlar
+
+| Eksik | Neyi bekletiyor | Nasıl kapanır |
+|---|---|---|
+| A3 cihaz güçleri (kaynaklı) | 1.2, 1.4, puan örnekleri | Üretici ya da resmî kaynaktan 6 cihaz için kW ve süre |
+| A5 konut üç zamanlı tarife değerleri | 1.5 TL kartı | EPDK güncel tarife tablosu |
+| C1–C2 NIM kotası ve model | 3.3 | Hesap açılıp 3 deneme |
+| 81 il merkezi koordinatları | 1.1 "konumumu bul", 2.5 | Kaynaklı açık liste |
+| Sorumlular | Her şey | §13 tablosu |
+| Görev Kartı içeriği | Kapsamın karta uyması | Kart repoya yazılır |
+
+## 16. Web sitesi inşa planı (14.12.2026 12.15)
+
+Sayfaların içeriği §15'te. Bu bölüm **nasıl yapılacağını** söyler: dosyalar, alt adımlar, sıra. Görev Kartı İSÜ tarafından iptal edildi (commit `03f3488`), kapsamı yalnızca §15 belirler.
+
+### Teknik iskelet
+
+```
+analysis/hesapla.py   → web/public/data.json        (hazır: saatlik CO2, yeşil pay, yeşil saatler, tahmin, doğrulama)
+web/                   Vite + TypeScript + Chart.js, tek HTML, 3 sekme (Evim · Yeşil saatler · Planlayıcı)
+  src/veri.ts          data.json + cihazlar.json + iller.json okur
+  src/hesap.ts         kWh, CO2, kaçınılan CO2, puan, TL (saf fonksiyonlar, test edilir)
+  src/planla.ts        kural tabanlı yerleştirici (müsait en düşük CO2 saati)
+  src/sayfa1.ts, sayfa2.ts, sayfa3.ts
+  public/cihazlar.json kaynaklı cihaz güçleri (A3)
+  public/iller.json    81 il merkezi koordinatı
+server/plan.mjs        Node, bağımlılıksız: web/dist'i sunar + POST /api/plan → NVIDIA NIM (anahtar ortam değişkeninde)
+```
+
+- Open-Meteo anahtarsızdır, tarayıcıdan doğrudan çağrılır. Sunucunun tek işi YZ isteğini iletmektir.
+- `/api/plan` cevap vermezse site kural tabanlı plana düşer. GitHub Pages yedeği bu yüzden de çalışır.
+
+### Alt adımlar (sırayla; her biri ayrı commit)
+
+**Adım 0 · İskelet** (Z)
+- [ ] 0.1 `web/` Vite + TS projesi, Chart.js, 3 sekmeli tek sayfa, `npm run dev` çalışır.
+- [ ] 0.2 `veri.ts`: `data.json`'ı okur; dosya yoksa ekranda hata yazar.
+
+**Adım 1 · Sayfa 2 Yeşil saatler** (Z; veri hazır olduğu için önce bu)
+- [ ] 1.1 Saatlik kaynak payı grafiği (yenilenebilir / fosil yığılmış alan).
+- [ ] 1.2 Saatlik CO₂ çubukları, en düşük 4 saat yeşil.
+- [ ] 1.3 Yarın tahmini çizgisi + doğrulama kutusu (model ve kıyas MAE, isabet; ikisi de yazılı).
+- [ ] 1.4 (E) İl seçilince Open-Meteo'dan yarının güneş ışınımı ve rüzgârı; 81 il ilk 10 listesi.
+
+**Adım 2 · Sayfa 1 Evim** (Z)
+- [ ] 2.1 `cihazlar.json` (A3, kaynaklı) ve `iller.json`.
+- [ ] 2.2 İl seçimi + "Konumumu bul" (tarayıcıda en yakın il; koordinat gönderilmez).
+- [ ] 2.3 Cihaz formu (cihaz, başlangıç saati, süre) + 2 "örnek/sentetik" hazır profil.
+- [ ] 2.4 `hesap.ts`: saatlik kWh dizisi, günlük kWh, yeşil pay, CO₂; haftalık ×7, aylık ×30.
+- [ ] 2.5 Grafik: ev kWh çubuk + şebeke yenilenebilir payı çizgi.
+- [ ] 2.6 (E) TL kartı: üç zamanlı tarife ile mevcut ve kaydırılmış maliyet (A5).
+
+**Adım 3 · Sayfa 3 Planlayıcı** (Z)
+- [ ] 3.1 Görev girişi (Sayfa 1'deki cihaz listesi) + müsait olmayan saat aralıkları.
+- [ ] 3.2 `planla.ts` kural tabanlı plan + test (bilinen girdiye bilinen saat).
+- [ ] 3.3 Plan tablosu: iş · eski saat · yeni saat · kaçınılan CO₂ · [Yaptım].
+- [ ] 3.4 (E) Puan ve 4 rozet, `localStorage`, Sıfırla düğmesi; rozet kartı PNG indirme ("kendi beyanı").
+- [ ] 3.5 (E) Kasaba simülasyonu (§14): aynı görevler rastgele saatlerde vs planlı; termik kWh, CO₂, boşa giden yenilenebilir.
+
+**Adım 4 · YZ** (E)
+- [ ] 4.1 `server/plan.mjs`: POST /api/plan, metin uzunluk sınırı, IP başına dakikalık sınır, istek içeriği kaydedilmez.
+- [ ] 4.2 Sistem promptu: metni JSON görev listesine çevir (cihaz, süre, müsait olmayan saatler); saat ve sayı üretme. Prompt Book'a yazılır.
+- [ ] 4.3 Site: YZ'nin listesi → `planla.ts` → aynı tablo; YZ açıklaması tablonun üstünde.
+
+**Adım 5 · Yayın** (Z: biri yeterli)
+- [ ] 5.1 GitHub Pages (statik, YZ'siz) — repo public olunca.
+- [ ] 5.2 (E) Oracle + myRouter: Podman servisi `server/plan.mjs`, 80/443, ücretsiz adres, HTTPS.
+
+**Adım 6 · Teslim** (Z)
+- [ ] 6.1 Ekran görüntüleri, README kurulum ve çalıştırma, veri kaynakları tam.
+- [ ] 6.2 5 sayfa PDF (aşağıda), Prompt Book, YZ beyanı.
+- [ ] 6.3 `teslim` etiketi.
+
+### Sunum: 5 sayfa PDF, 2,5 dakika (~30 sn/sayfa)
+
+| Sayfa | Başlık | İçerik (tek mesaj) |
+|---|---|---|
+| 1 | Sorun | Yenilenebilir enerji depolanamıyor; aynı 1 kWh öğlen ve akşam aynı değil. Grafik 1 (gerçek veri). |
+| 2 | Çözüm: GreenHour | Vatandaşa "ne zaman kullan" diyen site. 3 sayfanın ekran görüntüsü yan yana, birer satır. |
+| 3 | Veri ve doğrulama | Kaynak (EPİAŞ/Mendeley), formül tek satır, yeşil saat isabeti ve MAE kıyasıyla. |
+| 4 | Etki | Kasaba simülasyonu: termik kWh ve CO₂ düşüşü (sentetik etiketli) + bir evin örnek planı. Puan/rozet tek satır. |
+| 5 | YZ, sınırlar, sonraki adım | YZ yalnızca metni yapılandırır, sayıları hesap üretir; il düzeyi veri yok; sonraki adım akıllı sayaç ve güncel EPİAŞ verisi. |
+
+### Bilinmeyenler
+
+**Claude araştırıp kaynakla yazacak:** A3 cihaz güçleri, A5 EPDK üç zamanlı konut tarifesi, 81 il merkezi koordinatları, C1 NIM uç noktası ve kotası, Open-Meteo lisansı.
+
+**Takımdan gelecek:** sorumlular, NIM hesabı ve model, sunucu durumu, teslim saati teyidi, sunumu kimin yapacağı ve hangi araçla. (Cevaplar geldikçe bu satır güncellenir.)

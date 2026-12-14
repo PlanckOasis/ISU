@@ -4,6 +4,7 @@
 |---|---|---|---|---|
 | Our World in Data energy-data, Türkiye satırları (yıllık üretim, kaynak payı, elektrik karbon yoğunluğu, 1985-2025) | https://github.com/owid/energy-data | 14.12.2026 | CC BY 4.0 (OWID). Üçüncü taraf bileşenlerinin (Ember, Energy Institute) kendi koşulları var, kullanmadan önce kontrol edilecek | Saatlik hesabın yıllık ortalamayla çapraz kontrolü (planlı, henüz kullanılmadı) |
 | Turkish electricity data (Kurucu, G.; EPİAŞ kaynaklı), saatlik üretim, talep, PTF, 2015-2020, 52.604 satır | https://data.mendeley.com/datasets/7z3fndwnjv/1 (DOI 10.17632/7z3fndwnjv.1) | 14.12.2026 | CC BY 4.0 | İlk analiz (yerini 2019-2023 verisi aldı); karşılaştırma için (§ Sınırlar) |
+| Turkish electricity data (G. Kurucu, Mendeley Data, v1, DOI 10.17632/7z3fndwnjv.1). Kaynağı EPİAŞ Şeffaflık Platformu. Saatlik, 01.01.2015–31.12.2020: GÖP (gün öncesi piyasa) arzı ve YEKDEM üretimi kaynak türüne göre, tahmini talep, PTF (TL/USD/EUR). 52.604 satır, SHA-256 `6547764b…` | https://data.mendeley.com/datasets/7z3fndwnjv/1 | 14.12.2026 | CC BY 4.0 (değiştirildi: sütunlar ortak kaynak adlarına eşlendi, PTF yalnızca TL) | İlk `data.json` ve grafikler; yerini Kaggle verisi aldı |
 | Open-Meteo Historical Weather API: İstanbul, Ankara, İzmir, Antalya, Konya, saatlik güneş ışınımı ve 100 m rüzgâr, 2023, il başına 8.760 saat. Model verisi, ölçüm değil | https://open-meteo.com/en/docs/historical-weather-api | 14.12.2026 | CC BY 4.0 (https://open-meteo.com/en/licence) | İndirildi, henüz kullanılmadı |
 | Ember aylık (2018-01 … 2026-10) ve yıllık (1990-2025) elektrik verisi, Türkiye satırları | https://ember-energy.org/data/monthly-electricity-data/ , https://ember-energy.org/data/yearly-electricity-data/ | 14.12.2026 | CC BY 4.0 | Sütun eşlemesinin yıllık toplamlarla elle kontrolü |
 | EPİAŞ gerçek zamanlı üretim, kaynağa göre saatlik, 2019-2023, 43.824 satır (derleyen: Poyraz14-new). Ara analiz, yerini Kaggle verisi aldı | https://github.com/Poyraz14-new/Anomaly-Detection-Dataset | 14.12.2026 | Lisans belirtilmemiş, kaynak EPİAŞ; ham CSV repoya girmez | Kaggle verisiyle çapraz kontrol |
@@ -19,6 +20,13 @@
 Yıllık toplamlar (TWh) Ember ile karşılaştırıldı, sol bu veri, sağ Ember: rüzgâr 2023 33,7 / 33,9; hidro 63,7 / 63,7; doğal gaz 66,4 / 66,5; kömür 118,2 / 118,0. **Güneş tutmuyor:** 2019 0,19 / 9,57; 2020 0,42 / 11,20; 2021 1,55 / 13,28; 2022 2,77 / 15,16; 2023 3,86 / 18,40. Veri yalnızca lisanslı santralleri kapsıyor, çatı ve lisanssız güneş yok. Öğlen saatlerinin gerçek yeşilliği bu veride **olduğundan düşük** görünür.
 
 Kaggle 2018-2023 dosyasında da aynı tablo çıktı (2018 güneş 0,06 / 7,80; diğer yıllar aynı). Fiyat toptan PTF'dir, ev faturası değildir: 2023 saatlik ortalaması en düşük 12.00'de 1.731, en yüksek 20.00'de 2.681 TRY/MWh.
+
+**Notlar (Mendeley veri seti)**
+- İndirme: sayfadaki `data_final.csv` dosyasını `data/ham/mendeley_epias_2015_2020.csv` adıyla kaydedin. Dosya git'e girmez (`data/ham/`).
+- Bu veri **gerçek zamanlı üretimin tamamı değildir**: GÖP'te eşleşen arz + YEKDEM üretimidir. İkili anlaşmalar ve lisanssız üretim (2015–2020'de güneşin çoğu) içinde değildir. Bu yüzden güneş payı gerçekte olduğundan çok düşük görünür.
+- 2020'den sonra güneş kurulu gücü çok arttı; güncel yeşil saatler için EPİAŞ gerçek zamanlı üretim verisi gerekir (hesap ister).
+
+**Açık çelişki (takım karar verecek):** yukarıdaki not YEKDEM (`_resm`) üretimini GÖP arzına ek sayar. Aşağıdaki "Sınırlar" notu, yıllık toplamları Ember ile karşılaştırarak `_resm` sütunlarını alt küme sayar; `temizle.py` şu an güneş dışındaki `_resm` sütunlarını eklemiyor. `data.json` artık Mendeley verisinden üretilmiyor.
 
 ## Sınırlar (Mendeley verisi)
 

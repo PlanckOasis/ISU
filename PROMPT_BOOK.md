@@ -3,14 +3,31 @@
 Şartname 8.2 (a, b): en az **5 önemli prompt**; her kayıtta araç, amaç, prompt metni, çıktı özeti ve çıktının nasıl doğrulandığı / neden değiştirildiği. Beyan edilmeyen YZ kullanımı akademik dürüstlük ihlalidir.
 Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden doğrulayabilir.
 
+## İçindekiler: kim, hangi YZ ile ne konuştu
+
+Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebir** durur. İsme tıklayın.
+
+| Üye | Dosya | Kayıt | ★ Önemli |
+|---|---|---|---|
+| Emir | [prompt_book/emir.md](prompt_book/emir.md) | 53 | 18 |
+| Enes | [prompt_book/enes.md](prompt_book/enes.md) | 3 | 2 |
+| Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 16 | 9 |
+| Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 0 | 0 |
+
+- Emir'in 13 Aralık kayıtları (E01–E09) **açılış öncesi hazırlıktır**: MCP kurulumu, şartname okuma, takım tanıtımı. Kod, tasarım veya sunum üretilmedi.
+- Aşağıdaki **Ortak kayıtlar** (P0, P1…) repoya iş üreten önemli promptlardır ve commit kodlarıyla eşleşir. Kişi dosyalarında karşılığı vardır (ör. P0 = Emir E18, P0b = Emir E33).
+- Sayılar her güncellemede elle yenilenir.
+
 ## YZ Kullanım Beyanı
 
 | Araç (model) | Hangi faz | Ne için kullanıldı |
 |---|---|---|
 | Claude (Claude Code) | Faz 1, Faz 2a | Şartname, kılavuz ve organizatör MCP'sini okuyup takım için bağlam dosyası (`HACKATHON_BAGLAM.md`) ve proje bağlamı (`PROJE.md`) hazırlama |
+| Claude Code (Anthropic, Claude Opus 5.5) | Faz 1, Faz 2a | Repo düzeni ve git kuralları, şartname okuma, fikrin belgelenmesi, Python analiz kodu (`analysis/`) ve testlerinin yazılması |
+| Claude (Anthropic), web araması | Faz 2a | Fikir araştırması (benzer ürünler, tarife, EPİAŞ API, TÜİK) ve yatırımcı anlatımı taslağı: `arastirma_yesil_saat.md`, `yatirimci_anlatimi.md` (proje dosyaları, repoda değil). Doğrulanmayan bilgiler dosyalarda etiketli |
 | | | |
 
-## Prompt kayıtları
+## Ortak kayıtlar (repoya iş üreten promptlar)
 
 <!-- Yeni kaydı bu şablonu kopyalayarak en alta ekle. -->
 
@@ -68,7 +85,37 @@ Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden 
     2. ISO tarihler (2023-01-05) gün ile ay karıştırılarak okunuyordu.
   - **Gerçek veriyle henüz çalıştırılmadı.** Ortak klasördeki CSV bekleniyor. IPCC katsayıları kaynak tablodan doğrulanmadı. Fuel-oil ve "diğer" için kaynaklı katsayı bulunamadı, doğal gaz katsayısı kullanıldı (kodda not var).
 - **Commit:** `861e22f`, `d00cabe`, `f7920e2`
-### P3 · 11.08 · Faz 2a
+
+### P3 · 11.50 · Faz 2a
+- **Araç:** Claude (Claude Code, Opus 5.5)
+- **Amaç:** Fikri net cümlelerle sabitlemek: hedef kitle, esas sorun, çözüm, ana görevler. Kişi dosyasında karşılığı: Eren R11.
+- **Prompt (kısaltılmış, tam metin [eren.md R11](prompt_book/eren.md)):**
+  > … hedef kitlemiz vatandaşlar, sorunumuz yenilenebilir enerjinin depolanamaması ve şebeke arz talep dengesinden dolayı tam verim ile yararlanılamaması, biz buna çözüm olarak kişilerin hangi saatlerde enerji kullanımlarını düzenlerlerse yenilenebilir enerji kaynaklarının daha verimli kullanılabileceğini vatandaşlara sunmak.
+- **Çıktı özeti:** `PROJE.md` başına "Fikrin net tanımı" eklendi: tek cümle, hedef kitle, esas sorun, çözüm, 4 ana görev, beklenen etki. Problem cümlesi, kullanıcı hikâyeleri ve README buna göre güncellendi.
+- **Doğrulama / değişiklik:** "Evin anlık kullanımı" bir sayaç ölçümü olmadığı için "anlatılan alışkanlıklardan çıkarılan saatlik tahmin" olarak yazıldı. "Boşa gidiyor" iddiası kaynak bulunana kadar sunumda kullanılmayacak (PROJE.md §12).
+- **Commit:** `38c6bf1`
+
+### P4 · 12.05 · Faz 2a
+- **Araç:** Claude (Claude Code, Opus 5.5)
+- **Amaç:** Projeyi üç ana başlığa ayırmak ve her başlık için gereken veri ile araştırmayı planlamak. Kişi dosyasında karşılığı: Eren R13.
+- **Prompt (kısaltılmış, tam metin [eren.md R13](prompt_book/eren.md)):**
+  > … Toplamda 3 ana başlığı var. Bunları bir web sitesi halinde yapacağız. […] bu dediklerimi net şekilde birbirinden ayır ve bir şablon hazırla. neyin altında hangi araştırmaların hangi verilerin gerekeceğinin planlamasını netleştir
+- **Çıktı özeti:** `PROJE.md` §13: A kullanım × kaynak, B yeşil saatler, C YZ planlayıcı (NVIDIA NIM), D yayın (Oracle + myRouter). Araştırma maddeleri A1–D5 ve sorumlu tablosu.
+- **Doğrulama / değişiklik:** YZ anahtarı yalnızca sunucuda tutulacak şekilde yazıldı; YZ sayı üretmez, B'nin tablosunu kullanır; YZ çalışmazsa kural tabanlı yedek var.
+- **Commit:** `4e0233c`
+
+### P5 · 12.15 · Faz 2a
+- **Araç:** Claude (Claude Code, Opus 5.5)
+- **Amaç:** Etkiyi gösterme yöntemi: kasaba simülasyonu mu, gerçek veri mi. Kişi dosyasında karşılığı: Eren R14.
+- **Prompt (kısaltılmış, tam metin [eren.md R14](prompt_book/eren.md)):**
+  > … Sen bunu mu önerirsin yoksa gerçek hayat, tamamıyla gerçek hayat verisiyle verileri göstererek işte çıkarım yaptık dememizi mi önerirsin?
+- **Çıktı özeti:** `PROJE.md` §14: gerçek veri ana kanıt, simülasyon "örnek/sentetik" etiketli demo; eğriler gerçek veriden, toplam kWh sabit, birden çok gün ve tohum.
+- **Doğrulama / değişiklik:** Veri setinin güneş eksikliği nedeniyle güneş eğrisi Open-Meteo'dan alınacak.
+- **Commit:** `e501a25`
+
+> Numara notu: main ile birleştirmede numaralar çakıştı. Yağız Eren'in P3-P5 kayıtları korundu; bu bilgisayardaki ve buluttaki P3-P12 kayıtları P6-P15 oldu. Eski commit mesajlarındaki "Prompt Book P3-P12" buradaki P6-P15'tir.
+
+### P6 · 11.08 · Faz 2a
 - **Araç:** Claude (Claude Code, Opus 5.5)
 - **Amaç:** Repoya yazılan proje fikrini bulmak, özetlemek ve hackathon kurallarına göre saat saat çalışma planı çıkarmak.
 - **Prompt:**
@@ -83,7 +130,7 @@ Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden 
   > görev kartı kalktı istediğimiz temadan istediğimiz problemi çözebiliyoruz
 - **Karar:** proje TA-1 Temiz Enerji altında GreenHour (Yeşil Saat) olarak kalır. Görev Kartı'nın kalktığı kullanıcının sözüne dayanıyor, şartname 7.1c ile çelişebilir, organizatör duyurusuyla **teyit edilmedi**.
 
-### P4 · 11.24 · Faz 2a
+### P7 · 11.24 · Faz 2a
 - **Araç:** Claude (Claude Code, Sonnet 5.5; web araması ve sayfa okuma)
 - **Amaç:** GreenHour için lokasyona göre kullanılabilecek açık veri kaynaklarını internetten araştırıp `veriler.md` dosyasına yazmak.
 - **Prompt:**
@@ -92,7 +139,7 @@ Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden 
 - **Doğrulama / değişiklik:** Yalnızca arama sonuçları ve açılabilen sayfalar okundu. Sayfada görülen bilgiler `✔`, görülmeyenler `?` işaretli (ör. Kaggle lisansları, Electricity Maps'te TR, Open-Meteo lisans metni, IPCC tablosu). UNICEF'ten kullanılabilir veri **bulunamadı**. Hiçbir veri indirilmedi, hiçbir sayı çalıştırılıp sınanmadı. Kullanmadan önce `docs/veri_kaynaklari.md` için tek tek doğrulanacak.
 - **Commit:** `69d703c`
 
-### P5 · 11.24 · Faz 2a
+### P8 · 11.24 · Faz 2a
 - **Araç:** Claude (Claude Code, Sonnet 5.5)
 - **Amaç:** Kullanıcının YZ'ye verdiği istemlerin Prompt Book'a işlenmesi.
 - **Prompt:**
@@ -101,7 +148,7 @@ Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden 
 - **Doğrulama / değişiklik:** İstem metinleri kullanıcının mesajlarından kelimesi kelimesine alındı (yazım hataları dahil). Saatler UTC+3.
 - **Commit:** bu kaydın commit'i (`git log` ile bakın)
 
-### P6 · 11.27 · Faz 2a
+### P9 · 11.27 · Faz 2a
 - **Araç:** Claude (Claude Code, Sonnet 5.5)
 - **Amaç:** Veri çekmeye ve web sitesine başlamak; elektrik ihtiyacının hangi kaynaktan karşılandığını gösteren saatlik veriyi bulmak.
 - **Prompt:**
@@ -110,7 +157,7 @@ Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden 
 - **Doğrulama / değişiklik:** `npm run build` geçti. `analysis/hesapla.py` ile geçici **sentetik** bir CSV'den üretilen JSON ile ekran açıldı, tasarruf cümlesi ve grafik hatasız çalıştı (konsolda hata yok). Bu test verisi ve çıktıları silindi, commit edilmedi; gerçek veriyle **henüz denenmedi**. Takımdan biri Kaggle CSV'yi indirince `python analysis/hesapla.py data/ham/<dosya>.csv` ile denenecek.
 - **Commit:** `7a5c2e7`
 
-### P7 · 11.36 · Faz 2a
+### P10 · 11.36 · Faz 2a
 - **Araç:** Claude (Claude Code, Sonnet 5.5)
 - **Amaç:** İnternetten çekilebilen her veriyi indirmek ve rapor vermek.
 - **Prompt:**
@@ -119,7 +166,7 @@ Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden 
 - **Doğrulama / değişiklik:** İndirilen dosya pandas ile okundu, 41 satır, 2025 için karbon yoğunluğu 474,7 g/kWh görüldü. Bu veri yıllıktır, saatlik değildir; saatlik analiz için yeterli değil. Lisans README'sinden okundu (CC BY 4.0, üçüncü taraf bileşenleri ayrı).
 - **Commit:** `2bf1a29`
 
-### P8 · 11.55 · Faz 2a
+### P11 · 11.55 · Faz 2a
 - **Araç:** Claude (Claude Code, Sonnet 5.5; ekip üyesinin bilgisayarında)
 - **Amaç:** Saatlik veriyi indirip analizden arayüze kadar gerçek veriyle çalıştırmak.
 - **Prompt:**
@@ -130,7 +177,7 @@ Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden 
 - **Doğrulama / değişiklik:** `python analysis/test_hesapla.py` geçti, `npm run build` geçti, arayüz tarayıcıda hatasız açıldı. Son 28 gün: model MAE 23,0 g/kWh, yeşil saat isabeti 0,911; "dünkü aynı saat" kıyası MAE 21,5, isabet 0,821. Model MAE'de kıyastan **iyi değil**. Veride güneş neredeyse yok (bkz. `docs/veri_kaynaklari.md` § Sınırlar).
 - **Commit:** `analiz` ve `veri` commit'leri (`git log` ile bakın)
 
-### P9 · 12.06 · Faz 2a
+### P12 · 12.06 · Faz 2a
 - **Araç:** Claude (Claude Code, Sonnet 5.5; web araması ve sayfa okuma)
 - **Amaç:** Hesap gerektirmeyen, 2021 sonrası ve güneşli yılları içeren saatlik üretim verisini bulmak.
 - **Prompt:**
@@ -141,7 +188,7 @@ Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden 
 - **Doğrulama / değişiklik:** Yalnızca kaynak sayfaları okundu, dosyalar bu kayıtta **indirilip doğrulanmadı** (bilgisayardaki oturum yapıyor). Kimlik doğrulama aşılmadı. Lisansız verinin ham dosyası repoya konmaz.
 - **Commit:** `e43c13b`
 
-### P10 · 12.15 · Faz 2a
+### P13 · 12.15 · Faz 2a
 - **Araç:** Claude (Claude Code, Sonnet 5.5; ekip üyesinin bilgisayarında)
 - **Amaç:** Hesap istemeyen ek açık veriyi indirmek, güneş sütununu doğrulamak ve analizi güncel veriyle çalıştırmak.
 - **Prompt:**
@@ -150,7 +197,7 @@ Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden 
 - **Doğrulama / değişiklik:** Rüzgâr, hidro, gaz ve kömür yıllık toplamları Ember ile uyuştu; güneş uyuşmadı (2023: 3,86 / 18,40 TWh, yalnızca lisanslı santraller). `python analysis/test_hesapla.py` geçti. Ortalama en yeşil saatler 17-20. Son 28 gün: model MAE 35,4 g/kWh, isabet 0,42; "dünkü aynı saat" MAE 31,4, isabet 0,375. Model MAE'de kıyastan **iyi değil**.
 - **Commit:** `analiz` ve `veri` commit'leri (`git log` ile bakın)
 
-### P11 · 12.20 · Faz 2a
+### P14 · 12.20 · Faz 2a
 - **Araç:** Claude (Claude Code, Sonnet 5.5; ekip üyesinin bilgisayarında)
 - **Amaç:** Kaggle "Hourly energy data, Türkiye 2018-2023" dosyasını okuyup analizi onunla çalıştırmak.
 - **Prompt:**
@@ -159,7 +206,7 @@ Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden 
 - **Doğrulama / değişiklik:** Eksik değer yok; negatif: güneş 13 saat (en az -1,7 MWh), `international` ticaret sütunu (normal). Güneş Ember ile uyuşmuyor (2023: 3,84 / 18,40 TWh), diğer kaynaklar uyuşuyor. Testler geçti. En yeşil saatler 17-20. Son 28 gün: model MAE 35,5 g/kWh, isabet 0,375; "dünkü aynı saat" MAE 32,2, isabet 0,321.
 - **Commit:** `analiz` ve `veri` commit'leri (`git log` ile bakın)
 
-### P12 · 12.27 · Faz 2a
+### P15 · 12.27 · Faz 2a
 - **Araç:** Claude (Claude Code, Sonnet 5.5; ekip üyesinin bilgisayarında)
 - **Amaç:** Fikri "ucuz saat ile yeşil saat aynı değil" bulgusu üzerine kurmak; analiz, arayüz ve belgeleri güncellemek.
 - **Prompt:**
@@ -169,3 +216,12 @@ Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden 
 - **Çıktı özeti:** `hesapla.py` 2023 özeti ve yeni grafik2; arayüz güncellendi; README, PROJE.md, `docs/veri_kaynaklari.md` dolduruldu.
 - **Doğrulama / değişiklik:** Testler ve `npm run build` geçti, ekran tarayıcıda konsol hatasız açıldı, seçim üç örnekle denendi. 2023: en ucuz 12.00, en düşük CO₂ 18-20 ve 22. "Sabah daha yeşil" ve "akşam fosil payı artar" iddiaları bu veride çürütüldü.
 - **Commit:** `analiz`, `arayuz` ve `belge` commit'leri (`git log` ile bakın)
+
+### P16 · 12.35 · Faz 2a
+- **Araç:** Claude (Claude Code, Sonnet 5.5; ekip üyesinin bilgisayarında)
+- **Amaç:** Ekibin main dalındaki işi bizim dala birleştirip her şeyi GitHub'a göndermek.
+- **Prompt:**
+  > yaptığımız bütün değişiklikleri githuba eklemeiz gerekiyor bundan sonra yapılacalakları ekle,daha önce yaptıklarımızı ekledik mi diye kontrol et
+- **Çıktı özeti:** `origin/main` dala birleştirildi; çakışmalarda iki tarafın içeriği korundu, Prompt Book numaraları P6-P15'e kaydırıldı, `data.json` ve grafikler Kaggle verisinden yeniden üretildi.
+- **Doğrulama / değişiklik:** `python analysis/test_hesapla.py` geçti, `npm run build` geçti. Mendeley `_resm` sütunlarının üretime eklenip eklenmeyeceği konusunda iki not çelişiyor; takım kararı bekliyor (`docs/veri_kaynaklari.md`).
+- **Commit:** birleştirme commit'i (`git log` ile bakın)

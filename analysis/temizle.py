@@ -13,17 +13,20 @@ import pandas as pd
 KURALLAR = [
     ("komur", ["importedcoal", "imported coal", "importcoal", "coal_imported"]),  # "import" (ithalat) kuralından önce
     ("hidro", ["rsh_", "ror_"]),  # Mendeley: barajlı (rsh) ve akarsu (ror)
-    ("_atla", ["toplam", "total", "uluslararasi", "international", "ithalat", "ihracat", "import", "export"]),
+    # Mendeley (EPİAŞ kaynaklı) veri seti: fiyat TL/USD/EUR üç sütun; yalnızca TL kullanılır.
+    ("_atla", ["toplam", "total", "uluslararasi", "international", "ithalat", "ihracat", "import", "export",
+               "mcp_usd", "mcp_eur"]),
     ("tuketim", ["tuketim", "consumption", "demand", "talep", "load"]),
     ("fiyat", ["fiyat", "price", "ptf", "mcp", "smf", "try/mwh", "usd/mwh", "eur/mwh"]),
-    ("biyokutle", ["biyokutle", "biomass", "biyogaz", "biogas"]),
+    ("biyokutle", ["biyokutle", "biomass", "biyogaz", "biogas", "trashgas", "cop gazi"]),
     ("dogalgaz", ["dogalgaz", "dogal gaz", "natural gas", "lng", "gas"]),
     ("komur", ["komur", "coal", "linyit", "lignite", "asfaltit", "asphaltite"]),
     ("petrol", ["fuel", "nafta", "naphta", "naphtha", "motorin", "oil"]),
     ("ruzgar", ["ruzgar", "wind"]),
     ("gunes", ["gunes", "solar"]),
-    ("jeotermal", ["jeotermal", "geothermal"]),
-    ("hidro", ["hidro", "hydro", "baraj", "dam", "akarsu", "river"]),
+    ("jeotermal", ["jeotermal", "geothermal", "geo_"]),
+    # rsh: barajlı, ror: akarsu, canal: kanal tipi hidroelektrik (Mendeley veri seti kısaltmaları)
+    ("hidro", ["hidro", "hydro", "baraj", "dam", "akarsu", "river", "rsh_", "ror_", "canal_"]),
     ("nukleer", ["nukleer", "nuclear"]),
     ("diger", ["atik", "waste", "diger", "other"]),
 ]

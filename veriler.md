@@ -4,6 +4,23 @@
 > Bu dosya **aday kaynakların listesidir**. Gerçekten kullandığımız veri, indirme tarihi ve lisansıyla [docs/veri_kaynaklari.md](docs/veri_kaynaklari.md)'ye (teslim edilen liste) yazılır.
 > **Doğrulama durumu:** `✔` bu oturumda kaynak sayfasında görüldü, `?` görülmedi, kullanmadan önce kontrol et. Uydurma bilgi yok; bilmediğimiz yerde "?" yazdım.
 
+## 0. İndirilen ve kullanılan veriler (güncel durum, 14.12.2026 12.15)
+
+| Veri | Uç / bağlantı | Aralık | Durum |
+|---|---|---|---|
+| **EPİAŞ gerçek zamanlı üretim** (lisanslı santraller, kaynak türüne göre, saatlik MWh) | `POST v1/generation/data/realtime-generation` | 01.01.2024 – 13.12.2026 | ✔ İndirildi. Takımın EPİAŞ hesabıyla (TGT bileti) |
+| **EPİAŞ lisanssız üretim** (güneş, rüzgâr, kanal hidro, biyokütle, diğer; saatlik MWh) | `POST v1/renewables/data/unlicensed-generation-amount` | aynı | ✔ İndirildi. **Gerçek zamanlı üretimde yok.** Haziran 2026'da öğlen ~15.500 MWh lisanssız güneş, lisanslı güneş ~2.700 MWh. Eklenmezse güneş neredeyse görünmez |
+| **EPİAŞ PTF** (gün öncesi piyasa takas fiyatı, TL/MWh) | `POST v1/markets/dam/data/mcp` | aynı | ✔ İndirildi. TL tasarrufu hesabı için |
+| EPİAŞ lisanslı YEKDEM gerçek zamanlı üretim | `POST v1/renewables/data/licensed-realtime-generation` | — | ✔ Uç çalışıyor, kullanılmıyor (gerçek zamanlı üretimin alt kümesi) |
+| EPİAŞ UEVM (uzlaştırmaya esas veriş) | `POST v1/generation/data/injection-quantity` | — | ✔ Uç çalışıyor, kullanılmıyor (uzlaştırma sonrası, gecikmeli) |
+| Mendeley "Turkish electricity data" (EPİAŞ kaynaklı GÖP + YEKDEM, 2015–2020) | https://data.mendeley.com/datasets/7z3fndwnjv/1 | 2015–2020 | ✔ İndirildi, CC BY 4.0. **Eski ve eksik** (lisanssız güneş yok): ilk analizde en yeşil saatler 17–20 çıktı. Yalnızca geçmiş kıyas için |
+| Open-Meteo saatlik güneş ışınımı ve 100 m rüzgâr (koordinata göre, anahtarsız) | https://api.open-meteo.com/v1/forecast | tahmin | ✔ Denendi, çalışıyor. Lokasyon katmanı için aday |
+
+- **İndirme betiği:** `analysis/epias_indir.py`. Kimlik ortam değişkeninden okunur (`EPIAS_KULLANICI`, `EPIAS_SIFRE` ya da `EPIAS_TGT`); parola repoya girmez. Çıktı `data/ham/epias_<bas>_<bit>.csv` (git'e girmez).
+- **Birleştirme:** her saat için gerçek zamanlı + lisanssız üretim kaynak türüne göre toplanır. İthalat/ihracat (`importExport`) üretim sayılmaz.
+- **Mahalle/trafo merkezi:** Hangi mahallenin hangi trafo merkezine bağlı olduğu ve o merkezin beslendiği santraller **açık veri değil** (TEİAŞ/dağıtım şirketleri yayınlamıyor). Türkiye tek şebeke ve tek fiyat bölgesi; bu yüzden saatlik karışım ulusal hesaplanır.
+- **OpenStreetMap Overpass** (trafo merkezi/santral konumları): ana sunucu bu makineden erişimi engelledi, denenmedi.
+
 ## 1. En önemli bulgu: Türkiye'de lokasyon bazlı saatlik karbon verisi yok
 
 Türkiye tek şebekedir. Saatlik üretim kaynağa göre **ulusal** yayınlanır. İl bazlı saatlik üretim ya da il bazlı saatlik CO₂ yoğunluğu açık veri olarak **bulamadım**. Fiyat (PTF) da tek ulusal fiyattır (?). Bu yüzden "lokasyon" üç yoldan eklenebilir:

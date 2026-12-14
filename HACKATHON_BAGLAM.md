@@ -30,7 +30,7 @@ Not: Şartnamede eski akışta teslim 15.30 yazıyordu; site ve gün programı 1
 
 ## 3. Tematik alanlar ve veri
 
-Görev Kartı (hedef kullanıcı, özel kısıt, önerilen veri paketi) açılışta verilir. Önce Görev Kartı'ndaki veri paketiyle çalışılır; dışarıdan açık veri serbesttir.
+**Güncelleme (14.12.2026): Görev Kartı İSÜ tarafından iptal edildi.** Aşağıdaki kural bilgi için duruyor. Görev Kartı (hedef kullanıcı, özel kısıt, önerilen veri paketi) açılışta verilir. Önce Görev Kartı'ndaki veri paketiyle çalışılır; dışarıdan açık veri serbesttir.
 
 | Tema | Önerilen veri (Kaggle) |
 |------|------------------------|

@@ -1,0 +1,142 @@
+# Prompt Book · Yağız Eren
+
+[← İçindekiler](../PROMPT_BOOK.md)
+
+- **Araç:** Claude Code (Anthropic, Claude Opus 5.5), Claude masaüstü uygulaması. Repoya yazan ve commit atan oturum.
+- **Kaynak:** promptlar oturum kaydından **birebir** kopyalandı; yazım hataları düzeltilmedi. Saatler İstanbul saati, yaklaşık (commit saatlerinden).
+- Promptları **birebir** kopyala, yazım hatalarını düzeltme. Kişisel veri varsa `[ad-soyad gizlendi]` yaz.
+- Doğrulama alanına yalnızca gerçekten yaptığın kontrolü yaz; yapmadıysan "Yok".
+- **★** = önemli prompt.
+
+## 14 Aralık 2026 · Yarışma günü
+
+### R01 · 14.12 10.30 · Faz 1
+- **Amaç:** GitHub reposunu takım ortamı olarak hazırlamak ve ilk ekip üyesini eklemek.
+- **Prompt:**
+  > Bir github reposu oluşturdum. [PlanckOasis](https://github.com/PlanckOasis)/[ISU](https://github.com/PlanckOasis/ISU) repom var buna mhdkr2012-ai ekle. bu repoda bir hackathon için ürün geliştireceğiz. buna uygun bir çalışma ortamı haline getir. şimdilik kapalı olacak en son public edeceğiz. şimdi reponun ayarlarını hazırla
+- **Çıktı özeti:** Repo gizli yapıldı, mhdkr2012-ai yazma yetkisiyle davet edildi, README, .gitignore, issue/PR şablonları ve etiketler eklendi.
+- **Doğrulama / değişiklik:** Ayarlar `gh repo view` ile okundu (PRIVATE). İlk davet 'repository locked' hatası verdi, ikinci deneme başarılı.
+- **Commit:** `08bbe73`
+
+### R02 · 14.12 10.45 · Faz 1
+- **Amaç:** Organizatörün kılavuz sayfasını tarayıcıdan okutmak.
+- **Prompt:**
+  > https://iklim-hack-cop31.masterfabric.co/kilavuz chrome dan gir klavuz kısmını oku
+- **Çıktı özeti:** Chrome eklentisi bağlı olmadığı için sayfa açılamadı; kullanıcı ekran görüntülerini ve MCP dosyasını verdi.
+- **Doğrulama / değişiklik:** Yok.
+- **Commit:** Yok
+
+### R03 ★ · 14.12 10.50 · Faz 1
+- **Amaç:** Organizatör MCP'sini kurmak, iki ekip üyesini eklemek ve şartnamenin bizden ne istediğini çıkarmak.
+- **Prompt:**
+  > @"C:\Users\yeren\Downloads\iklim-hackathon-mcp.mjs" @"C:\Users\yeren\Downloads\sartname-09112026.pdf"
+  > bu yarışmanın şartnamesi ve detayları. mcp yi yükle. @hasanemirkul9-coder  hesabını da githubdan repoya ekle. emirselahattindemirci78-max. bu hesapları da aynı repoya yükle ve şartnameden bizden ne istediklerini açıkla. şartnameye %100 bağlı kal
+- **Çıktı özeti:** MCP Claude Code'a eklendi; iki hesap davet edildi; şartnamenin 15 sayfası okunup fazlar, teslim paketi, YZ kuralları ve kılavuzla çelişkiler (teslim 15.30/16.00, kontenjan, jüri) çıkarıldı.
+- **Doğrulama / değişiklik:** MCP `initialize`/`tools/list` ile test edildi ve `claude mcp list` 'Connected' gösterdi. Şartname PDF'i baştan sona okundu; ilk commit saatinin (10.34) açılıştan sonra olduğu kontrol edildi.
+- **Commit:** Yok (yerel kurulum ve GitHub ayarı)
+
+### R04 · 14.12 10.52 · Faz 1
+- **Amaç:** Şartname ve MCP'yi repoya koymak, prompt kaydı düzeni kurmak.
+- **Prompt:**
+  > tamam şartnameyi ve mcp yi githuba ekle, bir promt diary oluştur. çalışma esnasılda ona kaydetsin.
+- **Çıktı özeti:** Şartname PDF'i, MCP ve `.mcp.json`, PROMPT_BOOK.md şablonu, AGENTS.md ve otomatik prompt günlüğü hook'u eklendi.
+- **Doğrulama / değişiklik:** Hook örnek girdiyle çalıştırıldı, kayıt düştü; MCP `su_an_ne_var` çağrısı yanıt verdi.
+- **Commit:** `7a8fa8f`
+
+### R05 · 14.12 10.55 · Faz 1
+- **Amaç:** README'ye amaç ve ekibi yazmak, yarışma bilgisini repoya toplamak.
+- **Prompt:**
+  > repoyu düzenle kullananları ve amacı ekle. hasanemirkul9-coder hesbını da githubda bu repoya erişim izni ver. bu yarışmayı geliştirirken bilmemiz gereken her şeyi githuba ekle
+- **Çıktı özeti:** README (amaç, ekip, okuma sırası), şartname rehberi ve kılavuzun markdown kopyası eklendi; Emir'in eşzamanlı HACKATHON_BAGLAM.md değişikliğiyle birleştirildi.
+- **Doğrulama / değişiklik:** hasanemirkul9-coder davetinin beklemede olduğu API'den görüldü. Rebase çakışması iki taraf da okunarak çözüldü.
+- **Commit:** `c660405`
+
+### R06 ★ · 14.12 11.00 · Faz 1
+- **Amaç:** Tekrar eden belge oluşmasını önleyen ve var olanı bozmadan geliştirmeyi zorunlu kılan kurallar.
+- **Prompt:**
+  > şimdi şöyle geliştirme sırasında birden fazla aynı döküman olmaması için geliştirme kuralları ve eğer dökümanda o duruma uygun bir şey varsa onu bozmayacak şekilde ggeliştirmeye başlasın
+- **Çıktı özeti:** AGENTS.md'ye 'her konunun tek dosyası' tablosu ve bozmadan geliştirme kuralları eklendi; tekrar eden YARISMA_REHBERI.md ve FIKIR.md birleştirilip silindi.
+- **Doğrulama / değişiklik:** Silinen dosyalara kalan bağlantı `grep` ile arandı, yok.
+- **Commit:** `6b4ce0c`
+
+### R07 ★ · 14.12 11.05 · Faz 2a
+- **Amaç:** Geliştirme aşamalarının git geçmişinde görünmesi; prompt günlüğünün kaldırılması.
+- **Prompt:**
+  > tamam şimdi geliştirme aşamalarının github geçmişinde görünür olması lazım. o yüzden buna dikkat ederek ilerle. claude.md ve agent.md dosyası içine bu kuralları ekle. repoda geliştirme sırasında mesela promtbook ve promt günlüğü var ya promt günlüğünü sil promt book kalsın
+- **Çıktı özeti:** AGENTS.md §4 (commit biçimi `[Faz X] alan: ...`, faz etiketleri, geçmişi yeniden yazma yasağı) ve CLAUDE.md özeti; prompt günlüğü ve hook silindi; repo yalnız merge commit'e ayarlandı.
+- **Doğrulama / değişiklik:** Günlüğün boş olduğu silmeden önce kontrol edildi; repo ayarı API'den okundu (merge: true, squash: false).
+- **Commit:** `c9b5080`
+
+### R08 ★ · 14.12 11.20 · Faz 2a
+- **Amaç:** GreenHour fikrini proje belgesine işlemek.
+- **Prompt:**
+  > şimdi görev kartından başlayalım. greenhour diye bir fikrimiz var bu green hour fikri şu şekilde: bizim sabah kullandığımız ilçe olarak 10 kwh enerji ile akşam kullandığımız 10 kwh enerji aynı değil. sabah güneş panelleri çalışıyor belki sabahın erken saatlerinde sancaktepwe trüzgaartribünleri var daha çok yenilenebilir enerji kaynakları kullanılıyor. ve ihtiyaÇ FAZLASI ENERJKİ OLUYOR VE BU ENERJİ FAZLASIDA ÜLKEMİZDE ÇOK FAZLA DEDPOLANAMIYOR VE BU ENERJİ BOŞA GİDİHYOR. bu boşa giden enerjiyi sabah kullanırsak daha iy olur. bir de akşamı düşünelim. tüm il tüm sancaktepe her akşam klimasını çalıştırdığında her akşam çamaşır bulaşık makinasını çalıştırdığında renewabel yani yenilenebilir enerji kaynaklarını kullanmamış oluyor yani fosil yakıtlara başvurmak zorunda kalıyor. ben diyorum ki biz bir web sitesi yapalım bu websitesi yapalım bu websitesisnde kişi adresinive günlük kullanım alışkanlarıklarını fln bir bedava api keyine bağğlı olarak bir yapay zeka ajanına anlatsın. bu yapay zeka ajanı da onun hangi saatlerde elektrik kullandığın bir şemasını çıkarıp kritize edip daha yeşil bir gelecek için nasıl daha verimli zamanlarda elektrik kullanacağını söylesin. // pormpt yukarıdaki gibi githubda da var sen buradan orda olmayan güzel kısımları yani hepsini ekle amacımıza fln
+- **Çıktı özeti:** PROJE.md §10 (problem, kullanıcı hikâyeleri), §11 (YZ asistanı), §12 (doğrulanacak iddialar) eklendi.
+- **Doğrulama / değişiklik:** Şartnameye göre değiştirildi: adres yerine ilçe seçimi (8.2ç, 11.3), sayıları YZ değil hesap üretir (8.2d), API anahtarı repoya girmez. 'Sabah daha yeşil', 'boşa gidiyor', 'Sancaktepe'de türbin' iddiaları doğrulanmadı olarak işaretlendi.
+- **Commit:** `b6447de`
+
+### R09 ★ · 14.12 11.23 · Faz 2a
+- **Amaç:** Kullanıcı soru sorulmadan ilerlenmesini istedi; ajan sıradaki iş olarak analiz kodunu yazdı.
+- **Prompt:**
+  > BANA SORMA HEP YQAZ HEP
+- **Çıktı özeti:** `analysis/temizle.py` (EPİAŞ/Kaggle CSV okuyucu), `analysis/hesapla.py` (yeşillik, CO₂, yeşil saatler, tahmin, doğrulama, 2 grafik, data.json), `analysis/test_hesapla.py`.
+- **Doğrulama / değişiklik:** Testler ve uçtan uca deneme sentetik test verisiyle geçti; iki hata yakalanıp düzeltildi (pandas 3'te Türkçe sayı biçimi, ISO tarihte gün/ay karışması). Gerçek veriyle çalıştırılmadı.
+- **Commit:** `861e22f`, `d00cabe`, `f7920e2`, `130f326`
+
+### R10 · 14.12 11.40 · Faz 2a
+- **Amaç:** Ajanın fikri doğru anlayıp anlamadığını kontrol etmek.
+- **Prompt:**
+  > tamamdır şimdi fikri bana açıkla anlayıp anlamadığını kontrol edeyim
+- **Çıktı özeti:** Fikir ajanın kendi cümleleriyle özetlendi (aynı kWh farklı saatte farklı CO₂, ürün akışı, hesap, dürüstlük sınırları).
+- **Doğrulama / değişiklik:** Kullanıcı özeti okuyup R11'de düzeltti.
+- **Commit:** Yok
+
+### R11 ★ · 14.12 11.50 · Faz 2a
+- **Amaç:** Fikri net cümlelerle sabitlemek: hedef kitle, esas sorun, çözüm, ana görevler.
+- **Prompt:**
+  > yani biz bir evin anlık ne kadar enerji kullandığına ve o zaman diliminde üretilen enerjinin yenilenebilir mi yoksa fosil kaynaklı mı üretildiğini kişiye gösteriyor yenilenebilir kaynakların en çok ürettimin olduğu zamanları bu sitede gösteriyor ve //çift slaş öncesiyazdıklarımı da ekle. ana görevimiz bunlar olacak. bu sayede kişilerin enerji kullanımlarını nasıl yönetmeleri gerektiğine karşı bilinçlenecek. yanlış kullanımı azaltarak sürdürülebilir eylem planına yönelik harekette bulunacak. bu fikir bu şekilde net olması lazım. hedef kim? esas sorun ne ve biz hangi konuda sorunu çözüyoruz kısımlarını net cümlelerle belirtmem lazım. hedef kitlemiz vatandaşlar, sorunumuz yenilenebilir enerjinin depolanamaması ve şebeke arz talep dengesinden dolayı tam verim ile yararlanılamaması, biz buna çözüm olarak kişilerin hangi saatlerde enerji kullanımlarını düzenlerlerse yenilenebilir enerji kaynaklarının daha verimli kullanılabileceğini vatandaşlara sunmak.
+- **Çıktı özeti:** PROJE.md başına 'Fikrin net tanımı' (tek cümle, hedef kitle, esas sorun, çözüm, 4 ana görev, beklenen etki); problem cümlesi ve kullanıcı hikâyeleri vatandaşa göre güncellendi; README dolduruldu.
+- **Doğrulama / değişiklik:** 'Evin anlık kullanımı' sayaç ölçümü olmadığı için 'anlatılan alışkanlıklardan çıkarılan saatlik tahmin' diye yazıldı. Eski hedef kullanıcı önerisi silinmedi, üstü çizildi.
+- **Commit:** `38c6bf1`
+
+### R12 · 14.12 11.55 · Faz 2a
+- **Amaç:** Faz 1'de istenenlerin durumunu görmek.
+- **Prompt:**
+  > Şimdi bizde faz 1'de ne isteniyor?
+- **Çıktı özeti:** Şartname 6.2'deki 5 çıktının durumu tablo hâlinde: 4'ü hazır, veri seti seçimi eksik.
+- **Doğrulama / değişiklik:** Repo dosyaları ve git geçmişiyle karşılaştırıldı.
+- **Commit:** Yok
+
+### R13 ★ · 14.12 12.05 · Faz 2a
+- **Amaç:** Projeyi üç ana başlığa ayırmak; her başlık için gereken veri ve araştırmayı planlamak; yayın ve YZ kararlarını yazmak.
+- **Prompt (sesli yazım, uzun; ortası kısaltıldı):**
+  > Şimdi bizde faz 1'de ne isteniyor? Şimdi projeyi netleştirdiğin zaman sana 3 ana başlık. Ama ben buradan bir daha geçeyim. Bunlardan birincisi kişilerin mesela bir evi düşünelim. Bir evdeki elektrik kullanımı ölçeceğiz. O anlarda o bölgedeki kullanılan elektriğin nerelerde ne kadar üretildiğini alacağız. [...] Toplamda 3 ana başlığı var. Bunları bir web sitesi halinde yapacağız. [...] bu dediklerimi net şekilde birbirinden ayır ve bir şablon hazırla. neyin altında hangi araştırmaların hangi verilerin gerekeceğinin planlamasını netleştir
+- **Çıktı özeti:** PROJE.md §13: A kullanım × kaynak, B yeşil saatler (hava tahminiyle), C NIM ile YZ planlayıcı (yalnızca B'nin tablosunu görür, kural tabanlı yedek), D Oracle ARM + myRouter yayını. Her başlıkta işaretlenebilir araştırma maddeleri (A1–D5) ve sorumlu tablosu.
+- **Doğrulama / değişiklik:** myRouter'ın ne yaptığı kendi proje raporundan okundu (SSH ajanı, Podman, HAProxy 80/443). NIM anahtarının "her sayfada girilmeden çalışması" isteği, anahtar tarayıcıya hiç gitmeyecek şekilde sunucu ucuna bağlandı (şartname 8.2, 11). Akıllı sayaç prototipe bağlanmadı, "zorluklar"a yazıldı. Sunucu IP'si repoya yazılmadı.
+- **Commit:** `4e0233c`
+
+### R14 ★ · 14.12 12.15 · Faz 2a
+- **Amaç:** Yapılacaklar listesini fikir dosyasına aktarmak, fazlalıkları görmek; gösterim yöntemine karar vermek (kasaba simülasyonu mu, gerçek veri mi).
+- **Prompt (kısaltılmış):**
+  > Bu hazırladığın yapılacaklar listesini bir tane fikir dosyasının varsa işte onun içine de aktar. Orada fazlalık bir şey varsa, bunların dışında ekstra bir şey varsa bana söyle [...] Simülasyon üzerinde işte bir kasabayı besleyen 3 tane elektrik kaynağı [...] biri rüzgar türbini, biri güneş paneli, biri termik santral. [...] Sen bunu mu önerirsin yoksa gerçek hayat, tamamıyla gerçek hayat verisiyle verileri göstererek işte çıkarım yaptık dememizi mi önerirsin?
+- **Çıktı özeti:** Fikir dosyası zaten PROJE.md (liste §13'te). PROJE.md §14: gerçek veri ana kanıt + gerçek eğrilerden ölçeklenmiş kasaba simülasyonu, kuralları ve ölçütleri. Fazlalıklar kullanıcıya listelendi.
+- **Doğrulama / değişiklik:** Takım arkadaşının veri notu okundu: veri setinde lisanssız güneş yok, bu yüzden simülasyonun güneş eğrisi Open-Meteo ışınımından alınacak diye yazıldı. Model MAE'sinin kıyastan kötü olduğu not edildi.
+- **Commit:** `e501a25`
+
+### R15 ★ · 14.12 12.10 · Faz 2a
+- **Amaç:** Oyunlaştırma ve TL tasarrufunu lafta bırakmamak: her özelliğin hangi sayfada olduğunu, puan kurallarını ve eksikleri netleştirmek.
+- **Prompt (kısaltılmış):**
+  > ... Şimdi hangi sayfaya ne ekliyoruz? 3 sayfamız var dedik. [...] AI kısmı altında oyunlaştırma yapalım. [...] Liste uygulama işaretinde sana işte bir puan versin. [...] rozet versin sonrasında o rozeti açıp CV'sine koyabilsin [...] Şimdi netleştirmediği hiçbir şeyi böyle rastgele yazma. Ne eksiğimiz var? Niye de kesinliğe ulaşamadık şu an?
+- **Çıktı özeti:** PROJE.md §15: 3 sayfa, her özellik Z/E/S öncelikli; puan = kaçınılan CO₂ ÷ 10, 4 rozet, localStorage; rozet PNG "kendi beyanı"; konum tarayıcıda ile çevrilir; eksikler tablosu.
+- **Doğrulama / değişiklik:** TL hesabının PTF ile yapılması yanlıştı (vatandaş PTF ödemez); konut üç zamanlı tarifeye çevrildi, tek zamanlı tarifede TL kazancı olmadığı yazıldı. "Bölgedeki kullanım" için il düzeyinde veri olmadığı belirtildi. Eski belirsiz maddelerin üstü çizildi.
+- **Commit:** `caea322`
+
+### R16 · 14.12 12.15 · Faz 2a
+- **Amaç:** İnşadan önce web sitesinin sayfa, arka plan ve alt adım planını netleştirmek; 5 sayfalık sunumu planlamak; eksik bilgileri sormak.
+- **Prompt:**
+  > tamam şimdi bir web sitesi planı oluştur hangi sayfada ne olacak arka planda hangi özellikler var o özellikleri eklemek için hangi alt adımları yapmamız lazım? bunları netleştir sonra inşaya başlayacağız. ama ne yaptığımızın net bir listesi lazım 2.5 dakika sunum yapacağız işte oyunlaştırdık ya da şu bu diye uzun uzadıya anlatamıyoruz 5 sayfa pdf sunumu hazırlayacağız. bu şekilde. şimdi bana bulamadığın öğrenmen gereken şeyleri sorarak ilerliyelim hangi verilere ihtiyacın var?
+- **Çıktı özeti:** PROJE.md §16: teknik iskelet (dosyalar), Adım 0–6 alt adımları, 5 sayfa sunum planı, bilinmeyenler (Claude araştıracak / takımdan gelecek).
+- **Doğrulama / değişiklik:** Görev Kartı'nın iptal edildiği takım commit'inden (`03f3488`) okundu, soru listesinden çıkarıldı.
+- **Commit:** `9b90217`
+
+<!-- Yeni kaydı aynı biçimde en alta ekle. -->
