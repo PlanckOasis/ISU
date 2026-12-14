@@ -427,22 +427,26 @@ server/plan.mjs        Node, bağımlılıksız: web/dist'i sunar + POST /api/pl
 - [ ] 4.2 Sistem promptu: metni JSON görev listesine çevir (cihaz, süre, müsait olmayan saatler); saat ve sayı üretme. Prompt Book'a yazılır.
 - [ ] 4.3 Site: YZ'nin listesi → `planla.ts` → aynı tablo; YZ açıklaması tablonun üstünde.
 
-**Model sırası (14.12 12.35–12.45'te ölçüldü, aynı Türkçe görev metniyle, düşünme modu kapalı):** Sağlayıcılar karışık sıralandı; biri tümden çökerse diğeri devam eder.
+**Model sırası (14.12 12.35–13.00'te ölçüldü; 3 anahtar, aynı Türkçe görev metni, düşünme modu kapalı):** Üç sağlayıcı sırayla karıştırıldı; biri tümden çökerse ya da kotası biterse diğerleri devam eder. OpenRouter'ın günlük 50 ücretsiz istek sınırı olduğu için ilk sıraya konmadı.
 
 | Sıra | Sağlayıcı · model | Süre | Sonuç |
 |---|---|---|---|
 | 1 | Google · `gemini-3.5-flash-lite` | 1,1 sn | Geçerli JSON (`responseMimeType: application/json`), doğru |
 | 2 | NVIDIA NIM · `nvidia/nemotron-3.5-super-vl-120b-a12b` | 1,2–1,5 sn | Geçerli JSON, doğru |
-| 3 | Google · `gemini-3.1-flash-lite` | 1,1 sn | Geçerli JSON, doğru |
-| 4 | NVIDIA NIM · `minimaxai/minimax-m3.1-flash` | 1,5–6,6 sn | Geçerli JSON, doğru |
-| 5 | Google · `gemini-4-hydrogen` | 5,9 sn | Geçerli JSON; güçlü ama yavaş |
+| 3 | OpenRouter · `nvidia/nemotron-3.5-lightning:free` | 1,5 sn | Geçerli JSON, doğru |
+| 4 | Google · `gemini-3.1-flash-lite` | 1,1 sn | Geçerli JSON, doğru |
+| 5 | NVIDIA NIM · `minimaxai/minimax-m3.1-flash` | 1,5–6,6 sn | Geçerli JSON, doğru |
+| 6 | OpenRouter · `nvidia/nemotron-3-ultra-550b-a55b:free` | 2,9 sn | Geçerli JSON, doğru |
+| 7 | Google · `gemini-4-hydrogen` | 5,9 sn | Geçerli JSON; güçlü ama yavaş |
 | son | Kural tabanlı plan (`planla.ts`) | anında | YZ'siz, her zaman çalışır |
 
-Denenip sıraya alınmayanlar: Google `gemini-3.8-flash`, `gemini-flash-latest` (503 yoğunluk), `gemini-2.5-flash-lite` (yeni kullanıcıya kapalı), `gemma-4-26b` (zaman aşımı); NIM `nemotron-3.5-bolt-e4b` (DEGRADED), `glm-5.3-flash`, `step-5-preview`, `inkling-2-small` (zaman aşımı), `kimi-k3.1-pro` (503), `inkling-2-mini` (düşünme kapanmadı), `mistral-large-4` (kaldırılıyor).
+Denenip sıraya alınmayanlar: Google `gemini-3.8-flash`, `gemini-flash-latest` (503 yoğunluk), `gemini-2.5-flash-lite` (yeni kullanıcıya kapalı), `gemma-4-26b` (zaman aşımı); NIM `nemotron-3.5-bolt-e4b` (DEGRADED), `glm-5.3-flash`, `step-5-preview`, `inkling-2-small` (zaman aşımı), `kimi-k3.1-pro` (503), `inkling-2-mini` (düşünme kapanmadı), `mistral-large-4` (kaldırılıyor); OpenRouter `muse-ember-1.1`, `flint-v1.1` (düşünme zorunlu), `gemma-4-31b` (429 kota).
+
+**Kotalar:** OpenRouter anahtarı ücretsiz katmanda, kredisi 0: yalnızca `:free` modeller, **günde 50 istek** (14.12 13.00'te 36 kalmıştı); kredi olmadığı için para çekilemez. Gemini ve NIM'in dakikalık/günlük sınırları belgelerde yazmıyor.
 
 **Gemini 4 Hydrogen kısıtları (Google fiyat sayfası, 14.12):** ücretsiz katmanda giriş ve çıkış ücretsiz; Google Arama ile temellendirme ücretsiz katmanda yok; Batch ücretsiz değil; ücretsiz katman verisi "ürünleri geliştirmek için kullanılır: Evet". Dakikalık/günlük istek sınırları belgelerde yazmıyor, yalnızca AI Studio'daki proje sayfasında (aistudio.google.com/rate-limit) görünüyor; anahtar sahibi bakacak.
 
-**Anahtarlar:** `NVIDIA_API_KEY` ve `GEMINI_API_KEY` yalnızca sunucudaki `.env`'de. Google ücretsiz katmanında gönderilen metin Google tarafından ürün geliştirmede kullanılabilir; bu yüzden YZ'ye kişisel veri gitmez kuralı (§11) burada da geçerli. **Yaş sınırı:** Gemini API ve NVIDIA koşullarındaki yaş şartı anahtar sahibi için doğrulanacak (şartname 8.2f).
+**Anahtarlar:** `NVIDIA_API_KEY`, `GEMINI_API_KEY` ve `OPENROUTER_API_KEY` yalnızca sunucudaki `.env`'de. Google ücretsiz katmanında gönderilen metin Google tarafından ürün geliştirmede kullanılabilir; bu yüzden YZ'ye kişisel veri gitmez kuralı (§11) burada da geçerli. **Yaş sınırı:** Gemini API ve NVIDIA koşullarındaki yaş şartı anahtar sahibi için doğrulanacak (şartname 8.2f).
 
 **Geçiş kuralı (`server/plan.mjs`):** Her model için 8 sn zaman aşımı. HTTP hatası, zaman aşımı ya da geçersiz JSON gelirse sıradaki modele geçilir. Hepsi düşerse site kural tabanlı planı gösterir ve "YZ şu an yanıt vermiyor" yazar. İstekte `chat_template_kwargs: {thinking: false, enable_thinking: false}` ve `temperature: 0` gönderilir; yoksa modeller düşünmeye token harcayıp boş cevap dönüyor. Model cihaz adını serbest yazmasın diye sistem promptunda `cihazlar.json`'daki kimlik listesi verilir, model yalnızca bu kimliklerden seçer.
 
