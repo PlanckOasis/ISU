@@ -440,6 +440,8 @@ server/plan.mjs        Node, bağımlılıksız: web/dist'i sunar + POST /api/pl
 
 Denenip sıraya alınmayanlar: Google `gemini-3.8-flash`, `gemini-flash-latest` (503 yoğunluk), `gemini-2.5-flash-lite` (yeni kullanıcıya kapalı), `gemma-4-26b` (zaman aşımı); NIM `nemotron-3.5-bolt-e4b` (DEGRADED), `glm-5.3-flash`, `step-5-preview`, `inkling-2-small` (zaman aşımı), `kimi-k3.1-pro` (503), `inkling-2-mini` (düşünme kapanmadı), `mistral-large-4` (kaldırılıyor).
 
+**Gemini 4 Hydrogen kısıtları (Google fiyat sayfası, 14.12):** ücretsiz katmanda giriş ve çıkış ücretsiz; Google Arama ile temellendirme ücretsiz katmanda yok; Batch ücretsiz değil; ücretsiz katman verisi "ürünleri geliştirmek için kullanılır: Evet". Dakikalık/günlük istek sınırları belgelerde yazmıyor, yalnızca AI Studio'daki proje sayfasında (aistudio.google.com/rate-limit) görünüyor; anahtar sahibi bakacak.
+
 **Anahtarlar:** `NVIDIA_API_KEY` ve `GEMINI_API_KEY` yalnızca sunucudaki `.env`'de. Google ücretsiz katmanında gönderilen metin Google tarafından ürün geliştirmede kullanılabilir; bu yüzden YZ'ye kişisel veri gitmez kuralı (§11) burada da geçerli. **Yaş sınırı:** Gemini API ve NVIDIA koşullarındaki yaş şartı anahtar sahibi için doğrulanacak (şartname 8.2f).
 
 **Geçiş kuralı (`server/plan.mjs`):** Her model için 8 sn zaman aşımı. HTTP hatası, zaman aşımı ya da geçersiz JSON gelirse sıradaki modele geçilir. Hepsi düşerse site kural tabanlı planı gösterir ve "YZ şu an yanıt vermiyor" yazar. İstekte `chat_template_kwargs: {thinking: false, enable_thinking: false}` ve `temperature: 0` gönderilir; yoksa modeller düşünmeye token harcayıp boş cevap dönüyor. Model cihaz adını serbest yazmasın diye sistem promptunda `cihazlar.json`'daki kimlik listesi verilir, model yalnızca bu kimliklerden seçer.
