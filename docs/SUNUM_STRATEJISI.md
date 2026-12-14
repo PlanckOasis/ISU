@@ -139,12 +139,29 @@ Süreler tahmindir; roller takımın kararıdır.
 - [ ] Her üye CO₂ formülünü ve MAE'yi açıklayabilsin (Ö7)
 - [ ] §2'deki 17 zor soruyu yüksek sesle cevaplayın
 
-**F. Kılavuz kontrolünde çıkan ek eksikler (14.12 13.15, yukarıdakilerde olmayanlar)**
-- [ ] **YZ planlayıcı kodda yok:** `web/src` hiçbir YZ servisini çağırmıyor, `server/plan.mjs` yok. Beyan "NIM, Faz 2b planlayıcı" diyor. Ya `/api/plan` yazılır (PROJE.md §16), ya beyan "planlandı, prototipte kural tabanlı" diye düzeltilir. Beyan ile kod çelişirse Ö7 düşer.
-- [ ] **Asıl site yayında değil:** `web/` derleniyor (`npm run build` hatasız) ama sunucuda yalnız deneme sayfası var. `web/dist` imaja konup `yesilsaat.citadel3d.com`'a kurulmalı (PROJE.md §17).
-- [ ] **README kılavuz başlıkları eksik:** "Teknolojiler" (Python, pandas; TypeScript, Vite, Chart.js, GSAP), "Örnek çıktı / ekran görüntüsü", "Sınırlılıklar ve gelecek adımlar" ayrı başlık olarak yok. Teslim saati README'de 15.30 yazıyor, kılavuzda 16.00; tek saat yazın.
-- [ ] **YZ Kullanım Beyanı eksik satırlar:** Google Gemini (planlayıcı yedeği, deneme seti), OpenRouter (yalnız deneme), Faz 3'te kullanılacak araçlar, diğer üyelerin kullandığı araçlar. Her satırda faz ve amaç olmalı.
-- [ ] **Prompt Book her üyede dengeli değil:** Enes'te 3 kayıt var. Kural takım için ≥5 önemli prompt; ama sunumda "herkes YZ'yi nasıl kullandı" sorusuna her üye cevap verebilmeli.
-- [ ] **Faz 2 ara çıktısı (12.30):** ≥2 grafik var (`analysis/cikti/`), etiket `ara-hedef-1230` var. Tamam.
+**F. Kılavuzun istedikleri (docs/KILAVUZ.md), durum 14.12 13.55**
+
+Faz çıktıları
+- [x] Faz 1: problem cümlesi, hedef kullanıcı, ≥3 kullanıcı hikâyesi, veri seti, Prompt Book v1
+- [x] Faz 2 (12.30): veri analizi, ≥2 grafik (`analysis/cikti/`), prototip iskeleti, etiket `ara-hedef-1230`
+- [x] Faz 2 (15.00): gerçek veriyi okuyan prototip yayında: https://yesilsaat.citadel3d.com (`web/`, `server/plan.mjs`, `deploy/`)
+- [x] YZ planlayıcı kodda ve sitede çalışıyor (NIM, düşerse Gemini; şema doğrulama; YZ'siz de çalışır). Canlı sitede denendi.
+- [ ] Faz 3: en fazla 5 slayt, PDF (iskelet PROJE.md §16 "Sunum"; salon bilgisayarında açılıyor mu denenmeli)
+
+Teslim paketi (kaptan yükler)
+- [x] Prototip + README (kılavuz başlıkları: Teknolojiler, Örnek çıktı, Gelecek adımlar eklendi)
+- [ ] 5 slayt PDF
+- [x] Prompt Book ≥5 önemli prompt
+- [x] YZ Kullanım Beyanı: Gemini, OpenRouter, Claude Code Faz 2b satırları eklendi. **Kalan:** Antigravity ve Codex'i kullanan üyeler kendi satırını (faz + amaç) yazsın; Gemini için yaş izni teyidi.
+- [x] Veri Kaynakları Listesi (`docs/veri_kaynaklari.md`)
+- [ ] İsteğe bağlı 60 sn demo kaydı (B6)
+- [ ] README'de `[DOLDURULACAK]` yok, kodda anahtar/kişisel veri yok: son tarama teslimden hemen önce
+- [ ] Repoyu public yap (kaptan, teslimden önce; D4)
+
+Sunum (Ö6, Ö7)
+- [ ] 3 dk sunum, roller paylaşılmış, prova (E bölümü)
+- [ ] Her üye CO₂ hesabını, MAE'yi ve "YZ yalnızca metni tabloya çevirir" sınırını anlatabilsin
+
+Kayıt masası (repoda değil, kaptan kontrol eder): müdürlük onaylı başvuru, veli izni, KVKK açık rıza, danışman öğretmen yazısı.
 
 **Öncelik:** A1, A2, A3, B1, B5, B6 (paralel ~40 dk).

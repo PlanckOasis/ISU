@@ -233,6 +233,14 @@
   > Yandan sitenin görünümünü planlayan bir arkadaşım var ben de yz ile program hazırlama kısmını yapacağım. bir chat ekranı düşünüyorum. nasıl bir sistem kullanacağız? api dan baladığımız modellerden hangilerine hangi kuralları vererek yapıyoruz? yene göre önri yapacaklar bunlar için planla ve commitle
 - **Çıktı özeti:** PROJE.md §18: ayrıştır (YZ) → doğrula (kod) → planla (kod) → açıkla (YZ) akışı, JSON şeması, iki sistem isteminin kuralları, model sırası, sunucu uçları ve sınırları, arayüz sözleşmesi.
 - **Doğrulama / değişiklik:** Model sırası 7 vakalık deneme setinin sonucundan alındı; sayıları YZ'nin değil kodun üretmesi kuralı Ö7 için eklendi.
-- **Commit:** (bu commit)
+- **Commit:** `3b8fc47`
+
+### R28 · 14.12 13.25 · Faz 2b ★
+- **Amaç:** Kılavuzun istediklerini listeleyip eksikleri tamamlamak.
+- **Prompt:**
+  > tamam klavuzun yapmamızı istediği şeyleri bir yapılacaklar listesi hazırla ve onları tamamlayalım
+- **Çıktı özeti:** Kılavuz listesi `docs/SUNUM_STRATEJISI.md` §5 F'ye yazıldı. YZ planlayıcı sunucusu `server/plan.mjs` (NIM → Gemini sırası, 8 sn zaman aşımı, cihaz listesi ve saat aralığı doğrulaması, metin kaydedilmez) ve Planlayıcı'da "YZ ile doldur" kutusu yazıldı. `deploy/Containerfile` + `Caddyfile` ile site sunucuya kuruldu. README'ye kılavuz başlıkları, beyana Gemini/OpenRouter/Claude Code Faz 2b satırları eklendi.
+- **Doğrulama / değişiklik:** Sunucu yerelde 3 istekle denendi (normal, kişisel veri + talimat saldırısı, bozuk istek); NIM anahtarı bozulunca Gemini'ye geçtiği görüldü. Canlı sitede tarayıcıdan denendi. Bir takım arkadaşı aynı anda Planlayıcı'yı değiştirdiği için çakışma çıktı; onun görev girişi korunup YZ kutusu ona bağlandı. "Hesabı yorumlar" ifadesi beyandan çıkarıldı (kodda yok).
+- **Commit:** bu kayıtla aynı gün, `[Faz 2b] yz:` ve `[Faz 2b] belge:` commit'leri
 
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->

@@ -12,6 +12,7 @@
 Açık iklim verisini analiz edip yapay zekâyı sorumlu kullanarak, Görev Kartındaki probleme okul, mahalle ya da şehir ölçeğinde **çalışan, tek ekranlı bir prototip** geliştirmek. Net süre 300 dakika. Kesin teslim günün programında **16.00**, şartnamede **15.30**; **15.30'da hazır olun** (bkz. [HACKATHON_BAGLAM.md](HACKATHON_BAGLAM.md) §11).
 
 - Ürün: **Yeşil Saat**. Ayrıntılar [PROJE.md](PROJE.md)'de.
+- Canlı prototip: **https://yesilsaat.citadel3d.com** (okul ağı açamazsa yedek adres takım sohbetinde).
 - Tematik alan: TA-1 Temiz Enerji Dönüşümü
 - Görev Kartı: **İSÜ tarafından iptal edildi** (yarışma günü son güncelleme). Problem, TA-1 kapsamında takımın kendi tanımıdır ([PROJE.md](PROJE.md)).
 - Problem cümlesi: Elektriğin hem en az CO₂ salan hem de toptan fiyatı en ucuz saatleri öğlen (2024–2026 verisi), ama çamaşır, bulaşık, şarj gibi işler çoğu zaman pahalı ve daha kirli akşam saatlerine kalıyor. Evler ve okullar bunu görmüyor.
@@ -73,6 +74,29 @@ python analysis/hesapla.py data/ham/epias_2024-01-01_2026-10-31.csv
   - `web/public/data.json` (arayüzün okuduğu dosya: ortalama saatlik CO₂, yarın tahmini, doğrulama sonuçları)
 
 **Arayüz:** `web/public/data.json` dosyasını okuyan tek ekran (`cd web && npm install && npm run dev`)
+
+**YZ planlayıcı (isteğe bağlı):** `server/plan.mjs`, bağımlılık yok, Node 22. Anahtarlar yalnız ortam değişkeninde (`.env.example`), repoya girmez. YZ yalnızca kullanıcının metnini cihaz/saat tablosuna çevirir; CO₂ ve plan hesabını tarayıcıdaki kural tabanlı kod yapar. YZ cevap vermezse site YZ'siz çalışır.
+```
+CIHAZ_DOSYA=web/public/cihazlar.json NVIDIA_API_KEY=... GEMINI_API_KEY=... node server/plan.mjs   # 127.0.0.1:3000, POST /api/plan
+```
+Yayın: `deploy/Containerfile` + `deploy/Caddyfile` (tek konteyner, Oracle ARM sunucu, myRouter; ayrıntı PROJE.md §17).
+
+## Teknolojiler
+- **Python:** pandas, matplotlib (veri temizleme, analiz, tahmin, grafikler), `analysis/test_hesapla.py` testleri
+- **TypeScript:** Vite, Chart.js, GSAP (3 sekmeli tek sayfa)
+- **Sunucu:** Node.js 22 (`server/plan.mjs`), Caddy (HTTPS, Let's Encrypt), Podman
+- **YZ:** NVIDIA NIM (nemotron-3.5-super), yedek Google Gemini (3.1 / 3.5 flash-lite); sıra ve deneme sonucu `tools/yz_deneme.py`, PROJE.md §16
+
+## Örnek çıktı
+- Saate göre kaynak dağılımı: [analysis/cikti/grafik1_saatlik_kaynak.png](analysis/cikti/grafik1_saatlik_kaynak.png)
+- Saate göre CO₂ yoğunluğu ve toptan fiyat: [analysis/cikti/grafik2_saatlik_co2.png](analysis/cikti/grafik2_saatlik_co2.png)
+- Canlı site: https://yesilsaat.citadel3d.com
+
+## Gelecek adımlar
+- Akıllı sayaç verisiyle evin gerçek saatlik tüketimi (prototipte yok, kullanıcı alışkanlığını kendisi girer).
+- İl ve bölge düzeyinde üretim verisi (şu an veri Türkiye geneli).
+- Cihaz güçleri ve tarifelerin kaynakla doğrulanması (sitede "doğrulanmadı" etiketli).
+- Kaydırılabilir tüketim payının ölçülmesi (ölçmedik; etki hesapları "kaydırılırsa" diye verilir).
 
 ## Çalışma düzeni
 - Commit'leri küçük tut, push etmeden önce `git pull`. `main` her zaman çalışır durumda kalsın; demo buradan yapılır.
