@@ -227,4 +227,12 @@
 - **Doğrulama / değişiklik:** `web/` derlendi (hatasız); `web/` içinde YZ çağrısı arandı, yok; repo ve geçmişte gerçek anahtar arandı, yok.
 - **Commit:** (bu commit)
 
+### R28 · 14.12 13.30 · Faz 2b
+- **Amaç:** Sohbet ekranlı YZ planlayıcının sistemini ve model kurallarını netleştirmek.
+- **Prompt:**
+  > Yandan sitenin görünümünü planlayan bir arkadaşım var ben de yz ile program hazırlama kısmını yapacağım. bir chat ekranı düşünüyorum. nasıl bir sistem kullanacağız? api dan baladığımız modellerden hangilerine hangi kuralları vererek yapıyoruz? yene göre önri yapacaklar bunlar için planla ve commitle
+- **Çıktı özeti:** PROJE.md §18: ayrıştır (YZ) → doğrula (kod) → planla (kod) → açıkla (YZ) akışı, JSON şeması, iki sistem isteminin kuralları, model sırası, sunucu uçları ve sınırları, arayüz sözleşmesi.
+- **Doğrulama / değişiklik:** Model sırası 7 vakalık deneme setinin sonucundan alındı; sayıları YZ'nin değil kodun üretmesi kuralı Ö7 için eklendi.
+- **Commit:** (bu commit)
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
