@@ -1,0 +1,16 @@
+:root { --yesil:#2e7d32; --gri:#9e9e9e; --koyu:#1b2a1b; --acik:#f3f8f3; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, sans-serif; color:var(--koyu); background:var(--acik); }
+main { max-width: 960px; margin: 0 auto; padding: 16px; }
+h1 { margin: 0 0 4px; color: var(--yesil); }
+.alt { margin: 0 0 16px; color:#4a5a4a; }
+.kart { background:#fff; border-radius:12px; padding:16px; margin-bottom:16px; box-shadow:0 1px 3px #0002; }
+.kart h2 { margin:0 0 8px; font-size:1.05rem; }
+.cipler span { display:inline-block; background:var(--yesil); color:#fff; border-radius:999px; padding:4px 12px; margin:0 6px 6px 0; }
+.form { display:flex; flex-wrap:wrap; gap:12px; align-items:end; }
+label { display:flex; flex-direction:column; font-size:.85rem; gap:4px; }
+input, select { padding:6px 8px; font-size:1rem; }
+.sonuc { margin-top:12px; font-size:1.1rem; }
+.not { font-size:.8rem; color:#5a6a5a; margin-top:8px; }
+.bos { background:#fff8e1; border:1px solid #f0c36d; }
+canvas { max-height: 320px; }
