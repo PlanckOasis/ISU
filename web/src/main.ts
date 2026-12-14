@@ -6,6 +6,8 @@ import { sayfaEvim } from "./sayfa1";
 import { sayfaYesil } from "./sayfa2";
 import { sayfaPlan } from "./sayfa3";
 import { kaydirmaKur, dugmeleriSarmala } from "./kaydirma";
+import { seritKur } from "./hikaye";
+import "./hikaye.css";
 
 kaydirmaKur();
 new MutationObserver(() => dugmeleriSarmala(document)).observe(document.getElementById("icerik")!, { childList: true, subtree: true });
@@ -20,6 +22,7 @@ async function basla() {
   } catch (e) {
     icerik.innerHTML = `<div class="hata"><strong>Veri yüklenemedi.</strong><br>${(e as Error).message}</div>`; return;
   }
+  seritKur(veri);
   document.getElementById("kaynak-notu")!.textContent =
     `Veri: EPİAŞ Şeffaflık Platformu, ${veri.veri_araligi[0].slice(0, 10)} – ${veri.veri_araligi[1].slice(0, 10)}, ${veri.saat_sayisi.toLocaleString("tr-TR")} saat. CO₂ katsayıları IPCC AR5 yaşam döngüsü medyanları.`;
   const git = (s: string) => {
