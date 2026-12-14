@@ -12,14 +12,15 @@
 Açık iklim verisini analiz edip yapay zekâyı sorumlu kullanarak, Görev Kartındaki probleme okul, mahalle ya da şehir ölçeğinde **çalışan, tek ekranlı bir prototip** geliştirmek. Net süre 300 dakika. Kesin teslim günün programında **16.00**, şartnamede **15.30**; **15.30'da hazır olun** (bkz. [HACKATHON_BAGLAM.md](HACKATHON_BAGLAM.md) §11).
 
 - Ürün: **Yeşil Saat**. Ayrıntılar [PROJE.md](PROJE.md)'de.
+- Canlı prototip: **https://yesilsaat.citadel3d.com** (okul ağı açamazsa yedek adres takım sohbetinde).
 - Tematik alan: TA-1 Temiz Enerji Dönüşümü
 - Görev Kartı: **İSÜ tarafından iptal edildi** (yarışma günü son güncelleme). Problem, TA-1 kapsamında takımın kendi tanımıdır ([PROJE.md](PROJE.md)).
 - Problem cümlesi: Elektriğin hem en az CO₂ salan hem de toptan fiyatı en ucuz saatleri öğlen (2024–2026 verisi), ama çamaşır, bulaşık, şarj gibi işler çoğu zaman pahalı ve daha kirli akşam saatlerine kalıyor. Evler ve okullar bunu görmüyor.
 - Esas sorun: Yenilenebilir enerji depolanamıyor ve şebekede arz-talep dengesi her an sağlanmak zorunda. Bu yüzden yenilenebilir enerjiden tam verimle yararlanılamıyor ([PROJE.md](PROJE.md), "Fikrin net tanımı").
 - Hedef kitle: vatandaşlar, yani evinde elektrik kullanan herkes (takım kararı; okul yönetimi hedef kitleden çıkarıldı).
 - Çözüm (takım tanımı): Vatandaşlara, enerji kullanımlarını hangi saatlerde düzenlerlerse yenilenebilir enerjinin daha verimli kullanılacağını gösteren site. Site üç şey gösterir: evin saatlik kullanımı (anlatılan alışkanlıklardan çıkarılır), her saatte elektriğin yenilenebilir ve fosil payı (gerçek veriden), yenilenebilir üretimin en yüksek olduğu saatler. Bir YZ asistanı alışkanlıkları eleştirip daha yeşil saatler önerir.
-- Prototipte şu an çalışan: saat bazında CO₂ yoğunluğunu ve toptan elektrik fiyatını (PTF) yan yana gösteren, kullanıcıya işini hangi ölçüte göre (CO₂ / fiyat) kaydıracağını seçtiren tek ekran.
-- Demoda gösterilecek akış: (1) üstteki bulgu cümlesi, (2) 2024–2026 CO₂ + PTF grafiği, (3) cihaz hesabında 19.00 için 1 kWh'yi 12.00'ye almak: 52 g CO₂ daha az ve toptan fiyatla 1,73 TL daha ucuz, (4) sınır notları ve doğrulama kartı.
+- Prototipte çalışan: 3 sekmeli site. **Yeşil saatler:** 24 saatlik CO₂ kadranı, yarının tahmini, CO₂ ve toptan fiyat grafiği, doğrulama kartı, 40 evlik kasaba simülasyonu (sentetik). **Evim:** alışkanlıktan saatlik tüketim ve üç zamanlı tarife. **Planlayıcı:** iş listesi, müsait olunmayan saatler, YZ ile doldurma kutusu, anlık plan, puan ve rozetler.
+- Demoda gösterilecek akış: (1) kadranda yarının yeşil saatleri, (2) 19.00 yerine 12.00: 1 kWh başına 52 g CO₂ ve toptan fiyatla 1,73 TL daha az, (3) Planlayıcı'da günü bir cümleyle yazıp planı görmek, (4) doğrulama kartı ve sınır notları.
 
 ## Sonuçlar ve sınırlar
 Veri: EPİAŞ Şeffaflık Platformu, 01.01.2024 – 31.10.2026 saatlik lisanslı + lisanssız üretim ve PTF (ekip arkadaşı indirdi, `analysis/epias_indir.py`; bkz. [docs/veri_kaynaklari.md](docs/veri_kaynaklari.md)).
@@ -27,6 +28,9 @@ Veri: EPİAŞ Şeffaflık Platformu, 01.01.2024 – 31.10.2026 saatlik lisanslı
 - Son 28 gün tahmini: seçilen model MAE 30,4 g/kWh, "dünkü aynı saat" kıyası 26,5. **Son 28 günde model MAE'de kıyastan iyi değil**; son 365 günde iyi (23,7 / 24,6). Yeşil saat isabeti son 28 günde %84 / %73, son 365 günde %68 / %60 (model daha iyi). Ayrıntı: PROJE.md §5.
 - Önceki sonuç (Kaggle 2023, yalnız lisanslı santraller): en ucuz saat 12.00, en düşük CO₂ saatleri akşamdı. Lisanssız güneş eklenince bu bulgu tersine döndü.
 - PTF toptan fiyattır; tek zamanlı tarifedeki ev bu farkı kazanmaz. TL değerleri birkaç yılın ortalamasıdır, enflasyondan etkilenir.
+- Ortalama emisyon kullandık, marjinal değil. Yük kaydırmada marjinal emisyon daha doğru olabilir; bu yüzden "X g kaçınıldı" yerine "bu saat daha düşük karbon yoğunluklu" diyoruz.
+- Günde 1 kWh'yi 19.00'dan 12.00'ye kaydıran bir ev yılda yaklaşık 19 kg CO₂ daha az salar (52,3 g × 365). Bu bir hesap, ölçüm değil.
+- Evlerin ne kadar tüketimi kaydırabildiğini ölçmedik. Pilot plan: okulda 2 hafta, gönüllü ailelerin "kaydırdım" işaretlerini anonim sayaçla toplamak ve önceki 2 haftayla karşılaştırmak.
 
 > Repo şimdilik gizli; teslimden önce public yapılacak.
 
@@ -72,7 +76,40 @@ python analysis/hesapla.py data/ham/epias_2024-01-01_2026-10-31.csv
   - `analysis/cikti/grafik2_saatlik_co2.png` (son yıl: saate göre CO₂ yoğunluğu ve toptan fiyat)
   - `web/public/data.json` (arayüzün okuduğu dosya: ortalama saatlik CO₂, yarın tahmini, doğrulama sonuçları)
 
-**Arayüz:** `web/public/data.json` dosyasını okuyan tek ekran (`cd web && npm install && npm run dev`)
+**Arayüz:** `web/public/data.json` dosyasını okuyan Yeşil saatler, Evim ve Planlayıcı sekmeleri.
+
+```sh
+cd web
+npm install
+npm run dev
+# Tür kontrolü ve statik sürüm (web/dist)
+npm run build
+```
+
+Planlayıcı, kadranda seçilen genel ortalamayı veya tarihli tahmini kullanır. YZ desteğini GET /api/durum ile kontrol eder. Sunucu yoksa işler elle eklenebilir.
+
+**YZ planlayıcı (isteğe bağlı):** `server/plan.mjs`, bağımlılık yok, Node 22. Anahtarlar yalnız ortam değişkeninde (`.env.example`), repoya girmez. YZ yalnızca kullanıcının metnini cihaz/saat tablosuna çevirir; CO₂ ve plan hesabını tarayıcıdaki kural tabanlı kod yapar. YZ cevap vermezse site YZ'siz çalışır.
+```
+CIHAZ_DOSYA=web/public/cihazlar.json NVIDIA_API_KEY=... GEMINI_API_KEY=... node server/plan.mjs   # 127.0.0.1:3000, POST /api/plan
+```
+Yayın: `deploy/Containerfile` + `deploy/Caddyfile` (tek konteyner, Oracle ARM sunucu, myRouter; ayrıntı PROJE.md §17).
+
+## Teknolojiler
+- **Python:** pandas, matplotlib (veri temizleme, analiz, tahmin, grafikler), `analysis/test_hesapla.py` testleri
+- **TypeScript:** Vite, Chart.js, GSAP (3 sekmeli tek sayfa)
+- **Sunucu:** Node.js 22 (`server/plan.mjs`), Caddy (HTTPS, Let's Encrypt), Podman
+- **YZ:** NVIDIA NIM (nemotron-3.5-super), yedek Google Gemini (3.1 / 3.5 flash-lite); sıra ve deneme sonucu `tools/yz_deneme.py`, PROJE.md §16
+
+## Örnek çıktı
+- Saate göre kaynak dağılımı: [analysis/cikti/grafik1_saatlik_kaynak.png](analysis/cikti/grafik1_saatlik_kaynak.png)
+- Saate göre CO₂ yoğunluğu ve toptan fiyat: [analysis/cikti/grafik2_saatlik_co2.png](analysis/cikti/grafik2_saatlik_co2.png)
+- Canlı site: https://yesilsaat.citadel3d.com
+
+## Gelecek adımlar
+- Akıllı sayaç verisiyle evin gerçek saatlik tüketimi (prototipte yok, kullanıcı alışkanlığını kendisi girer).
+- İl ve bölge düzeyinde üretim verisi (şu an veri Türkiye geneli).
+- Cihaz güçleri ve tarifelerin kaynakla doğrulanması (sitede "doğrulanmadı" etiketli).
+- Kaydırılabilir tüketim payının ölçülmesi (ölçmedik; etki hesapları "kaydırılırsa" diye verilir).
 
 ## Çalışma düzeni
 - Commit'leri küçük tut, push etmeden önce `git pull`. `main` her zaman çalışır durumda kalsın; demo buradan yapılır.

@@ -227,4 +227,53 @@
 - **Doğrulama / değişiklik:** `web/` derlendi (hatasız); `web/` içinde YZ çağrısı arandı, yok; repo ve geçmişte gerçek anahtar arandı, yok.
 - **Commit:** (bu commit)
 
+### R28 · 14.12 13.30 · Faz 2b
+- **Amaç:** Sohbet ekranlı YZ planlayıcının sistemini ve model kurallarını netleştirmek.
+- **Prompt:**
+  > Yandan sitenin görünümünü planlayan bir arkadaşım var ben de yz ile program hazırlama kısmını yapacağım. bir chat ekranı düşünüyorum. nasıl bir sistem kullanacağız? api dan baladığımız modellerden hangilerine hangi kuralları vererek yapıyoruz? yene göre önri yapacaklar bunlar için planla ve commitle
+- **Çıktı özeti:** PROJE.md §18: ayrıştır (YZ) → doğrula (kod) → planla (kod) → açıkla (YZ) akışı, JSON şeması, iki sistem isteminin kuralları, model sırası, sunucu uçları ve sınırları, arayüz sözleşmesi.
+- **Doğrulama / değişiklik:** Model sırası 7 vakalık deneme setinin sonucundan alındı; sayıları YZ'nin değil kodun üretmesi kuralı Ö7 için eklendi.
+- **Commit:** `3b8fc47`
+
+### R28 · 14.12 13.25 · Faz 2b ★
+- **Amaç:** Kılavuzun istediklerini listeleyip eksikleri tamamlamak.
+- **Prompt:**
+  > tamam klavuzun yapmamızı istediği şeyleri bir yapılacaklar listesi hazırla ve onları tamamlayalım
+- **Çıktı özeti:** Kılavuz listesi `docs/SUNUM_STRATEJISI.md` §5 F'ye yazıldı. YZ planlayıcı sunucusu `server/plan.mjs` (NIM → Gemini sırası, 8 sn zaman aşımı, cihaz listesi ve saat aralığı doğrulaması, metin kaydedilmez) ve Planlayıcı'da "YZ ile doldur" kutusu yazıldı. `deploy/Containerfile` + `Caddyfile` ile site sunucuya kuruldu. README'ye kılavuz başlıkları, beyana Gemini/OpenRouter/Claude Code Faz 2b satırları eklendi.
+- **Doğrulama / değişiklik:** Sunucu yerelde 3 istekle denendi (normal, kişisel veri + talimat saldırısı, bozuk istek); NIM anahtarı bozulunca Gemini'ye geçtiği görüldü. Canlı sitede tarayıcıdan denendi. Bir takım arkadaşı aynı anda Planlayıcı'yı değiştirdiği için çakışma çıktı; onun görev girişi korunup YZ kutusu ona bağlandı. "Hesabı yorumlar" ifadesi beyandan çıkarıldı (kodda yok).
+- **Commit:** bu kayıtla aynı gün, `[Faz 2b] yz:` ve `[Faz 2b] belge:` commit'leri
+
+### R29 · 14.12 13.50 · Faz 2b
+- **Amaç:** YZ kısmını ayrı modül yapmak, model listesini uzatmak, her durumda sonuç almak.
+- **Prompt:**
+  > yani yz kısmını bir modül olarak hazırlamak istiyorum gerekirse listeyi biraz daha uzun yapma hydrogen ekle ya da open router ın direk free çıkışını bağla. garanti sonuç verebilsin.
+- **Çıktı özeti:** `server/yz/yz.mjs` (8 basamaklı zincir: NIM, 2 Gemini, OpenRouter lightning, minimax, `openrouter/free`, Hydrogen, kural tabanlı), devre kesici, toplam süre bütçesi, açıklamada uydurma sayı reddi; `server/yz/test.mjs`; `server/plan.mjs` modülü kullanacak şekilde sadeleşti, `/api/acikla` ve IP sınırı eklendi.
+- **Doğrulama / değişiklik:** Her model tek başına 4 kurgusal vakayla canlı sınandı (kişisel veri ve talimat saldırısı dahil); geçersiz cevaplarda kural tabanlı basamak devreye girdi. Kural tabanlıda "telefon" kelimesi yanlış cihaz ekliyordu, düzeltildi. Hydrogen açıklamada sayı uydurduğu için reddedildi.
+- **Commit:** (bu commit)
+
+### R29 · 14.12 14.00 · Faz 3
+- **Amaç:** Planlayıcı sayfasını tasarım skill'iyle yeniden düzenlemek, kılavuz eksiklerini ve repodaki çelişkileri düzeltmek.
+- **Prompt:**
+  > bu sayfa olmaz. desing skill ile bu sayfayı tekrar düzenle. daha güzel bir tasarım olsun. bu klavuzla ilgili eyleri readme dosyasını ve benzeri sorunları düzelt github ı çelişen yer var mı diye kontrol et
+  > unslop skillini indir ve kullan
+- **Çıktı özeti:** impeccable skill'iyle Planlayıcı tek çalışma alanı oldu: YZ kutusu ve örnek cümleler, iş listesi, CO₂ renkli 24 saatlik şerit, anlık plan ve her işin eski saatten yeni saate kaydığı çizgi. unslop skill'i (cursor/plugins) indirildi, skillspector ile tarandı (0/100), kuruldu; README metinlerinde kuralları uygulandı. Çelişkiler düzeltildi: sunum Slayt 1 "akşam tam yük" ile Slayt 4 "gece en kirli" (Slayt 1 yumuşatıldı, PDF yeniden üretildi), beyandaki OpenRouter satırı ile kod, PROJE.md §16 model sırası ile `server/yz`, README'deki eski prototip ve demo satırları. README'ye marjinal/ortalama sınırı, yılda 19 kg hesabı ve pilot planı eklendi.
+- **Doğrulama / değişiklik:** Sayfa 1440 ve 390 piksel genişlikte tarayıcıda görüldü; düğme stil çakışması (genel düğme kuralı özel sınıfları eziyordu) bulunup düzeltildi. PDF yine 5 sayfa, aynı boyut.
+- **Commit:** `cf0ed36` ve belge commit'i
+
+### R30 · 14.12 14.05 · Faz 3
+- **Amaç:** Sitenin renklerini değiştirmek.
+- **Prompt:**
+  > renkleri böyle yapma oldukça kötü duruyor. bunun yerine renk paleti hazırla tukuazımsı bir yeşil ve hafif kırmızı tınıları ve bej ekle
+- **Çıktı özeti:** Yeni palet: bej zemin #F3ECDF, krem yüzey, koyu petrol yazı, turkuaz yeşil #17786B (düğme) ve #2A9D8F (veri), hafif kırmızı #D26A5E (kirli saat), kum #D8A657 (orta). Kontrast oranları CSS'te not edildi. Bütün sabit koyu tema renkleri değiştirildi.
+- **Doğrulama / değişiklik:** Yeşil saatler ve Planlayıcı tarayıcıda görüldü; saat şeridi bej zeminde soluk kaldığı için renk yoğunluğu artırıldı.
+- **Commit:** `b3dd387`
+
+### R31 · 14.12 14.15 · Faz 3
+- **Amaç:** YZ istek sınırının jüri demosunu kesmemesi.
+- **Prompt:**
+  > Evet, 30 yap
+- **Çıktı özeti:** `server/plan.mjs` istek sınırı "IP başına 10" yerine "tüm site için dakikada 30" oldu, çünkü myRouter kapıcısı ziyaretçi IP'sini iletmiyor ve herkes aynı IP görünüyor. PROJE.md ve sunum (Slayt 3) aynı bilgiye güncellendi, PDF yeniden üretildi.
+- **Doğrulama / değişiklik:** `node --check` geçti; canlıda 31. istekte 429 döndüğü denendi.
+- **Commit:** bu kayıtla aynı commit
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->

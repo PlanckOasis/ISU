@@ -1,0 +1,11 @@
+# Yeşil Saat: Caddy (HTTPS, statik site) + Node (POST /api/plan), tek konteyner. PROJE.md §17.
+# Önce: cd web && npm ci && npm run build
+FROM docker.io/library/node:22-alpine
+RUN apk add --no-cache caddy tini
+COPY web/dist /srv
+COPY server /app
+COPY deploy/Caddyfile /etc/caddy/Caddyfile
+ENV XDG_DATA_HOME=/data XDG_CONFIG_HOME=/data/config CIHAZ_DOSYA=/srv/cihazlar.json
+USER node
+EXPOSE 8443
+ENTRYPOINT ["/sbin/tini","--","sh","-c","node /app/plan.mjs & exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile"]

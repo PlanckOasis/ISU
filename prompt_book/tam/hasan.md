@@ -602,3 +602,38 @@ Aşağıdaki cevaplar yukarıdaki promptların devamında, bilgisayardaki oturum
 > **Senden gereken:** `epias_2024-01-01_2026-10-31.csv` dosyası `ISU\data\ham\` içinde yoksa A1'in yıl ve mevsim ayrımı yapılamaz. Dosya yoksa oturum bunu sana söyleyecek.
 >
 > Bitince sonuçları ve commit kodlarını buraya yazacağım.
+## H27
+
+**Prompt (kullanıcı):**
+
+> sunumu hazırlamaya başlayalım,ve yaptığımız en ufak değişiklikliği ISU ya yüklememiz gerekiyor
+
+**Cevap (Antigravity):**
+
+> `main` dalına geçip GitHub'daki son 102 commit'i (`c0ef733` dahil) çektim. Şimdi gerçek `data.json` verileri ve sitenin koyu gece şebekesi temasıyla 5 slaytlık `docs/sunum/sunum.html` ve teslim PDF'i `docs/sunum/Yesil_Saat_Sunum.pdf` dosyalarını oluşturuyorum.
+>
+> 5 slaytlık sunumu (`docs/sunum/sunum.html` ve 5 sayfalık `docs/sunum/Yesil_Saat_Sunum.pdf`) oluşturup doğruladım ve `918d6dd` commit'i ile GitHub `main` dalına yükledim. Şimdi 4 ekip üyesi arasında paylaşılmış 3 dakikalık konuşma metnini `docs/SUNUM_STRATEJISI.md` dosyasına ekleyip GitHub'a gönderiyorum. (`ea3bf6f`)
+
+## H28
+
+**Prompt (kullanıcı):**
+
+> insanları problemi anlatırken genelde açıklayacı olmuyor ve problemin etkisi tam olarak anlaşlmıyor,fazla elektiriğin neden depolanamadığını ve problemin önemini açık bir şekilde yaz ve öneriler kısmına devlet mesela 5 tl kar ediyor o belirtilen saatlerde,bizde bunu teşvik etmek için o saatlerde kullanan kullanıcılara teşvik primi(5 tl kar ediyorsa 2, 1 tl teşvik primi mesela uygulamada bir bakiyesi olur kullanıcını9 hem böylelikle devlet kar eder hem de kullanıcı,sunumu bunları ekle
+
+> commitle bunları bittikten sonra
+
+**Cevap (Antigravity):**
+
+> Slayt 1'e elektriğin neden depolanamadığını (50 Hz anlık arz-talep dengesi ve ~40.000 MWh şebeke ölçeğinde batarya yatırım kısıtı) ve akşam pikinin karbon/maliyet etkisini (1.357 → 3.118 TL/MWh, 2,3 kat), Slayt 5'e ise devlet-vatandaş kazan-kazan "Yeşil Teşvik Primi ve Uygulama Bakiyesi" önerisini (örnek teşvik senaryosu: kamu 5 TL tasarruf ettiğinde 1–2 TL vatandaş uygulama bakiyesi, 3–4 TL net kamu tasarrufu) ekledim.
+>
+> 5 sayfalık yeni PDF'i görsel olarak doğruladım (`4b2375e`); konuşma metnini de depolama kısıtı ve kazan-kazan Yeşil Teşvik Primi önerisiyle güncelledim (`86932cb`) ve Prompt Book (`H27`–`H28`) ile Antigravity YZ Kullanım Beyanı kayıtlarını GitHub `main` dalına yükledim.
+
+## H29
+
+**Prompt (kullanıcı):**
+
+> html olarak hazırlayacağız aktif ve adaptif animasyonlar kullan
+
+**Cevap (Antigravity):**
+
+> Etkileşimli ve adaptif animasyonlu `sunum.html` dosyasını oluşturdum (takım arkadaşınızın `b92875f` ve `c891bde` ile Slayt 1 ve Slayt 3'te yaptığı düzeltmeleri ve yeni Bej-Turkuaz site temasını da koruyarak). Tarayıcı sahnesini (`1440×900` canlı görünüm) ve 5 sayfalık PDF çıktısını (`VERIFIED_PAGES=5`) görsel olarak doğrulayıp `ce52182` commit'i ile GitHub `main` dalına yükledim.
