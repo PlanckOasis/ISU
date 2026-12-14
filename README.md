@@ -70,7 +70,7 @@ Roller: **Problem sahibi** (problemi tanımlar) · **Veri sorumlusu** (veriyi te
 2. [docs/sartname/sartname-09112026.pdf](docs/sartname/sartname-09112026.pdf): resmî şartname. Esas belge budur.
 3. [docs/KILAVUZ.md](docs/KILAVUZ.md): organizatörün web kılavuzu (veri setleri, README istemi).
 
-## Teslim edilecekler (15.30)
+## Teslim edilecekler (kesin teslim 16.00, takım hedefi 15.45)
 - [ ] Prototip ve bu README
 - [ ] En fazla 5 slayt, PDF
 - [ ] [PROMPT_BOOK.md](PROMPT_BOOK.md): en az 5 prompt ve YZ Kullanım Beyanı
