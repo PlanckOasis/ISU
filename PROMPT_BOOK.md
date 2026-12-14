@@ -11,7 +11,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 |---|---|---|---|
 | Emir | [prompt_book/emir.md](prompt_book/emir.md) | 87 | 29 |
 | Enes | [prompt_book/enes.md](prompt_book/enes.md) | 35 | 12 |
-| Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 49 | 17 |
+| Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 50 | 17 |
 | Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 49 | 14 |
 
 - Emir'in 13 Aralık kayıtları (E01–E09) **açılış öncesi hazırlıktır**: MCP kurulumu, şartname okuma, takım tanıtımı. Kod, tasarım veya sunum üretilmedi.
@@ -41,6 +41,19 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 | Claude (Anthropic), proje, web sitesi ve sunum sohbetleri (Claude Code, Emir'in bilgisayarı) | Faz 3 | Teslim denetimi (build, canlı site, sızıntı ve sahte içerik taraması, `5018caf`), sunum PDF'inin repo sayılarıyla kontrolü ve konuşma notları (`docs/sunum/konusma_notlari.md`), Codex için web sitesi promptu. Kayıtlar: `prompt_book/emir.md` E83–E87 |
 
 > **Yaş koşulu beyanı (Şartname 8.2f):** 18 yaş sınırı bulunan tüm YZ araçları ve API servisleri (NVIDIA NIM, Google Gemini API, Antigravity, OpenAI Codex vb.), 14.12.2026 tarihinde etkinlik mentörlerinden alınan izin ve organizatörün belirlediği yöntem çerçevesinde kullanılmıştır.
+
+## En önemli 5 prompt (5N1K)
+
+Ekibin yüzlerce kaydından, ürünün yönünü belirleyen beşi. Ayrıntı ve prompt metni her kişinin dosyasında, kayıt numarasıyla.
+
+| | 1 · Fikri seçtik ([E29](prompt_book/emir.md)) | 2 · Projeyi üç başlığa böldük ([R13](prompt_book/eren.md)) | 3 · Veriyi sorguladık ([H20](prompt_book/hasan.md)) | 4 · YZ'yi sınadık ([R21](prompt_book/eren.md)) | 5 · Arayüzü kurduk ([N27](prompt_book/enes.md)) |
+|---|---|---|---|---|---|
+| **Kim?** | Emir Selahattin | Yağız Eren | Hasan Emir | Yağız Eren | Muhammed Enes |
+| **Ne?** | İki fikri (Yeşil Saat, yemekhane atık kamerası) jüri ölçütlerine göre puanlatmak | Projeyi Evim, Yeşil saatler, YZ planlayıcı ve yayın başlıklarına ayırıp her biri için gereken veri ve araştırmayı planlamak | Kaggle 2018–2023 ile EPİAŞ 2024–2026 sonuçları neden çelişiyor, doğrulamak | Ücretsiz modellerin metni gerçekten iş listesine çevirip çevirmediğini ölçmek | Sitenin görsel dilini ve animasyonlarını kurmak |
+| **Ne zaman?** | 14.12 11.07 · Faz 1 | 14.12 12.05 · Faz 2a | 14.12 12.45 · Faz 2a | 14.12 13.10 · Faz 2a | 14.12 14.17 · Faz 3 |
+| **Nerede?** | Claude, proje sohbeti | Claude Code, `PROJE.md` §13 | Claude Code, `analysis/dogrulama.py` | Claude Code, `tools/yz_deneme.py` | Antigravity (Gemini), `web/src` |
+| **Nasıl?** | Kriter bazlı tahmini puan tablosu (Yeşil Saat ~4,0, yemekhane ~3,4); puanlar YZ tahmini, jüri puanı değil | Her başlığa işaretlenebilir araştırma maddeleri (A1–D5) ve sorumlu tablosu; YZ anahtarı tarayıcıya hiç gitmeyecek şekilde sunucuya bağlandı | Doğrulama betiği çalıştırıldı; fark lisanssız güneşten çıktı, eklenince en yeşil saatler 11–14 oldu | 7 vaka (kişisel veri sızıntısı ve talimat saldırısı dahil) × 6 model; iki model 7/7, zayıflar sıradan çıkarıldı | SF Mono/JetBrains Mono arayüz, açılış perdesi, kinetik animasyon, Metodoloji çekmecesi |
+| **Neden?** | Elimizdeki veriyle en çok etki yaratacak fikre karar vermek | Kapsamı dağıtmadan üç ana görevi aynı anda yürütebilmek | "Ucuz saat = yeşil saat" iddiasını sunmadan önce verinin buna gerçekten dayandığından emin olmak | YZ'nin sayı uydurmadığını ve kişisel veri sızdırmadığını kanıtlamak | Vatandaşın veriyi bir bakışta anlaması; jürinin sunum ve tasarım ölçütü |
 
 ## Ortak kayıtlar (repoya iş üreten promptlar)
 

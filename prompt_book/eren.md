@@ -392,6 +392,14 @@
 - **Doğrulama / değişiklik:** `git tag teslim` GitHub'a gönderildi.
 - **Commit:** bu kayıtla aynı commit
 
+### R48 · 14.12 15.55 · Faz 3
+- **Amaç:** Prompt Book'ta ekibin en önemli 5 promptunu 5N1K ile göstermek.
+- **Prompt:**
+  > prompt larımızdan en önemli 5 prompt neden niçin 5n1k ya göre göstersin prompt bookunda
+- **Çıktı özeti:** Dört kişinin ★ kayıtları tarandı; ürünün yönünü belirleyen beşi seçildi (E29 fikir seçimi, R13 üç başlık, H20 veri doğrulaması, R21 YZ sınaması, N27 arayüz). `PROMPT_BOOK.md`'ye Kim/Ne/Ne zaman/Nerede/Nasıl/Neden tablosu eklendi; her hücre ilgili kaydın kendi çıktı özetinden alındı.
+- **Doğrulama / değişiklik:** Tablodaki sayılar ve dosya yolları kaynak kayıtlarla karşılaştırıldı.
+- **Commit:** bu kayıtla aynı commit
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
 
 ### R32 · 14.12 · Faz 3 · ★ Yerel geliştirme
