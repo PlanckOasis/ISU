@@ -6,18 +6,19 @@ import { ayristir, acikla, CIHAZLAR } from "./yz/yz.mjs";
 
 const PORT = +(process.env.PORT || 3000);
 
-// IP başına dakikada 10 istek (kota korunur). shortcut: bellekte sayaç, tek süreç için yeterli.
+// Tüm site için dakikada 30 istek (kota korunur). myRouter kapıcısı ziyaretçi IP'sini iletmediği için herkes aynı IP görünür; sayaç tek.
+// shortcut: bellekte sayaç, tek süreç için yeterli; kapıcıda proxy protocol açılırsa IP başına sınıra dönülebilir.
 const sayac = new Map();
 function izin(ip) {
   const d = Math.floor(Date.now() / 60000), k = sayac.get(ip);
   if (!k || k.d !== d) { if (sayac.size > 5000) sayac.clear(); sayac.set(ip, { d, n: 1 }); return true; }
-  return ++k.n <= 10;
+  return ++k.n <= 30;
 }
 
 http.createServer(async (req, res) => {
   const cevap = (kod, nesne) => { res.writeHead(kod, { "Content-Type": "application/json; charset=utf-8" }); res.end(JSON.stringify(nesne)); };
   if (req.method !== "POST" || !["/api/plan", "/api/acikla"].includes(req.url)) return cevap(404, { hata: "yok" });
-  if (!izin(req.headers["x-forwarded-for"] || req.socket.remoteAddress)) return cevap(429, { hata: "Çok hızlı, bir dakika sonra dene" });
+  if (!izin("site")) return cevap(429, { hata: "Çok hızlı, bir dakika sonra dene" });
   let govde = "";
   for await (const p of req) { govde += p; if (govde.length > 4000) return cevap(413, { hata: "metin çok uzun" }); }
   let j;

@@ -650,7 +650,7 @@ Kurallar (sistem istemi, `tools/yz_deneme.py` `SYS_AYRISTIR`):
 ### Sunucu (`server/plan.mjs`, bağımlılıksız Node)
 - Uçlar: `POST /api/sohbet {metin}` → `{isler, musait_degil, anlasilmayan, model}`; `POST /api/acikla {plan}` → `{metin, model}`.
 - Anahtarlar yalnız sunucu ortam değişkeninde (`NVIDIA_API_KEY`, `GEMINI_API_KEY`). Tarayıcı anahtar görmez.
-- Sınırlar: metin ≤ 500 karakter; IP başına dakikada 10 istek (bellekte sayaç); günlük toplam istek sayacı, kota dolunca kural tabanlıya düşer.
+- Sınırlar: metin ≤ 500 karakter; tüm site için dakikada 30 istek (bellekte tek sayaç; kapıcı ziyaretçi IP'sini iletmiyor); günlük toplam istek sayacı, kota dolunca kural tabanlıya düşer.
 - Kayıt: istek metni **saklanmaz**, log'a yalnız model adı, süre, başarı yazılır.
 
 ### Arayüz arkadaşına teslim edilen sözleşme

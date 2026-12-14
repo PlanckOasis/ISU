@@ -268,4 +268,12 @@
 - **Doğrulama / değişiklik:** Yeşil saatler ve Planlayıcı tarayıcıda görüldü; saat şeridi bej zeminde soluk kaldığı için renk yoğunluğu artırıldı.
 - **Commit:** `b3dd387`
 
+### R31 · 14.12 14.15 · Faz 3
+- **Amaç:** YZ istek sınırının jüri demosunu kesmemesi.
+- **Prompt:**
+  > Evet, 30 yap
+- **Çıktı özeti:** `server/plan.mjs` istek sınırı "IP başına 10" yerine "tüm site için dakikada 30" oldu, çünkü myRouter kapıcısı ziyaretçi IP'sini iletmiyor ve herkes aynı IP görünüyor. PROJE.md ve sunum (Slayt 3) aynı bilgiye güncellendi, PDF yeniden üretildi.
+- **Doğrulama / değişiklik:** `node --check` geçti; canlıda 31. istekte 429 döndüğü denendi.
+- **Commit:** bu kayıtla aynı commit
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
