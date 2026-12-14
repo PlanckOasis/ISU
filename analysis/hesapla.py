@@ -32,6 +32,19 @@ TEST_GUN = 28
 EMBER_GUNES_TWH = {2018: 7.80, 2019: 9.57, 2020: 11.20, 2021: 13.28, 2022: 15.16, 2023: 18.40}
 
 
+# Sitede gösterilen kaynak grupları: her saat için üretimin yüzde kaçı hangi gruptan.
+KAYNAK_GRUP = {"gunes": ["gunes"], "ruzgar": ["ruzgar"], "hidro": ["hidro"],
+               "diger_yenilenebilir": ["jeotermal", "biyokutle"], "dogalgaz": ["dogalgaz"],
+               "komur": ["komur"], "diger": ["petrol", "nukleer", "diger"]}
+
+
+def kaynak_paylari(saatlik):
+    """Saatlik ortalama üretimden her grubun payı (0-1). Payların toplamı 1."""
+    toplam = saatlik[[k for k in KAYNAKLAR if k in saatlik]].sum(axis=1)
+    return {g: (sum(saatlik[k] for k in ks if k in saatlik) / toplam) if any(k in saatlik for k in ks) else toplam * 0
+            for g, ks in KAYNAK_GRUP.items()}
+
+
 def gostergeler(df):
     """toplam (MWh), yesil_oran (0-1) ve co2 (g/kWh) sütunlarını ekler."""
     kaynak = [k for k in KAYNAKLAR if k in df]
@@ -172,6 +185,7 @@ def calistir(yol):
     dogrulama = dogrula(df["co2"])
     dogrulama_yil = dogrula(df["co2"], 365)
     etki = etki_hesabi(saatlik)
+    paylar = kaynak_paylari(saatlik)
 
     veri = {
         "kaynak_dosya": Path(yol).name,
@@ -181,7 +195,8 @@ def calistir(yol):
         "co2_faktorleri_g_kwh": FAKTOR,
         "ortalama_saatlik": [
             {"saat": int(h), "co2": round(r.co2, 1), "yesil_oran": round(r.yesil_oran, 3),
-             **({"fiyat": round(r.fiyat, 2)} if "fiyat" in saatlik else {})}
+             **({"fiyat": round(r.fiyat, 2)} if "fiyat" in saatlik else {}),
+             "pay": {g: round(float(paylar[g][h]), 3) for g in KAYNAK_GRUP}}
             for h, r in saatlik.iterrows()
         ],
         "ortalama_yesil_saatler": yesil_saatler(saatlik["co2"]),

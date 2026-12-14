@@ -112,8 +112,19 @@ def test_phf_tablosu():
     assert list(d["gunes"]) == [6.0, 1.0] and list(d["komur"]) == [4.0, 4.0]
 
 
+def test_kaynak_paylari():
+    import pandas as pd
+    from hesapla import kaynak_paylari
+    s = pd.DataFrame({"gunes": [30.0, 0.0], "komur": [50.0, 60.0], "dogalgaz": [20.0, 40.0]}, index=[12, 20])
+    p = kaynak_paylari(s)
+    assert abs(p["gunes"][12] - 0.3) < 1e-9 and abs(p["komur"][20] - 0.6) < 1e-9
+    assert all(abs(sum(p[g][h] for g in p) - 1) < 1e-9 for h in (12, 20))
+    assert p["ruzgar"][12] == 0
+
+
 if __name__ == "__main__":
     for ad, f in list(globals().items()):
         if ad.startswith("test_"):
             f()
             print("geçti:", ad)
+
