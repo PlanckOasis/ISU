@@ -73,3 +73,18 @@ Bu ikisi **ürünün kendisi değil, kıyas aracıdır**: kendi hesapladığım�
 - [ ] Kaggle CSV'nin sütunları ve lisansı ne? (indirince doldurulacak)
 - [ ] EPİAŞ hesabını kim, hangi kişisel olmayan e-postayla açar? (parola repoya girmez)
 - [ ] Lokasyonu "il seçimi" olarak sınırlamak ve ulusal CO₂ eğrisini bunu açıkça belirterek kullanmak takıma uyuyor mu?
+
+## 9. Hesapsız (girişsiz) ek tarama sonuçları (14.12.2026, 2. tur)
+
+Bu tur, "hesap gerektirmeyen, herkese açık" kaynakları aradı. Kimlik doğrulama aşılmadı. `✔` kaynak sayfasında görüldü, indirme/doğrulama durumu için bkz. `docs/veri_kaynaklari.md`.
+
+| Kaynak | Bağlantı | Kapsam | Lisans | Not |
+|---|---|---|---|---|
+| **Poyraz14-new/Anomaly-Detection-Dataset** (GitHub) | https://github.com/Poyraz14-new/Anomaly-Detection-Dataset | ✔ `generation_realtime_hourly_2019_2023.csv`: 43.824 satır, saatlik, 2019-01-01..2023-12-31, kaynak türüne göre (gaz, linyit, ithal kömür, baraj, akarsu, rüzgâr, **güneş**, jeotermal, biyokütle …), MWh, UTC+3. Kaynak: EPİAŞ Gerçek Zamanlı Üretim | ✔ **Lisans yazmıyor** | Güneşli yıllar burada. Ham dosya repoya girmez, kaynak EPİAŞ + derleyen anılır. Güneş sütunu Ember yıllık değerleriyle çapraz kontrol edilecek |
+| **Egeyenice/anatolian-energy-atlas** (GitHub) | https://github.com/Egeyenice/anatolian-energy-atlas | ✔ `public/data/daily/`: 2026-01-01'den dünkü güne EPİAŞ saatlik üretim, günlük güncellenir. `scripts/fetch_epias.py` çekme betiği | ✔ Ember/OWID kısımları CC BY 4.0, saatlik veri "© EPİAŞ", lisans yok | "Yarın" tahmini için en güncel veri. Betiğin EPİAŞ'a girişsiz uç kullanıp kullanmadığı kontrol edilecek |
+| **Deniz2030/turkiye-electricity-forecasting** (GitHub) | https://github.com/Deniz2030/turkiye-electricity-forecasting | ✔ Yıllık 1975–2022 (TEİAŞ/TEDAŞ/Dünya Bankası), saatlik değil | ✔ Veri CC BY 4.0, kod MIT | Yalnızca uzun dönem bağlam grafiği |
+| **Kaggle: Hourly energy data, Türkiye 2018-2023** | https://www.kaggle.com/datasets/ahmetzamanis/energy-consumption-and-pricing-trkiye-2018-2023 | 2018–2023 saatlik tüketim, üretim, fiyat | Sayfada lisans görünmedi (?) | Giriş ister, kullanıcı kendi hesabıyla indirir (`data/ham/`) |
+| **MDPI Energies/…: Türkiye resmî şebeke emisyon faktörü, saatlik** | https://www.mdpi.com/2673-4826/7/4/123 | 2022–2024, 26.304 saat, lisanssız üretim dahil | Makale; veri bağlantısı görülmedi (?) | Yöntem için kaynak: "dinamik emisyon faktörü" kavramı ve resmî sabit faktörle fark. Sunumda atıf için |
+| **Mendeley: Solar Energy Production Time series** | https://data.mendeley.com/datasets/2tpv28kr83 | İçerik/yer kontrol edilmedi (?) | ? | Yedek |
+
+Sonuç: girişsiz yolla **2019–2023 saatlik, güneşli** veri (Poyraz14) ve **2026 saatlik güncel** veri (Egeyenice) bulundu. PTF (fiyat) için EPİAŞ ya da Kaggle hesabı gerekiyor.
