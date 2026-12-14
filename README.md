@@ -13,11 +13,18 @@ Açık iklim verisini analiz edip yapay zekâyı sorumlu kullanarak, Görev Kart
 
 - Ürün: **Yeşil Saat / GreenHour** (ad kesinleşmedi). Ayrıntılar [PROJE.md](PROJE.md)'de.
 - Tematik alan: TA-1 Temiz Enerji Dönüşümü
-- Görev Kartı: _[DOLDURULACAK]_
-- Problem cümlesi: Evler ve okullar ertelenebilir elektrik işlerini en fosil yoğun akşam saatlerinde yapıyor, çünkü hangi saatin yeşil olduğunu bilmiyorlar (taslak, [PROJE.md §10](PROJE.md)).
+- Görev Kartı: Görev Kartı kaldırıldı, serbest problem (takımın aktardığı bilgi; organizatör duyurusuyla teyit edilmedi).
+- Problem cümlesi: Elektriğin en ucuz saati ile en az CO₂ salan saati aynı değil: veriye göre 2023'te en ucuz saat öğlen (12.00), en düşük CO₂ saatleri akşam. Evler ve okullar hangisini seçtiğini bilmiyor.
 - Hedef kullanıcı: lise öğrencisi ve ailesi; ikinci kullanıcı okul yönetimi (taslak).
-- Çözüm: Türkiye'nin saatlik üretim verisinden her saatin yeşillik oranını ve CO₂ yoğunluğunu hesaplayan, kullanıcının alışkanlıklarını dinleyip ertelenebilir işleri yeşil saatlere kaydırmayı öneren tek ekranlı site.
-- Demoda gösterilecek akış: _[DOLDURULACAK]_
+- Çözüm: saat bazında CO₂ yoğunluğunu ve toptan elektrik fiyatını (PTF) yan yana gösteren, kullanıcıya işini hangi ölçüte göre (CO₂ / fiyat) kaydıracağını seçtiren tek ekran.
+- Demoda gösterilecek akış: (1) üstteki bulgu cümlesi, (2) 2023 CO₂ + PTF grafiği, (3) cihaz hesabında 19.00 için "Fiyat" seçilir: 1 kWh'yi 12.00'ye almak toptan fiyatla 0,95 TL ucuz ama 21 g CO₂ fazla, (4) sınır notları ve doğrulama kartı.
+
+## Sonuçlar ve sınırlar
+Veri: Kaggle "Hourly energy data, Türkiye 2018-2023" (CC BY-SA 4.0, Ahmet Zamanis).
+- 2023 saatlik ortalama: en ucuz saat 12.00 (1.731 TL/MWh), en pahalı 20.00 (2.681 TL/MWh); en düşük CO₂ saatleri 18, 19, 20, 22. CO₂ farkı küçük (417-477 g/kWh).
+- Son 28 gün tahmini: model MAE 35,5 g/kWh, "dünkü aynı saat" kıyası 32,2. **Model kıyastan iyi değil.** Yeşil saat isabeti 0,375 / 0,321.
+- Veride çatı/lisanssız güneş yok (2023: 3,8 TWh; Ember 18,4 TWh).
+- PTF toptan fiyattır; tek zamanlı tarifedeki ev bu farkı kazanmaz.
 
 > Repo şimdilik gizli; teslimden önce public yapılacak.
 
@@ -56,10 +63,10 @@ python analysis/hesapla.py data/ham/<dosya>.csv
 - Okuyucu EPİAŞ'ın Türkçe sütunlarını ve Kaggle'ın İngilizce sütunlarını tanır. Hangi sütunu neye eşlediğini ekrana yazar.
 - Çıktılar:
   - `analysis/cikti/grafik1_saatlik_kaynak.png` (saate göre kaynak dağılımı)
-  - `analysis/cikti/grafik2_saatlik_co2.png` (saate göre CO₂ yoğunluğu ve yeşil saatler)
+  - `analysis/cikti/grafik2_saatlik_co2.png` (son yıl: saate göre CO₂ yoğunluğu ve toptan fiyat)
   - `web/public/data.json` (arayüzün okuduğu dosya: ortalama saatlik CO₂, yarın tahmini, doğrulama sonuçları)
 
-**Arayüz:** _[DOLDURULACAK]_ (`cd web && npm install && npm run dev`)
+**Arayüz:** `web/public/data.json` dosyasını okuyan tek ekran (`cd web && npm install && npm run dev`)
 
 ## Çalışma düzeni
 - Commit'leri küçük tut, push etmeden önce `git pull`. `main` her zaman çalışır durumda kalsın; demo buradan yapılır.
