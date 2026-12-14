@@ -12,6 +12,7 @@
 
 Elektriğin hangi kaynaktan geldiği gün içinde saat saat değişir. Güneşli öğlen ya da rüzgârlı gece saatlerinde şebekedeki elektriğin büyük kısmı yenilenebilirdir ("yeşil saat"); akşam pik saatlerinde ise doğal gaz ve kömür payı artar. Para gibi düşün: aynı kWh'yi **doğru saatte** harcarsan hem daha az CO₂ salarsın hem de çoğu zaman daha ucuza gelir.
 
+- **Veri bulgusu (14.12, Kaggle 2023):** en ucuz saat ile en düşük CO₂ saati aynı değil (§12). Ürünün ana mesajı bu çelişki; aşağıdaki "öğlen/rüzgârlı gece yeşil, akşam fosil" varsayımı bu veride doğrulanmadı.
 - **Ne yapar:** Türkiye'nin saatlik üretim verisinden her saatin yeşillik oranını ve tahmini CO₂ yoğunluğunu (g CO₂/kWh) hesaplar; yarın için "yeşil saatleri" önerir.
 - **Kullanıcıya ne söyler:** "Çamaşır makinesini 19.00 yerine 13.00'te çalıştırırsan ~X g CO₂ ve ~Y TL tasarruf" (X, Y veriden hesaplanır).
 - **Davranış değişimi (oyunlaştırma):** yeşil saatte yapılan iş için puan, seri (streak) ve rozet. Okul/sınıf ölçeğinde toplam tasarruf panosu.
@@ -44,6 +45,7 @@ Elektriğin hangi kaynaktan geldiği gün içinde saat saat değişir. Güneşli
 - Verinin **son 2–4 haftası test** olarak ayrılır, tahmin yalnızca önceki veriden yapılır.
 - Ölçüt: **MAE** (CO₂ yoğunluğu, g/kWh) ve "yeşil saat isabeti" (önerilen saatlerin gerçekten en yeşil saatler arasında olma oranı).
 - Basit bir kıyas (baseline): "dünkü aynı saat". Model bundan iyi değilse açıkça söylenir.
+- **Sonuç (Kaggle 2018-2023, son 28 gün):** §4.5 tahmini kıyastan **iyi değil** (MAE 35,5 / 32,2 g/kWh; isabet 0,375 / 0,321).
 - Sonuç sayıları sunuma ve README'ye girer; uydurulmaz, çalıştırılmadıysa "doğrulanmadı" yazılır.
 
 ## 6. Mimari
@@ -86,7 +88,8 @@ Kesin eşleşme README "Ekip" tablosuna yazılır.
 ## 9. Açık sorular
 
 - [ ] Görev Kartı'ndaki hedef kullanıcı ve özel kısıt bu fikre uyuyor mu?
-- [ ] Ortak klasördeki veri paketi hangisi? Fiyat (PTF) sütunu var mı?
+- [x] Fiyat (PTF) sütunu var mı? Kaggle 2018-2023 dosyasında var (TRY, USD, EUR / MWh).
+- [ ] Ortak klasördeki veri paketi hangisi?
 - [ ] Ürün adı kesin mi: "Yeşil Saat" mi, "GreenHour" mı? (Türkçe arayüz için Yeşil Saat, marka olarak GreenHour düşünülebilir.)
 - [ ] YZ asistanı için hangi ücretsiz model ve anahtar? Kullananların yaşı aracın koşullarına uyuyor mu (şartname 8.2f)? (§11)
 - [ ] Anahtar tarayıcıda açıkta kalmasın diye hangi yol seçilecek: kullanıcı kendi anahtarını girer mi, küçük bir sunucu mu? (§11)
@@ -132,7 +135,7 @@ Kesin eşleşme README "Ekip" tablosuna yazılır.
 ## 12. Veriyle doğrulanacak iddialar
 
 Sunumda bu iddialar ancak doğrulanırsa ve kaynağı `docs/veri_kaynaklari.md`'ye yazılırsa kullanılır (8.2d):
-- [ ] **"Sabah daha yeşil."** Güneş üretimi genelde öğlen tepe yapar, rüzgâr gece de güçlü olabilir. Hangi saatin en yeşil olduğunu verideki saatlik ortalamalar söyleyecek, varsayım değil.
-- [ ] **"Akşam pikinde fosil payı artar."** Saatlik kaynak dağılımından gösterilecek (grafik 1).
+- [x] **"Sabah daha yeşil."** **Çürütüldü** (Kaggle 2023): 06-10 arası 455, 11-15 arası 433, 17-21 arası 418 g CO₂/kWh. Sınır: veride çatı güneşi yok.
+- [x] **"Akşam pikinde fosil payı artar."** **Çürütüldü** (Kaggle 2023): fosil payı 06-10 %62,1, 11-15 %59,5, 17-21 %58,7. Aynı sınır: çatı güneşi yok.
 - [ ] **"Fazla yenilenebilir enerji boşa gidiyor."** Kaynak gerekir. Aday: EPİAŞ'ın yük atma (YAT) talimatları ya da ilgili bir rapor. Bulunamazsa "boşa gidiyor" yerine "en çok bu saatlerde var" denir.
 - [ ] **Sancaktepe'deki rüzgâr türbinleri:** Kaynakla doğrulanmadan sunuma girmez. Ayrıca veri **Türkiye geneli**dir; ilçe düzeyinde üretim verisi yoktur. İlçe yalnızca kullanıcı bağlamı ve pilot bölge olarak kullanılır.
