@@ -495,3 +495,66 @@ Aşağıdaki cevaplar yukarıdaki promptların devamında, bilgisayardaki oturum
 > **Yapılamayanlar:** 2024–2026 için yıl yıl ve yaz/kış ayrımı, lisanslı-toplam kıyası, yıllık TWh ve fiyat uç değerleri. `epias_2024-01-01_2026-10-31.csv` gerekiyor: mhdkr2012-ai'den alıp `ISU\data\ham` klasörüne koyabilirsen bunları da yaparım.
 >
 > **Repoda:** `analysis/dogrulama.py` (tekrar çalıştırılabilir), `docs/veri_kaynaklari.md` ve `PROJE.md` §5 ve §12 güncellendi. Commit'ler 565c738 (betik) ve 997c04b (belgeler), `claude/project-thread-5x2bh7` dalında, push edildi. `main`'e birleştirmedim.
+
+## H21
+
+**Prompt (kullanıcı):**
+
+> githubda düzenledin mi
+
+**Cevap (Claude):**
+
+> Evet, GitHub'a yazdım. Ama dalda duruyor, `main`'e henüz girmedi.
+>
+> Son commitler `claude/project-thread-5x2bh7` dalında:
+> - [`faffd49`](https://github.com/PlanckOasis/ISU/commit/faffd49): Prompt Book H20
+> - [`997c04b`](https://github.com/PlanckOasis/ISU/commit/997c04b): doğrulama sonuçları ve Mendeley notu
+> - [`565c738`](https://github.com/PlanckOasis/ISU/commit/565c738): doğrulama betiği
+>
+> **Dikkat:** PR #1 şu an çakışmalı görünüyor ("dirty"). Takım arkadaşların `main`'e yeni commitler attı, ör. [`1a78fcf`](https://github.com/PlanckOasis/ISU/commit/1a78fcf). Bu yüzden "Merge pull request" şimdilik basılamaz.
+>
+> İstersen `main`'i dalıma birleştirip çakışmaları çözeyim, geçmiş yeniden yazılmaz. Sonra PR'ı sen birleştirirsin. "Çöz" demen yeter.
+
+## H22
+
+**Prompt (kullanıcı):**
+
+> çöz
+
+**Cevap (Claude):**
+
+> Başlıyorum: `main`'i dala birleştirip çakışmaları çözeceğim, sonra push edeceğim.
+>
+> **Çakışma çözüldü, PR #1 artık temiz görünüyor.** "Merge pull request" düğmesine basabilirsin, **merge commit** seçeneğiyle (squash değil).
+>
+> `main`'i dalıma birleştirdim. İki dosyada çakışma vardı ve iki tarafı da korudum, hiçbir şey atılmadı:
+> - `PROMPT_BOOK.md`: Eren'in 21 kaydı ile benim 20 kaydım birlikte duruyor.
+> - `docs/veri_kaynaklari.md`: EPİAŞ satırında takımın lisans notu kaldı, diğer kaynak satırları da duruyor.
+>
+> Commitler (dal `claude/project-thread-5x2bh7`):
+> - [`9911dac`](https://github.com/PlanckOasis/ISU/commit/9911dac): `main` birleştirmesi ve çakışma çözümü
+> - [`267f294`](https://github.com/PlanckOasis/ISU/commit/267f294): küçük biçim düzeltmesi
+>
+> **Dikkat:** `main`'deki "tahmin modeli iyileştirildi" commitiyle model hata sayıları (MAE 39,8 / 26,5) değişmiş olabilir. Doğrulama bölümümüzdeki sayıları kontrol edip güncelleyeceğim. Birleştirmeyi beklemeden başlayayım mı?
+
+## H23
+
+**Prompt (kullanıcı):**
+
+> başlaman bir sorun yaratmazsa başla
+
+**Cevap (Claude):**
+
+> Başlıyorum: `main`'deki model değişikliğine bakıp belgelerdeki MAE ve isabet sayılarını güncelleyeceğim.
+>
+> Sayıları güncelledim. Takım `main`'e yeni bir tahmin yöntemi koymuş, README'deki eski MAE 39,8 artık geçerli değildi.
+>
+> README ve PROJE.md'deki özet şimdi seçilen yönteme göre şöyle:
+> - **Son 28 gün:** model MAE 30,4, kıyas ("dünkü aynı saat") 26,5. Model hâlâ kıyastan kötü. Yeşil saat isabeti %84, kıyasta %73.
+> - **Son 365 gün:** model MAE 23,7, kıyas 24,6. Burada model iyi. İsabet %68, kıyasta %60.
+>
+> Sunumda ikisi de dürüstçe söylenmeli. Cümle: "Son bir yılda kıyastan iyi, son 28 günde hatası biraz yüksek, ama yeşil saatleri daha iyi buluyor."
+>
+> Commit: [`7777b26`](https://github.com/PlanckOasis/ISU/commit/7777b26) (dal `claude/project-thread-5x2bh7`, PR #1'e dahil). PR'ı birleştirmeden önce son durumu GitHub'da bir kez daha kontrol et, çünkü `main`'e günlük otomatik veri commitleri geliyor.
+>
+> Bu iki mesajının Prompt Book kaydını (H21–H23) henüz eklemedim, istersen şimdi ekleyeyim.

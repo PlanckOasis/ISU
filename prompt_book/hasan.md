@@ -226,3 +226,33 @@
 - **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h20](tam/hasan.md#h20)
 - **Doğrulama / değişiklik:** `analysis/dogrulama.py` çalıştırıldı, testler geçti. Farkın lisanssız üretim olduğu çıkarımdır. IPCC katsayıları doğrulanamadı; EPİAŞ 2024-2026 ham CSV olmadığı için ayrıştırılamadı.
 - **Commit:** `565c738`, `997c04b`
+
+### H21 · 14.12 12.47 · Faz 2a
+- **Araç:** Claude (Anthropic), Claude Code (Sonnet 5.5)
+- **Amaç:** Kullanıcının isteğini yerine getirmek.
+- **Prompt:**
+> githubda düzenledin mi
+- **Çıktı özeti:** GitHub'a yazılanlar ve PR durumu soruldu; PR #1'in çakışmalı olduğu bildirildi.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h21](tam/hasan.md#h21)
+- **Doğrulama / değişiklik:** GitHub API ile dal ve PR durumu okundu (mergeable_state: dirty).
+- **Commit:** `faffd49`, `997c04b`, `565c738`
+
+### H22 · 14.12 12.49 · Faz 2a
+- **Araç:** Claude (Anthropic), Claude Code (Sonnet 5.5)
+- **Amaç:** Kullanıcının isteğini yerine getirmek.
+- **Prompt:**
+> çöz
+- **Çıktı özeti:** `main` dala birleştirildi; PROMPT_BOOK.md ve docs/veri_kaynaklari.md çakışmaları iki taraf korunarak çözüldü, PR temiz oldu.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h22](tam/hasan.md#h22)
+- **Doğrulama / değişiklik:** GitHub API: mergeable true, mergeable_state clean.
+- **Commit:** `9911dac`, `267f294`
+
+### H23 · 14.12 12.51 · Faz 2a
+- **Araç:** Claude (Anthropic), Claude Code (Sonnet 5.5)
+- **Amaç:** Kullanıcının isteğini yerine getirmek.
+- **Prompt:**
+> başlaman bir sorun yaratmazsa başla
+- **Çıktı özeti:** README ve PROJE.md §5 özetindeki model sayıları seçilen yeni yönteme göre güncellendi.
+- **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h23](tam/hasan.md#h23)
+- **Doğrulama / değişiklik:** Sayılar PROJE.md'deki tabloyla karşılaştırıldı; betik yeniden çalıştırılmadı.
+- **Commit:** `7777b26`
