@@ -26,6 +26,16 @@ def test_sutun_esleme():
     assert en["Biogas"] == "biyokutle" and en["Natural Gas"] == "dogalgaz" and en["Fuel Oil"] == "petrol"
 
 
+def test_mendeley_sutunlari():
+    """Piyasa (_market) sütunları üretimin tamamı, YEKDEM (_resm) sütunları bunun alt kümesi:
+    güneş dışında _resm eklenirse çift sayılır. İthal kömür "import" diye atlanmamalı."""
+    e = sutun_esle(["total", "naturalgas_market", "wind_market", "importedcoal_market", "rsh_market",
+                    "ror_market", "total_resm", "wind_resm", "solar_resm", "trashgas_resm",
+                    "MCP_TL", "MCP_USD", "MCP_EUR"])
+    assert e == {"naturalgas_market": "dogalgaz", "wind_market": "ruzgar", "importedcoal_market": "komur",
+                 "rsh_market": "hidro", "ror_market": "hidro", "solar_resm": "gunes", "MCP_TL": "fiyat"}
+
+
 def test_turkce_csv_okuma():
     metin = "Tarih;Saat;Doğal Gaz;Rüzgar;Toplam\n01.01.2023;00:00;1.000,5;500,5;1.501\n01.01.2023;01:00;800;700;1500\n"
     with tempfile.TemporaryDirectory() as d:

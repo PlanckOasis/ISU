@@ -11,6 +11,8 @@ import pandas as pd
 
 # Sıra önemli: "biogas" önce biyokütleye, "natural gas" sonra doğal gaza düşmeli.
 KURALLAR = [
+    ("komur", ["importedcoal", "imported coal"]),  # "import" (ithalat) kuralından önce
+    ("hidro", ["rsh_", "ror_"]),  # Mendeley: barajlı (rsh) ve akarsu (ror)
     ("_atla", ["toplam", "total", "uluslararasi", "international", "ithalat", "ihracat", "import", "export"]),
     ("tuketim", ["tuketim", "consumption", "demand", "talep", "load"]),
     ("fiyat", ["fiyat", "price", "ptf", "mcp", "smf"]),
@@ -37,13 +39,25 @@ def sade(ad):
 def sutun_esle(sutunlar):
     """{orijinal sütun adı: ortak ad}. Zaman sütunları ve tanınmayanlar dışarıda kalır."""
     esleme = {}
-    for s in sutunlar:
-        n = sade(s)
+    adlar = [sade(s) for s in sutunlar]
+    # Mendeley: "_market" sütunları kaynağın toplam üretimi, "_resm" (YEKDEM) bunun alt kümesi.
+    # Güneş piyasa sütunlarında yok, yalnız o "_resm"den alınır.
+    piyasa_var = any(n.endswith("_market") for n in adlar)
+    for s, n in zip(sutunlar, adlar):
+        if piyasa_var and n.endswith("_resm") and "solar" not in n:
+            continue
         for hedef, anahtarlar in KURALLAR:
             if any(k in n for k in anahtarlar):
                 if hedef != "_atla":
                     esleme[s] = hedef
                 break
+    # Aynı fiyat birkaç para biriminde verilmişse toplanmaz: TL olan (yoksa ilki) kalır.
+    fiyatlar = [s for s, h in esleme.items() if h == "fiyat"]
+    if len(fiyatlar) > 1:
+        kalan = next((s for s in fiyatlar if "tl" in sade(s).replace("_", " ").split()), fiyatlar[0])
+        for s in fiyatlar:
+            if s != kalan:
+                del esleme[s]
     return esleme
 
 
