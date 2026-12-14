@@ -112,7 +112,7 @@ Takım: **A-Eye**. Önerilen roller (kılavuz):
 - **YZ ve yazılım:** prototipi geliştirir, Prompt Book'u tutar.
 - **Tasarım ve anlatım:** arayüz, sunum, README.
 
-Üye–rol eşleşmesi: [DOLDURULACAK: yalnızca ad ve rol]
+Üye–rol eşleşmesi: Muhammed Enes Kara (Takım kaptanı, YZ ve yazılım) · Hasan Emir Kul (Veri sorumlusu) · Emir Selahattin Demirci (Tasarım ve anlatım) · Yağız Eren Yitik (Yayın ve altyapı).
 
 ## 10. Asistanlar için çalışma kuralları
 
