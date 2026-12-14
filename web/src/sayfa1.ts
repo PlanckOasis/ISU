@@ -19,7 +19,7 @@ export function sayfaEvim(el: HTMLElement, v: Veri) {
       <section class="ekran"><div class="ic">
         <h1>Evinde elektriği ne zaman kullanıyorsun?</h1>
         <p class="buyuk">Bir günlük alışkanlığını gir. Ne kadarının yeşil saate denk geldiğini gör. <span class="etiket-sentetik">Örnek/sentetik veri</span></p>
-        <div class="uyari">Bu sayaç ölçümü değil, tahmindir. Cihaz güçleri tipik değerlerdir. Şebeke verisi Türkiye geneli ortalamasıdır.</div>
+        <div class="uyari">Bu sayaç ölçümü değil, tahmindir. Cihaz güçleri tipik değerlerdir (kaynak: takım notu, doğrulanmadı; A3 kaynaklı tablo bekleniyor). Şebeke verisi Türkiye geneli ortalamasıdır.</div>
         <div class="satir" style="margin-top:16px"><label>Hazır profil
           <select id="profil">${Object.entries(PROFILLER).map(([k, p]) => `<option value="${k}">${p.ad}</option>`).join("")}</select></label>
           <button class="eylem ikincil" id="yukle">Yükle</button><button class="eylem ikincil" id="temiz">Boşalt</button></div>
@@ -42,7 +42,7 @@ export function sayfaEvim(el: HTMLElement, v: Veri) {
           <p class="buyuk" style="margin-bottom:8px">Şimdi <strong class="mono">${fmt(tlSimdi, 2)} TL</strong>, yeşil saate kaydırırsan <strong class="mono">${fmt(tlSonra, 2)} TL</strong>${tlSonra <= tlSimdi ? `, yani günde <strong class="mono">${fmt(tlSimdi - tlSonra, 2)} TL</strong> daha ucuz` : `, yani günde <strong class="mono">${fmt(tlSonra - tlSimdi, 2)} TL</strong> daha pahalı (yeşil saat bu tarifede en ucuz dilim değil)`}.</p>
           <table><tr><th>Dilim</th><th>Saat</th><th>Aktif enerji</th><th>+ dağıtım</th><th>Toplam TL/kWh</th></tr>
           ${DILIMLER.map((d) => `<tr><td>${d.ad}</td><td class="m">${d.aralik}</td><td class="m">${fmt(d.aktif, 4)}</td><td class="m">${fmt(DAGITIM, 4)}</td><td class="m">${fmt(d.aktif + DAGITIM, 4)}</td></tr>`).join("")}</table>
-          <p class="not">EPDK tarife tablosu, ${TARIFE_TARIHI}. Dağıtım bedeli dilimden bağımsızdır, kazanç yalnızca aktif enerji farkındandır. Tek zamanlı tarifede saat kaydırmak TL kazandırmaz. Rakamlar üç ikincil kaynaktan teyitli, EPDK PDF'i açılıp doğrulanmadı. TL değerleri tarihlidir, zamanla eskir.</p></div>
+          <p class="not"><strong>Kaynak:</strong> EPDK mesken çok zamanlı tarife tablosu, ${TARIFE_TARIHI}. Rakamları <em>doğrudan</em> EPDK PDF'inden okumadık (erişim engelli). Üç ikincil siteden alındı ve birbirini tutuyor: <a href="https://gesatlasi.com.tr/veri/elektrik-tarifeleri/mesken" target="_blank" rel="noopener">Çatı GES Atlası</a>, <a href="https://www.karekod.org/blog/elektrik-fiyatlari/" target="_blank" rel="noopener">Karekod</a>, Akıllı Tarife. Araştırma: <code>docs/SUNUM_STRATEJISI.md</code> §4 (takım notu, <strong>resmî kaynakla doğrulanmadı</strong>). Dağıtım bedeli dilimden bağımsızdır, kazanç yalnızca aktif enerji farkındandır. Tek zamanlı tarifede saat kaydırmak TL kazandırmaz. TL değerleri tarihlidir, zamanla eskir.</p></div>
         <div class="sarmal" style="margin-top:12px"><canvas id="g"></canvas></div>
         <p class="not">Çubuk: evin kWh'si. Çizgi: o saatte şebekede yenilenebilir pay (%).</p>
       </div></section>`;

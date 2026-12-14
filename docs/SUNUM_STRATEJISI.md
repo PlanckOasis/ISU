@@ -139,4 +139,12 @@ Süreler tahmindir; roller takımın kararıdır.
 - [ ] Her üye CO₂ formülünü ve MAE'yi açıklayabilsin (Ö7)
 - [ ] §2'deki 17 zor soruyu yüksek sesle cevaplayın
 
+**F. Kılavuz kontrolünde çıkan ek eksikler (14.12 13.15, yukarıdakilerde olmayanlar)**
+- [ ] **YZ planlayıcı kodda yok:** `web/src` hiçbir YZ servisini çağırmıyor, `server/plan.mjs` yok. Beyan "NIM, Faz 2b planlayıcı" diyor. Ya `/api/plan` yazılır (PROJE.md §16), ya beyan "planlandı, prototipte kural tabanlı" diye düzeltilir. Beyan ile kod çelişirse Ö7 düşer.
+- [ ] **Asıl site yayında değil:** `web/` derleniyor (`npm run build` hatasız) ama sunucuda yalnız deneme sayfası var. `web/dist` imaja konup `yesilsaat.citadel3d.com`'a kurulmalı (PROJE.md §17).
+- [ ] **README kılavuz başlıkları eksik:** "Teknolojiler" (Python, pandas; TypeScript, Vite, Chart.js, GSAP), "Örnek çıktı / ekran görüntüsü", "Sınırlılıklar ve gelecek adımlar" ayrı başlık olarak yok. Teslim saati README'de 15.30 yazıyor, kılavuzda 16.00; tek saat yazın.
+- [ ] **YZ Kullanım Beyanı eksik satırlar:** Google Gemini (planlayıcı yedeği, deneme seti), OpenRouter (yalnız deneme), Faz 3'te kullanılacak araçlar, diğer üyelerin kullandığı araçlar. Her satırda faz ve amaç olmalı.
+- [ ] **Prompt Book her üyede dengeli değil:** Enes'te 3 kayıt var. Kural takım için ≥5 önemli prompt; ama sunumda "herkes YZ'yi nasıl kullandı" sorusuna her üye cevap verebilmeli.
+- [ ] **Faz 2 ara çıktısı (12.30):** ≥2 grafik var (`analysis/cikti/`), etiket `ara-hedef-1230` var. Tamam.
+
 **Öncelik:** A1, A2, A3, B1, B5, B6 (paralel ~40 dk).
