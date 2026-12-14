@@ -1,0 +1,249 @@
+{
+ "kaynak_dosya": "mendeley_turkish_electricity_data_final.csv",
+ "olusturma": "2026-12-14T11:51:53",
+ "veri_araligi": [
+  "2015-01-01 00:00:00",
+  "2020-12-31 23:00:00"
+ ],
+ "saat_sayisi": 52604,
+ "co2_faktorleri_g_kwh": {
+  "komur": 820,
+  "dogalgaz": 490,
+  "biyokutle": 230,
+  "gunes": 48,
+  "jeotermal": 38,
+  "hidro": 24,
+  "nukleer": 12,
+  "ruzgar": 11,
+  "petrol": 490,
+  "diger": 490
+ },
+ "ortalama_saatlik": [
+  {
+   "saat": 0,
+   "co2": 450.6,
+   "yesil_oran": 0.338,
+   "fiyat": 200.15
+  },
+  {
+   "saat": 1,
+   "co2": 468.5,
+   "yesil_oran": 0.314,
+   "fiyat": 196.07
+  },
+  {
+   "saat": 2,
+   "co2": 478.2,
+   "yesil_oran": 0.301,
+   "fiyat": 176.5
+  },
+  {
+   "saat": 3,
+   "co2": 481.7,
+   "yesil_oran": 0.298,
+   "fiyat": 158.84
+  },
+  {
+   "saat": 4,
+   "co2": 482.1,
+   "yesil_oran": 0.298,
+   "fiyat": 151.45
+  },
+  {
+   "saat": 5,
+   "co2": 482.8,
+   "yesil_oran": 0.297,
+   "fiyat": 151.2
+  },
+  {
+   "saat": 6,
+   "co2": 482.9,
+   "yesil_oran": 0.295,
+   "fiyat": 153.94
+  },
+  {
+   "saat": 7,
+   "co2": 479.9,
+   "yesil_oran": 0.294,
+   "fiyat": 178.12
+  },
+  {
+   "saat": 8,
+   "co2": 454.8,
+   "yesil_oran": 0.323,
+   "fiyat": 207.46
+  },
+  {
+   "saat": 9,
+   "co2": 433.8,
+   "yesil_oran": 0.352,
+   "fiyat": 217.74
+  },
+  {
+   "saat": 10,
+   "co2": 427.0,
+   "yesil_oran": 0.362,
+   "fiyat": 223.7
+  },
+  {
+   "saat": 11,
+   "co2": 421.8,
+   "yesil_oran": 0.37,
+   "fiyat": 230.3
+  },
+  {
+   "saat": 12,
+   "co2": 431.9,
+   "yesil_oran": 0.355,
+   "fiyat": 206.79
+  },
+  {
+   "saat": 13,
+   "co2": 429.6,
+   "yesil_oran": 0.358,
+   "fiyat": 213.0
+  },
+  {
+   "saat": 14,
+   "co2": 424.3,
+   "yesil_oran": 0.366,
+   "fiyat": 224.06
+  },
+  {
+   "saat": 15,
+   "co2": 425.0,
+   "yesil_oran": 0.365,
+   "fiyat": 219.68
+  },
+  {
+   "saat": 16,
+   "co2": 423.8,
+   "yesil_oran": 0.366,
+   "fiyat": 221.92
+  },
+  {
+   "saat": 17,
+   "co2": 421.6,
+   "yesil_oran": 0.37,
+   "fiyat": 221.55
+  },
+  {
+   "saat": 18,
+   "co2": 422.0,
+   "yesil_oran": 0.37,
+   "fiyat": 221.55
+  },
+  {
+   "saat": 19,
+   "co2": 422.7,
+   "yesil_oran": 0.369,
+   "fiyat": 225.85
+  },
+  {
+   "saat": 20,
+   "co2": 423.6,
+   "yesil_oran": 0.368,
+   "fiyat": 227.14
+  },
+  {
+   "saat": 21,
+   "co2": 429.4,
+   "yesil_oran": 0.36,
+   "fiyat": 221.24
+  },
+  {
+   "saat": 22,
+   "co2": 428.2,
+   "yesil_oran": 0.363,
+   "fiyat": 210.91
+  },
+  {
+   "saat": 23,
+   "co2": 439.0,
+   "yesil_oran": 0.349,
+   "fiyat": 193.66
+  }
+ ],
+ "ortalama_yesil_saatler": [
+  11,
+  17,
+  18,
+  19
+ ],
+ "son_gun": {
+  "tarih": "2020-12-31",
+  "co2": [
+   512.5,
+   527.6,
+   527.9,
+   524.7,
+   518.9,
+   521.6,
+   521.2,
+   520.3,
+   503.3,
+   479.1,
+   474.7,
+   477.3,
+   478.8,
+   475.5,
+   475.7,
+   482.1,
+   473.9,
+   457.1,
+   455.8,
+   472.1,
+   481.8,
+   476.0,
+   474.8,
+   480.0
+  ]
+ },
+ "yarin_tahmini": {
+  "tarih": "2021-01-01",
+  "co2": [
+   484.7,
+   516.7,
+   525.0,
+   521.2,
+   519.2,
+   519.8,
+   519.2,
+   518.0,
+   475.1,
+   449.8,
+   444.0,
+   440.7,
+   458.4,
+   459.9,
+   445.8,
+   439.9,
+   429.0,
+   417.0,
+   421.3,
+   434.5,
+   447.1,
+   456.8,
+   467.2,
+   473.0
+  ],
+  "yesil_saatler": [
+   16,
+   17,
+   18,
+   19
+  ]
+ },
+ "dogrulama": {
+  "test_gun_sayisi": 28,
+  "yesil_saat_sayisi": 4,
+  "model": {
+   "mae_g_kwh": 23.0,
+   "yesil_saat_isabeti": 0.911
+  },
+  "baseline": {
+   "mae_g_kwh": 21.5,
+   "yesil_saat_isabeti": 0.821
+  }
+ }
+}
