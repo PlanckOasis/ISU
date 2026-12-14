@@ -139,4 +139,12 @@
 - **Doğrulama / değişiklik:** Görev Kartı'nın iptal edildiği takım commit'inden (`03f3488`) okundu, soru listesinden çıkarıldı.
 - **Commit:** `9b90217`
 
+### R17 ★ · 14.12 12.35 · Faz 2a
+- **Amaç:** NVIDIA NIM'deki ücretsiz modellerden hız ve doğruluk dengesine göre bir sıra seçmek; biri hata verirse diğerine geçmek.
+- **Prompt (anahtar gizlendi):**
+  > [NIM katalog ekran görüntüleri] nvapi-…(gizlendi) api key bu. bunu da not al kullanılabilir modeller hangileri ona bakmam lazım. modellerin hepsi bu sence hız ve performans dengesi için hangilerini kullanalım bir de bu modellerden bir eğer değilse şeklinde sıralayalım biri hata verirse diğer modele geçsin. nasıl bir sıralama öneriyorsu
+- **Çıktı özeti:** Anahtar git'e girmeyen `.env`'e yazıldı. `/v1/models` listelendi (33 model), 9 sohbet modeli aynı Türkçe görevle denendi. Sıra: nemotron-3.5-super → minimax-m3.1-flash → nemotron-3.5-bolt → glm-5.3-flash → kural tabanlı. PROJE.md §16'ya tablo ve geçiş kuralı.
+- **Doğrulama / değişiklik:** İlk denemede modeller boş cevap döndü; sebep düşünme modunun token harcamasıydı, `thinking: false` ile düzeldi. Doğruluk: "8–17 okuldayım, 23'ten sonra uyuyorum" iki modelde de doğru aralıklara çevrildi.
+- **Commit:** `7e9b463`
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
