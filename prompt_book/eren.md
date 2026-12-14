@@ -219,4 +219,12 @@
 - **Doğrulama / değişiklik:** Tarayıcıda açılıp ekran görüntüsüyle kontrol edildi. Veride en kirli saat 05.00 çıktı; "akşam en kirli" varsayımı bu veriyle desteklenmiyor (PROJE.md §12).
 - **Commit:** Yok
 
+### R27 · 14.12 13.15 · Faz 2b
+- **Amaç:** Kılavuzun istediklerinden eksik kalanları bulmak.
+- **Prompt:**
+  > klavuzda yapmadığımız ne var?
+- **Çıktı özeti:** `docs/KILAVUZ.md` fazları, teslim listesi, YZ kuralları ve değerlendirme ölçütleri repoyla karşılaştırıldı. Takımın `SUNUM_STRATEJISI.md` §5 listesinde olmayan 5 eksik F bölümüne yazıldı.
+- **Doğrulama / değişiklik:** `web/` derlendi (hatasız); `web/` içinde YZ çağrısı arandı, yok; repo ve geçmişte gerçek anahtar arandı, yok.
+- **Commit:** (bu commit)
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
