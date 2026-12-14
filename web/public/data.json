@@ -1,6 +1,6 @@
 {
  "kaynak_dosya": "epias_2024-01-01_2026-10-31.csv",
- "olusturma": "2026-12-14T09:49:48",
+ "olusturma": "2026-12-14T12:31:10",
  "veri_araligi": [
   "2024-01-01 00:00:00",
   "2026-10-31 23:00:00"
@@ -23,145 +23,361 @@
    "saat": 0,
    "co2": 404.5,
    "yesil_oran": 0.449,
-   "fiyat": 2609.83
+   "fiyat": 2609.83,
+   "pay": {
+    "gunes": 0.0,
+    "ruzgar": 0.124,
+    "hidro": 0.263,
+    "diger_yenilenebilir": 0.058,
+    "dogalgaz": 0.19,
+    "komur": 0.362,
+    "diger": 0.003
+   }
   },
   {
    "saat": 1,
    "co2": 416.3,
    "yesil_oran": 0.436,
-   "fiyat": 2409.51
+   "fiyat": 2409.51,
+   "pay": {
+    "gunes": 0.0,
+    "ruzgar": 0.127,
+    "hidro": 0.243,
+    "diger_yenilenebilir": 0.061,
+    "dogalgaz": 0.187,
+    "komur": 0.378,
+    "diger": 0.003
+   }
   },
   {
    "saat": 2,
    "co2": 425.4,
    "yesil_oran": 0.426,
-   "fiyat": 2203.11
+   "fiyat": 2203.11,
+   "pay": {
+    "gunes": 0.0,
+    "ruzgar": 0.131,
+    "hidro": 0.227,
+    "diger_yenilenebilir": 0.064,
+    "dogalgaz": 0.184,
+    "komur": 0.391,
+    "diger": 0.003
+   }
   },
   {
    "saat": 3,
    "co2": 429.9,
    "yesil_oran": 0.422,
-   "fiyat": 2139.52
+   "fiyat": 2139.52,
+   "pay": {
+    "gunes": 0.0,
+    "ruzgar": 0.133,
+    "hidro": 0.218,
+    "diger_yenilenebilir": 0.066,
+    "dogalgaz": 0.18,
+    "komur": 0.399,
+    "diger": 0.003
+   }
   },
   {
    "saat": 4,
    "co2": 432.1,
    "yesil_oran": 0.42,
-   "fiyat": 2146.67
+   "fiyat": 2146.67,
+   "pay": {
+    "gunes": 0.001,
+    "ruzgar": 0.134,
+    "hidro": 0.214,
+    "diger_yenilenebilir": 0.067,
+    "dogalgaz": 0.177,
+    "komur": 0.404,
+    "diger": 0.003
+   }
   },
   {
    "saat": 5,
    "co2": 434.6,
    "yesil_oran": 0.417,
-   "fiyat": 2209.79
+   "fiyat": 2209.79,
+   "pay": {
+    "gunes": 0.002,
+    "ruzgar": 0.135,
+    "hidro": 0.208,
+    "diger_yenilenebilir": 0.067,
+    "dogalgaz": 0.177,
+    "komur": 0.407,
+    "diger": 0.003
+   }
   },
   {
    "saat": 6,
    "co2": 432.1,
    "yesil_oran": 0.42,
-   "fiyat": 2260.09
+   "fiyat": 2260.09,
+   "pay": {
+    "gunes": 0.02,
+    "ruzgar": 0.134,
+    "hidro": 0.194,
+    "diger_yenilenebilir": 0.067,
+    "dogalgaz": 0.178,
+    "komur": 0.404,
+    "diger": 0.003
+   }
   },
   {
    "saat": 7,
    "co2": 411.5,
    "yesil_oran": 0.45,
-   "fiyat": 2017.72
+   "fiyat": 2017.72,
+   "pay": {
+    "gunes": 0.073,
+    "ruzgar": 0.125,
+    "hidro": 0.183,
+    "diger_yenilenebilir": 0.064,
+    "dogalgaz": 0.172,
+    "komur": 0.38,
+    "diger": 0.003
+   }
   },
   {
    "saat": 8,
    "co2": 374.5,
    "yesil_oran": 0.501,
-   "fiyat": 2415.2
+   "fiyat": 2415.2,
+   "pay": {
+    "gunes": 0.141,
+    "ruzgar": 0.107,
+    "hidro": 0.191,
+    "diger_yenilenebilir": 0.056,
+    "dogalgaz": 0.167,
+    "komur": 0.335,
+    "diger": 0.003
+   }
   },
   {
    "saat": 9,
    "co2": 349.9,
    "yesil_oran": 0.539,
-   "fiyat": 2243.07
+   "fiyat": 2243.07,
+   "pay": {
+    "gunes": 0.206,
+    "ruzgar": 0.096,
+    "hidro": 0.179,
+    "diger_yenilenebilir": 0.052,
+    "dogalgaz": 0.154,
+    "komur": 0.31,
+    "diger": 0.003
+   }
   },
   {
    "saat": 10,
    "co2": 334.7,
    "yesil_oran": 0.563,
-   "fiyat": 1930.65
+   "fiyat": 1930.65,
+   "pay": {
+    "gunes": 0.253,
+    "ruzgar": 0.092,
+    "hidro": 0.162,
+    "diger_yenilenebilir": 0.05,
+    "dogalgaz": 0.144,
+    "komur": 0.296,
+    "diger": 0.003
+   }
   },
   {
    "saat": 11,
    "co2": 325.9,
    "yesil_oran": 0.578,
-   "fiyat": 1879.77
+   "fiyat": 1879.77,
+   "pay": {
+    "gunes": 0.276,
+    "ruzgar": 0.091,
+    "hidro": 0.156,
+    "diger_yenilenebilir": 0.048,
+    "dogalgaz": 0.137,
+    "komur": 0.288,
+    "diger": 0.003
+   }
   },
   {
    "saat": 12,
    "co2": 323.2,
    "yesil_oran": 0.584,
-   "fiyat": 1357.12
+   "fiyat": 1357.12,
+   "pay": {
+    "gunes": 0.292,
+    "ruzgar": 0.095,
+    "hidro": 0.142,
+    "diger_yenilenebilir": 0.049,
+    "dogalgaz": 0.13,
+    "komur": 0.288,
+    "diger": 0.003
+   }
   },
   {
    "saat": 13,
    "co2": 324.2,
    "yesil_oran": 0.581,
-   "fiyat": 1661.61
+   "fiyat": 1661.61,
+   "pay": {
+    "gunes": 0.28,
+    "ruzgar": 0.098,
+    "hidro": 0.149,
+    "diger_yenilenebilir": 0.048,
+    "dogalgaz": 0.135,
+    "komur": 0.287,
+    "diger": 0.003
+   }
   },
   {
    "saat": 14,
    "co2": 328.9,
    "yesil_oran": 0.571,
-   "fiyat": 1970.4
+   "fiyat": 1970.4,
+   "pay": {
+    "gunes": 0.25,
+    "ruzgar": 0.1,
+    "hidro": 0.168,
+    "diger_yenilenebilir": 0.047,
+    "dogalgaz": 0.142,
+    "komur": 0.29,
+    "diger": 0.003
+   }
   },
   {
    "saat": 15,
    "co2": 338.9,
    "yesil_oran": 0.552,
-   "fiyat": 1996.76
+   "fiyat": 1996.76,
+   "pay": {
+    "gunes": 0.207,
+    "ruzgar": 0.105,
+    "hidro": 0.187,
+    "diger_yenilenebilir": 0.047,
+    "dogalgaz": 0.155,
+    "komur": 0.295,
+    "diger": 0.003
+   }
   },
   {
    "saat": 16,
    "co2": 350.8,
    "yesil_oran": 0.526,
-   "fiyat": 2334.66
+   "fiyat": 2334.66,
+   "pay": {
+    "gunes": 0.144,
+    "ruzgar": 0.109,
+    "hidro": 0.222,
+    "diger_yenilenebilir": 0.047,
+    "dogalgaz": 0.175,
+    "komur": 0.3,
+    "diger": 0.003
+   }
   },
   {
    "saat": 17,
    "co2": 362.2,
    "yesil_oran": 0.502,
-   "fiyat": 2717.65
+   "fiyat": 2717.65,
+   "pay": {
+    "gunes": 0.075,
+    "ruzgar": 0.112,
+    "hidro": 0.263,
+    "diger_yenilenebilir": 0.047,
+    "dogalgaz": 0.196,
+    "komur": 0.305,
+    "diger": 0.003
+   }
   },
   {
    "saat": 18,
    "co2": 371.5,
    "yesil_oran": 0.483,
-   "fiyat": 2873.02
+   "fiyat": 2873.02,
+   "pay": {
+    "gunes": 0.025,
+    "ruzgar": 0.115,
+    "hidro": 0.291,
+    "diger_yenilenebilir": 0.047,
+    "dogalgaz": 0.209,
+    "komur": 0.311,
+    "diger": 0.002
+   }
   },
   {
    "saat": 19,
    "co2": 375.5,
    "yesil_oran": 0.475,
-   "fiyat": 3086.66
+   "fiyat": 3086.66,
+   "pay": {
+    "gunes": 0.004,
+    "ruzgar": 0.116,
+    "hidro": 0.303,
+    "diger_yenilenebilir": 0.048,
+    "dogalgaz": 0.213,
+    "komur": 0.314,
+    "diger": 0.002
+   }
   },
   {
    "saat": 20,
    "co2": 376.6,
    "yesil_oran": 0.473,
-   "fiyat": 3118.45
+   "fiyat": 3118.45,
+   "pay": {
+    "gunes": 0.001,
+    "ruzgar": 0.116,
+    "hidro": 0.306,
+    "diger_yenilenebilir": 0.048,
+    "dogalgaz": 0.213,
+    "komur": 0.314,
+    "diger": 0.002
+   }
   },
   {
    "saat": 21,
    "co2": 381.5,
    "yesil_oran": 0.468,
-   "fiyat": 3042.92
+   "fiyat": 3042.92,
+   "pay": {
+    "gunes": 0.0,
+    "ruzgar": 0.118,
+    "hidro": 0.298,
+    "diger_yenilenebilir": 0.05,
+    "dogalgaz": 0.211,
+    "komur": 0.321,
+    "diger": 0.002
+   }
   },
   {
    "saat": 22,
    "co2": 386.3,
    "yesil_oran": 0.465,
-   "fiyat": 2658.93
+   "fiyat": 2658.93,
+   "pay": {
+    "gunes": 0.0,
+    "ruzgar": 0.119,
+    "hidro": 0.292,
+    "diger_yenilenebilir": 0.052,
+    "dogalgaz": 0.204,
+    "komur": 0.331,
+    "diger": 0.003
+   }
   },
   {
    "saat": 23,
    "co2": 393.7,
    "yesil_oran": 0.459,
-   "fiyat": 2427.97
+   "fiyat": 2427.97,
+   "pay": {
+    "gunes": 0.0,
+    "ruzgar": 0.12,
+    "hidro": 0.282,
+    "diger_yenilenebilir": 0.054,
+    "dogalgaz": 0.197,
+    "komur": 0.344,
+    "diger": 0.003
+   }
   }
  ],
  "ortalama_yesil_saatler": [
@@ -170,6 +386,143 @@
   13,
   14
  ],
+ "fiyat_ozeti": {
+  "yil": 2026,
+  "saatlik": [
+   {
+    "saat": 0,
+    "co2": 329.5,
+    "ptf_tl_mwh": 2372.4
+   },
+   {
+    "saat": 1,
+    "co2": 335.7,
+    "ptf_tl_mwh": 2050.2
+   },
+   {
+    "saat": 2,
+    "co2": 341.3,
+    "ptf_tl_mwh": 1822.7
+   },
+   {
+    "saat": 3,
+    "co2": 343.4,
+    "ptf_tl_mwh": 1831.3
+   },
+   {
+    "saat": 4,
+    "co2": 345.3,
+    "ptf_tl_mwh": 1848.7
+   },
+   {
+    "saat": 5,
+    "co2": 348.0,
+    "ptf_tl_mwh": 1919.8
+   },
+   {
+    "saat": 6,
+    "co2": 348.3,
+    "ptf_tl_mwh": 1946.1
+   },
+   {
+    "saat": 7,
+    "co2": 333.6,
+    "ptf_tl_mwh": 1576.5
+   },
+   {
+    "saat": 8,
+    "co2": 306.1,
+    "ptf_tl_mwh": 1998.3
+   },
+   {
+    "saat": 9,
+    "co2": 288.7,
+    "ptf_tl_mwh": 1738.9
+   },
+   {
+    "saat": 10,
+    "co2": 275.7,
+    "ptf_tl_mwh": 1412.2
+   },
+   {
+    "saat": 11,
+    "co2": 270.0,
+    "ptf_tl_mwh": 1447.8
+   },
+   {
+    "saat": 12,
+    "co2": 268.4,
+    "ptf_tl_mwh": 1008.6
+   },
+   {
+    "saat": 13,
+    "co2": 268.6,
+    "ptf_tl_mwh": 1322.7
+   },
+   {
+    "saat": 14,
+    "co2": 272.0,
+    "ptf_tl_mwh": 1593.3
+   },
+   {
+    "saat": 15,
+    "co2": 278.6,
+    "ptf_tl_mwh": 1518.7
+   },
+   {
+    "saat": 16,
+    "co2": 288.2,
+    "ptf_tl_mwh": 1937.1
+   },
+   {
+    "saat": 17,
+    "co2": 302.8,
+    "ptf_tl_mwh": 2525.9
+   },
+   {
+    "saat": 18,
+    "co2": 315.1,
+    "ptf_tl_mwh": 2744.1
+   },
+   {
+    "saat": 19,
+    "co2": 321.0,
+    "ptf_tl_mwh": 3328.3
+   },
+   {
+    "saat": 20,
+    "co2": 322.3,
+    "ptf_tl_mwh": 3474.1
+   },
+   {
+    "saat": 21,
+    "co2": 324.8,
+    "ptf_tl_mwh": 3313.2
+   },
+   {
+    "saat": 22,
+    "co2": 326.4,
+    "ptf_tl_mwh": 2634.2
+   },
+   {
+    "saat": 23,
+    "co2": 327.3,
+    "ptf_tl_mwh": 2222.3
+   }
+  ],
+  "en_ucuz_saat": 12,
+  "en_pahali_saat": 20,
+  "en_yesil_saat": 12,
+  "en_yesil_saatler": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "ucuz_saat_yesil_mi": true,
+  "gunes_twh": 36.66,
+  "ember_gunes_twh": null
+ },
  "son_gun": {
   "tarih": "2026-10-31",
   "co2": [
