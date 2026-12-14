@@ -1,4 +1,5 @@
-import "@fontsource-variable/schibsted-grotesk/index.css";
+import "@fontsource-variable/manrope/index.css";
+import "@fontsource-variable/fraunces/standard-italic.css";
 import "@fontsource-variable/jetbrains-mono/index.css";
 import { yukle } from "./veri";
 import { durum } from "./durum";
@@ -35,22 +36,43 @@ async function basla() {
     sayfalar[s](icerik, veri); scrollTo({ top: 0, behavior: "instant" as ScrollBehavior }); history.replaceState(null, "", "#" + s);
   };
   let etkin = "";
-  let gecis: {skipTransition:()=>void} | undefined;
+  let gecis: Animation | undefined;
   const git = (s:string) => {
     const onceki = etkin;
-    etkin = s;
-    const kok = document.documentElement;
-    kok.dataset.sekme = s;
-    const yon = s === "evim" ? 1 : -1;
-    kok.style.setProperty("--yon",String(yon));
-    if (onceki === s) { scrollTo({top:0,behavior:reduce()?"instant":"smooth"}); return; }
-    gecis?.skipTransition();
-    if (!onceki || reduce() || !document.startViewTransition) {
+    if (onceki===s) { scrollTo({ top:0, behavior:reduce()?"instant":"smooth" }); return; }
+    etkin=s;
+    document.documentElement.dataset.sekme=s;
+    const yon=s==="evim" ? 1 : -1;
+    gecis?.cancel();
+    const ac = () => {
       ciz(s);
-      return;
-    }
-    gecis = document.startViewTransition(() => { if(etkin === s) ciz(s); });
+      if (!onceki || reduce()) return;
+      const ilk = icerik.querySelector<HTMLElement>(".ekran")!;
+      gecis = ilk.animate([
+        {transform:`translateX(${yon*32}vw)`,opacity:.25},
+        {transform:"translateX(0)",opacity:1}
+      ], {duration:520,easing:"cubic-bezier(.16,.84,.25,1)"});
+    };
+    if(!onceki || reduce()) {ac();return;}
+    gecis=icerik.animate([{transform:"none",opacity:1},
+      {transform:`translateX(${-yon*12}vw)`,opacity:0}],{duration:165,easing:"ease-in"});
+    gecis.onfinish=ac;
   };
+  // Yatay hareket sekmeyi değiştirir. Grafiğe ve form alanlarına dokunma.
+  let bas: Touch | undefined;
+  document.addEventListener("touchstart", e => {
+    bas = e.touches.length===1 && !(e.target as Element).closest(".egri,input,button,dialog,select,.cihaz-sec,summary")
+      ? e.touches[0] : undefined;
+  },{passive:true});
+  document.addEventListener("touchend",e=>{
+    if(!bas || e.touches.length) return;
+    const dx=e.changedTouches[0].clientX-bas.clientX, dy=e.changedTouches[0].clientY-bas.clientY;
+    bas=undefined;
+    if(Math.abs(dx)>Math.max(66,Math.abs(dy)*2)){
+      const hedef=dx<0?"evim":"yesil";
+      if(hedef!==etkin) git(hedef);
+    }
+  },{passive:true});
   document.querySelectorAll<HTMLButtonElement>("#sekmeler button").forEach((b) => (b.onclick = () => git(b.dataset.s!)));
   const yonlendir = () => git(Object.prototype.hasOwnProperty.call(sayfalar, location.hash.slice(1)) ? location.hash.slice(1) : "yesil");
   addEventListener("hashchange", yonlendir);
