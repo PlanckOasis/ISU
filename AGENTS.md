@@ -13,6 +13,7 @@ Yeni bir belge ya da betik açmadan önce aşağıdaki tabloya bak ve repoda ara
 |---|---|
 | Yarışma bağlamı: saatler, kurallar, veri, mimari, puanlama, şartname farkları | `HACKATHON_BAGLAM.md` |
 | Proje: amaç, problem, ekip ve roller, kurulum, çalıştırma | `README.md` |
+| Proje fikri ve teknik kararlar: veri planı, hesap mantığı, doğrulama, mimari, açık sorular | `PROJE.md` (README'deki kısa alanlar buradan özetlenir) |
 | Ajan ve geliştirme kuralları | `AGENTS.md` (tam metin). `CLAUDE.md` bunu içe aktarır ve yalnızca git geçmişi kurallarının kısa özetini taşır. |
 | Önemli promptlar ve YZ Kullanım Beyanı (teslim edilir) | `PROMPT_BOOK.md` |
 | Veri Kaynakları Listesi (teslim edilir) | `docs/veri_kaynaklari.md` |
