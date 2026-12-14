@@ -773,3 +773,28 @@ E59, E60, E67–E69 ve E72–E79 "web sitesi sohbeti"nde yazıldı; diğerleri p
 - **Çıktı özeti:** P17 · df0ed48, b9fb92d, ef04e5f, c418c29
 - **Doğrulama:** npm run build ve Chrome 320, 375, 390, 430, 1440 px geçti.
 - **Tam metin:** [E80](tam/emir.md#e80)
+
+### E81 · 14.12 14.51 · Faz 2b ★
+- **Araç:** OpenAI Codex (GPT-6)
+- **Amaç:** Mobil tasarımı ve kullanıcı akışını yenilemek.
+- **Prompt:**
+sayfalar arası geçişler yok ayrıca renk seçimleri çok kötü unutulmaz olmalı gerçekten rehberde sana 137 derece hikayesi anlatılmıştır ayrıca bunu halk kullanacak kullanım çok kolay iyi olmalı seçenek değil de kaydırma falan
+
+renkler kötüüü
+
+yeşile bağlı kalamayabilirsin
+
+tamamen yeniden yap artık her ai aynı tasarımı yapıyor
+
+insanların gözüne itap etmiyor kullanım kolaylığı sağlamamışsın bu sıkıntı ayrıca artık şöyle yerleşimlerden böyle fontlardan kurtulabailirsin direk kurtul lütfen
+
+cesur ol
+
+direk kafana kontak atıp sadece repodan yeniden öğrenip sonra tasarımın nasıl yapılacağını öğrenip de yapabilirsin
+
+instangram dan çok bak ordakiler iyi yapıyor
+
+hızlıı oll
+- **Çıktı özeti:** P18, 6057bf7.
+- **Doğrulama:** Derleme, Chrome ekran ve etkileşim kontrolleri.
+- **Tam metin:** [E81](tam/emir.md#e81)

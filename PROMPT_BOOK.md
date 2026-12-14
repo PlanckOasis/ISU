@@ -9,7 +9,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 
 | Üye | Dosya | Kayıt | ★ Önemli |
 |---|---|---|---|
-| Emir | [prompt_book/emir.md](prompt_book/emir.md) | 80 | 26 |
+| Emir | [prompt_book/emir.md](prompt_book/emir.md) | 81 | 27 |
 | Enes | [prompt_book/enes.md](prompt_book/enes.md) | 3 | 2 |
 | Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 31 | 13 |
 | Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 29 | 10 |
@@ -247,3 +247,11 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 - **Çıktı özeti:** Fotoğraf, cam sekmeler, etkileşimli saat grafiği ve Evim. Planlayıcı arayüzden kaldırıldı.
 - **Doğrulama:** TypeScript, Vite ve Chrome ekran testleri geçti. Gerçek telefon titreşimi doğrulanmadı.
 - **Commit:** df0ed48, b9fb92d, ef04e5f, c418c29
+
+### P18 · 14.51 · Faz 2b
+- **Araç:** OpenAI Codex (GPT-6)
+- **Amaç:** Saat seçimi ve kullanım kolaylığı.
+- **Prompt ve yanıt:** [E81](prompt_book/tam/emir.md#e81)
+- **Çıktı özeti:** Kaydırmalı saat, anlık karşılaştırma, Evim ve geçişler.
+- **Doğrulama:** npm run build, Chrome ekran denemeleri. Fiziksel cihaz testi yapılmadı.
+- **Commit:** 6057bf7
