@@ -24,15 +24,15 @@ export function kadranCiz(el: HTMLElement, d: KadranDurum) {
   const aralik = `${sa(Math.min(...d.yesilSaatler))}–${sa(Math.max(...d.yesilSaatler) + 1)}`;
   const etiket = [0, 3, 6, 9, 12, 15, 18, 21].map((h) => { const [x, y] = pt(R1 + 20, rad(h * 15 - 90 + 7.5)); return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle">${String(h).padStart(2, "0")}</text>`; }).join("");
   const [sx, sy] = pt(R0 - 14, rad(simdi * 15 - 90 + 7.5));
-  el.innerHTML = `<svg viewBox="0 0 540 540" role="group" aria-label="24 saatlik CO₂ kadranı">
-    ${d.co2.map((c, h) => `<path class="dilim ${ys.has(h) ? "yesil-saat" : ""}" d="${dilimYolu(h)}" fill="${renk(c)}" tabindex="0" data-h="${h}" role="img" aria-label="${sa(h)}: ${fmt(c)} gram CO₂ kWh başına, yüzde ${fmt(d.yesil[h] * 100)} yenilenebilir"/>`).join("")}
+  el.innerHTML = `<svg viewBox="0 0 540 540" role="group" aria-label="24 saatlik CO₂e kadranı">
+    ${d.co2.map((c, h) => `<path class="dilim ${ys.has(h) ? "yesil-saat" : ""}" d="${dilimYolu(h)}" fill="${renk(c)}" tabindex="0" data-h="${h}" role="img" aria-label="${sa(h)}: ${fmt(c)} gram CO₂e kWh başına, yüzde ${fmt(d.yesil[h] * 100)} yenilenebilir"/>`).join("")}
     ${etiket}
     <circle cx="${sx}" cy="${sy}" r="4" fill="var(--yazi)"/>
     <text x="${sx}" y="${sy + 18}" text-anchor="middle" class="simdi" style="font-size:11px">şimdi</text>
     <g class="orta" text-anchor="middle">
       <text class="orta-alt2" x="${M}" y="${M - 42}">en yeşil saatler</text>
       <text class="orta-saat" x="${M}" y="${M + 6}">${aralik}</text>
-      <text class="orta-alt" x="${M}" y="${M + 34}">${fmt(Math.min(...d.co2))} g CO₂/kWh en düşük</text>
+      <text class="orta-alt" x="${M}" y="${M + 34}">${fmt(Math.min(...d.co2))} g CO₂e/kWh en düşük</text>
       <text class="orta-alt2" x="${M}" y="${M + 56}">bir saate dokun</text>
     </g></svg>`;
   const orta = el.querySelector<SVGGElement>(".orta")!;
@@ -40,7 +40,7 @@ export function kadranCiz(el: HTMLElement, d: KadranDurum) {
   const goster = (h: number) => {
     orta.innerHTML = `<text class="orta-alt2" x="${M}" y="${M - 42}">${ys.has(h) ? "yeşil saat" : "saat"}</text>
       <text class="orta-saat" x="${M}" y="${M + 6}">${sa(h)}</text>
-      <text class="orta-alt" x="${M}" y="${M + 34}">${fmt(d.co2[h])} g CO₂/kWh</text>
+      <text class="orta-alt" x="${M}" y="${M + 34}">${fmt(d.co2[h])} g CO₂e/kWh</text>
       <text class="orta-alt2" x="${M}" y="${M + 56}">%${fmt(d.yesil[h] * 100)} yenilenebilir</text>`;
   };
   el.querySelectorAll<SVGPathElement>(".dilim").forEach((p) => {

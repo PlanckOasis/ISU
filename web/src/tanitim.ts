@@ -17,7 +17,7 @@ export function ana(el: HTMLElement, v: Veri) {
   <section class="ys-bant"><div class="ys-wrap ys-cift">
     <div><small class="ys-etiket">AYNI MAKİNE, AYNI PROGRAM</small><h2>Bir saat seçimi neyi değiştirir?</h2>
     <p>Elektriği depolamak mümkün, ancak kapasite sınırlı. Güneş azaldığında talebi karşılamak için fosil yakıtlı santrallere ihtiyaç duyulabilir. Zamanlayıcılı bir makineyi öğlene almak, tüketimi güneş üretimine yaklaştırır.</p></div>
-    <div>${[19,12].map(h=>`<div class="ys-olcu">${h}.00 <b>${fmt(a[h].co2,1)} g CO₂/kWh</b></div><div style="height:12px;background:${h===19?"var(--kizil)":"var(--yesil)"};width:${100*a[h].co2/Math.max(...a.map(x=>x.co2))}%"></div>`).join("")}
+    <div>${[19,12].map(h=>`<div class="ys-olcu">${h}.00 <b>${fmt(a[h].co2,1)} g CO₂e/kWh</b></div><div style="height:12px;background:${h===19?"var(--kizil)":"var(--yesil)"};width:${100*a[h].co2/Math.max(...a.map(x=>x.co2))}%"></div>`).join("")}
     <p>Aradaki ${fmt(a[19].co2-a[12].co2,1)} gramlık fark, geçmiş şebeke ortalamalarına dayanıyor. Tek bir evin gerçek emisyon değişimini ölçmek için daha fazla veri gerekiyor.</p>
   <a href="#yesil">24 saati karşılaştır →</a></div>
   </div></section>
@@ -34,8 +34,8 @@ export function arastirma(el: HTMLElement, v: Veri) {
   const dosyalar = [
     ["sorun","Üretim ve talep","Güneş batınca evde ne oluyor?",`
     <p>Çamaşır makinesinin bir programda çektiği enerji aynı kalsa da elektriği üreten santraller saatten saate değişir. Gündüz güneş üretimi artarken evde yemek, temizlik ve şarj işleri akşam birikebilir. Depolama, bölgeler arası iletim ve esnek tüketim bu zaman farkını yönetmenin farklı yollarıdır.</p>
-    <h3>Hangi işleri kaydırabiliriz?</h3><p>Buzdolabının gün boyunca çalışması gerekir. Bulaşık makinesinin bitiş saati ise çoğu evde esneyebilir. Bu yüzden önce hangi işin ertelenebileceğini ve kullanıcının hangi saatlerde müsait olduğunu soruyoruz. Amacımız evin günlük ihtiyacını koruyarak tüketimin saatini değiştirmek.</p>
-    <h3>Bir öneri davranışı değiştirir mi?</h3><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6431171/">Brandon ve çalışma arkadaşları</a> ABD’de yoğun saatlere ilişkin bilgilendirmenin elektrik talebine etkisini inceledi. Türkiye’de aynı etkiyi varsayamayız. Gönüllü ailelerle iki hafta olağan rutini, iki hafta önerilerin uygulandığı günleri karşılaştırmayı planlıyoruz. Kullanıcı beyanı davranışı gösterir. Gerçek enerji farkını ölçmek için saatlik sayaç verisi gerekir.</p>`],
+    <p><a href="https://www.iea.org/reports/electricity-2026/flexibility">Uluslararası Enerji Ajansı (IEA)</a> talep esnekliğini şebeke koşullarına göre tüketimi ayarlama imkânı olarak ele alıyor. Üretimin bir bölümü talep, iletim veya depolama sınırları nedeniyle kullanılamazsa üretim kısılabilir. Kasaba modelinde bu olasılığı inceliyoruz. Türkiye genelinde ne kadar üretimin kısıldığını ölçmedik.</p><h3>Hangi işleri kaydırabiliriz?</h3><p>Buzdolabının gün boyunca çalışması gerekir. Bulaşık makinesinin bitiş saati ise çoğu evde esneyebilir. Bu yüzden önce hangi işin ertelenebileceğini ve kullanıcının hangi saatlerde müsait olduğunu soruyoruz. Amacımız evin günlük ihtiyacını koruyarak tüketimin saatini değiştirmek.</p>
+    <h3>Bir öneri davranışı değiştirir mi?</h3><p><a href="https://doi.org/10.1073/pnas.1802874115">Brandon ve çalışma arkadaşları</a> ABD’de yoğun saatlere ilişkin bilgilendirmenin elektrik talebine etkisini inceledi. Türkiye’de aynı etkiyi varsayamayız. Gönüllü ailelerle iki hafta olağan rutini, iki hafta önerilerin uygulandığı günleri karşılaştırmayı planlıyoruz. Kullanıcı beyanı davranışı gösterir. Gerçek enerji farkını ölçmek için saatlik sayaç verisi gerekir.</p>`],
     ["veri","EPİAŞ verileri","Bir saatin elektriği nereden geliyor?",`
     <p><a href="https://seffaflik.epias.com.tr/">EPİAŞ Şeffaflık Platformu</a> üzerinden lisanslı üretimi, lisanssız üretimi ve piyasa takas fiyatını aldık. Kullanılan dönem ${v.veri_araligi[0].slice(0,10)} ile ${v.veri_araligi[1].slice(0,10)} arasındaki ${fmt(v.saat_sayisi)} saati kapsıyor.</p>
     <h3>İlk sonuç neden değişti?</h3><p>İlk denemede eski bir veri setinde akşam saatleri öne çıktı. Çatı güneşini de kapsayan lisanssız üretim eksikse öğlenin katkısı düşük görünür. Daha yeni, iki üretim grubunu da içeren veride öğle saatleri öne çıkıyor. Dönem de değiştiğinden farkın tamamını tek nedene bağlayamıyoruz.</p>
@@ -44,7 +44,9 @@ export function arastirma(el: HTMLElement, v: Veri) {
     ["karbon","Karbon ve fiyat","Bir kilovatsaat için hesabımız",`
     <p>Her kaynağın o saatteki üretimini yaşam döngüsü emisyon katsayısıyla çarpıyoruz. Toplamı o saatin toplam üretimine bölüyoruz. Böylece daha çok elektrik veren kaynak, o saatin ortalamasını daha fazla etkiliyor.</p>
     <h3>Ortalama ile gerçek etki arasındaki fark</h3><p>Üretimin yarısı 100, yarısı 500 g CO₂e/kWh yoğunlukta olsaydı ortalama 300 olurdu. Bu bir hesap örneği. Ek bir makine açıldığında üretimini değiştiren santral bunlardan yalnızca biri olabilir. Bu yüzden iki saat arasındaki ortalama farkı kesin emisyon tasarrufu olarak yorumlamıyoruz.</p>
-    <p>Katsayıların dayanağı <a href="https://www.ipcc.ch/report/ar5/wg3/">IPCC AR5, Ek III</a>. Ekibin kayıtlarında tüm değerlerin tabloyla birebir kontrolü tamamlanmamış. Kullanılan katsayılar JSON dosyasında bulunuyor.</p>
+    <p><a href="https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf#page=7">IPCC AR5, Tablo A.III.2</a> yaşam döngüsü boyunca salınan sera gazlarını CO₂ eşdeğerine (CO₂e) çevirir. Örneğin kara rüzgârı için medyan 11, büyük ölçekli güneş için 48, kombine çevrim doğal gaz için 490 g CO₂e/kWh. Türkiye’de her tesisi bu değerlerle temsil etmek bir yaklaşımdır. Çatı güneşi de 48 ile hesaplandı. Petrol ve “diğer” için doğal gaz değeri kullanıldı.</p>
+    <p><a href="https://pubmed.ncbi.nlm.nih.gov/22486733/">Siler-Evans ve arkadaşları (2012)</a> ABD’de saatlik üretim ve emisyonları inceleyerek ortalama katsayıların bir müdahalenin etkisini hatalı tahmin edebildiğini gösterdi. Burada marjinal emisyon, bir birim ek talebin neden olduğu emisyon değişimidir. Türkiye için bu değişimi hesaplamadık.</p>
+    <h3>Bir yıllık farkı nasıl yorumluyoruz?</h3><p>Her gün 1 kWh tüketimi saat 19’dan 12’ye taşırsan, dönem ortalamaları arasındaki ${fmt(v.ortalama_saatlik[19].co2-v.ortalama_saatlik[12].co2,1)} g CO₂e/kWh fark yılda ${fmt((v.ortalama_saatlik[19].co2-v.ortalama_saatlik[12].co2)*365/1000,1)} kg CO₂e karşılığına gelir. Bu hesap her gün aynı işi yapabildiğini varsayar. Gerçek etkiyi ölçmek için tüketim değişimini ve şebekenin tepkisini birlikte izlemek gerekir.</p>
     <h3>Peki ya fatura?</h3><p>Piyasa takas fiyatı toptan piyasaya aittir. Tek zamanlı tarifede aynı miktarı başka saatte kullanmak faturayı değiştirmez. Çok zamanlı tarifede ise gündüz, puant ve gece birim fiyatları ayrı hesaplanır. Bu yüzden en düşük karbonlu saat her ev için en ucuz saat olmayabilir.</p>`],
     ["tahmin","Tahmin ve testler","Önerileri nasıl sınadık?",`
     <p>Her saatin son yedi günlük ortalamasını buluyoruz. Bu 24 değerin ortalamasını çıkarıp son günün ortalamasını ekliyoruz. Böylece gün içindeki iniş çıkışları korurken genel seviyeyi son güne yaklaştırıyoruz.</p>
@@ -78,7 +80,7 @@ export function arastirma(el: HTMLElement, v: Veri) {
   if (liste) for (const line of kaynaklar.split("\n")) {
     if (!line.trim() || line.startsWith("|---")) continue;
     const p = document.createElement(line.startsWith("#")?"h3":"p");
-    for (const part of line.replace(/[*#`]/g,"").split(/(https?:\/\/[^\s)]+)/g)) {
+    for (const part of line.replace(/^#+ /,"").replace(/[*`]/g,"").split(/(https?:\/\/[^\s)]+)/g)) {
       if (!part.startsWith("https://")) p.append(part.replaceAll("|"," "));
       else { const link=document.createElement("a"); link.href=part; link.textContent=new URL(part).hostname; p.append(link); }
     }

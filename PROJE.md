@@ -9,7 +9,7 @@
 > **Tek cümle:** Yeşil Saat, vatandaşlara elektriklerini hangi saatlerde kullanırlarsa yenilenebilir enerjiden en çok yararlanacaklarını gösteren bir web sitesidir.
 
 - **Hedef kitle:** Vatandaşlar, yani evinde elektrik kullanan herkes.
-- **Esas sorun:** Yenilenebilir enerji büyük ölçüde depolanamıyor. Şebekede üretim ve tüketim her an dengede olmak zorunda. Bu yüzden güneşin ve rüzgârın bol olduğu saatlerde üretilen yenilenebilir enerjiden tam verimle yararlanılamıyor. Talebin en yüksek olduğu akşam saatlerinde ise açık, fosil kaynaklı santrallerle kapatılıyor.
+- **Esas sorun:** Üretim ve tüketim dengede tutulur. Depolama gücü ve kapasitesi sınırlıdır. Esnek talep, tüketim ve yenilenebilir üretimi zamansal olarak eşleştirmeye yardımcı olabilir ([IEA ve bilimsel dayanak](docs/veri_kaynaklari.md)).
 - **Hangi konuda çözüyoruz:** Talebin zamanlaması. Vatandaşlara, enerji kullanımlarını hangi saatlere kaydırırlarsa yenilenebilir enerjinin daha verimli kullanılacağını gösteriyoruz.
 
 **Ana görevler (sitenin yaptıkları):** Görevler site üzerinde üç ana başlıkta toplanır: A kullanım × kaynak, B yeşil saatler, C YZ planlayıcı. Ayrıntı ve hazırlık planı §13'te.
@@ -42,8 +42,8 @@ Elektriğin hangi kaynaktan geldiği gün içinde saat saat değişir. Güneşli
 | Veri | İçerik | Not |
 |------|--------|-----|
 | Hourly energy data, Türkiye 2018-2023 (Kaggle) | Saatlik tüketim, kaynak türüne göre üretim, fiyat (PTF) | 2018-2023 kıyası (yalnız lisanslı santraller). Güncel ana veri: EPİAŞ 2024–2026, aşağıdaki satır |
-| EPİAŞ Şeffaflık Platformu | Saatlik gerçek zamanlı üretim, PTF | Canlıya alma için kaynak. Kullanım koşulları kontrol edilecek |
-| IPCC AR5 (WG3, Annex III) yaşam döngüsü emisyon katsayıları | g CO₂-eşd/kWh, medyan: kömür 820, doğal gaz 490, biyokütle 230, güneş 41–48, jeotermal 38, hidro 24, nükleer 12, rüzgâr 11–12 | Kaynak tabloda doğrulanıp `docs/veri_kaynaklari.md`'ye yazılacak |
+| EPİAŞ Şeffaflık Platformu | Lisanslı ve lisanssız üretim, PTF | Ana seri, kullanım koşulları için docs/veri_kaynaklari.md |
+| IPCC AR5 WGIII, Ek III | Yaşam döngüsü medyanları (g CO₂e/kWh) | [Tablo A.III.2 karşılaştırması ve iki vekil değer](docs/veri_kaynaklari.md) |
 
 **Kurallar**
 - **Hane bazlı tüketim verisi YOK.** Gerçek kişiye ait veri toplanmaz, uydurulmaz.

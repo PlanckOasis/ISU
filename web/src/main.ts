@@ -27,7 +27,7 @@ async function basla() {
   }
   seritKur(veri);
   document.getElementById("kaynak-notu")!.textContent =
-    `Veri: EPİAŞ Şeffaflık Platformu, ${veri.veri_araligi[0].slice(0, 10)} – ${veri.veri_araligi[1].slice(0, 10)}, ${veri.saat_sayisi.toLocaleString("tr-TR")} saat. CO₂ katsayıları IPCC AR5 yaşam döngüsü medyanları.`;
+    `Veri: EPİAŞ Şeffaflık Platformu, ${veri.veri_araligi[0].slice(0, 10)} – ${veri.veri_araligi[1].slice(0, 10)}, ${veri.saat_sayisi.toLocaleString("tr-TR")} saat. CO₂e hesabı IPCC AR5 yaşam döngüsü medyanlarına dayanır. Petrol ve diğer için doğal gaz değeri varsayıldı.`;
   const git = (s: string) => {
     temizleGrafikler();
     document.querySelectorAll<HTMLButtonElement>("#sekmeler button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.s === s)));
