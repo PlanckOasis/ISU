@@ -11,7 +11,7 @@ interface Veri {
   ortalama_yesil_saatler: number[];
   son_gun: { tarih: string; co2: number[] };
   fiyat_ozeti?: {
-    yil: number;
+    yil: number | string;
     saatlik: { saat: number; co2: number; ptf_tl_mwh: number }[];
     en_ucuz_saat: number;
     en_pahali_saat: number;
@@ -52,15 +52,31 @@ function bosEkran() {
     <p class="not">Ekranda örnek ya da uydurma veri gösterilmez.</p></div>`);
 }
 
+// data.json'da son yılın fiyat özeti yoksa tüm aralığın saatlik ortalamasından türetilir
+function araliktanOzet(v: Veri): Veri["fiyat_ozeti"] {
+  const saatlik = v.ortalama_saatlik.flatMap((s) => (s.fiyat == null ? [] : [{ saat: s.saat, co2: s.co2, ptf_tl_mwh: s.fiyat }]));
+  if (saatlik.length !== 24) return null;
+  const ucuz = saatlik.reduce((a, b) => (b.ptf_tl_mwh < a.ptf_tl_mwh ? b : a)).saat;
+  const pahali = saatlik.reduce((a, b) => (b.ptf_tl_mwh > a.ptf_tl_mwh ? b : a)).saat;
+  const [bas, son] = v.veri_araligi.map((t) => t.slice(0, 4));
+  return {
+    yil: bas === son ? bas : `${bas}–${son}`,
+    saatlik, en_ucuz_saat: ucuz, en_pahali_saat: pahali, en_yesil_saatler: v.ortalama_yesil_saatler,
+    ucuz_saat_yesil_mi: v.ortalama_yesil_saatler.includes(ucuz), gunes_twh: null, ember_gunes_twh: null,
+  };
+}
+
 function ciz(v: Veri) {
   const yarin = v.yarin_tahmini;
   const ref = yarin ? yarin.co2 : v.ortalama_saatlik.map((s) => s.co2);
   const refYesil = yarin ? yarin.yesil_saatler : v.ortalama_yesil_saatler;
-  const f = v.fiyat_ozeti ?? null;
+  const f = v.fiyat_ozeti ?? araliktanOzet(v) ?? null;
+  // analysis/epias_indir.py çıktısı lisanslı + lisanssız üretimi toplar
+  const lisanssizVar = v.kaynak_dosya.startsWith("epias_");
   const d = v.dogrulama;
   const sayi = (x: number, basamak = 0) => x.toLocaleString("tr-TR", { maximumFractionDigits: basamak });
   const bulgu = f
-    ? `${f.yil} verisinde ucuz saat: ${saatMetni(f.en_ucuz_saat)}, en düşük CO₂ saatleri: ${f.en_yesil_saatler.map(saatMetni).join(", ")}. ${f.ucuz_saat_yesil_mi ? "Bu yıl örtüşüyorlar." : "İkisi aynı değil."}`
+    ? `${f.yil} verisinde ucuz saat: ${saatMetni(f.en_ucuz_saat)}, en düşük CO₂ saatleri: ${f.en_yesil_saatler.map(saatMetni).join(", ")}. ${f.ucuz_saat_yesil_mi ? "Bu veride örtüşüyorlar." : "İkisi aynı değil."}`
     : "";
 
   iskelet(`
@@ -84,7 +100,9 @@ function ciz(v: Veri) {
     </div>
     <div class="kart bos"><h2>Bu sonuçların sınırları</h2><ul>
       <li>Tahmin modeli "dünkü aynı saat" kıyasından ${(d.model.mae_g_kwh ?? 0) < (d.baseline.mae_g_kwh ?? 0) ? "hata bakımından daha iyi" : "<b>daha iyi değil</b>"}: MAE ${d.model.mae_g_kwh ?? "?"} g/kWh, kıyas ${d.baseline.mae_g_kwh ?? "?"} g/kWh.</li>
-      <li>Veride çatı ve lisanssız güneş yok${f?.gunes_twh != null && f.ember_gunes_twh != null ? `: ${f.yil} güneş üretimi ${sayi(f.gunes_twh, 1)} TWh, Ember'e göre ${sayi(f.ember_gunes_twh, 1)} TWh` : ""}. Öğlen saatleri olduğundan daha az yeşil görünebilir.</li>
+      <li>${lisanssizVar
+        ? "Veri lisanssız üretimi (çatı güneşi dahil) içerir. Saatlik değerler birkaç yılın ortalamasıdır; TL tutarları enflasyondan etkilenir."
+        : `Veride çatı ve lisanssız güneş yok${f?.gunes_twh != null && f.ember_gunes_twh != null ? `: ${f.yil} güneş üretimi ${sayi(f.gunes_twh, 1)} TWh, Ember'e göre ${sayi(f.ember_gunes_twh, 1)} TWh` : ""}. Öğlen saatleri olduğundan daha az yeşil görünebilir.`}</li>
       <li>PTF toptan piyasa fiyatıdır, ev faturası değildir.</li></ul></div>
     <div class="kart"><h2>Doğrulama (son ${d.test_gun_sayisi} gün)</h2>
       <p>Model: MAE <b>${d.model.mae_g_kwh ?? "?"}</b> g/kWh, yeşil saat isabeti <b>${d.model.yesil_saat_isabeti ?? "?"}</b><br>
