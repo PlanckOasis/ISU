@@ -424,6 +424,16 @@
 - **Doğrulama / değişiklik:** Canlı sunumda 15 slayt, demo düğmesi 10. slayta gidiyor, konsol hatası yok.
 - **Commit:** bu kayıtla aynı commit
 
+### R52 · 14.12 16.15 · Faz 3
+- **Amaç:** Sunumda istenmeyen iki slaytı doğrulamak; 6. slayttaki ifadeleri veriyle karşılaştırıp düzeltmek.
+- **Prompt:**
+  > (ekran görüntüsü: "Doğrulama & MAE" ve "Sınırlar & Ekip" slaytları) bu ve bu slaytı çıkar
+  > (ekran görüntüsü: 6. slayt "Sağlamlık") bu sayfada bir yanlışlık var mı
+  > Evet, düzelt
+- **Çıktı özeti:** İki slayt R51'de zaten çıkarılmıştı; sunucu ve GitHub Pages'te 15 slayt olduğu, ikisinin de bulunmadığı doğrulandı. 6. slayt data.json (24.840 saat = 1.035 gün, en düşük CO₂ 12.00, yeşil saatler 11–14) ve Enes'in ham veri analiziyle (Prompt Book) karşılaştırıldı; sayılar doğru. Düzeltilenler: "neredeyse dokuzunda" yazım hatası → "8'inden 7'sinde" (%87,5); "Üç yıl boyunca sabit" → "Üç yılın verisinde sabit" (veri 01.2024–10.2026, ~2,8 yıl); "Dört mevsimin tamamında … değişmedi" → "Dört mevsimin ortalamasında en yeşil 4 saat hep 11–14" (bulgu ortalama için, tek tek günler için değil).
+- **Doğrulama / değişiklik:** Sunucu ve Pages güncellendi; yeni metin canlıda kontrol edildi.
+- **Commit:** bu kayıtla aynı commit
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
 
 ### R32 · 14.12 · Faz 3 · ★ Yerel geliştirme
