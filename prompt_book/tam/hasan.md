@@ -1196,3 +1196,19 @@ Aşağıdaki cevaplar yukarıdaki promptların devamında, bilgisayardaki oturum
 >
 >
 > PR #5 main'e birleşti: [39512e5](https://github.com/PlanckOasis/ISU/commit/39512e53c2c869da47877ec62efa0e74e65167d6). Main'deki `docs/sunum/sunum.html` artık yeni 5 sade slayt (kontrol ettim), PDF de yeni. Eski sürümler `*_ayrintili` dosyalarında. Sayfayı yenileyin; hâlâ eski görünürse tarayıcı önbelleği olabilir (Ctrl+Shift+R).
+
+## H43
+
+**Prompt (kullanıcı):**
+
+> burada yaptığımız konuşmaları ve gelişmeleri sırasıla propmt book a ve githuba yükledin mi herşeyin şartnameye uygunluğunu kontrol et
+>
+> tamam herşeyin klavuza uygunluğunu kontrol et
+>
+> ne yaptıysak github reposuna yükleprompt book için de aynı şekilde
+>
+> (karar kartı: "Yalnız #3, #4 ve #7")
+
+**Cevap (Claude Sonnet 5.5):**
+
+> Prompt Book eksikleri (H31–H42) ve şartname/kılavuz uygunluk tablosu (`HACKATHON_BAGLAM.md` §12, 21 madde) PR #7 ile, ayrıca PR #3 ve #4 merge commit ile main'e birleşti (8b316b4, 02f4334, 7747e47). PR #6 (sunum) slayt işi arkadaşlarda olduğu için birleştirilmedi. Uyumsuz: repo private, `teslim` etiketi ve kaptan yüklemesi bekliyor, demo kaydı ve 3 dk prova yok.
