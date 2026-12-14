@@ -44,7 +44,22 @@ Roller: **Problem sahibi** (problemi tanımlar) · **Veri sorumlusu** (veriyi te
 - [ ] İsteğe bağlı: en fazla 60 saniyelik demo kaydı
 
 ## Kurulum ve çalıştırma
-_[DOLDURULACAK]_ (örnek: `pip install -r requirements.txt`, `npm install`, `npm run dev`)
+**Analiz (Python 3.11+):**
+```
+python -m venv .venv
+.venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python analysis/test_hesapla.py   # testler, sentetik test verisiyle
+python analysis/hesapla.py data/ham/<dosya>.csv
+```
+- Saatlik üretim CSV'sini `data/ham/` klasörüne koyun. Bu klasör git'e girmez, çünkü verinin lisansı henüz kontrol edilmedi. Hangi veri olduğu [veriler.md](veriler.md)'de, kullanılan veri [docs/veri_kaynaklari.md](docs/veri_kaynaklari.md)'de.
+- Okuyucu EPİAŞ'ın Türkçe sütunlarını ve Kaggle'ın İngilizce sütunlarını tanır. Hangi sütunu neye eşlediğini ekrana yazar.
+- Çıktılar:
+  - `analysis/cikti/grafik1_saatlik_kaynak.png` (saate göre kaynak dağılımı)
+  - `analysis/cikti/grafik2_saatlik_co2.png` (saate göre CO₂ yoğunluğu ve yeşil saatler)
+  - `web/public/data.json` (arayüzün okuduğu dosya: ortalama saatlik CO₂, yarın tahmini, doğrulama sonuçları)
+
+**Arayüz:** _[DOLDURULACAK]_ (`cd web && npm install && npm run dev`)
 
 ## Çalışma düzeni
 - Commit'leri küçük tut, push etmeden önce `git pull`. `main` her zaman çalışır durumda kalsın; demo buradan yapılır.

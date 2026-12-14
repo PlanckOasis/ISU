@@ -52,3 +52,19 @@ Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden 
 
   "Sabah daha yeşil", "fazla enerji boşa gidiyor" ve "Sancaktepe'de rüzgâr türbini var" iddiaları **doğrulanmadı**; §12'de kaynak ve veri bekliyor.
 - **Commit:** `b6447de`
+
+### P2 · 11.45 · Faz 2a
+- **Araç:** Claude (Claude Code, Opus 5.5)
+- **Amaç:** PROJE.md §4–§5'teki hesap ve doğrulama planını çalışan Python koduna dönüştürmek: veri okuma ve temizleme, CO₂ yoğunluğu, yeşil saatler, yarın tahmini, doğrulama, 2 grafik ve arayüzün okuyacağı data.json.
+- **Prompt:**
+  > (Önceki adımın devamı; kullanıcı "bana sorma, hep yaz" dedi.) Ajan bir sonraki işi kendi seçti: PROJE.md §4–§6'daki planı `analysis/temizle.py`, `analysis/hesapla.py` ve testlerle uygulamak.
+- **Çıktı özeti:**
+  - `temizle.py`: EPİAŞ (Türkçe) ve Kaggle (İngilizce) sütunlarını ortak kaynak adlarına eşler.
+  - `hesapla.py`: IPCC AR5 katsayılarıyla saatlik g CO₂/kWh hesaplar. Tahmin, son 4 haftanın aynı gün ve saatinin ortalamasıdır. Son 28 günde MAE ve yeşil saat isabetini, "dünkü aynı saat" kıyasıyla birlikte ölçer.
+  - `test_hesapla.py`: 4 test.
+- **Doğrulama / değişiklik:**
+  - Testler ve uçtan uca deneme **sentetik test verisiyle** çalıştırıldı ve geçti. Testler iki gerçek hata yakaladı, ikisi de düzeltildi:
+    1. pandas 3'te Türkçe sayı biçimi ("1.000,5") çevrilmiyordu.
+    2. ISO tarihler (2023-01-05) gün ile ay karıştırılarak okunuyordu.
+  - **Gerçek veriyle henüz çalıştırılmadı.** Ortak klasördeki CSV bekleniyor. IPCC katsayıları kaynak tablodan doğrulanmadı. Fuel-oil ve "diğer" için kaynaklı katsayı bulunamadı, doğal gaz katsayısı kullanıldı (kodda not var).
+- **Commit:** `861e22f`, `d00cabe`, `f7920e2`
