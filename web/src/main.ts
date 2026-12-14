@@ -87,7 +87,7 @@ function ciz(v: Veri) {
       <p class="not">Sol eksen g CO₂/kWh, sağ eksen PTF (TL/MWh). Yeşil çubuklar en düşük CO₂ saatleri.</p></div>` : ""}
     <div class="kart"><h2>${yarin ? `Yarın (${yarin.tarih}) için yeşil saatler` : "Ortalama yeşil saatler"}</h2>
       <div class="cipler">${refYesil.map((s) => `<span>${saatMetni(s)}</span>`).join("")}</div>
-      <p class="not">${yarin ? "Tahmin: aynı haftanın gününün son 4 haftalık saatlik ortalaması." : "Tüm verinin saatlik ortalaması."}</p>
+      <p class="not">${yarin ? "Tahmin: genel seviye dünden, saatlik şekil son 7 günün ortalamasından." : "Tüm verinin saatlik ortalaması."}</p>
     </div>
     <div class="kart"><h2>Saate göre CO₂ yoğunluğu (g/kWh)</h2><canvas id="g1"></canvas>
       <p class="not">Çubuklar: tüm veri ortalaması, yeşil = en düşük 4 saat. Çizgi: ${yarin ? "yarın tahmini" : "son gün"}.</p></div>

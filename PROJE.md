@@ -56,7 +56,7 @@ Elektriğin hangi kaynaktan geldiği gün içinde saat saat değişir. Güneşli
 2. Saat başına CO₂ yoğunluğu = Σ(kaynak üretimi × katsayı) ÷ toplam üretim.
 3. **Yeşil saat** = günün en düşük CO₂ yoğunluklu N saati (veya eşik altı).
 4. Tasarruf = cihaz kWh × (seçilen saat yoğunluğu − önerilen saat yoğunluğu). ~~TL için aynı hesap PTF ile.~~ → PTF vatandaşın ödediği fiyat değildir; TL hesabı konut tarifesiyle yapılır (§15 Sayfa 1).
-5. Yarın tahmini (basit, açıklanabilir): aynı saat + aynı haftanın günü için son 4 haftanın ortalaması.
+5. Yarın tahmini (basit, açıklanabilir): aynı saat + aynı haftanın günü için son 4 haftanın ortalaması. → Güncel yöntem (seviye dünden, şekil son 7 günden) §5'te.
 
 ## 5. Doğrulama (jüri bunu soracak)
 
