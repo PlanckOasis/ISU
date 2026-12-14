@@ -1,7 +1,7 @@
 # Prompt Book ve YZ Kullanım Beyanı
 
 Şartname 8.2 (a, b): en az **5 önemli prompt**; her kayıtta araç, amaç, prompt metni, çıktı özeti ve çıktının nasıl doğrulandığı / neden değiştirildiği. Beyan edilmeyen YZ kullanımı akademik dürüstlük ihlalidir.
-Ham kayıtların tamamı: [docs/prompt_gunlugu.md](docs/prompt_gunlugu.md)
+Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden doğrulayabilir.
 
 ## YZ Kullanım Beyanı
 
@@ -21,6 +21,7 @@ Ham kayıtların tamamı: [docs/prompt_gunlugu.md](docs/prompt_gunlugu.md)
   > 
 - **Çıktı özeti:**
 - **Doğrulama / değişiklik:** (veriyle nasıl sınandı, kod çalıştı mı, neyi neden değiştirdik)
+- **Commit:** (bu işin commit kısa kodu, ör. `a1b2c3d`)
 
 ### P0 · 10.55 · Faz 1
 - **Araç:** Claude (Claude Code)

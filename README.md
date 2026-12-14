@@ -45,7 +45,8 @@ _[DOLDURULACAK]_ (örnek: `pip install -r requirements.txt`, `npm install`, `npm
 ## Çalışma düzeni
 - Commit'leri küçük tut, push etmeden önce `git pull`. `main` her zaman çalışır durumda kalsın; demo buradan yapılır.
 - Herkes kendi işini ayrı dosyada yapsın; aynı dosyayı iki kişi aynı anda düzenlemesin.
-- YZ kullandığında: promptu [docs/prompt_gunlugu.md](docs/prompt_gunlugu.md)'ye yaz (Claude Code'da otomatik), önemliyse PROMPT_BOOK.md'ye kayıt aç.
+- YZ ile önemli bir iş yaptığında [PROMPT_BOOK.md](PROMPT_BOOK.md)'ye kayıt aç ve commit kodunu yaz.
+- Commit mesajı ve faz etiketleri: [AGENTS.md](AGENTS.md) §4. Geçmiş silinmez, yeniden yazılmaz.
 - YZ'ye kişisel veri girme. Sentetik veriyi etiketle. Her sayının kaynağını veri_kaynaklari.md'ye yaz.
 
 ## Klasörler
@@ -54,7 +55,6 @@ _[DOLDURULACAK]_ (örnek: `pip install -r requirements.txt`, `npm install`, `npm
 | `HACKATHON_BAGLAM.md` | Takımın ortak bağlam dosyası (YZ asistanları da okur) |
 | `docs/sartname/` | Uygulama Şartnamesi (09.11.2026) |
 | `docs/KILAVUZ.md` | Organizatörün kılavuzu (MCP'den çıkarıldı) |
-| `docs/prompt_gunlugu.md` | Tüm promptların ham kaydı |
 | `docs/veri_kaynaklari.md` | Veri Kaynakları Listesi (teslim edilir) |
 | `PROMPT_BOOK.md` | Prompt Book ve YZ Kullanım Beyanı (teslim edilir) |
 | `AGENTS.md`, `CLAUDE.md` | YZ ajanlarına kurallar |
