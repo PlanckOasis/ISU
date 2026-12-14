@@ -277,3 +277,12 @@
 - **Commit:** bu kayıtla aynı commit
 
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
+
+### R32 · 14.12 · Faz 3 · ★ Yerel geliştirme
+- **Araç:** OpenAI Codex (GPT-6)
+- **Amaç:** Tanıtım, araştırma ve kasaba simülasyonu.
+- **Prompt:**
+  > Şimdi web sitesine üç şey eklenecek. Bunlardan biri şu: bir tane ana sayfa eklenecek. Ana sayfada bizim ne yaptığımızı, sorunu ve işte benzer şeyleri aynı sorundan nasıl çözdüğü anlatacak. Sonrasında bir tane dosya ya da işte research kısmı olacak. Research kısmında kullandığımız kaynaklar, problemimizi neye dayandırdığımız, her şey uzun uzaya diye böyle açıklamalarla birlikte olacak. Orada işte sorunumuz neydi, bunlar ne yaptı. Böyle yan tarafta solda dosyalar dosya eklenince sağda açılabilen bir dosya kısmı olacak. İşte bunları eklemek istiyorum. Bunun sonra başka ne eklenecek bir bakmam lazım bir saniye. Simülasyon yapılacak. Simülasyonda şu olacak: bir tane kasaba ya da işte ilçe ya da il, her neyse, bu ili besleyen üç tane enerji kaynağı olacak; termik santral, güneş paneli, rüzgar türbünü. İşte normalde Türkiye'deki ortalama istatistiklere göre işte bin üzerinden ya da on bin ev üzerinden bu simülasyonu çalıştıracağız. İşte normalde bir evin ne kadar elektrik tükettiğini, internetten bilgisi ve iyi çek ve kendi klasörünü yükle. Şu var: şu an kitabı sana bağlayamıyorum. Şu an o klasörü. Ben kitabı aktaracağım. Kitabı geliştirmelerini sana aktaracağım. Arada bazı gruplar olacak. Sen sadece bu klasör üzerinden çalışacaksın. Bu simülasyonda bin ya da on bin ev olacak dediğim gibi. Önce bizim sistemimiz olmadan simülasyonu. Sistemimiz işte yenilenebilir enerji kaynaklarının verimliliğinin arttırıldığı bir şekilde çalışırsa enerjinin bizde kaçınılır, enerjinin kaçınılır yenilenebilir enerji kaynağı. Bunun ne kadar katkı sağladığına bak. Şimdi bunları yapacağız sırasıyla. Önce WebGIS hallet, sonra simülasyonları hallet. sonrasında ona göre güncellemeye devam edeceğiz.
+- **Çıktı özeti:** Ana sayfa, araştırma dizini ve kasaba karşılaştırması. [Tam cevap](tam/eren.md#r32)
+- **Doğrulama / değişiklik:** Üretim derlemesi ve 288 senaryo geçti. Chrome testinde panel ile ayarın çakışan kimliği düzeltildi. Beş ekran genişliğinde 1.000 ve 10.000 ev için sonuç kontrol edildi.
+- **Commit:** 43fdf8d, ebe8e4c

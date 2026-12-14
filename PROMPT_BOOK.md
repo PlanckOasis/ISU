@@ -11,7 +11,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 |---|---|---|---|
 | Emir | [prompt_book/emir.md](prompt_book/emir.md) | 79 | 25 |
 | Enes | [prompt_book/enes.md](prompt_book/enes.md) | 3 | 2 |
-| Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 31 | 13 |
+| Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 32 | 14 |
 | Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 27 | 8 |
 
 - Emir'in 13 Aralık kayıtları (E01–E09) **açılış öncesi hazırlıktır**: MCP kurulumu, şartname okuma, takım tanıtımı. Kod, tasarım veya sunum üretilmedi.
@@ -24,6 +24,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 
 | Araç (model) | Hangi faz | Ne için kullanıldı |
 |---|---|---|
+| OpenAI Codex (GPT-6) | Faz 3, yerel geliştirme | [R32](prompt_book/tam/eren.md#r32) · Ana sayfa, araştırma, mesken tüketim kaynağı ve üç kaynaklı simülasyon. 43fdf8d, ebe8e4c. Üretim derlemesi, enerji testleri ve Chrome kontrolü geçti. |
 | Claude (Claude Code) | Faz 1, Faz 2a | Şartname, kılavuz ve organizatör MCP'sini okuyup takım için bağlam dosyası (`HACKATHON_BAGLAM.md`) ve proje bağlamı (`PROJE.md`) hazırlama |
 | Claude Code (Anthropic, Claude Opus 5.5) | Faz 1, Faz 2a | Repo düzeni ve git kuralları, şartname okuma, fikrin belgelenmesi, Python analiz kodu (`analysis/`) ve testlerinin yazılması |
 | NVIDIA NIM (build.nvidia.com, ücretsiz katalog modeli) | Faz 2b | YZ planlayıcı: kullanıcının yazdığı günlük rutini cihaz/saat/süre tablosuna çevirir (`server/plan.mjs`, sitede "YZ ile doldur"); sayıları ve planı üretmez, hesap kural tabanlıdır. **Yaş koşulu:** NVIDIA koşulları reşit olma yaşını istediği için (şartname 8.2f) kullanım, 14.12.2026 öğle arasında mentörler **Yağız Öztürk** ve **Beyazıt Bestami Yüksel**'den alınan izinle, organizatörün belirlediği yöntemle yapıldı. Anahtar yalnızca sunucuda, repoda değil |
