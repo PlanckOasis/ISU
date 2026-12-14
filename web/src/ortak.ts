@@ -14,7 +14,7 @@ export const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").match
 const acik: Chart[] = [];
 export function temizleGrafikler() { while (acik.length) acik.pop()!.destroy(); }
 export function grafik(canvas: HTMLCanvasElement, cfg: any) {
-  const c = new Chart(canvas, { ...cfg, options: { responsive: true, maintainAspectRatio: false, ...cfg.options } });
+  const c = new Chart(canvas, { ...cfg, options: { ...(reduce() ? {animation:false} : {}), responsive: true, maintainAspectRatio: false, ...cfg.options } });
   acik.push(c); return c;
 }
 

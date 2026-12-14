@@ -18,5 +18,12 @@ export async function yukle(): Promise<{ veri: Veri; cihazlar: Cihaz[] }> {
   const [v, c] = await Promise.all([fetch("./data.json"), fetch("./cihazlar.json")]);
   if (!v.ok) throw new Error("data.json okunamadı. `python analysis/hesapla.py` çalıştırıldı mı?");
   if (!c.ok) throw new Error("cihazlar.json okunamadı.");
-  return { veri: await v.json(), cihazlar: (await c.json()).cihazlar };
+  const veri: Veri = await v.json(), cihazlar = (await c.json()).cihazlar;
+  const tam = (a?:number[]) => a?.length === 24 && a.every(Number.isFinite);
+  if (!tam(veri.yarin_tahmini?.co2) || !tam(veri.son_gun?.co2) ||
+      veri.ortalama_saatlik?.length !== 24 || !veri.ortalama_saatlik.every((s,h) =>
+        s.saat === h && [s.co2,s.fiyat,s.yesil_oran].every(Number.isFinite)) ||
+      !veri.ortalama_yesil_saatler?.length || !veri.yarin_tahmini.yesil_saatler?.length ||
+      !veri.dogrulama || !veri.veri_araligi?.length || !cihazlar?.length) throw new Error("Veri yok.");
+  return { veri, cihazlar };
 }

@@ -45,7 +45,7 @@ export function hikayeHtml(v: Veri): string {
   const satirlar = dilimler.map((d, j) => `
     <div class="dilim-satir${d === enKirliDilim ? " kirli" : ""}">
       <div class="dilim-ad"><span class="ad">${d.ad}</span><span class="mono saat">${d.aralik}</span></div>
-      <div class="dilim-tl"><span class="mono r">${fmt(d.tl, 2)}</span><span class="birim">TL/kWh${j === 0 ? " · en ucuz" : ""}</span></div>
+      <div class="dilim-tl"><span class="mono r">${fmt(d.tl, 2)}</span><span class="birim">TL/kWh${j === 0 ? " · en ucuz" : ""}<br>${TARIFE_TARIHI.split(",")[0]}</span></div>
       <div class="dilim-co2">
         <div class="cubuk"><i style="--w:${(d.co2 / olcekMax) * 100}%;--r:${co2Renk(d.co2, mn, mx)}"></i></div>
         <span class="mono r">${fmt(d.co2)}</span><span class="birim">g CO₂/kWh${d === enKirliDilim ? " · en kirli" : ""}</span>
@@ -58,10 +58,10 @@ export function hikayeHtml(v: Veri): string {
     </div></section>
 
     <section class="ekran tarife-celiski"><div class="ic">
-      <h2>Tarife geceyi ödüllendiriyor. Oysa en kirli saatler gecede.</h2>
+      <h2>Gece daha ucuz. Peki daha temiz mi?</h2>
       <p class="buyuk">Üç zamanlı tarifede en ucuz dilim gece. Şebekenin saatlik verisine göre ise gece, günün en çok karbon salan dilimi.</p>
       <div class="dilimler">${satirlar}</div>
-      <p class="not">CO₂: ${v.veri_araligi[0].slice(0, 4)}–${v.veri_araligi[1].slice(0, 4)} saatlik ortalama yoğunluk (EPİAŞ). Tarife: EPDK mesken çok zamanlı, ${TARIFE_TARIHI}; rakamlar EPDK PDF'inden değil, birbirini tutan üç ikincil kaynaktan. Gece tüketimi artınca kömür üretiminin artıp artmayacağı (marjinal etki) ayrı bir soru; bu yüzden kesin hüküm değil, öneri: güneş saatleri için ayrı ve ucuz bir dilim.</p>
+      <p class="not">CO₂: ${v.veri_araligi[0].slice(0, 4)}–${v.veri_araligi[1].slice(0, 4)} saatlik ortalama yoğunluk (EPİAŞ). Üç zamanlı mesken tarifesi · ${TARIFE_TARIHI}. Rakamlar doğrudan EPDK PDF'inden okunmadı, resmî kaynakla doğrulanmadı. Tek zamanlı tarifede saat değişikliği faturayı etkilemez.</p>
     </div></section>`;
 }
 

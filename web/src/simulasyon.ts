@@ -1,6 +1,6 @@
 import type { Veri, Cihaz } from "./veri";
 import { fmt, sa, co2Renk, reduce } from "./ortak";
-import { tlKwh } from "./tarife";
+import { tlKwh, TARIFE_TARIHI } from "./tarife";
 
 /* Kasaba simülasyonu: 40 evlik örnek kasaba, aynı gün iki kez.
    Solda herkes alışkanlığıyla çalıştırır; sağda zamanlayıcısı olan makineler (çamaşır, bulaşık) Yeşil Saat'in önerdiği saate kayar.
@@ -105,13 +105,13 @@ export function simKur(el: HTMLElement, v: Veri, cihazlar: Cihaz[]) {
     const p = +oran.value / 100, hane = HANE_SAYISI * p;
     kok.querySelector(".benimseme output")!.textContent = `%${oran.value}`;
     sonuc.innerHTML = `
-      <div class="s-satir"><span class="s-ad">Bir ev, bir yıl</span><span class="s-r mono">${fmt(evBasiKg, 1)}<small> kg CO₂</small></span><span class="s-r mono">${tlYazi(evBasiTl)}<small> TL ${tlEk}</small></span></div>
-      <div class="s-satir"><span class="s-ad">Kasaba (40 ev), bir yıl</span><span class="s-r mono">${fmt(kasabaKg, 0)}<small> kg CO₂ · %${fmt(azalma, 0)} daha az</small></span><span class="s-r mono">${tlYazi(evBasiTl * EV)}<small> TL ${tlEk}</small></span></div>
-      <div class="s-satir tr"><span class="s-ad">Türkiye, hanelerin %${oran.value}'i<small>${fmt(hane / 1e6, 1)} milyon hane</small></span><span class="s-r mono">${fmt((evBasiKg * hane) / 1000, 0)}<small> ton CO₂ / yıl</small></span><span class="s-r mono">${tlYazi((evBasiTl * hane) / 1e6)}<small> milyon TL ${tlEk} / yıl</small></span></div>`;
+      <div class="s-satir"><span class="s-ad">Bir ev, bir yıl</span><span class="s-r mono">${fmt(evBasiKg, 1)}<small> kg CO₂</small></span><span class="s-r mono">${tlYazi(evBasiTl)}<small> TL ${tlEk} · ${TARIFE_TARIHI.split(",")[0]}</small></span></div>
+      <div class="s-satir"><span class="s-ad">Kasaba (40 ev), bir yıl</span><span class="s-r mono">${fmt(kasabaKg, 0)}<small> kg CO₂ · %${fmt(azalma, 0)} daha az</small></span><span class="s-r mono">${tlYazi(evBasiTl * EV)}<small> TL ${tlEk} · ${TARIFE_TARIHI.split(",")[0]}</small></span></div>
+      <div class="s-satir tr"><span class="s-ad">Türkiye, hanelerin %${oran.value}'i<small>${fmt(hane / 1e6, 1)} milyon hane</small></span><span class="s-r mono">${fmt((evBasiKg * hane) / 1000, 0)}<small> ton CO₂ / yıl</small></span><span class="s-r mono">${tlYazi((evBasiTl * hane) / 1e6)}<small> milyon TL ${tlEk} / yıl · ${TARIFE_TARIHI.split(",")[0]}</small></span></div>`;
   };
   oran.addEventListener("input", ciz); ciz();
   kok.querySelector(".sim-not")!.textContent =
-    `Kayan makineler yılda ev başına ${fmt(kayanKwh / EV, 0)} kWh tüketiyor; yalnızca saatleri değişiyor, tüketim aynı. Varsayımlar: çamaşır haftada 4, bulaşık 6, ütü 2 kez; evlerin %75'inde bulaşık makinesi var; ütü kaymaz. CO₂: EPİAŞ ${v.veri_araligi[0].slice(0, 4)}–${v.veri_araligi[1].slice(0, 4)} saatlik ortalama yoğunluk, marjinal etki değil; herkes aynı saate kayarsa fark küçülebilir. TL: üç zamanlı mesken tarifesi (EPDK, 4 Nisan 2026, vergiler hariç); tek zamanlı tarifedeki evin faturası değişmez. Hane sayısı: TÜİK, İstatistiklerle Aile 2025 (${fmt(HANE_SAYISI)}).`;
+    `Kayan makineler yılda ev başına ${fmt(kayanKwh / EV, 0)} kWh tüketiyor; yalnızca saatleri değişiyor, tüketim aynı. Varsayımlar: çamaşır haftada 4, bulaşık 6, ütü 2 kez; evlerin %75'inde bulaşık makinesi var; ütü kaymaz. CO₂: EPİAŞ ${v.veri_araligi[0].slice(0, 4)}–${v.veri_araligi[1].slice(0, 4)} saatlik ortalama yoğunluk, marjinal etki değil; herkes aynı saate kayarsa fark küçülebilir. TL: üç zamanlı mesken tarifesi (resmî kaynakla doğrulanmadı, ${TARIFE_TARIHI}); tek zamanlı tarifedeki evin faturası değişmez. Hane sayısı: TÜİK, İstatistiklerle Aile 2025 (${fmt(HANE_SAYISI)}).`;
 
   // Zaman: her saat pencereleri yakar, sayaçlar o saate kadar biriken CO₂'yi gösterir.
   const saatYazi = kok.querySelector<HTMLOutputElement>(".sim-saat")!, cubuk = kok.querySelector<HTMLInputElement>(".sim-cubuk")!;
