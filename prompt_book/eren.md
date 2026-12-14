@@ -442,6 +442,14 @@
 - **Doğrulama / değişiklik:** Canlıda 13 slayt; demo düğmesi canlı denemeye gidiyor; konsol hatası yok.
 - **Commit:** bu kayıtla aynı commit
 
+### R54 · 14.12 16.25 · Faz 3
+- **Amaç:** 4. ve 6. slaytların birbirine ters düşmemesi.
+- **Prompt:**
+  > (ekran görüntüsü: 4. slayt "Ucuz saat ile yeşil saat örtüşüyor") bu slatta örtüşüyor diyor ya 6. slayt ile ters düşüyor ters düşmeyecek şekilde slaytları düzenle. bu slaytta yeşil saat alışkanlıklardan ucuz gibi bir anlama gelsin
+- **Çıktı özeti:** 4. slayt başlığı "Yeşil saat, alışkanlık saatinden ucuz." oldu; kartlar "12:00 · YEŞİL SAAT (TOPTAN)" ve "20:00 · ALIŞKANLIK SAATİ (2,3×)". Konuşmacı notu: fiyatın toptan (PTF) olduğu, ev tarifesinin bunu henüz yansıtmadığı ve bunun 6. slaytta gösterildiği yazıldı. Böylece 4. slayt (toptan piyasada öğle ucuz) ile 6. slayt (perakende tarifede gece ucuz ama kirli) çelişmiyor, birbirini tamamlıyor. Sayılar değişmedi.
+- **Doğrulama / değişiklik:** Sunucu ve Pages güncellendi, yeni metin canlıda kontrol edildi.
+- **Commit:** bu kayıtla aynı commit
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
 
 ### R32 · 14.12 · Faz 3 · ★ Yerel geliştirme
