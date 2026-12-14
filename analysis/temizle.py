@@ -11,17 +11,20 @@ import pandas as pd
 
 # Sıra önemli: "biogas" önce biyokütleye, "natural gas" sonra doğal gaza düşmeli.
 KURALLAR = [
-    ("_atla", ["toplam", "total", "uluslararasi", "international", "ithalat", "ihracat", "import", "export"]),
+    # Mendeley (EPİAŞ kaynaklı) veri seti: fiyat TL/USD/EUR üç sütun; yalnızca TL kullanılır.
+    ("_atla", ["toplam", "total", "uluslararasi", "international", "ithalat", "ihracat", "export",
+               "mcp_usd", "mcp_eur"]),
     ("tuketim", ["tuketim", "consumption", "demand", "talep", "load"]),
     ("fiyat", ["fiyat", "price", "ptf", "mcp", "smf"]),
-    ("biyokutle", ["biyokutle", "biomass", "biyogaz", "biogas"]),
+    ("biyokutle", ["biyokutle", "biomass", "biyogaz", "biogas", "trashgas", "cop gazi"]),
     ("dogalgaz", ["dogalgaz", "dogal gaz", "natural gas", "lng", "gas"]),
     ("komur", ["komur", "coal", "linyit", "lignite", "asfaltit", "asphaltite"]),
     ("petrol", ["fuel", "nafta", "naphta", "motorin", "oil"]),
     ("ruzgar", ["ruzgar", "wind"]),
     ("gunes", ["gunes", "solar"]),
-    ("jeotermal", ["jeotermal", "geothermal"]),
-    ("hidro", ["hidro", "hydro", "baraj", "dam", "akarsu", "river"]),
+    ("jeotermal", ["jeotermal", "geothermal", "geo_"]),
+    # rsh: barajlı, ror: akarsu, canal: kanal tipi hidroelektrik (Mendeley veri seti kısaltmaları)
+    ("hidro", ["hidro", "hydro", "baraj", "dam", "akarsu", "river", "rsh_", "ror_", "canal_"]),
     ("nukleer", ["nukleer", "nuclear"]),
     ("diger", ["atik", "waste", "diger", "other"]),
 ]
