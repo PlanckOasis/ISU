@@ -10,12 +10,13 @@ import { seritKur } from "./hikaye";
 import "./hikaye.css";
 import { ana, arastirma } from "./tanitim";
 import "./tanitim.css";
+import { kasaba } from "./kasaba";
 
 kaydirmaKur();
 new MutationObserver(() => dugmeleriSarmala(document)).observe(document.getElementById("icerik")!, { childList: true, subtree: true });
 
 const icerik = document.getElementById("icerik")!;
-const sayfalar: Record<string, (el: HTMLElement, v: any) => void> = { ana, arastirma, evim: sayfaEvim, yesil: sayfaYesil, plan: sayfaPlan };
+const sayfalar: Record<string, (el: HTMLElement, v: any) => void> = { ana, arastirma, simulasyon: kasaba, evim: sayfaEvim, yesil: sayfaYesil, plan: sayfaPlan };
 
 async function basla() {
   let veri;

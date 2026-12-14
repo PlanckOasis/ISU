@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import { kadranCiz } from "./kadran";
 import { fmt } from "./ortak";
+import { mesken } from "./sebeke";
 import type { Veri } from "./veri";
 import kaynaklar from "../../docs/veri_kaynaklari.md?raw";
 
@@ -18,9 +19,10 @@ export function ana(el: HTMLElement, v: Veri) {
     <p>Elektriği depolamak mümkün, ancak kapasite sınırlı. Güneş azaldığında talebi karşılamak için fosil yakıtlı santrallere ihtiyaç duyulabilir. Zamanlayıcılı bir makineyi öğlene almak, tüketimi güneş üretimine yaklaştırır.</p></div>
     <div>${[19,12].map(h=>`<div class="ys-olcu">${h}.00 <b>${fmt(a[h].co2,1)} g CO₂/kWh</b></div><div style="height:12px;background:${h===19?"var(--kizil)":"var(--yesil)"};width:${100*a[h].co2/Math.max(...a.map(x=>x.co2))}%"></div>`).join("")}
     <p>Aradaki ${fmt(a[19].co2-a[12].co2,1)} gramlık fark, geçmiş şebeke ortalamalarına dayanıyor. Tek bir evin gerçek emisyon değişimini ölçmek için daha fazla veri gerekiyor.</p>
-    <a href="#yesil">24 saati karşılaştır →</a></div>
+  <a href="#yesil">24 saati karşılaştır →</a></div>
   </div></section>
   <section class="ys-wrap ys-cift"><h2>Evdeki rutininle başla.</h2><div>
+  <p><a href="#simulasyon">Kasaba simülasyonunda</a> aynı seçimi binlerce ev yaparsa termik santralin üretiminin nasıl değiştiğini gör.</p>
   <p><a href="#evim">Evim</a> bölümünde cihazlarını ve çalışma sürelerini seç. Hangi saatte ne kadar elektrik kullandığını tahmin et.</p>
   <p><a href="#plan">Planlayıcıya</a> müsait olmadığın saatleri yaz. Örneğin “9’dan 17’ye kadar yokum, iki saat çamaşır yıkayacağım.” Yapay zekâ cümleni iş listesine çevirir. Uygulama uygun saatleri karşılaştırır. Listeyi elle de girebilirsin.</p>
   </div></section>`;
@@ -49,8 +51,24 @@ export function arastirma(el: HTMLElement, v: Veri) {
     <h3>Bir gün ileriye bakmak</h3><p>Dosyadaki son gün ${v.son_gun.tarih}. Bir sonraki gün tahmini ${v.yarin_tahmini.tarih} için geçerli. Veri geciktiğinde bu tarih takvimdeki yarından farklı olabilir. Hava tahmini veya anlık şebeke bilgisi kullanmıyoruz.</p>
     <h3>İki farklı başarı ölçüsü</h3><p>Geçmişin ${d.test_gun_sayisi} gününde her seferinde yalnız önceki günlere bakarak tahmin yaptık. Saatlik mutlak hatanın ortalaması modelde ${fmt(d.model.mae_g_kwh,1)}, dünün aynı saatini kullanan yöntemde ${fmt(d.baseline.mae_g_kwh,1)} g/kWh. Küçük hata daha iyi.</p>
     <p>En temiz dört saatin kaçını bulduğumuzu ayrıca ölçtük. Modelin isabeti %${fmt(100*d.model.yesil_saat_isabeti,1)}, basit yöntemin %${fmt(100*d.baseline.yesil_saat_isabeti,1)}. Bir model yoğunluğu yanlış tahmin etse bile saatleri doğru sıralayabilir.</p>`],
+    ["kasaba","Kasaba modeli","Üç kaynak bir kasabayı nasıl besler?",`
+    <p><a href="${mesken.kaynak}">Enerji ve Tabii Kaynaklar Bakanlığının ${mesken.tarih} tarihli açıklaması</a> Türkiye’de aylık mesken tüketimini yaklaşık 190–200 kWh olarak veriyor. Üst sınırı alıp ${mesken.aylik} × 12 / 365 ile ev başına günde ${fmt(mesken.aylik*12/365,2)} kWh hesapladık. Gerçek bir ilçeye ait sayaç kayıtları kullanmadık.</p>
+    <h3>Önce olağan düzen</h3><p>Ev sayısıyla günlük tüketimi çarpıp akşam yoğunlaşan örnek bir eğriye dağıtıyoruz. Ev başına 0,45 kW panel ve 0,20 kW türbin kapasitesiyle başlıyoruz. Güneş üretimi 06.00–18.00 arasında bir yay çiziyor. Rüzgâr saat başına değişen örnek bir kapasite oranıyla çalışıyor. Kapasiteler ev sayısıyla birlikte büyüyor.</p>
+    <p>Her saatte önce güneş ve rüzgârı kullanıyoruz. Toplamları ihtiyacı aşıyorsa ikisini üretimdeki payları oranında kısıyoruz. Açığı esnek ve yeterli kapasitesi olduğu varsayılan termik santral kapatıyor. Depolama, şebeke kayıpları ve komşu bölgelere aktarım modelin dışında.</p>
+    <h3>Sonra Yeşil Saat</h3><p>Başlangıçta evlerin %60’ı katılıyor ve katılanların 18.00–23.00 arasındaki yükünün %30’u esnek. Her saat taşınabilecek miktarı termik üretimle sınırlıyoruz. Diğer saatlerde kullanılmayan güneş ve rüzgârı topluyoruz. Bu iki miktarın küçüğünü, çıkışta esnek yüke ve varışta boş üretime orantılı dağıtıyoruz.</p>
+    <p>Bu hesap, işleri bölünebilir kabul eden ideal bir toplu plan. Tek tek cihazların çalışma süreleri ve hanelerin müsaitliği gerçek sonucu sınırlayabilir. Panellerin fiziksel verimi değişmez. Ölçtüğümüz fark, üretilmesi mümkün olan enerjinin ne kadarının tüketilebildiğidir. Katılımı sıfırlayıp iki planın eşitlendiğini deneyebilirsin.</p>
+    <a href="#simulasyon">Kasabayı çalıştır →</a>`],
     ["kaynaklar","Kaynak dizini","Veri ve literatür kayıtları",`<p>Projenin kaynak defteri, denenen ve elenen veri setlerini de içeriyor. Bir kaynağın hangi hesapta kullanıldığını, erişim koşullarını ve tamamlanmamış kontrolleri aşağıdan inceleyebilirsin.</p><div id="defter"></div>`]
   ];
+  const ekler = import.meta.glob<string>("../../docs/arastirma/*.md", {query:"?raw",import:"default",eager:true});
+  const guvenli = (s:string) => {const e=document.createElement("span");e.textContent=s;return e.innerHTML};
+  for (const [yol,icerik] of Object.entries(ekler)) {
+    const ad = yol.split("/").pop()!.slice(0,-3);
+    const parcalar = icerik.trim().split(/\r?\n\s*\r?\n/);
+    const baslik = parcalar[0].startsWith("# ") ? parcalar.shift()!.slice(2) : ad;
+    const govde = parcalar.map(x=>x.startsWith("## ")?`<h3>${guvenli(x.slice(3))}</h3>`:`<p>${guvenli(x)}</p>`).join("");
+    dosyalar.push(["ek-"+encodeURIComponent(ad),guvenli(ad),guvenli(baslik),govde]);
+  }
   const i = Math.max(0,dosyalar.findIndex(f=>f[0]===location.hash.split("/")[1]));
   const [, , baslik, metin] = dosyalar[i];
   el.innerHTML = `<div class="ys-wrap ys-arsiv"><aside><h2>Araştırma</h2>${dosyalar.map(([id,ad],j)=>`<a href="#arastirma/${id}" ${i===j?'aria-current="page"':""}><span class="mono">0${j+1}</span> ${ad}</a>`).join("")}</aside>

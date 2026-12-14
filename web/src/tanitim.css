@@ -41,3 +41,34 @@
  #sekmeler {display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:2px}
  #sekmeler button {font-size:13px;padding:7px 2px}
 }
+.ys-lab {max-width:1060px;padding-top:42px}
+.ys-lab>p {max-width:76ch}
+.ys-kontrol,.ys-anlik,.ys-zaman {display:grid;align-items:center;gap:3vw;margin:24px 0}
+.ys-kontrol {grid-template-columns:repeat(3,minmax(0,1fr))}
+.ys-kontrol label {font-weight:600;font-size:16px}
+.ys-kontrol output {float:right;color:var(--vurgu-koyu);font-family:var(--sayi-font)}
+.ys-kontrol select {display:block;width:100%;margin-top:6px;font:inherit;background:var(--panel);color:inherit;border:1px solid var(--cizgi);padding:8px;border-radius:8px}
+.ys-lab input[type=range] {width:100%;display:block;margin:12px 0;accent-color:var(--vurgu)}
+.ys-manzara svg {width:100%;display:block;border-radius:18px}
+.ys-zaman {grid-template-columns:auto minmax(0,1fr) auto}
+.ys-anlik {grid-template-columns:1fr 1fr;font-size:16px;margin-bottom:48px}
+.ys-pay {display:flex;margin:12px 0;height:14px;background:var(--kagit-acik);border-radius:8px;overflow:hidden}
+.ys-anlik span {white-space:nowrap;margin-right:10px;font-size:14px}
+.ys-anlik span:before {content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.ys-pay i:first-child,.ys-anlik span:first-of-type:before {background:#c68c24}
+.ys-pay i:nth-child(2),.ys-anlik span:nth-of-type(2):before {background:var(--vurgu)}
+.ys-pay i:last-child,.ys-anlik span:last-of-type:before {background:#934c43}
+.ys-lab h2 {font-size:34px}
+#ozet {background:var(--vurgu-koyu);color:white;padding:20px;border-radius:12px}
+#bilanco table {width:100%;font-size:clamp(13px,1.5vw,17px);margin:20px 0}
+#bilanco :is(td,th) {white-space:normal;text-align:right;padding:12px 5px;border-bottom:1px solid var(--cizgi)}
+#bilanco th:first-child {text-align:left;width:42%}
+#bilanco td {font-family:var(--sayi-font)}
+.ys-lab summary {cursor:pointer;color:var(--vurgu-koyu);font-weight:600}
+@media(max-width:760px){
+ .ys-kontrol,.ys-anlik {grid-template-columns:1fr;gap:14px}
+ .ys-kontrol label {font-size:14px}
+ .ys-zaman button.ys-btn {font-size:14px;padding:9px 12px}
+ .ys-manzara svg {min-height:75px;background:#add4d2}
+ #bilanco :is(td,th) {padding:8px 3px}
+}
