@@ -266,3 +266,12 @@
 - **Tam metin (prompt ve cevap birebir):** [tam/hasan.md#h24](tam/hasan.md#h24)
 - **Doğrulama / değişiklik:** `test_hesapla.py` ve `npm run build` geçti, ekran tarayıcıda kontrol edildi. 2024-2026 sayıları yeniden hesaplanmadı (ham CSV yok).
 - **Commit:** `347bfd1`, `186a616`
+
+### H25 · 14.12 13.00 · Faz 2a
+- **Araç:** Claude (Anthropic), Claude Code (Sonnet 5.5)
+- **Amaç:** Sunum belgesini düzeltmek ve literatür kaynaklarını veri kaynakları listesine eklemek (proje asistanı üzerinden gelen istek, kullanıcının "başlaman bir sorun yaratmazsa başla" izniyle sürdürülen iş).
+- **Prompt:** Kullanıcının kendi cümlesi yok; istek koordinatör oturumundan geldi: literatür kaynaklarını `docs/veri_kaynaklari.md`'ye ekle, sunumda "yaklaşık 50 g" yaz, tarife çıkarımını "doğrulanacak" diye işaretle.
+- **Çıktı özeti:** 7 kaynak eklendi, belge düzeltildi.
+- **Tam metin (prompt ve cevap birebir):** Yok (kullanıcı promptu değil).
+- **Doğrulama / değişiklik:** Sayılar README ile elle karşılaştırıldı; betik çalıştırılmadı.
+- **Commit:** `e148f49`
