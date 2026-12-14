@@ -76,7 +76,7 @@ python analysis/hesapla.py data/ham/epias_2024-01-01_2026-10-31.csv
   - `analysis/cikti/grafik2_saatlik_co2.png` (son yıl: saate göre CO₂ yoğunluğu ve toptan fiyat)
   - `web/public/data.json` (arayüzün okuduğu dosya: ortalama saatlik CO₂, yarın tahmini, doğrulama sonuçları)
 
-**Arayüz:** `web/public/data.json` dosyasını okuyan Yeşil saatler, Evim ve Planlayıcı sekmeleri.
+**Arayüz:** `web/public/data.json` dosyasını okuyan Yeşil saatler ve Evim sekmeleri.
 
 ```sh
 cd web
@@ -86,7 +86,7 @@ npm run dev
 npm run build
 ```
 
-Planlayıcı, kadranda seçilen genel ortalamayı veya tarihli tahmini kullanır. YZ desteğini GET /api/durum ile kontrol eder. Sunucu yoksa işler elle eklenebilir.
+Planlayıcı sekmesi şu an arayüzde kapalı. Depoda saklanan Planlayıcı, grafikte seçilen genel ortalamayı veya tarihli tahmini kullanır. YZ desteğini GET /api/durum ile kontrol eder. Sunucu yoksa işler elle eklenebilir.
 
 **YZ planlayıcı (isteğe bağlı):** `server/plan.mjs`, bağımlılık yok, Node 22. Anahtarlar yalnız ortam değişkeninde (`.env.example`), repoya girmez. YZ yalnızca kullanıcının metnini cihaz/saat tablosuna çevirir; CO₂ ve plan hesabını tarayıcıdaki kural tabanlı kod yapar. YZ cevap vermezse site YZ'siz çalışır.
 ```
