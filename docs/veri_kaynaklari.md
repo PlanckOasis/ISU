@@ -86,6 +86,10 @@ IPCC'nin PDF'i açılamadı (403). Aşağıdaki "kaynak" sütunu, Wikipedia'nın
 | Rüzgâr (kara) | 11 | 11 (deniz 12) | 0 |
 | Petrol, diğer | 490 | tabloda yok | **varsayım**: doğal gaz katsayısı |
 
+## Cihaz tüketim değerleri
+
+`web/` ve `analysis/` içinde **cihaz kW/kWh tablosu yok** (14.12, Faz 2b, kod arandı). Ekrandaki "Cihaz tüketimi" kutusunun başlangıç değeri 1,0 kWh bir **örnek varsayımdır, ölçüm değil, doğrulanmadı**; kullanıcı değiştirir. Etki hesabı (`etki_1_kwh`) 1 kWh içindir. `tools/yz_deneme.py` yalnız cihaz adlarını içerir, güç değeri yok.
+
 ## Literatür ve bağlam kaynakları (sunum için; veri değil, 14.12.2026)
 
 Sayfaları açılıp özeti okundu; yalnızca metin ve atıf için kullanılır, lisans ayrıca kontrol edilmedi. Yorumlar: `docs/SUNUM_STRATEJISI.md` §4.
