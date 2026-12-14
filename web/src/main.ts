@@ -8,12 +8,14 @@ import { sayfaPlan } from "./sayfa3";
 import { kaydirmaKur, dugmeleriSarmala } from "./kaydirma";
 import { seritKur } from "./hikaye";
 import "./hikaye.css";
+import { ana, arastirma } from "./tanitim";
+import "./tanitim.css";
 
 kaydirmaKur();
 new MutationObserver(() => dugmeleriSarmala(document)).observe(document.getElementById("icerik")!, { childList: true, subtree: true });
 
 const icerik = document.getElementById("icerik")!;
-const sayfalar: Record<string, (el: HTMLElement, v: any) => void> = { evim: sayfaEvim, yesil: sayfaYesil, plan: sayfaPlan };
+const sayfalar: Record<string, (el: HTMLElement, v: any) => void> = { ana, arastirma, evim: sayfaEvim, yesil: sayfaYesil, plan: sayfaPlan };
 
 async function basla() {
   let veri;
@@ -28,9 +30,18 @@ async function basla() {
   const git = (s: string) => {
     temizleGrafikler();
     document.querySelectorAll<HTMLButtonElement>("#sekmeler button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.s === s)));
-    sayfalar[s](icerik, veri); scrollTo({ top: 0, behavior: "instant" as ScrollBehavior }); history.replaceState(null, "", "#" + s);
+    sayfalar[s](icerik, veri); scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    document.querySelector<HTMLButtonElement>('#sekmeler [aria-selected=true]')?.scrollIntoView({block:"nearest", inline:"nearest"});
   };
-  document.querySelectorAll<HTMLButtonElement>("#sekmeler button").forEach((b) => (b.onclick = () => git(b.dataset.s!)));
-  git(sayfalar[location.hash.slice(1)] ? location.hash.slice(1) : "yesil");
+  const ac = () => {
+    const s = location.hash.slice(1).split("/")[0];
+    git(Object.hasOwn(sayfalar, s) ? s : "ana");
+  };
+  document.querySelectorAll<HTMLButtonElement>("#sekmeler button").forEach(b => b.onclick = () => {
+    if (location.hash === "#" + b.dataset.s) ac();
+    else location.hash = b.dataset.s!;
+  });
+  addEventListener("hashchange", ac);
+  ac();
 }
 basla();

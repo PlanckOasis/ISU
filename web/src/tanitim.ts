@@ -1,0 +1,69 @@
+/// <reference types="vite/client" />
+import { kadranCiz } from "./kadran";
+import { fmt } from "./ortak";
+import type { Veri } from "./veri";
+import kaynaklar from "../../docs/veri_kaynaklari.md?raw";
+
+export function ana(el: HTMLElement, v: Veri) {
+  const a = v.ortalama_saatlik;
+  el.innerHTML = `<section class="ys-wrap ys-giris">
+    <div><small class="ys-etiket">YEŞİL SAAT / TÜRKİYE</small>
+    <h1>Çamaşırı hangi saatte yıkasam?</h1>
+    <p>Güneş öğlen yükseliyor, evde işler akşama kalıyor. Yeşil Saat, günlük işlerin için hem sana uyan hem de elektriğin karbon yoğunluğunun düşük olduğu saatleri bulur.</p>
+    <div class="ys-link"><a href="#plan">Günümü planla →</a><a href="#arastirma">Araştırmayı oku</a></div></div>
+    <div><div class="kadran"></div><div class="ys-etiket">EPİAŞ · ${fmt(v.saat_sayisi)} saatin ortalaması</div></div>
+  </section>
+  <section class="ys-bant"><div class="ys-wrap ys-cift">
+    <div><small class="ys-etiket">AYNI MAKİNE, AYNI PROGRAM</small><h2>Bir saat seçimi neyi değiştirir?</h2>
+    <p>Elektriği depolamak mümkün, ancak kapasite sınırlı. Güneş azaldığında talebi karşılamak için fosil yakıtlı santrallere ihtiyaç duyulabilir. Zamanlayıcılı bir makineyi öğlene almak, tüketimi güneş üretimine yaklaştırır.</p></div>
+    <div>${[19,12].map(h=>`<div class="ys-olcu">${h}.00 <b>${fmt(a[h].co2,1)} g CO₂/kWh</b></div><div style="height:12px;background:${h===19?"var(--kizil)":"var(--yesil)"};width:${100*a[h].co2/Math.max(...a.map(x=>x.co2))}%"></div>`).join("")}
+    <p>Aradaki ${fmt(a[19].co2-a[12].co2,1)} gramlık fark, geçmiş şebeke ortalamalarına dayanıyor. Tek bir evin gerçek emisyon değişimini ölçmek için daha fazla veri gerekiyor.</p>
+    <a href="#yesil">24 saati karşılaştır →</a></div>
+  </div></section>
+  <section class="ys-wrap ys-cift"><h2>Evdeki rutininle başla.</h2><div>
+  <p><a href="#evim">Evim</a> bölümünde cihazlarını ve çalışma sürelerini seç. Hangi saatte ne kadar elektrik kullandığını tahmin et.</p>
+  <p><a href="#plan">Planlayıcıya</a> müsait olmadığın saatleri yaz. Örneğin “9’dan 17’ye kadar yokum, iki saat çamaşır yıkayacağım.” Yapay zekâ cümleni iş listesine çevirir. Uygulama uygun saatleri karşılaştırır. Listeyi elle de girebilirsin.</p>
+  </div></section>`;
+  kadranCiz(el.querySelector(".kadran")!, {co2:a.map(x=>x.co2),yesil:a.map(x=>x.yesil_oran),yesilSaatler:v.ortalama_yesil_saatler});
+}
+
+export function arastirma(el: HTMLElement, v: Veri) {
+  const d = v.dogrulama;
+  const dosyalar = [
+    ["sorun","Üretim ve talep","Güneş batınca evde ne oluyor?",`
+    <p>Çamaşır makinesinin bir programda çektiği enerji aynı kalsa da elektriği üreten santraller saatten saate değişir. Gündüz güneş üretimi artarken evde yemek, temizlik ve şarj işleri akşam birikebilir. Depolama, bölgeler arası iletim ve esnek tüketim bu zaman farkını yönetmenin farklı yollarıdır.</p>
+    <h3>Hangi işleri kaydırabiliriz?</h3><p>Buzdolabının gün boyunca çalışması gerekir. Bulaşık makinesinin bitiş saati ise çoğu evde esneyebilir. Bu yüzden önce hangi işin ertelenebileceğini ve kullanıcının hangi saatlerde müsait olduğunu soruyoruz. Amacımız evin günlük ihtiyacını koruyarak tüketimin saatini değiştirmek.</p>
+    <h3>Bir öneri davranışı değiştirir mi?</h3><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6431171/">Brandon ve çalışma arkadaşları</a> ABD’de yoğun saatlere ilişkin bilgilendirmenin elektrik talebine etkisini inceledi. Türkiye’de aynı etkiyi varsayamayız. Gönüllü ailelerle iki hafta olağan rutini, iki hafta önerilerin uygulandığı günleri karşılaştırmayı planlıyoruz. Kullanıcı beyanı davranışı gösterir. Gerçek enerji farkını ölçmek için saatlik sayaç verisi gerekir.</p>`],
+    ["veri","EPİAŞ verileri","Bir saatin elektriği nereden geliyor?",`
+    <p><a href="https://seffaflik.epias.com.tr/">EPİAŞ Şeffaflık Platformu</a> üzerinden lisanslı üretimi, lisanssız üretimi ve piyasa takas fiyatını aldık. Kullanılan dönem ${v.veri_araligi[0].slice(0,10)} ile ${v.veri_araligi[1].slice(0,10)} arasındaki ${fmt(v.saat_sayisi)} saati kapsıyor.</p>
+    <h3>İlk sonuç neden değişti?</h3><p>İlk denemede eski bir veri setinde akşam saatleri öne çıktı. Çatı güneşini de kapsayan lisanssız üretim eksikse öğlenin katkısı düşük görünür. Daha yeni, iki üretim grubunu da içeren veride öğle saatleri öne çıkıyor. Dönem de değiştiğinden farkın tamamını tek nedene bağlayamıyoruz.</p>
+    <h3>Veriyi nasıl işliyoruz?</h3><p>Python ile saatleri ve kaynak adlarını eşleştirip üretimleri kaynak türüne göre topluyoruz. Lisanssız güneş verisi gecikebildiğinden seriyi son kullanılabilir tarihte kesiyoruz. Aynı saatin farklı günlerdeki sonuçlarını ortalayarak 24 saatlik profili çıkarıyoruz. Türkiye ortalaması tek bir mahallenin üretim karışımını göstermez.</p>
+    <a href="./data.json" download>İşlenmiş veriyi indir (JSON)</a>`],
+    ["karbon","Karbon ve fiyat","Bir kilovatsaat için hesabımız",`
+    <p>Her kaynağın o saatteki üretimini yaşam döngüsü emisyon katsayısıyla çarpıyoruz. Toplamı o saatin toplam üretimine bölüyoruz. Böylece daha çok elektrik veren kaynak, o saatin ortalamasını daha fazla etkiliyor.</p>
+    <h3>Ortalama ile gerçek etki arasındaki fark</h3><p>Üretimin yarısı 100, yarısı 500 g CO₂e/kWh yoğunlukta olsaydı ortalama 300 olurdu. Bu bir hesap örneği. Ek bir makine açıldığında üretimini değiştiren santral bunlardan yalnızca biri olabilir. Bu yüzden iki saat arasındaki ortalama farkı kesin emisyon tasarrufu olarak yorumlamıyoruz.</p>
+    <p>Katsayıların dayanağı <a href="https://www.ipcc.ch/report/ar5/wg3/">IPCC AR5, Ek III</a>. Ekibin kayıtlarında tüm değerlerin tabloyla birebir kontrolü tamamlanmamış. Kullanılan katsayılar JSON dosyasında bulunuyor.</p>
+    <h3>Peki ya fatura?</h3><p>Piyasa takas fiyatı toptan piyasaya aittir. Tek zamanlı tarifede aynı miktarı başka saatte kullanmak faturayı değiştirmez. Çok zamanlı tarifede ise gündüz, puant ve gece birim fiyatları ayrı hesaplanır. Bu yüzden en düşük karbonlu saat her ev için en ucuz saat olmayabilir.</p>`],
+    ["tahmin","Tahmin ve testler","Önerileri nasıl sınadık?",`
+    <p>Her saatin son yedi günlük ortalamasını buluyoruz. Bu 24 değerin ortalamasını çıkarıp son günün ortalamasını ekliyoruz. Böylece gün içindeki iniş çıkışları korurken genel seviyeyi son güne yaklaştırıyoruz.</p>
+    <h3>Bir gün ileriye bakmak</h3><p>Dosyadaki son gün ${v.son_gun.tarih}. Bir sonraki gün tahmini ${v.yarin_tahmini.tarih} için geçerli. Veri geciktiğinde bu tarih takvimdeki yarından farklı olabilir. Hava tahmini veya anlık şebeke bilgisi kullanmıyoruz.</p>
+    <h3>İki farklı başarı ölçüsü</h3><p>Geçmişin ${d.test_gun_sayisi} gününde her seferinde yalnız önceki günlere bakarak tahmin yaptık. Saatlik mutlak hatanın ortalaması modelde ${fmt(d.model.mae_g_kwh,1)}, dünün aynı saatini kullanan yöntemde ${fmt(d.baseline.mae_g_kwh,1)} g/kWh. Küçük hata daha iyi.</p>
+    <p>En temiz dört saatin kaçını bulduğumuzu ayrıca ölçtük. Modelin isabeti %${fmt(100*d.model.yesil_saat_isabeti,1)}, basit yöntemin %${fmt(100*d.baseline.yesil_saat_isabeti,1)}. Bir model yoğunluğu yanlış tahmin etse bile saatleri doğru sıralayabilir.</p>`],
+    ["kaynaklar","Kaynak dizini","Veri ve literatür kayıtları",`<p>Projenin kaynak defteri, denenen ve elenen veri setlerini de içeriyor. Bir kaynağın hangi hesapta kullanıldığını, erişim koşullarını ve tamamlanmamış kontrolleri aşağıdan inceleyebilirsin.</p><div id="defter"></div>`]
+  ];
+  const i = Math.max(0,dosyalar.findIndex(f=>f[0]===location.hash.split("/")[1]));
+  const [, , baslik, metin] = dosyalar[i];
+  el.innerHTML = `<div class="ys-wrap ys-arsiv"><aside><h2>Araştırma</h2>${dosyalar.map(([id,ad],j)=>`<a href="#arastirma/${id}" ${i===j?'aria-current="page"':""}><span class="mono">0${j+1}</span> ${ad}</a>`).join("")}</aside>
+  <article><small class="ys-etiket">DOSYA 0${i+1} / 0${dosyalar.length}</small><h1>${baslik}</h1>${metin}
+  ${i+1<dosyalar.length?`<a class="ys-devam" href="#arastirma/${dosyalar[i+1][0]}">Sırada · ${dosyalar[i+1][1]} →</a>`:""}</article></div>`;
+  const liste = el.querySelector("#defter");
+  if (liste) for (const line of kaynaklar.split("\n")) {
+    if (!line.trim() || line.startsWith("|---")) continue;
+    const p = document.createElement(line.startsWith("#")?"h3":"p");
+    for (const part of line.replace(/[*#`]/g,"").split(/(https?:\/\/[^\s)]+)/g)) {
+      if (!part.startsWith("https://")) p.append(part.replaceAll("|"," "));
+      else { const link=document.createElement("a"); link.href=part; link.textContent=new URL(part).hostname; p.append(link); }
+    }
+    liste.append(p);
+  }
+}
