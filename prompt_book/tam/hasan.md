@@ -1248,3 +1248,13 @@ Aşağıdaki cevaplar yukarıdaki promptların devamında, bilgisayardaki oturum
 **Cevap (Antigravity):**
 
 > `PROMPT_BOOK.md` YZ Kullanım Beyanı tablosuna `server/yz/yz.mjs` ve ekip kayıtlarından doğrulanan eksik kesin model adları eklendi: NVIDIA NIM (`nvidia/nemotron-3.5-super-vl-120b-a12b`, `minimaxai/minimax-m3.1-flash`), Google Gemini API (`gemini-3.1-flash-lite`, `gemini-3.5-flash-lite`, `gemini-4-hydrogen`), OpenRouter (`nvidia/nemotron-3.5-lightning:free`, `openrouter/free`), OpenAI Codex (`GPT-6`). PR #9 ile eklenen Antigravity modelleri (`Gemini 4 Neon`, `Gemini 4 Carbon`, `Gemini 4 Hydrogen`, `Gemini 3.8 Flash`) korundu ve `H46` kaydıyla GitHub `main` dalına push edildi.
+
+## H47
+
+**Prompt (kullanıcı):**
+
+> html sunumu yapmaya izin verildi ve v1 v2 klasörleri de gelişimi göstermek açısından
+
+**Cevap (Claude Sonnet 5.5):**
+
+> `HACKATHON_BAGLAM.md` §12 madde 4 güncellendi: HTML sunum izni ve v1/v2 klasörlerinin bilerek tutulması "organizatör izni, kullanıcı beyanı" notuyla yazıldı. İzin yazısı ya da mesajı repoda yok; jüri sorarsa kullanıcı söyleyecek. Teslim PDF'i ≤5 slayt kalıyor. Slayt dosyalarına dokunulmadı.
