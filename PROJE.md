@@ -64,6 +64,22 @@ Elektriğin hangi kaynaktan geldiği gün içinde saat saat değişir. Güneşli
 - Basit bir kıyas (baseline): "dünkü aynı saat". Model bundan iyi değilse açıkça söylenir.
 - Sonuç sayıları sunuma ve README'ye girer; uydurulmaz, çalıştırılmadıysa "doğrulanmadı" yazılır.
 
+### Yöntem seçimi ve sonuç (EPİAŞ 2024–10.2026, 14.12.2026)
+
+7 yöntem, **test öncesindeki 28 günde (doğrulama penceresi)** kıyaslandı; seçim yalnızca buna göre yapıldı. Sonra son 28 gün (test) ve son 365 gün (geriye dönük) raporlandı.
+
+| Yöntem | Doğrulama MAE | Test MAE | Son 365 gün MAE | Son 365 gün yeşil saat isabeti |
+|---|---|---|---|---|
+| Dünkü aynı saat (**kıyas**) | 23,4 | **26,5** | 24,6 | 0,598 |
+| Geçen hafta aynı saat | 39,4 | 58,7 | 39,7 | 0,587 |
+| Son 4 haftanın aynı günü (eski model) | 34,6 | 39,8 | 36,4 | 0,660 |
+| Son 3 gün ortalaması | 26,9 | 31,5 | 26,6 | 0,655 |
+| Son 7 gün ortalaması | 28,7 | 40,9 | 29,0 | 0,682 |
+| 0,7 × dün + 0,3 × geçen hafta | 23,7 | 29,3 | 24,0 | 0,635 |
+| **Seviye dünden, şekil son 7 günden (seçilen)** | **23,0** | 30,4 | **23,7** | **0,682** |
+
+**Jüriye dürüst cümle:** Seçilen model son bir yılda kıyastan hem hatada (23,7'ye karşı 24,6 g/kWh) hem yeşil saati bulmada (%68'e karşı %60) iyi. Son 28 günde ortalama hatası kıyastan kötü (30,4'e karşı 26,5), ama yeşil saatleri yine daha iyi buluyor (%84'e karşı %73). Ürünün işi saatleri sıralamak olduğu için isabet daha önemli ölçüt.
+
 ## 6. Mimari
 
 Genel yapı: [HACKATHON_BAGLAM.md](HACKATHON_BAGLAM.md) §5. Bu projeye özel hâli:

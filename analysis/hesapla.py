@@ -40,26 +40,35 @@ def gostergeler(df):
     return df
 
 
+def _gun(co2, gun):
+    s = co2[gun: gun + pd.Timedelta(hours=23)]
+    return s.set_axis(s.index.hour) if len(s) == 24 else None
+
+
 def tahmin_et(co2, gun):
-    """Bir gün için 24 saatlik CO2 tahmini: aynı haftanın günü ve saatinin son 4 haftalık ortalaması."""
+    """Bir gün için 24 saatlik CO2 tahmini.
+    Şekil: son 7 günün saatlik ortalaması (güneş öğlen, kömür gece gibi günlük düzen).
+    Seviye: dünün ortalaması (hava, talep, hidro durumu günden güne yavaş değişir).
+    Seçim: 7 yöntem, test öncesindeki 28 günlük ayrı bir pencerede kıyaslandı; en düşük MAE bu çıktı
+    (analiz notu: PROJE.md §5). Test günleri yöntem seçiminde kullanılmadı."""
     gun = pd.Timestamp(gun).normalize()
-    gecmis = [co2[gun - pd.Timedelta(weeks=w): gun - pd.Timedelta(weeks=w) + pd.Timedelta(hours=23)] for w in range(1, 5)]
-    gecmis = [g.set_axis(g.index.hour) for g in gecmis if len(g)]
-    if not gecmis:
+    gecmis = [_gun(co2, gun - pd.Timedelta(days=d)) for d in range(1, 8)]
+    if gecmis[0] is None or any(g is None for g in gecmis):
         return None
-    return pd.concat(gecmis, axis=1).mean(axis=1).reindex(range(24))
+    sekil = pd.concat(gecmis, axis=1).mean(axis=1)
+    return sekil - sekil.mean() + gecmis[0].mean()
 
 
 def yesil_saatler(seri24, n=YESIL_SAAT_SAYISI):
     return sorted(int(h) for h in seri24.nsmallest(n).index)
 
 
-def dogrula(co2):
-    """Son TEST_GUN gün: tahmin yalnızca önceki veriden yapılır, gerçekle kıyaslanır.
+def dogrula(co2, gun_sayisi=TEST_GUN):
+    """Son gun_sayisi gün: tahmin yalnızca önceki veriden yapılır, gerçekle kıyaslanır.
     Kıyas (baseline): dünkü aynı saat."""
     son = co2.index.max().normalize()
     sonuc = {"model": {"mae": [], "isabet": []}, "baseline": {"mae": [], "isabet": []}}
-    for i in range(TEST_GUN, 0, -1):
+    for i in range(gun_sayisi, 0, -1):
         gun = son - pd.Timedelta(days=i - 1)
         gercek = co2[gun: gun + pd.Timedelta(hours=23)]
         dun = co2[gun - pd.Timedelta(days=1): gun - pd.Timedelta(hours=1)]
@@ -110,6 +119,19 @@ def grafikler(df):
     return saatlik
 
 
+def etki_hesabi(saatlik, eski=19, yeni=12, kwh=1.0):
+    """1 kWh'lik bir işi eski saatten yeni saate kaydırmanın kazancı (ortalama saatlik değerlerle).
+    CO2: g = kWh x (yoğunluk farkı g/kWh). TL: PTF farkı (TL/MWh) / 1000 x kWh.
+    Varsayım: PTF toptan piyasa fiyatıdır; tek zamanlı tarifedeki hane faturası saate göre değişmez.
+    Cihazın kWh'i arayüzde kullanıcı seçimiyle çarpılır (ör. çamaşır makinesi döngüsü)."""
+    co2 = saatlik["co2"]
+    sonuc = {"kwh": kwh, "eski_saat": eski, "yeni_saat": yeni,
+             "co2_g": round(kwh * (co2[eski] - co2[yeni]), 1)}
+    if "fiyat" in saatlik:
+        sonuc["ptf_tl"] = round(kwh * (saatlik["fiyat"][eski] - saatlik["fiyat"][yeni]) / 1000, 3)
+    return sonuc
+
+
 def calistir(yol):
     df = gostergeler(oku(yol))
     saatlik = grafikler(df)
@@ -117,6 +139,8 @@ def calistir(yol):
     yarin = son_gun + pd.Timedelta(days=1)
     tahmin = tahmin_et(df["co2"], yarin)
     dogrulama = dogrula(df["co2"])
+    dogrulama_yil = dogrula(df["co2"], 365)
+    etki = etki_hesabi(saatlik)
 
     veri = {
         "kaynak_dosya": Path(yol).name,
@@ -140,12 +164,16 @@ def calistir(yol):
             "yesil_saatler": yesil_saatler(tahmin),
         },
         "dogrulama": dogrulama,
+        "dogrulama_son_365_gun": dogrulama_yil,
+        "etki_1_kwh": etki,
     }
     JSON.parent.mkdir(parents=True, exist_ok=True)
     JSON.write_text(json.dumps(veri, ensure_ascii=False, indent=1), encoding="utf-8")
 
     print(f"\nOrtalama en yeşil saatler: {veri['ortalama_yesil_saatler']}")
     print(f"Doğrulama ({dogrulama['test_gun_sayisi']} gün): model {dogrulama['model']}  |  dünkü-saat kıyası {dogrulama['baseline']}")
+    print(f"Doğrulama (son {dogrulama_yil['test_gun_sayisi']} gün): model {dogrulama_yil['model']}  |  kıyas {dogrulama_yil['baseline']}")
+    print(f"Etki (1 kWh, {etki['eski_saat']}.00 -> {etki['yeni_saat']}.00): {etki['co2_g']} g CO2, {etki['ptf_tl']} TL (PTF)")
     print(f"Yazıldı: {CIKTI / 'grafik1_saatlik_kaynak.png'}, {CIKTI / 'grafik2_saatlik_co2.png'}, {JSON}")
     return veri
 
