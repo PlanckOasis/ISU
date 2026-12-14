@@ -147,4 +147,12 @@
 - **Doğrulama / değişiklik:** İlk denemede modeller boş cevap döndü; sebep düşünme modunun token harcamasıydı, `thinking: false` ile düzeldi. Doğruluk: "8–17 okuldayım, 23'ten sonra uyuyorum" iki modelde de doğru aralıklara çevrildi.
 - **Commit:** `7e9b463`
 
+### R18 · 14.12 12.45 · Faz 2a
+- **Amaç:** Google (Gemini) API anahtarıyla kullanılabilen modelleri görmek ve model sırasına katmak.
+- **Prompt (anahtar gizlendi):**
+  > promt book dada bu promtlerımı ekleyerek ilerliyorsun değil mi? AQ.…(gizlendi) bu da google api ı bunda hangi modeller kullanılabiliyor? buna da bak
+- **Çıktı özeti:** Anahtar `.env`'e yazıldı. Model listesi alındı, 8 metin modeli aynı görevle denendi. Sıra iki sağlayıcı karışık: gemini-3.5-flash-lite → nemotron-super → gemini-3.1-flash-lite → minimax-flash → gemini-4-hydrogen → kural tabanlı.
+- **Doğrulama / değişiklik:** Ölçülen süre ve JSON geçerliliği; 503 ve 404 veren modeller elendi. Ücretsiz katman veri kullanımı ve yaş şartı not edildi.
+- **Commit:** `5b93b6a`
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
