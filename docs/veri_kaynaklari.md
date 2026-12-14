@@ -149,3 +149,9 @@ Sayfaları açılıp özeti okundu; yalnızca metin ve atıf için kullanılır,
 ## Görsel kaynak
 
 [Takver, Panorama: Pencader wind farm, Wales](https://commons.wikimedia.org/wiki/File:Panorama-_Pencader_wind_farm,_Wales.jpg), 1 Ekim 2015. Wikimedia Commons üzerinden 14.12.2026 tarihinde alındı. [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). Temsili Galler fotoğrafı, Türkiye verisiyle coğrafi bağı yoktur. Boyutlandırma ve WebP dönüşümü uygulandı. CSS görünür alanı ve tonları ayarlar. Fotoğrafın bu sürümü de CC BY-SA 2.0 lisanslıdır.
+
+## Karbon piyasası (sunum, Politika & Teşvik slaytı · 14.12.2026)
+- AB ETS fiyatı: Kasım–Aralık 2026'da yaklaşık 87–90 €/t CO₂e (S&P Global Platts haberlerine göre Aralık-26 EUA 6.11.2026'da 86,69 €/t; ABN AMRO Carbon Market Watch ~90 €/t): https://www.abnamro.com/research/en/our-research/carbon-market-watch-carbon-prices-climb-as-policy-reforms-take-shape · 2025 ortalaması 74 €/t (ESMA Carbon Markets Report 2026): https://www.esma.europa.eu/sites/default/files/2026-07/ESMA50-481369926-34622_Carbon_markets_report_2026.pdf · Fiyat 14.12.2026'da web aramasıyla alındı, birincil borsa verisi (ICE) kontrol edilmedi.
+- Türkiye ETS: 7552 sayılı İklim Kanunu (02.07.2025), ETS Yönetmeliği (27.08.2026), pilot dönem 2026–2027, pilotta tahsisatlar ücretsiz: https://ember-energy.org/app/uploads/2026/08/Turkiye-Emisyon-Ticaret-Sistemi-ne-getiriyor.pdf
+- Hesap: 52,3 g/kWh (data.json `etki_1_kwh`) × 365 gün = 19,1 kg/yıl hane başı; × 1.000.000 hane = 19.090 t; × ~87 €/t ≈ 1,66 milyon €/yıl. Ölçeklendirme senaryodur, ölçüm değildir.
+

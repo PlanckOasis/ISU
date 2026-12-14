@@ -459,6 +459,14 @@
 - **Doğrulama / değişiklik:** Canlıda öğelerin konumu ölçüldü; üst üste binme yok, not kontrol çubuğunun üstünde.
 - **Commit:** bu kayıtla aynı commit
 
+### R56 · 14.12 16.40 · Faz 3
+- **Amaç:** Teşvik slaytını karbon piyasasına (AB ETS, Türkiye ETS) bağlamak.
+- **Prompt:**
+  > (ekran görüntüsü: 11. slayt "Kazan-kazan modeli: Yeşil Teşvik Primi") bu fikrin avrupa co2 bütçesi kredisi kapsamında co2 yayılımını azaltma durumunda belli bir ücret veriliyor buna da değinerek bu sayfadaki yazıları ynile
+- **Çıktı özeti:** Web aramasıyla AB ETS fiyatı (Kasım–Aralık 2026 ~87–90 €/t; 2025 ortalaması 74 €/t, ESMA) ve Türkiye ETS durumu (7552 sayılı İklim Kanunu, Yönetmelik 27.08.2026, pilot 2026–2027, pilotta ücretsiz tahsisat, piyasa EPİAŞ) bulundu. Kullanıcının "azaltınca ücret veriliyor" ifadesi doğru mekanizmaya çevrildi: AB ETS'de santraller saldıkları ton başına sertifika alıyor; azaltılan emisyonun karbon değeri var. Slayt: üst etiket "Karbon piyasası (AB ETS · Türkiye ETS)", giriş paragrafı, Kart 1 (sertifika ihtiyacı azalır), Kart 3 "İklim & karbon kazancı" (hane başı ~19 kg/yıl; 1 milyon hanede ~19 bin t ≈ ~1,7 milyon €/yıl) ve konuşmacı notu yenilendi. Kaynaklar ve hesap `docs/veri_kaynaklari.md`'ye eklendi.
+- **Doğrulama / değişiklik:** 52,3 g × 365 × 10⁶ hane × 87 €/t = 1,66 milyon € hesaplandı; canlıda kart taşması yok. Fiyat birincil borsa verisinden (ICE) kontrol edilmedi, dosyada yazılı.
+- **Commit:** bu kayıtla aynı commit
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
 
 ### R32 · 14.12 · Faz 3 · ★ Yerel geliştirme
