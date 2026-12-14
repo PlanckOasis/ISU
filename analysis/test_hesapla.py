@@ -1,0 +1,66 @@
+"""Kendi kendini sınayan test. Burada üretilen tablolar SENTETİK test verisidir, ölçüm değildir.
+Çalıştırma: python analysis/test_hesapla.py
+"""
+import tempfile
+from pathlib import Path
+
+import pandas as pd
+
+from hesapla import FAKTOR, dogrula, gostergeler, tahmin_et, yesil_saatler
+from temizle import oku, sutun_esle
+
+
+def test_sutun_esleme():
+    tr = sutun_esle(["Tarih", "Saat", "Doğal Gaz", "Rüzgar", "Güneş", "Linyit", "İthal Kömür", "Barajlı",
+                     "Akarsu", "Biyokütle", "Toplam (MWh)", "Uluslararası", "PTF (TL/MWh)", "Tüketim Miktarı"])
+    assert tr["Doğal Gaz"] == "dogalgaz" and tr["Rüzgar"] == "ruzgar" and tr["Güneş"] == "gunes"
+    assert tr["Linyit"] == tr["İthal Kömür"] == "komur" and tr["Barajlı"] == tr["Akarsu"] == "hidro"
+    assert tr["Biyokütle"] == "biyokutle" and tr["PTF (TL/MWh)"] == "fiyat"
+    assert "Toplam (MWh)" not in tr and "Uluslararası" not in tr and "Tarih" not in tr and "Saat" not in tr
+    iso = "Date_Time,Wind\n2023-01-05 00:00,1\n2023-01-05 01:00,1\n"
+    with tempfile.TemporaryDirectory() as d:
+        yol = Path(d) / "iso.csv"
+        yol.write_text(iso, encoding="utf-8")
+        assert oku(yol).index[0] == pd.Timestamp("2023-01-05 00:00"), "ISO tarih gün/ay karıştı"
+    en = sutun_esle(["Date_Time", "Natural Gas", "Wind", "Solar", "Lignite", "Biogas", "Dam", "Fuel Oil"])
+    assert en["Biogas"] == "biyokutle" and en["Natural Gas"] == "dogalgaz" and en["Fuel Oil"] == "petrol"
+
+
+def test_turkce_csv_okuma():
+    metin = "Tarih;Saat;Doğal Gaz;Rüzgar;Toplam\n01.01.2023;00:00;1.000,5;500,5;1.501\n01.01.2023;01:00;800;700;1500\n"
+    with tempfile.TemporaryDirectory() as d:
+        yol = Path(d) / "ornek.csv"
+        yol.write_text(metin, encoding="utf-8")
+        df = oku(yol)
+    assert list(df.index.hour) == [0, 1]
+    assert df.loc["2023-01-01 00:00", "dogalgaz"] == 1000.5 and df.loc["2023-01-01 00:00", "ruzgar"] == 500.5
+
+
+def test_co2_formulu():
+    df = pd.DataFrame({"komur": [50.0], "ruzgar": [50.0]}, index=pd.to_datetime(["2023-01-01 00:00"]))
+    g = gostergeler(df)
+    assert abs(g["co2"].iloc[0] - (FAKTOR["komur"] + FAKTOR["ruzgar"]) / 2) < 1e-9
+    assert g["yesil_oran"].iloc[0] == 0.5
+
+
+def sentetik_seri(gun=70):
+    """Her gün aynı şekil: gece ve öğlen düşük, akşam yüksek CO2. Haftalara göre hafif kayma."""
+    idx = pd.date_range("2023-01-01", periods=gun * 24, freq="h")
+    profil = [300] * 6 + [400] * 5 + [250, 240, 260] + [400] * 3 + [600] * 5 + [350, 320]
+    return pd.Series([profil[t.hour] + (t.day_of_year // 7) for t in idx], index=idx)
+
+
+def test_tahmin_ve_dogrulama():
+    co2 = sentetik_seri()
+    t = tahmin_et(co2, "2023-03-01")
+    assert len(t) == 24 and yesil_saatler(t) == [0, 11, 12, 13]
+    oz = dogrula(co2)
+    assert oz["test_gun_sayisi"] == 28
+    assert oz["model"]["yesil_saat_isabeti"] == 1.0 and oz["baseline"]["mae_g_kwh"] < 1
+
+
+if __name__ == "__main__":
+    for ad, f in list(globals().items()):
+        if ad.startswith("test_"):
+            f()
+            print("geçti:", ad)
