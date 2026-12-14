@@ -80,7 +80,7 @@ def tablo(kayitlar, esleme):
 
 def indir(bas, bit):
     tgt = bilet()
-    parcalar = []
+    parcalar, gunes_gunluk = [], []
     for a, b in aylar(bas, bit):
         gz = tablo(cek(tgt, "v1/generation/data/realtime-generation", a, b), GERCEK_ZAMANLI)
         ls = tablo(cek(tgt, "v1/renewables/data/unlicensed-generation-amount", a, b), LISANSSIZ)
@@ -89,8 +89,17 @@ def indir(bas, bit):
         ay = gz.add(ls, fill_value=0).join(fiyat)
         print(f"{a} - {b}: {len(ay)} saat (lisanssız güneş eklendi: {ls.get('gunes', pd.Series()).sum():,.0f} MWh)")
         parcalar.append(ay)
+        if "gunes" in ls:
+            gunes_gunluk.append(ls["gunes"].resample("D").sum())
     df = pd.concat(parcalar).sort_index()
     df.index.name = "zaman"
+    # Lisanssız üretim birkaç hafta gecikmeli yayınlanır. Yayınlanmamış günlerde güneş yok gibi görünür,
+    # bu yüzden veri, lisanssız güneşin olduğu son günde kesilir.
+    gunluk = pd.concat(gunes_gunluk)
+    son_gun = gunluk[gunluk > 0].index.max()
+    df = df[: son_gun + pd.Timedelta(hours=23)]
+    bit = son_gun.date()
+    print(f"Lisanssız verinin son günü: {bit}; veri burada kesildi.")
     yol = KOK / "data" / "ham" / f"epias_{bas}_{bit}.csv"
     yol.parent.mkdir(parents=True, exist_ok=True)
     df.round(2).to_csv(yol)
