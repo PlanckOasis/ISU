@@ -342,3 +342,99 @@
   > Tamam, en kötü jürilerin kabul edeceği şekilde, sahte çıkmayacak şekilde düzenlemeni isterim. Benim de şu an yavaş yavaş kaybetmemek için her 20 promptumda bir prompt book'u günceller misin? Yeni attığım promptlarla yani şu an prompt'a yüklediğim tüm promptları yükle, sonra da bundan sonraki her 20 ve katlarında yükle ve o promptun sonucunda da bir kez yükledim diyebilirsin.
 - **Çıktı özeti:** Bu dosya ve `prompt_book/` yapısı oluşturuldu; promptlar sohbet kaydından birebir aktarıldı.
 - **Doğrulama / değişiklik:** Prompt metinleri sohbet kaydından kopyalandı (yazım hataları dahil, düzeltilmedi). Kişisel veri gizlendi ve işaretlendi.
+
+### E42 · 14.12 11.35 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Koordinatörün söylediği iki biçim kuralını anlamak ve promptlarda sentetiklik sorunu olup olmadığını denetletmek.
+- **Prompt:**
+  > "sivil hava standartlarına göre açıklayıcı net olsun" Koordinatörümüz bu şekilde bir cümle söyledi. Tam olarak ne için söylediğini unuttum ama çok önemli bir püf nokta olarak söyledi bunu. Ayrıca diğer noktada her zaman prompt okumuzun ATS'ye uygun olmasını söyledi. Sen de şu an bir ATS testi olarak gözden geçirirsen benim promptlarımda sentetiklik oluşturacak herhangi bir problem görüyor musun?
+- **Çıktı özeti:** YZ önce bu cümleyi kendisinin söylemediğini ve "ATS"yi tanımadığını yazdı. Denetimde Emir'in promptlarında sorun bulunmadı; sorun YZ'nin kendi kaydındaydı: 17 kaydın çıktı özeti gerçek yanıtlara bakılmadan yazılmıştı. Bunlar düzeltildi, kanıtsız 3 doğrulama satırı "Yok" yapıldı. "Sivil hava standardı" için ASD-STE100 tahmini verildi, emin olunmadığı belirtildi.
+- **Doğrulama / değişiklik:** Çıktı özetleri sohbet kaydındaki gerçek yanıtlarla karşılaştırıldı (commit `a5274c3`). ASD-STE100 ve "ATS" yorumu doğrulanmadı.
+
+### E43 · 14.12 11.38 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Promptlarda ya da YZ çıktılarında sentetik görünecek bir şey olup olmadığını sormak.
+- **Prompt:**
+  > Şundan bahsediyorum, yani bize dediği şey, promptbook yapay zeka testi standartlarında, yapay zeka testi formatında olsun, yani teste uygun olsun. Diğer sivil havacılık standartı olayı da sanırım proje genelinde kullanman gereken bir şey. Yani proje genelinde sivil havacılık standartı uygun olarak açıklayıcı ve net ol proje boyunca. Ayrıca şunu soracaktım. Az önce sen benim prompt'umu güzel anlayamadın. Ben şunu diyorum. Prompt'umda zaten dürüstlük çok önemli bizim için. Kesinlikle yanlış bir prompt versen de bunu değiştiremeyiz. Prompt tamamen dürüst olmalı. Benim prompt'umda da şu an sentetik bulunmasına sebep olacak bir prompt var mı? Ya da bir çıktı var mı?
+- **Çıktı özeti:** Metin yanıt: promptlarda sentetik bir şey yok. Üç not: YZ'nin atık sınıf tahmini ve düzeltmesi kayıtta kalmalı; arkadaşın yapıştırılan promptu etiketli olmalı; puan karşılaştırması (4,0 / 3,4) YZ tahminidir. Kural: eski kayıtlar değişmez, hata olursa yeni düzeltme kaydı eklenir.
+- **Doğrulama / değişiklik:** Bu güncellemede E32'nin "takım arkadaşının promptunun kopyası" diye etiketli olduğu kontrol edildi.
+
+### E44 ★ · 14.12 11.40 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** PROJE.md'nin projeyi doğru anlatıp anlatmadığını kontrol ettirmek.
+- **Prompt:**
+  > Ayrıca arkadaşlarım şunu söyledi ki, proje hakkında geliştirdiğimiz proje MD dosyası projeyi biraz yanlış mı anlatıyor? Lütfen doğrulamasını sağlar mısın?
+- **Çıktı özeti:** PROJE.md'de 4 fark bulundu: "elektrik para gibi" benzetmesi TL tasarrufu olarak yazılmış; sabah/öğlen ifadesi dosya içinde tutarsız; ev bazlı veri bilerek yok (kişisel veri); puan sistemi tek satır. YZ'nin kendi eklediği iki konu (yarın tahmini, okul yönetimi) ayrıca belirtildi. Dosya değiştirilmedi, Emir'in onayı istendi.
+- **Doğrulama / değişiklik:** PROJE.md, Emir'in ve arkadaşının sohbetteki anlatımları ve `analysis/hesapla.py` okunup karşılaştırıldı.
+
+### E45 · 14.12 11.43 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** YZ'ye belge yazdırmanın sentetik testinde sorun olup olmadığını sormak; API anahtarı durumunu bildirmek.
+- **Prompt:**
+  > Aslında bütçemizi çok bozmadığı sürece API anahtarlarına iyi bakıyoruz ama zaten şu an sanırım Eren abi bir tane ücretsiz API anahtarı aldı. Nvidia Nvidia'dan bu modelden. Onun dışında senin soruna başka ne cevap verebilirim? Arkadaşım şu an sıkıntı görmedi sanırım. Onun dışında da şunu soracaktım ben. Hani artık ben sentetik testine birazcık takıldım. Kafam orada kaldı. O yüzden soruyorum. Mesela benim bu proje MD'yi sana yazdırmam. Zaten MD'yi ben yazamam da. Böyle şeyleri sana yaptırmam. Herhangi sentetik testine sıkıntı yaratıyor mu?
+- **Çıktı özeti:** Metin yanıt: beyan edildiği için sorun değil; takım PROJE.md'yi anlayıp açıklayabilmeli (şartname 8.1). API anahtarı `.env`'de durmalı, repoya girmemeli; YZ asistanı ek özellik olmalı.
+- **Doğrulama / değişiklik:** Yok
+
+### E46 · 14.12 11.44 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** YZ Kullanım Beyanı'nın ne olduğunu öğrenmek.
+- **Prompt:**
+  > Sorun mu? Şeyi soracaktım. Ne var? Tamam. Zaten biraz da hackathon temasındayız. Beyan olayını açıklar mısın? Beyan'da ne anlatmaya çalışıyorsun? Beyan dediği şeyi bilmiyorum.
+- **Çıktı özeti:** Metin yanıt: beyan, hangi YZ araçlarının hangi işte kullanıldığını özetleyen teslim belgesidir; Prompt Book tek tek promptların kaydıdır, ikisi tutarlı olmalı.
+- **Doğrulama / değişiklik:** Yok
+
+### E47 ★ · 14.12 11.45 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti; iş ayrı bir Claude oturumunda web aramasıyla yapıldı
+- **Amaç:** Fikri internet araştırmasıyla derinleştirmek ve sonraki aşamayı öğrenmek.
+- **Prompt:**
+  > Tamamdır. O zaman şunu sorayım. Daha fazla internette araştırma yapan potansiyelimizi daha fazla detaylandırarak fikrimizi nasıl geliştirebiliriz? İlk durum bu. Sonra eğer fikrimizi geliştireceksek önümüzde ne aşama var? Ya da işte önümüzdeki aşama fikri geliştirmek. Elle yazdım.
+- **Çıktı özeti:** `arastirma_yesil_saat.md` (proje dosyası, repoda değil). Üç geliştirme önerildi: "ucuz mu yeşil mi?" grafiği, "ne zaman çalıştırayım?" önerisi, şeffaf tahmin ve hata göstergesi. Türkiye'ye özel benzer uygulama bulunamadığı, oyunlaştırma kanıtı ve güncel TL tarifesi bulunamadığı yazıldı.
+- **Doğrulama / değişiklik:** Yanıtta doğrulanmayan noktalar "doğrulanmadı" ve "hipotez" diye ayrıldı. Takımın ayrıca kontrolü: Yok.
+
+### E48 ★ · 14.12 11.50 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Jüriye göre zayıf kalan yerleri ve teknik yönü değerlendirtmek.
+- **Prompt:**
+  > Şu anki fikrin derinleştirilmiş hali için konuşuyorum. Jürilerin fikir hakkındaki puanlamalarını düşündüğünde ve jürilerin özelliklerini göz önünde bulundurduklarında bizim zayıfta kalan kısımlarımız nereler? Buralara biraz daha basmamız gerekiyor ve hackathon'da olduğumuzu unutmayarak bence open router'lara, API key'lerini ya da e-devlet araştırmalarını, enerji veri setlerini, yapay zeka modellerini bunlara biraz daha fazla yüklenmemiz gerekiyor. Şu an nasıl bir yolda ilerleyelim? Önce bir değerlendirme yap. Eğer soyut kısımlarda bir problem kalmamaya başladıysa somut olarak open router'ları vesaire bak.
+- **Çıktı özeti:** Metin yanıt: 6 zayıf nokta (veri erişimi, etki sayısı, MAE doğrulaması, veri güncelleme, davranış kanıtı, maliyet-fayda). OpenRouter/NVIDIA anahtarı çekirdeğe konmasın; e-Devlet kişisel veri nedeniyle kullanılmasın; model scikit-learn + basit kıyas.
+- **Doğrulama / değişiklik:** Yok. Ember ve ENTSO-E kaynaklarının doğrulanmadığı yanıtta belirtildi.
+
+### E49 ★ · 14.12 11.54 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti; iş ayrı bir Claude oturumunda web aramasıyla yapıldı
+- **Amaç:** Teknik ayrıntıyı yatırımcıya anlatır gibi, kaynak ve varsayımları ayırarak almak.
+- **Prompt:**
+  > O zaman bana şu şekilde bir anlatım yapabilir misin? İnternetten girip birazcık araştırma yap ve sonra bu fikri ben bir girişimciyim, sen de bu fikrin sahibisin ve ben teknik kısımlarla ilgileniyorum. Modellerle, veri setleriyle, hangi yerden hangi veriyi topladığımızı, Türk insanların alışkanlıklarına nereden baktığımızı, varsayımlarla mı ilerlediğimizi yoksa nesnel mi olduğumuzla ilgileniyorum. Ona göre yatırım yapacağım projelerimizi. Bana bu şekilde ben bir yatırımcıymışım edasıyla anlatır mısın? Teknik detayları. Ben diyorum ki tamam sizin yaptığınız ben sosyal sorumluluk projesine ilgilenmiyorum dedim ve siz ne yapıyorsunuz? Hangi API? Ne? Bundan istiyorum ben.
+- **Çıktı özeti:** `yatirimci_anlatimi.md` (proje dosyası, repoda değil): EPİAŞ Şeffaflık v2 API erişimi, CO₂ yoğunluğu hesabı, TÜİK hane enerji payları, nesnel/varsayım ayrımı, 10 teknik soru. Her satır [K] kaynaklı, [DD] doğrulanmadı, [V] varsayım diye etiketli.
+- **Doğrulama / değişiklik:** Yanıtta EPİAŞ lisans şartı, güncel TL birim fiyatı ve emisyon faktörü kaynağının doğrulanmadığı belirtildi. Takım kontrolü: Yok.
+
+### E50 · 14.12 11.59 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Teknik anlatımı 3 cümleye indirmek.
+- **Prompt:**
+  > Bir girişimci bu kadar uzun süre seni dinlemez. 3 saniye, 3 cümlede bana teknik kısmı anlatır mısın?
+- **Çıktı özeti:** Metin yanıt: 3 cümlelik teknik özet (EPİAŞ verisi, emisyon faktörü, basit tahmin + MAE, günlük güncellenen JSON ile statik site).
+- **Doğrulama / değişiklik:** Yok
+
+### E51 · 14.12 11.59 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Faz 1 teslimi için eksikleri öğrenmek.
+- **Prompt:**
+  > Faz 1'i tam bize anlamadık da faz 1 bitiyor dediler bize. Şu an yapmamız gereken bir şey var mı?
+- **Çıktı özeti:** Metin yanıt: Faz 1 için problem cümlesi, hedef kullanıcı, 4 kullanıcı hikâyesi, veri seti ve Prompt Book v1 taslakları verildi.
+- **Doğrulama / değişiklik:** Yok
+
+### E52 ★ · 14.12 12.02 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Ekip arkadaşının promptundaki fikirlerden yararlanmak.
+- **Prompt:**
+  > [Ekip arkadaşının (Yağız Eren) kendi YZ'sine verdiği promptun kopyası, bağlam için yapıştırıldı; Emir'in promptu değildir. Konu: 3 ana başlık (evin tüketimi ile bölgedeki üretim karışımını karşılaştırmak, kaynakların verimli olduğu saatleri gösteren öneri sayfası, NVIDIA NIM API'ye bağlı YZ planlayıcı), Oracle sunucusunda yayın.] … Bu da Eren abinin kendi yapay zekalarına verdiği bir prompt ve iyi anladı olayı. Sen de bu prompttan çıkarabileceğin, kapabileceğin püf noktalar varsa kapabilir misin lütfen?
+- **Çıktı özeti:** Metin yanıt: 6 nokta çıkarıldı (3 başlık, hava tahmini verisi, sunucu + statik site, anahtarın yalnız sunucuda durması ve yedek plan, ev ölçümünün kişisel veri olması, modele kişisel veri gitmemesi).
+- **Doğrulama / değişiklik:** Model adları ("2002", "5.3 flash") ve "MyRouter" uygulaması doğrulanamadı; yanıtta bu açıkça yazıldı. Arkadaşın promptu kendi Prompt Book dosyasına yazılmalı.
+
+### E53 · 14.12 12.05 · Faz 2a
+- **Araç:** Claude (Anthropic), proje sohbeti
+- **Amaç:** Prompt Book'u güncelletmek.
+- **Prompt:**
+  > Bunu araya giriyorum, lütfen aklındaki sözcükleri unutma. Promptları günceller misin? Attığım yayınlarda ekler misin?
+- **Çıktı özeti:** E42–E53 kayıtları bu dosyaya eklendi; içindekiler sayısı ve YZ Kullanım Beyanı güncellendi.
+- **Doğrulama / değişiklik:** Prompt metinleri proje sohbeti kaydından birebir kopyalandı. Çıktı özetleri sohbetteki gerçek yanıtlardan kısaltıldı.

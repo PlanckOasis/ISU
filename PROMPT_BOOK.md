@@ -9,7 +9,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 
 | Üye | Dosya | Kayıt | ★ Önemli |
 |---|---|---|---|
-| Emir | [prompt_book/emir.md](prompt_book/emir.md) | 41 | 13 |
+| Emir | [prompt_book/emir.md](prompt_book/emir.md) | 53 | 18 |
 | Enes | [prompt_book/enes.md](prompt_book/enes.md) | 3 | 2 |
 | Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 14 | 8 |
 | Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 0 | 0 |
@@ -24,6 +24,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 |---|---|---|
 | Claude (Claude Code) | Faz 1, Faz 2a | Şartname, kılavuz ve organizatör MCP'sini okuyup takım için bağlam dosyası (`HACKATHON_BAGLAM.md`) ve proje bağlamı (`PROJE.md`) hazırlama |
 | Claude Code (Anthropic, Claude Opus 5.5) | Faz 1, Faz 2a | Repo düzeni ve git kuralları, şartname okuma, fikrin belgelenmesi, Python analiz kodu (`analysis/`) ve testlerinin yazılması |
+| Claude (Anthropic), web araması | Faz 2a | Fikir araştırması (benzer ürünler, tarife, EPİAŞ API, TÜİK) ve yatırımcı anlatımı taslağı: `arastirma_yesil_saat.md`, `yatirimci_anlatimi.md` (proje dosyaları, repoda değil). Doğrulanmayan bilgiler dosyalarda etiketli |
 | | | |
 
 ## Ortak kayıtlar (repoya iş üreten promptlar)
