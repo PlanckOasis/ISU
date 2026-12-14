@@ -160,4 +160,4 @@ Kullanılan araçlar: **Claude Code, Claude, Antigravity, Codex**. Hangi aracın
 - [x] Kodda ve git geçmişinde gizli anahtar ya da `.env` yok
 - [x] `[DOLDURULACAK]` alanı kalmadı
 - [x] LICENSE eklendi
-- [ ] Demo videosu ya da ekran görüntüsü bağlantısı eklendi
+- [x] Demo videosu ya da ekran görüntüsü bağlantısı eklendi: [video/yesil_saat_tanitim.mp4](video/yesil_saat_tanitim.mp4); sunum: https://yesilsaat.citadel3d.com/sunum

@@ -325,6 +325,17 @@
 - **Doğrulama / değişiklik:** /sunum/, QR, PDF ve animasyonlu v2 200 döndü; KONUSMA_SEMASI.md 404; tarayıcıda ilk slayt açıldı.
 - **Commit:** bu kayıtla aynı commit
 
+### R40 · 14.12 16.10 · Faz 3
+- **Amaç:** Sunumda 16 slaytlık animasyonlu sürümü kullanmak; 5 slaytlık sürümü repodan çıkarmak; teslim durumunu kontrol etmek.
+- **Prompt:**
+  > hayır bizim 16 slaytlık sunumu kullan bu 5 sayfalık olmayacak biz sunumda web sitesine de girip oradan da göstereceğiz. eski sunum html ini citadel/sunum içine at bu 5 sayfalığı githubdan çıkar
+  > (ek) onu konuştuk
+  > (ek) böyle yapabilirsinin
+  > (ek) video sunum ve kodlar githubda hazır mu
+- **Çıktı özeti:** https://yesilsaat.citadel3d.com/sunum artık `docs/sunum/animasyonlu/v1` (16 slayt) sunuyor; QR dosyaları yanında. `docs/sunum/sunum.html` ve `Yesil_Saat_Sunum.pdf` repodan çıkarıldı (git geçmişinde duruyor). Şartnamedeki "en fazla 5 slayt PDF" kuralı kullanıcıya hatırlatıldı; kullanıcı takımca konuşulduğunu söyledi, HACKATHON_BAGLAM satırına karar olarak yazıldı. AGENTS.md ve konuşma şemasındaki dosya yolları güncellendi. Video GitHub'da bulundu (`video/yesil_saat_tanitim.mp4`), README kontrol kutusu işaretlendi.
+- **Doğrulama / değişiklik:** /sunum/, sunum.js, gsap ve QR 200; eski /sunum/sunum.html 404; tarayıcıda ilk slayt açıldı, konsol hatası yok.
+- **Commit:** bu kayıtla aynı commit
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
 
 ### R32 · 14.12 · Faz 3 · ★ Yerel geliştirme

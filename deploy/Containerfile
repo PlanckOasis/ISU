@@ -3,9 +3,9 @@
 FROM docker.io/library/node:22-alpine
 RUN apk add --no-cache caddy tini
 COPY web/dist /srv
-# Sunum: /sunum adresinde (konuşma notları .md yayınlanmaz)
-COPY docs/sunum /srv/sunum
-RUN rm -f /srv/sunum/*.md && cp /srv/sunum/sunum.html /srv/sunum/index.html
+# Sunum: 16 slaytlık animasyonlu sürüm /sunum adresinde
+COPY docs/sunum/animasyonlu/v1 /srv/sunum
+COPY docs/sunum/qr_site.png docs/sunum/qr_site.svg /srv/sunum/
 COPY server /app
 COPY deploy/Caddyfile /etc/caddy/Caddyfile
 ENV XDG_DATA_HOME=/data XDG_CONFIG_HOME=/data/config CIHAZ_DOSYA=/srv/cihazlar.json

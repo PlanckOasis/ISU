@@ -1,6 +1,6 @@
 # Yeşil Saat · Konuşma Şeması (~5 dk)
 
-Kaynak: `sunum.html` ve `docs/SUNUM_STRATEJISI.md`. Sayıların hepsi bu iki dosyadan alındı.
+Kaynak: 5 slaytlık eski `sunum.html` (repodan çıkarıldı; sunumda artık 16 slaytlık `animasyonlu/v1` kullanılıyor) ve `docs/SUNUM_STRATEJISI.md`.
 
 | # | Slayt | Konuşmacı | Süre |
 |---|---|---|---|

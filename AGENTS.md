@@ -22,7 +22,7 @@ Yeni bir belge ya da betik açmadan önce aşağıdaki tabloya bak ve repoda ara
 | Veri Kaynakları Listesi (teslim edilir) | `docs/veri_kaynaklari.md` |
 | Resmî şartname ve organizatör kılavuzu | `docs/sartname/`, `docs/KILAVUZ.md` (**değiştirilmez**, kaynak belge) |
 | Sunum stratejisi ve konuşma metni | `docs/SUNUM_STRATEJISI.md` |
-| Sunum slaytları (≤5 slayt teslim PDF'i ve HTML kaynağı) | `docs/sunum/Yesil_Saat_Sunum.pdf`, `docs/sunum/sunum.html` |
+| Sunum (16 slaytlık animasyonlu HTML, sitede /sunum) | `docs/sunum/animasyonlu/v1/` |
 | Demo videosu (≤60 sn, isteğe bağlı teslim) | `video/yesil_saat_tanitim.mp4` |
 | Python analizi ve TypeScript arayüzü | `HACKATHON_BAGLAM.md` §5'teki klasör yapısı |
 
