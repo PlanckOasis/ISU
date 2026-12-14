@@ -16,7 +16,8 @@ Yeni bir belge ya da betik açmadan önce aşağıdaki tabloya bak ve repoda ara
 | Proje fikri ve teknik kararlar: veri planı, hesap mantığı, doğrulama, mimari, açık sorular | `PROJE.md` (README'deki kısa alanlar buradan özetlenir) |
 | Ajan ve geliştirme kuralları | `AGENTS.md` (tam metin). `CLAUDE.md` bunu içe aktarır ve yalnızca git geçmişi kurallarının kısa özetini taşır. |
 | Aday veri kaynakları araştırması (lokasyon, EPİAŞ, hava, emisyon; kullanılanlar `docs/veri_kaynaklari.md`'ye geçer) | `veriler.md` |
-| Önemli promptlar ve YZ Kullanım Beyanı (teslim edilir) | `PROMPT_BOOK.md` |
+| Önemli promptlar ve YZ Kullanım Beyanı (teslim edilir) | `PROMPT_BOOK.md` (içindekiler + ortak kayıtlar) |
+| Kişi bazlı ham prompt kaydı (her üye kendi dosyasına, birebir) | `prompt_book/<isim>.md` |
 | Veri Kaynakları Listesi (teslim edilir) | `docs/veri_kaynaklari.md` |
 | Resmî şartname ve organizatör kılavuzu | `docs/sartname/`, `docs/KILAVUZ.md` (**değiştirilmez**, kaynak belge) |
 | Python analizi ve TypeScript arayüzü | `HACKATHON_BAGLAM.md` §5'teki klasör yapısı |

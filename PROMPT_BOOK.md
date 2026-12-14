@@ -3,6 +3,21 @@
 Şartname 8.2 (a, b): en az **5 önemli prompt**; her kayıtta araç, amaç, prompt metni, çıktı özeti ve çıktının nasıl doğrulandığı / neden değiştirildiği. Beyan edilmeyen YZ kullanımı akademik dürüstlük ihlalidir.
 Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden doğrulayabilir.
 
+## İçindekiler: kim, hangi YZ ile ne konuştu
+
+Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebir** durur. İsme tıklayın.
+
+| Üye | Dosya | Kayıt | ★ Önemli |
+|---|---|---|---|
+| Emir | [prompt_book/emir.md](prompt_book/emir.md) | 41 | 13 |
+| Enes | [prompt_book/enes.md](prompt_book/enes.md) | 0 | 0 |
+| Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 0 | 0 |
+| Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 0 | 0 |
+
+- Emir'in 13 Aralık kayıtları (E01–E09) **açılış öncesi hazırlıktır**: MCP kurulumu, şartname okuma, takım tanıtımı. Kod, tasarım veya sunum üretilmedi.
+- Aşağıdaki **Ortak kayıtlar** (P0, P1…) repoya iş üreten önemli promptlardır ve commit kodlarıyla eşleşir. Kişi dosyalarında karşılığı vardır (ör. P0 = Emir E18, P0b = Emir E33).
+- Sayılar her güncellemede elle yenilenir.
+
 ## YZ Kullanım Beyanı
 
 | Araç (model) | Hangi faz | Ne için kullanıldı |
@@ -10,7 +25,7 @@ Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden 
 | Claude (Claude Code) | Faz 1, Faz 2a | Şartname, kılavuz ve organizatör MCP'sini okuyup takım için bağlam dosyası (`HACKATHON_BAGLAM.md`) ve proje bağlamı (`PROJE.md`) hazırlama |
 | | | |
 
-## Prompt kayıtları
+## Ortak kayıtlar (repoya iş üreten promptlar)
 
 <!-- Yeni kaydı bu şablonu kopyalayarak en alta ekle. -->
 
