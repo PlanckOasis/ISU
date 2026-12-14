@@ -365,7 +365,6 @@ dialog h2 { font-size:34px } dialog form {float:right} dialog::backdrop {backgro
 .lejant span:before { content:"";width:12px;height:12px;background:var(--yesil);border-radius:50% }
 .lejant span:nth-child(2):before { background:var(--kehribar) }
 .lejant span:last-child:before { background:var(--kizil) }
-.ufuk { position:absolute;bottom:0;left:0;width:100%;height:min(21vh,16vw);z-index:-1;pointer-events:none }
 .ekran.hero::before { background:var(--grain);mask-image:none;mix-blend-mode:multiply }
 .etki h2 { margin-bottom:6vh }
 .etki .bulgu { font-size:20px;line-height:1.75 }
@@ -394,7 +393,6 @@ dialog h2 { font-size:34px } dialog form {float:right} dialog::backdrop {backgro
   .kadran {width:min(86vw,430px)}
   .mod button {font-size:14px;padding:6px 16px}
   .lejant {gap:15px}.lejant span{font-size:13px}
-  .ufuk {width:690px;height:105px}
 }
 @media(max-width:640px){
   .ekran .ic,.iki-sutun>*,.pl-kur,.pl-blok {min-width:0}
@@ -415,7 +413,6 @@ dialog h2 { font-size:34px } dialog form {float:right} dialog::backdrop {backgro
   .hero .eylemler,.kaynak{margin-top:18px}
   .hero button.eylem,#etki{min-height:46px}
   .hero .buyuk {font-size:18px}
-  .hero .ufuk {height:18vh}
   .kadran {width:min(38vw,58vh)}
   .mod button {padding-block:5px}
   h2 {font-size:min(4vw,5.3vh)}
@@ -505,3 +502,70 @@ dialog h2 { font-size:34px } dialog form {float:right} dialog::backdrop {backgro
 
 @media(min-width:901px) and (max-height:650px){.ekran.sim .s-satir{padding-block:4px}}
 @media(min-width:851px) and (max-width:1120px){.ev .iki-sutun{align-items:start}}
+/* Baskı ızgarası ve gerçek fotoğraf katmanı */
+.ekran.hero,.ekran.ev,.ekran.pl {
+  background-color:var(--ana);
+  background-image:linear-gradient(#3151420c 1px,transparent 1px),linear-gradient(90deg,#3151420c 1px,transparent 1px),radial-gradient(ellipse at 45% 25%,#fffaf0ab,transparent 75%);
+  background-size:52px 52px,52px 52px,100% 100%;
+}
+.ekran.hero::before,.ekran.ev::before,.ekran.pl::before {
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23p)' opacity='.14' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply; mask-image:none;
+}
+.manzara {
+  position:absolute;inset:auto 0 0;height:min(34vh,24.55vw);z-index:-2;
+  background:url("/pencader.webp") center bottom / 100% auto no-repeat;
+  filter:saturate(.65) sepia(.2);mix-blend-mode:multiply;
+  mask-image:linear-gradient(transparent,#0003 18%,#000a 45%,#000 75%);
+}
+.ekran.hero {padding-block:3vh 18vh}
+.hero h1 {letter-spacing:-.032em;margin-bottom:32px}
+.zaman {display:block;position:relative;width:max-content;max-width:100%}
+.kalem {position:absolute;bottom:-.26em;left:0;width:100%;height:.32em;fill:none;stroke:#268777;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-1deg);opacity:.88}
+.hero .buyuk {font-weight:500}
+.hero .eylemler {margin-top:26px}
+#etki,.bilgi {background:#faf5e8bf}
+.hero .eylem {box-shadow:0 3px 0 #0b5149,0 9px 14px -8px #143a36a3,inset 0 1px 0 #94d7cda1}
+.kaynak {margin-top:24px}
+.saat-alani {gap:1.6vh}
+.kadran {
+  position:relative;isolation:isolate;width:min(36vw,56vh,520px);
+  border-radius:50%;background:linear-gradient(145deg,#fffff7,#f6efde 55%,#e6dcc9);
+  box-shadow:0 0 0 1px #82796669,0 4px 0 #d5cbb8,0 6px 0 #968b767d,0 26px 34px -12px #36270945,0 10px 15px -9px #261c0a42,inset 0 2px 2px #fffefa,inset 0 -2px 3px #a4a1945e;
+}
+.kadran::before {content:"";position:absolute;inset:22.4%;border-radius:50%;z-index:-1;box-shadow:0 7px 13px #40351b40,0 1px 2px #40351b4d}
+.kadran svg>circle {fill:#fbf6eb;stroke:#e6dece}
+.dilim {stroke-width:1.8px;stroke:#faf3e4;filter:drop-shadow(0 1.8px 0 #63584375)}
+.dilim[aria-pressed=true] {stroke:var(--yazi);filter:drop-shadow(0 2px 2px #352b1636)}
+.lejant {position:relative;margin-top:10px;padding:6px 16px;background:#f8f1e3e8;border-radius:30px}
+.mod {box-shadow:inset 0 2px 4px #44382217;background:#ede6d9}
+.mod button[aria-pressed=true] {box-shadow:0 2px 4px #1f2d2b3b}
+.ekran.ev .iki-sutun>div:last-child,.pl-sonuc {
+  background:#fcf8ed;border:1px solid #b9af9970;padding:clamp(16px,2vw,28px);border-radius:16px;
+  box-shadow:0 3px 0 #e6deca,0 17px 32px -17px #412f133d;
+}
+@media(min-width:851px) and (max-height:780px){
+  .ekran.hero{padding-block:2vh 16vh}
+  .hero h1{margin-bottom:23px}
+  .hero .eylemler,.kaynak{margin-top:17px}
+  .saat-alani {gap:1vh}
+  .lejant {padding-block:3px}
+  .kadran {width:min(35vw,55vh)}
+}
+@media(max-width:850px){
+  .ekran.hero{padding-block:22px 105px}
+  .zaman{margin-inline:auto}
+  .hero h1{margin-bottom:18px}
+  .hero .eylemler,.kaynak{margin-top:14px}
+  .kadran {width:min(83vw,414px)}
+  .saat-alani{gap:12px}
+  .lejant{margin-top:4px}
+  .manzara{height:154px;background-size:max(100%,630px) auto;background-position:24% bottom}
+  .ekran.ev .iki-sutun>div:last-child{padding:14px 10px}
+  .ev td,.ev th{padding:6px 2px}
+}
+
+@media(min-aspect-ratio:2/1) and (min-width:851px) {
+  .manzara {background-size:100% max(31vh,15vw);height:31vh}
+  .kaynak {background:#f8f1e3e8;padding:4px 10px;border-radius:20px;width:max-content}
+}

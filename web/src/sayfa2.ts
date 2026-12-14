@@ -7,27 +7,6 @@ import { hikayeHtml, hikayeKur } from "./hikaye";
 import { simHtml, simKur } from "./simulasyon";
 import { durum } from "./durum";
 
-// Ufuk ve tarla çizgileri sadece süs, veri ölçeği kadranda.
-function ufuk() {
-  const turbin = (x:number,y:number,b:number,a:number) => `
-    <g transform="translate(${x} ${y}) scale(${b})">
-      <path d="M-3 108L-1 0H1L3 108Z"/>
-      <circle r="4"/>
-      ${[a,a+120,a+240].map(r=>`<path transform="rotate(${r})" d="M-1 0L-3 -20Q-2 -41 0 -68Q2 -67 3 -19L1 0Z"/>`).join("")}
-    </g>`;
-  const surum = Array.from({length:36},(_,i)=>`
-    <path d="M-5 ${118+i*4} Q180 ${105+i*5} 430 ${195+i*2} T995 ${210+i*1.8} T1450 ${135+5*i}"/>
-    <path d="M-5 ${190+i*4} C350 ${247+i*4} 480 ${105+i*3} 780 ${194+i*2} S1170 ${254+i*4} 1450 ${112+i*5}"/>`).join("");
-  return `<svg class="ufuk" aria-hidden="true" viewBox="0 0 1440 260" preserveAspectRatio="none">
-    <g fill="#74968a">
-      ${turbin(120,48,.84,16)}${turbin(227,91,.54,-27)}${turbin(302,121,.34,21)}
-    </g>
-    <path fill="#d9dfcf" d="M0 112Q140 97 390 173T840 185T1440 122V260H0Z"/>
-    <path fill="#c2d3bf" d="M0 185C350 247 480 105 780 194S1170 254 1450 112V260H0Z"/>
-    <g fill="none" stroke="#517f72" stroke-width=".85" opacity=".76">${surum}</g>
-  </svg>`;
-}
-
 export function sayfaYesil(el: HTMLElement, v: Veri) {
   const y = v.yarin_tahmini, ys = new Set(y.yesil_saatler), ort = v.ortalama_saatlik;
   const aralik = (a: number[]) => `${sa(Math.min(...a))}–${sa(Math.max(...a) + 1)}`;
@@ -38,9 +17,12 @@ export function sayfaYesil(el: HTMLElement, v: Veri) {
   const satir = (ad: string, d: typeof d28) =>
     `<tr><td>${ad}</td><td class="m">${fmt(d.model.mae_g_kwh, 1)}</td><td class="m">${fmt(d.baseline.mae_g_kwh, 1)}</td><td class="m">%${fmt(d.model.yesil_saat_isabeti * 100)}</td><td class="m">%${fmt(d.baseline.yesil_saat_isabeti * 100)}</td></tr>`;
   el.innerHTML = `
-    <section class="ekran hero">${ufuk()}<div class="ic hero-ic">
+    <section class="ekran hero"><div class="manzara" aria-hidden="true"></div><div class="ic hero-ic">
       <div class="ana-metin">
-        <h1>En yeşil saatler<span id="aralik" aria-live="polite"></span></h1>
+        <h1>En yeşil saatler<span class="zaman"><span id="aralik" aria-live="polite"></span>
+          <svg class="kalem" viewBox="0 0 500 34" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M4 24Q192 -5 495 12Q292 3 65 30M55 22Q217 0 454 11"/>
+          </svg></span></h1>
         <p class="buyuk" id="aciklama"></p>
         <div class="eylemler">
           <button class="eylem" id="planla">Günümü planla</button>
