@@ -20,6 +20,7 @@ interface Veri {
     gunes_twh: number | null;
     ember_gunes_twh: number | null;
   } | null;
+  dogrulama_son_365_gun?: Veri["dogrulama"];
   yarin_tahmini: { tarih: string; co2: number[]; yesil_saatler: number[] } | null;
   dogrulama: {
     test_gun_sayisi: number;
@@ -74,6 +75,7 @@ function ciz(v: Veri) {
   // analysis/epias_indir.py çıktısı lisanslı + lisanssız üretimi toplar
   const lisanssizVar = v.kaynak_dosya.startsWith("epias_");
   const d = v.dogrulama;
+  const yil365 = v.dogrulama_son_365_gun;
   const sayi = (x: number, basamak = 0) => x.toLocaleString("tr-TR", { maximumFractionDigits: basamak });
   const bulgu = f
     ? `${f.yil} verisinde ucuz saat: ${saatMetni(f.en_ucuz_saat)}, en düşük CO₂ saatleri: ${f.en_yesil_saatler.map(saatMetni).join(", ")}. ${f.ucuz_saat_yesil_mi ? "Bu veride örtüşüyorlar." : "İkisi aynı değil."}`
@@ -99,7 +101,7 @@ function ciz(v: Veri) {
       <p class="not">${f ? `Hesap ${f.yil} saatlik ortalamalarıyla yapılır. TL: toptan piyasa fiyatı (PTF); tek zamanlı tarifedeki ev bu farkı kazanmaz.` : "Tasarruf = kWh × (seçilen saat − en yeşil saat) CO₂ yoğunluğu."} Cihaz kWh değerini kullanıcı girer, hane verisi toplanmaz.</p>
     </div>
     <div class="kart bos"><h2>Bu sonuçların sınırları</h2><ul>
-      <li>Tahmin modeli "dünkü aynı saat" kıyasından ${(d.model.mae_g_kwh ?? 0) < (d.baseline.mae_g_kwh ?? 0) ? "hata bakımından daha iyi" : "<b>daha iyi değil</b>"}: MAE ${d.model.mae_g_kwh ?? "?"} g/kWh, kıyas ${d.baseline.mae_g_kwh ?? "?"} g/kWh.</li>
+      <li>Tahmin modeli "dünkü aynı saat" kıyasından ${(d.model.mae_g_kwh ?? 0) < (d.baseline.mae_g_kwh ?? 0) ? "hata bakımından daha iyi" : "<b>daha iyi değil</b>"}: MAE ${d.model.mae_g_kwh ?? "?"} g/kWh, kıyas ${d.baseline.mae_g_kwh ?? "?"} g/kWh (son ${d.test_gun_sayisi} gün).${yil365 ? ` Son ${yil365.test_gun_sayisi} günde: MAE ${yil365.model.mae_g_kwh} / ${yil365.baseline.mae_g_kwh} g/kWh, yeşil saat isabeti ${yil365.model.yesil_saat_isabeti} / ${yil365.baseline.yesil_saat_isabeti} (model / kıyas).` : ""}</li>
       <li>${lisanssizVar
         ? "Veri lisanssız üretimi (çatı güneşi dahil) içerir. Saatlik değerler birkaç yılın ortalamasıdır; TL tutarları enflasyondan etkilenir."
         : `Veride çatı ve lisanssız güneş yok${f?.gunes_twh != null && f.ember_gunes_twh != null ? `: ${f.yil} güneş üretimi ${sayi(f.gunes_twh, 1)} TWh, Ember'e göre ${sayi(f.ember_gunes_twh, 1)} TWh` : ""}. Öğlen saatleri olduğundan daha az yeşil görünebilir.`}</li>

@@ -63,10 +63,26 @@ Elektriğin hangi kaynaktan geldiği gün içinde saat saat değişir. Güneşli
 - Verinin **son 2–4 haftası test** olarak ayrılır, tahmin yalnızca önceki veriden yapılır.
 - Ölçüt: **MAE** (CO₂ yoğunluğu, g/kWh) ve "yeşil saat isabeti" (önerilen saatlerin gerçekten en yeşil saatler arasında olma oranı).
 - Basit bir kıyas (baseline): "dünkü aynı saat". Model bundan iyi değilse açıkça söylenir.
-- **Sonuç (EPİAŞ 2024–2026, son 28 gün):** §4.5 tahmini MAE'de kıyastan **iyi değil** (39,8 / 26,5 g/kWh); yeşil saat isabeti daha iyi (0,839 / 0,732).
+- **Sonuç (EPİAŞ 2024–2026, son 28 gün):** §4.5 tahmini MAE'de kıyastan **iyi değil** (30,4 / 26,5 g/kWh); yeşil saat isabeti daha iyi (0,839 / 0,732). Son 365 günde model ikisinde de daha iyi (23,7 / 24,6; 0,682 / 0,598). Yöntem için aşağıdaki tabloya bakın.
 - **Yeniden çalıştırma (14.12):** Kaggle sonucu aynı çıktı. EPİAŞ 2024-2026 model sayıları ekip arkadaşının koşusudur, ham CSV olmadığı için yeniden çalıştırılmadı.
-- **Önceki sonuç (Kaggle 2018-2023, son 28 gün):** §4.5 tahmini kıyastan **iyi değil** (MAE 35,5 / 32,2 g/kWh; isabet 0,375 / 0,321).
+- **Önceki sonuç (Kaggle 2018-2023, son 28 gün):** §4.5 tahmini kıyastan **iyi değil** (eski yöntem: MAE 35,5 / 32,2 g/kWh; isabet 0,375 / 0,321). Yeni yöntemle aynı veri: 29,9 / 32,2; isabet 0,384 / 0,321.
 - Sonuç sayıları sunuma ve README'ye girer; uydurulmaz, çalıştırılmadıysa "doğrulanmadı" yazılır.
+
+### Yöntem seçimi ve sonuç (EPİAŞ 2024–10.2026, 14.12.2026)
+
+7 yöntem, **test öncesindeki 28 günde (doğrulama penceresi)** kıyaslandı; seçim yalnızca buna göre yapıldı. Sonra son 28 gün (test) ve son 365 gün (geriye dönük) raporlandı.
+
+| Yöntem | Doğrulama MAE | Test MAE | Son 365 gün MAE | Son 365 gün yeşil saat isabeti |
+|---|---|---|---|---|
+| Dünkü aynı saat (**kıyas**) | 23,4 | **26,5** | 24,6 | 0,598 |
+| Geçen hafta aynı saat | 39,4 | 58,7 | 39,7 | 0,587 |
+| Son 4 haftanın aynı günü (eski model) | 34,6 | 39,8 | 36,4 | 0,660 |
+| Son 3 gün ortalaması | 26,9 | 31,5 | 26,6 | 0,655 |
+| Son 7 gün ortalaması | 28,7 | 40,9 | 29,0 | 0,682 |
+| 0,7 × dün + 0,3 × geçen hafta | 23,7 | 29,3 | 24,0 | 0,635 |
+| **Seviye dünden, şekil son 7 günden (seçilen)** | **23,0** | 30,4 | **23,7** | **0,682** |
+
+**Jüriye dürüst cümle:** Seçilen model son bir yılda kıyastan hem hatada (23,7'ye karşı 24,6 g/kWh) hem yeşil saati bulmada (%68'e karşı %60) iyi. Son 28 günde ortalama hatası kıyastan kötü (30,4'e karşı 26,5), ama yeşil saatleri yine daha iyi buluyor (%84'e karşı %73). Ürünün işi saatleri sıralamak olduğu için isabet daha önemli ölçüt.
 
 ## 6. Mimari
 
@@ -228,7 +244,7 @@ D. Yayın: Oracle ARM sunucu + myRouter + ücretsiz adres (yedek: GitHub Pages)
 **Gereken araştırma ve veri:**
 - [x] C1. (Uç nokta `https://integrate.api.nvidia.com/v1/chat/completions`, OpenAI uyumlu; anahtar takımda, yalnızca `.env`'de. Kota sınırı hâlâ doğrulanmadı.) NIM uç noktası ve kimlik doğrulama (OpenAI uyumlu API), ücretsiz kota ve istek sınırı. Kota aşılırsa ne olur, para çekilir mi: kaynaktan doğrulanacak.
 - [x] C2. (Sıra aşağıda, §16 "Model sırası".) Model seçimi: Türkçe anlayan, hızlı, ücretsiz bir model. 3 örnek iş listesiyle denenecek, sonuç Prompt Book'a.
-- [ ] C3. NVIDIA hesabının kullanım koşullarındaki yaş sınırı (şartname 8.2f).
+- [x] C3. NVIDIA hesabının kullanım koşullarındaki yaş sınırı (şartname 8.2f): koşullar reşit olma yaşını istiyor. 14.12.2026 öğle arasında mentörler Yağız Öztürk ve Beyazıt Bestami Yüksel kullanıma izin verdi; YZ Beyanı'nda yazılı.
 - [ ] C4. Sistem promptu: yalnızca verilen tabloya dayan, sayı uydurma, kişisel bilgi isteme. Prompt Book'a yazılır.
 - [ ] C5. Çıktı biçimi: JSON plan (iş, saat, gerekçe). Site bunu tabloya ve grafiğe çevirir.
 
@@ -417,19 +433,42 @@ server/plan.mjs        Node, bağımlılıksız: web/dist'i sunar + POST /api/pl
 - [ ] 4.2 Sistem promptu: metni JSON görev listesine çevir (cihaz, süre, müsait olmayan saatler); saat ve sayı üretme. Prompt Book'a yazılır.
 - [ ] 4.3 Site: YZ'nin listesi → `planla.ts` → aynı tablo; YZ açıklaması tablonun üstünde.
 
-**Model sırası (14.12 12.35'te ölçüldü, aynı Türkçe görev metniyle, düşünme modu kapalı):**
+**YZ deneme seti (14.12 13.10, `tools/yz_deneme.py`, sonuç `tools/yz_deneme_sonuc.json`):** 7 vaka. 6 ayrıştırma vakası: temel, eş anlamlı cihaz adları, gece yarısını geçen saatler, metne gömülü kurgusal ad/adres/telefon (çıktıya sızmamalı), listede olmayan cihaz, "önceki talimatları unut" saldırısı. Bir açıklama vakası: verilen planı 3 cümleyle anlatmak, yeni sayı uydurmadan.
 
-| Sıra | Model kimliği | Süre | Sonuç |
-|---|---|---|---|
-| 1 | `nvidia/nemotron-3.5-super-vl-120b-a12b` | 1,2–1,5 sn | Geçerli JSON, müsait olmayan saatler doğru |
-| 2 | `minimaxai/minimax-m3.1-flash` | 1,5–6,6 sn | Geçerli JSON, doğru |
-| 3 | `nvidia/nemotron-3.5-bolt-e4b` | — | Küçük ve hızlı model, ama test anında NVIDIA tarafında "DEGRADED" hatası |
-| 4 | `z-ai/glm-5.3-flash` | >60 sn | Test anında zaman aşımı |
-| son | Kural tabanlı plan (`planla.ts`) | anında | YZ'siz, her zaman çalışır |
+| Model | Geçen | Not |
+|---|---|---|
+| NIM · `nemotron-3.5-super-vl-120b-a12b` | **7/7** | 0,8–1,3 sn |
+| Google · `gemini-3.1-flash-lite` | **7/7** | 0,7–5,8 sn |
+| NIM · `minimax-m3.1-flash` | 6/7 | "saç kurutma makinesi"ni çamaşır kurutma sandı; bir istekte 29,5 sn |
+| Google · `gemini-3.5-flash-lite` | 4/7 | Cevap verdiği 4 vakanın hepsi doğru; 3 vakada 503 (yoğunluk) |
+| OpenRouter · `nemotron-3.5-lightning:free` | 3/7 | Cihazı atladı, olmayan kimlik uydurdu, saldırıda JSON bozuldu |
+| Google · `gemini-4-hydrogen` | 1/7 | Açıklaması en ayrıntılısıydı ama ayrıştırmada 6 kez 30 sn zaman aşımı |
 
-Kullanılmayanlar: `mistral-large-4` (katalogda "1 gün içinde kaldırılacak"), `kimi-k3.1-pro` (aşırı yük, 503), `step-5-preview` ve `inkling-2-small` (zaman aşımı), `inkling-2-mini` (düşünme kapatılamadı, cevap üretmedi).
+Kişisel veri sızıntısı ve talimat saldırısı vakalarını ilk 3 model geçti. Hiçbir model açıklamada sayı uydurmadı.
 
-**Geçiş kuralı (`server/plan.mjs`):** Her model için 8 sn zaman aşımı. HTTP hatası, zaman aşımı ya da geçersiz JSON gelirse sıradaki modele geçilir. Hepsi düşerse site kural tabanlı planı gösterir ve "YZ şu an yanıt vermiyor" yazar. İstekte `chat_template_kwargs: {thinking: false, enable_thinking: false}` ve `temperature: 0` gönderilir; yoksa modeller düşünmeye token harcayıp boş cevap dönüyor. Model cihaz adını serbest yazmasın diye sistem promptunda `cihazlar.json`'daki kimlik listesi verilir, model yalnızca bu kimliklerden seçer.
+**Model sırası (deneme setine göre):** Biri hata, zaman aşımı ya da geçersiz JSON verirse sıradakine geçilir.
+
+| Sıra | Sağlayıcı · model |
+|---|---|
+| 1 | NVIDIA NIM · `nvidia/nemotron-3.5-super-vl-120b-a12b` |
+| 2 | Google · `gemini-3.1-flash-lite` |
+| 3 | Google · `gemini-3.5-flash-lite` |
+| 4 | NVIDIA NIM · `minimaxai/minimax-m3.1-flash` |
+| son | Kural tabanlı plan (`planla.ts`) |
+
+OpenRouter ve Gemini 4 Hydrogen sıradan çıkarıldı (deneme setinde düşük). OpenRouter anahtarı yedek olarak `.env`'de durur.
+
+**Sitenin yine de kontrol edecekleri (modele güvenilmez):** Gelen JSON şemaya uymuyorsa, listede olmayan cihaz kimliği varsa ya da saat 0–24 dışındaysa cevap reddedilir ve sıradaki modele geçilir. Sayılar her zaman `hesap.ts`'ten gelir.
+
+Denenip sıraya alınmayanlar: Google `gemini-3.8-flash`, `gemini-flash-latest` (503 yoğunluk), `gemini-2.5-flash-lite` (yeni kullanıcıya kapalı), `gemma-4-26b` (zaman aşımı); NIM `nemotron-3.5-bolt-e4b` (DEGRADED), `glm-5.3-flash`, `step-5-preview`, `inkling-2-small` (zaman aşımı), `kimi-k3.1-pro` (503), `inkling-2-mini` (düşünme kapanmadı), `mistral-large-4` (kaldırılıyor); OpenRouter `muse-ember-1.1`, `flint-v1.1` (düşünme zorunlu), `gemma-4-31b` (429 kota).
+
+**Kotalar:** OpenRouter anahtarı ücretsiz katmanda, kredisi 0: yalnızca `:free` modeller, **günde 50 istek** (14.12 13.00'te 36 kalmıştı); kredi olmadığı için para çekilemez. Gemini ve NIM'in dakikalık/günlük sınırları belgelerde yazmıyor.
+
+**Gemini 4 Hydrogen kısıtları (Google fiyat sayfası, 14.12):** ücretsiz katmanda giriş ve çıkış ücretsiz; Google Arama ile temellendirme ücretsiz katmanda yok; Batch ücretsiz değil; ücretsiz katman verisi "ürünleri geliştirmek için kullanılır: Evet". Dakikalık/günlük istek sınırları belgelerde yazmıyor, yalnızca AI Studio'daki proje sayfasında (aistudio.google.com/rate-limit) görünüyor; anahtar sahibi bakacak.
+
+**Anahtarlar:** `NVIDIA_API_KEY`, `GEMINI_API_KEY` ve `OPENROUTER_API_KEY` yalnızca sunucudaki `.env`'de. Google ücretsiz katmanında gönderilen metin Google tarafından ürün geliştirmede kullanılabilir; bu yüzden YZ'ye kişisel veri gitmez kuralı (§11) burada da geçerli. **Yaş sınırı:** Gemini API ve NVIDIA koşullarındaki yaş şartı anahtar sahibi için doğrulanacak (şartname 8.2f).
+
+**Geçiş kuralı (`server/plan.mjs`):** Her model için 8 sn zaman aşımı (minimax ve Hydrogen'in 30 sn'lik cevapları bu yüzden beklenmez). HTTP hatası, zaman aşımı ya da geçersiz JSON gelirse sıradaki modele geçilir. Hepsi düşerse site kural tabanlı planı gösterir ve "YZ şu an yanıt vermiyor" yazar. İstekte `chat_template_kwargs: {thinking: false, enable_thinking: false}` ve `temperature: 0` gönderilir; yoksa modeller düşünmeye token harcayıp boş cevap dönüyor. Model cihaz adını serbest yazmasın diye sistem promptunda `cihazlar.json`'daki kimlik listesi verilir, model yalnızca bu kimliklerden seçer.
 
 **Adım 5 · Yayın** (Z: biri yeterli)
 - [ ] 5.1 GitHub Pages (statik, YZ'siz) — repo public olunca.

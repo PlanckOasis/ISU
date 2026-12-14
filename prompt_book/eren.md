@@ -147,4 +147,36 @@
 - **Doğrulama / değişiklik:** İlk denemede modeller boş cevap döndü; sebep düşünme modunun token harcamasıydı, `thinking: false` ile düzeldi. Doğruluk: "8–17 okuldayım, 23'ten sonra uyuyorum" iki modelde de doğru aralıklara çevrildi.
 - **Commit:** `7e9b463`
 
+### R18 · 14.12 12.45 · Faz 2a
+- **Amaç:** Google (Gemini) API anahtarıyla kullanılabilen modelleri görmek ve model sırasına katmak.
+- **Prompt (anahtar gizlendi):**
+  > promt book dada bu promtlerımı ekleyerek ilerliyorsun değil mi? AQ.…(gizlendi) bu da google api ı bunda hangi modeller kullanılabiliyor? buna da bak
+- **Çıktı özeti:** Anahtar `.env`'e yazıldı. Model listesi alındı, 8 metin modeli aynı görevle denendi. Sıra iki sağlayıcı karışık: gemini-3.5-flash-lite → nemotron-super → gemini-3.1-flash-lite → minimax-flash → gemini-4-hydrogen → kural tabanlı.
+- **Doğrulama / değişiklik:** Ölçülen süre ve JSON geçerliliği; 503 ve 404 veren modeller elendi. Ücretsiz katman veri kullanımı ve yaş şartı not edildi.
+- **Commit:** `5b93b6a`
+
+### R19 · 14.12 12.50 · Faz 2a
+- **Amaç:** Gemini 4 Hydrogen'in kullanım sınırlarını öğrenmek.
+- **Prompt:**
+  > gemini-4-hydrogen kullanım kısıtlaması ne
+- **Çıktı özeti:** Google fiyat ve hız sınırı sayfaları okundu: ücretsiz katman var; Arama temellendirmesi ve Batch ücretsiz katmanda yok; ücretsiz katman verisi ürün geliştirmede kullanılır. Dakikalık/günlük sınırlar belgelerde yok, AI Studio proje sayfasında.
+- **Doğrulama / değişiklik:** Sınır sayıları uydurulmadı; "belgede yok" diye yazıldı.
+- **Commit:** önceki commit (Hydrogen notu)
+
+### R20 · 14.12 13.00 · Faz 2a
+- **Amaç:** OpenRouter anahtarını eklemek ve 3 anahtarla model sırası çıkarmak.
+- **Prompt (anahtar gizlendi):**
+  > tamam sk-or-v1-…(gizlendi) bu da open router api keyi artık birinin olması lazım. burada da hangi modellerin kullanıldığına bak ve bana öneri bir model sıralaması hazırla bu 3 api key ile
+- **Çıktı özeti:** Anahtar `.env`'e yazıldı. Anahtar bilgisi: ücretsiz katman, kredi 0, günde 50 ücretsiz istek. 466 modelden 11'i ücretsiz; 5'i denendi (günlük kotadan 5 istek harcandı). 8 basamaklı, 3 sağlayıcılı sıra PROJE.md §16'da.
+- **Doğrulama / değişiklik:** Günlük 50 istek sınırı nedeniyle OpenRouter ilk sıraya konmadı.
+- **Commit:** `227c19c`
+
+### R21 ★ · 14.12 13.10 · Faz 2a
+- **Amaç:** Modellerin YZ kısmında gerçekten istediğimiz gibi çalışıp çalışmadığını ölçmek.
+- **Prompt:**
+  > peki bu modeller düzgün sorgulama ve ai kısmında istediğimiz gibi çalışacak mı
+- **Çıktı özeti:** `tools/yz_deneme.py`: 7 vaka (ayrıştırma, eş anlamlılar, gece yarısı, kişisel veri sızıntısı, listede olmayan cihaz, talimat saldırısı, sayı uydurmadan açıklama), 6 model. nemotron-super ve gemini-3.1-flash-lite 7/7. Yeni sıra PROJE.md §16'da.
+- **Doğrulama / değişiklik:** Açıklama denetimi önce "20:00" saatini uydurma sayı saydı; denetim düzeltildi, kayıtlı çıktılar yeniden puanlandı. Hydrogen (30 sn zaman aşımı) ve OpenRouter lightning (3/7) sıradan çıkarıldı. Vakalardaki ad/adres/telefon kurgusaldır.
+- **Commit:** `1ade5f0`
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->

@@ -24,7 +24,7 @@ Açık iklim verisini analiz edip yapay zekâyı sorumlu kullanarak, Görev Kart
 ## Sonuçlar ve sınırlar
 Veri: EPİAŞ Şeffaflık Platformu, 01.01.2024 – 31.10.2026 saatlik lisanslı + lisanssız üretim ve PTF (ekip arkadaşı indirdi, `analysis/epias_indir.py`; bkz. [docs/veri_kaynaklari.md](docs/veri_kaynaklari.md)).
 - Saatlik ortalama: en ucuz saat 12.00 (1.357 TL/MWh), en pahalı 20.00 (3.118 TL/MWh); en düşük CO₂ saatleri 11.00–14.00 (12.00: 323 g/kWh, 19.00: 376 g/kWh). **Ucuz saat ile yeşil saat örtüşüyor.**
-- Son 28 gün tahmini: model MAE 39,8 g/kWh, "dünkü aynı saat" kıyası 26,5. **Model MAE'de kıyastan iyi değil.** Yeşil saat isabeti 0,839 / 0,732 (model daha iyi).
+- Son 28 gün tahmini: model MAE 30,4 g/kWh, "dünkü aynı saat" kıyası 26,5 (**son 28 günde model MAE'de kıyastan iyi değil**); yeşil saat isabeti 0,839 / 0,732. Son 365 günde model ikisinde de daha iyi: MAE 23,7 / 24,6, isabet 0,682 / 0,598.
 - Önceki sonuç (Kaggle 2023, yalnız lisanslı santraller): en ucuz saat 12.00, en düşük CO₂ saatleri akşamdı. Lisanssız güneş eklenince bu bulgu tersine döndü.
 - PTF toptan fiyattır; tek zamanlı tarifedeki ev bu farkı kazanmaz. TL değerleri birkaç yılın ortalamasıdır, enflasyondan etkilenir.
 
@@ -59,9 +59,13 @@ python -m venv .venv
 .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 python analysis/test_hesapla.py   # testler, sentetik test verisiyle
-python analysis/hesapla.py data/ham/<dosya>.csv
+export EPIAS_KULLANICI=... EPIAS_SIFRE=...   # kendi EPİAŞ Şeffaflık hesabınız; repoya yazmayın
+python analysis/epias_indir.py 2024-01-01 2026-12-13   # → data/ham/epias_<bas>_<bit>.csv
+python analysis/hesapla.py data/ham/epias_2024-01-01_2026-10-31.csv
 ```
-- Saatlik üretim CSV'sini `data/ham/` klasörüne koyun. Bu klasör git'e girmez, çünkü verinin lisansı henüz kontrol edilmedi. Hangi veri olduğu [veriler.md](veriler.md)'de, kullanılan veri [docs/veri_kaynaklari.md](docs/veri_kaynaklari.md)'de.
+- **Ham veri repoda yok:** `data/ham/` git'e girmez. EPİAŞ verisi yeniden dağıtılmaz; herkes kendi ücretsiz EPİAŞ hesabıyla `epias_indir.py` ile aynı veriyi indirir. Repoda yalnızca türetilmiş özet (`web/public/data.json`) ve grafikler var.
+- Lisanssız üretim birkaç hafta gecikmeli yayınlanır; betik veriyi lisanssız güneşin olduğu son günde keser.
+- **Otomatik güncelleme:** `.github/workflows/veri-guncelle.yml` her gün 07.00'de veriyi indirir, testleri ve analizi çalıştırır, değişen `data.json`'ı commit eder. EPİAŞ kimliği GitHub Secrets'ta (`EPIAS_KULLANICI`, `EPIAS_SIFRE`). Hangi veri olduğu [veriler.md](veriler.md)'de, kullanılan veri [docs/veri_kaynaklari.md](docs/veri_kaynaklari.md)'de.
 - Okuyucu EPİAŞ'ın Türkçe sütunlarını ve Kaggle'ın İngilizce sütunlarını tanır. Hangi sütunu neye eşlediğini ekrana yazar.
 - Çıktılar:
   - `analysis/cikti/grafik1_saatlik_kaynak.png` (saate göre kaynak dağılımı)
