@@ -110,16 +110,16 @@ Jüri ağırlıklı olarak bilişim/YZ uzmanı. Puanı şunlar getirir:
 4. **Güvenlik/KVKK:** kişisel veri yok, anahtar yok, sentetik etiketli.
 5. **Etki:** okul/ev ölçeğinde somut CO₂ ve TL tasarrufu, maliyet ≈ 0, ölçeklenir.
 
-## 8. Rol önerisi (ONAYLANMADI, öneri)
+## 8. Roller (kesin, 14.12.2026)
 
-| Rol | Öneri |
+| Kişi | Rol |
 |-----|-------|
-| Problem sahibi | Hasan Emir |
-| Veri sorumlusu | Yağız Eren |
-| YZ ve yazılım | Enes (repo da onda) |
-| Tasarım ve anlatım | Emir |
+| Muhammed Enes Kara | Takım kaptanı; YZ ve yazılım (veri, analiz, model, otomatik güncelleme) |
+| Yağız Eren Yitik | Yayın ve altyapı (API anahtarları, sunucu, alan adı) |
+| Emir Selahattin Demirci | Tasarım ve anlatım (arayüz, sunum) |
+| Hasan Emir Kul | Veri sorumlusu (veri setlerinin doğrulanması, birleştirme ve çakışmalar) |
 
-Kesin eşleşme README "Ekip" tablosuna yazılır.
+Ayrıntı README "Ekip" tablosunda.
 
 ## 9. Açık sorular
 
