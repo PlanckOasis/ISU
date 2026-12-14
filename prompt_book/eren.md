@@ -317,6 +317,14 @@
 - **Doğrulama / değişiklik:** Derleme temiz; üç sekme tarayıcıda gezildi, konsol hatası yok; iki farklı konum iki farklı profil verdi; son slayt görüntüsü kontrol edildi.
 - **Commit:** bu kayıtla aynı commit
 
+### R39 · 14.12 16.05 · Faz 3
+- **Amaç:** Sunumu sitenin adresinden açılabilir yapmak.
+- **Prompt:**
+  > tamam şimdi sunumu da citadel3d altında bir adrese koy citadel3d/sunum olsun
+- **Çıktı özeti:** `deploy/Containerfile` artık `docs/sunum` klasörünü `/srv/sunum` altına kopyalıyor ve `sunum.html`'i `index.html` yapıyor. Sunum https://yesilsaat.citadel3d.com/sunum adresinde açılıyor. Konuşma notları (.md) yayınlanmıyor. citadel3d.com kök adresi sunucudaki başka bir servise ait olduğu için ona dokunulmadı.
+- **Doğrulama / değişiklik:** /sunum/, QR, PDF ve animasyonlu v2 200 döndü; KONUSMA_SEMASI.md 404; tarayıcıda ilk slayt açıldı.
+- **Commit:** bu kayıtla aynı commit
+
 <!-- Yeni kaydı aynı biçimde en alta ekle. -->
 
 ### R32 · 14.12 · Faz 3 · ★ Yerel geliştirme
