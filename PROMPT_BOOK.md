@@ -68,3 +68,35 @@ Her kayıt, o işin yapıldığı commit ile eşleşir; jüri git geçmişinden 
     2. ISO tarihler (2023-01-05) gün ile ay karıştırılarak okunuyordu.
   - **Gerçek veriyle henüz çalıştırılmadı.** Ortak klasördeki CSV bekleniyor. IPCC katsayıları kaynak tablodan doğrulanmadı. Fuel-oil ve "diğer" için kaynaklı katsayı bulunamadı, doğal gaz katsayısı kullanıldı (kodda not var).
 - **Commit:** `861e22f`, `d00cabe`, `f7920e2`
+### P3 · 11.08 · Faz 2a
+- **Araç:** Claude (Claude Code, Opus 5.5)
+- **Amaç:** Repoya yazılan proje fikrini bulmak, özetlemek ve hackathon kurallarına göre saat saat çalışma planı çıkarmak.
+- **Prompt:**
+  > fikir yüklendi
+  >
+  > readme nin içinde proje fikri var ve varsayılan olarak sonneti kullan zor işler için opusa, kolay işler için haiku ya geç limitimi idareli kullanmalıyım
+- **Çıktı özeti:** Repo okundu. İlk bakışta fikir bulunamadı (README alanları boştu), kullanıcı fikrin README'de olduğunu söyleyince `PROJE.md` bulundu. Fikir, tema (TA-1) ve veri özetlendi. Faz 2a, 2b ve 3 için saat saat plan ve 4 açık soru sunuldu (hedef kullanıcı, PTF sütunu, roller, ürün adı). Kod yazılmadı, commit atılmadı.
+- **Doğrulama / değişiklik:** Plan `HACKATHON_BAGLAM.md` §2 saatleri ve `PROJE.md` ile karşılaştırıldı. Koşulmuş kod ya da test yok, plan **doğrulanmadı** (uygulanınca sınanacak). İnsan katkısı: fikri ekip üretti, model tercihi (Sonnet varsayılan, zor işte Opus, kolay işte Haiku) kullanıcının kararı.
+- **Commit:** yok (sohbet çıktısı; kayıt commit'i bu kayıtla birlikte atıldı)
+
+- **Sonraki istem (11.22):**
+  > görev kartı kalktı istediğimiz temadan istediğimiz problemi çözebiliyoruz
+- **Karar:** proje TA-1 Temiz Enerji altında GreenHour (Yeşil Saat) olarak kalır. Görev Kartı'nın kalktığı kullanıcının sözüne dayanıyor, şartname 7.1c ile çelişebilir, organizatör duyurusuyla **teyit edilmedi**.
+
+### P4 · 11.24 · Faz 2a
+- **Araç:** Claude (Claude Code, Sonnet 5.5; web araması ve sayfa okuma)
+- **Amaç:** GreenHour için lokasyona göre kullanılabilecek açık veri kaynaklarını internetten araştırıp `veriler.md` dosyasına yazmak.
+- **Prompt:**
+  > şimdi gir fetchel github rposunu şuanda temiz eneri ana alanı altında yazcağız şimdi reen hour projenmizdeki verileri bu claude üzerinden yapılacak ayrıca bir veriler.md dosyası olutur bu veriler dosyasında hackthon bağlamadki ve akıştaki şeylere bakacasksının işmdi bu verileri epiaş flndan unicef den fln vs. internetten deepsearh yapman lazım şimdi bu greenhour kapsamında lokasyona göre alacağımız verileri senin buman lazım kolay gelsin...
+- **Çıktı özeti:** `veriler.md` oluşturuldu: EPİAŞ API, eptr2, Kaggle setleri, Ember, Electricity Maps, ENTSO-E, Open-Meteo, GEPA, İSO ve UNICEF için erişim, kapsam ve lisans. Ana bulgu: Türkiye'de il bazlı saatlik üretim ya da CO₂ verisi bulunamadı; öneri ulusal saatlik CO₂ + il seçimiyle yerel hava verisi. `AGENTS.md` tablosuna satır eklendi.
+- **Doğrulama / değişiklik:** Yalnızca arama sonuçları ve açılabilen sayfalar okundu. Sayfada görülen bilgiler `✔`, görülmeyenler `?` işaretli (ör. Kaggle lisansları, Electricity Maps'te TR, Open-Meteo lisans metni, IPCC tablosu). UNICEF'ten kullanılabilir veri **bulunamadı**. Hiçbir veri indirilmedi, hiçbir sayı çalıştırılıp sınanmadı. Kullanmadan önce `docs/veri_kaynaklari.md` için tek tek doğrulanacak.
+- **Commit:** `69d703c`
+
+### P5 · 11.24 · Faz 2a
+- **Araç:** Claude (Claude Code, Sonnet 5.5)
+- **Amaç:** Kullanıcının YZ'ye verdiği istemlerin Prompt Book'a işlenmesi.
+- **Prompt:**
+  > yaptığım herşeyi prpmpt book a yükle
+- **Çıktı özeti:** Hackathon açılışından beri (11.08) proje için verilen istemler P3–P5 olarak eklendi. Sabahki hazırlık kurulumu proje işi olmadığı için eklenmedi. Bundan sonraki istemler de aynı biçimde eklenecek.
+- **Doğrulama / değişiklik:** İstem metinleri kullanıcının mesajlarından kelimesi kelimesine alındı (yazım hataları dahil). Saatler UTC+3.
+- **Commit:** bu kaydın commit'i (`git log` ile bakın)
