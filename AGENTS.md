@@ -2,7 +2,7 @@
 
 > **Önce oku:** tüm bağlam (saatler, temalar, veri setleri, mimari, puanlama, YZ kuralları) [`HACKATHON_BAGLAM.md`](HACKATHON_BAGLAM.md).
 
-Bu repo "İklim Verisinden Akıllı Çözümlere" hackathonu (14.12.2026) için. Esas belge: `docs/sartname/sartname-09112026.pdf`. Kılavuz/MCP ile çelişirse **şartname geçerlidir**.
+Bu repo "İklim Verisinden Akıllı Çözümlere" hackathonu (14.12.2026) için. Esas belge: `docs/sartname/sartname-09112026.pdf`. Kılavuz/MCP ile çelişirse **şartname geçerlidir**. Şartname maddeleriyle kurallar ve farklar: `docs/YARISMA_REHBERI.md`.
 
 ## Prompt kaydı (zorunlu)
 - Önemli her işten sonra (problem tanımı, veri analizi, kod üretimi, grafik, sunum metni) `PROMPT_BOOK.md`'ye şablona uygun yeni kayıt ekle: araç ve model, amaç, prompt metni, çıktı özeti, doğrulama. Doğrulamayı uydurma: çalıştırdıysan sonucu yaz, çalıştırmadıysan "doğrulanmadı" yaz.
