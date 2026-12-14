@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from dogrulama import donem_ozeti
+from dogrulama import donem_ozeti, phf_tablosu
 from hesapla import FAKTOR, dogrula, gostergeler, tahmin_et, yesil_saatler
 from temizle import oku, sutun_esle
 
@@ -98,6 +98,18 @@ def test_donem_ozeti():
     assert set(r) == {(y, m) for y in (2024, 2025) for m in ("yıl", "yaz", "kış")}
     x = r[(2025, "kış")]
     assert x["en_yesil_saatler"] == [11, 12, 13, 14] and x["en_ucuz_saat"] == 4 and x["ogle_mi"]
+
+
+def test_phf_tablosu():
+    """Tüketim - üretim farkı güneşe eklenir, eksi fark eklenmez; dört kömür türü toplanır."""
+    sutun = ["Lignite", "Imported Coal", "Asphaltite Coal", "Bituminous Coal", "Natural Gas",
+             "Dam-type (Hydroelectric)", "Run-of-river (Hydroelectric)", "Wind", "Solar", "Fuel Oil",
+             "Geothermal", "Biomass", "Waste Heat", "Market Clearing Price (TL/MWh)"]
+    ham = pd.DataFrame({k: [1.0, 1.0] for k in sutun})
+    ham["Total"] = [10.0, 10.0]
+    ham["Electricity Consumption (MWh)"] = [15.0, 8.0]
+    d = phf_tablosu(ham)
+    assert list(d["gunes"]) == [6.0, 1.0] and list(d["komur"]) == [4.0, 4.0]
 
 
 if __name__ == "__main__":

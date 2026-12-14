@@ -68,7 +68,16 @@ Kaggle dosyasında tüketim − toplam üretim farkı, Ember'e göre eksik olan 
 | IPCC AR5 katsayıları | ikincil kaynakla uyuşuyor; birincil PDF **doğrulanıyor** (aşağıdaki tablo) |
 | EPİAŞ 2024-2026: yıl/mevsim ayrımı, lisanslı-toplam kıyası, Ember TWh, PTF uçları, boş değer | **yapılmadı**, ham `epias_2024-01-01_2026-10-31.csv` gerekli |
 
-**Yıl ve mevsim ayrımı, EPİAŞ 2024-2026 (14.12, Faz 2b): yapılmadı.** Ham `epias_2024-01-01_2026-10-31.csv` bu bilgisayarda yok; `data.json` yalnız tüm dönemin ortalamasını içerdiği için 2024, 2025, 2026 ve yaz/kış ayrılamıyor. "Her yıl 11-14" **denmemeli**. Hesap hazır: dosya `data/ham/` içine konunca `python analysis/dogrulama.py` yazar (dosyayı indiren ekip arkadaşında var).
+**Yıl ve mevsim ayrımı (14.12, Faz 2b): yapıldı, açık veriyle.** Takımın ham `epias_*.csv` dosyası bu bilgisayarda yok; yerine EPİAŞ'tan türetilmiş iki açık paket kullanıldı. **2023, 2024, 2025 ve 2026'nın yıl, yaz (Haz-Ağu) ve kış (Oca, Şub, Ara) ortalamalarının 12'sinde de en düşük 4 CO₂ saati 11-14.** Yeniden çalıştırma: `python analysis/dogrulama.py`.
+
+| Paket (erişim 14.12.2026, CC BY 4.0) | Kapsam | Nasıl kullanıldı |
+|---|---|---|
+| https://zenodo.org/records/25017402 (`phf.zip`) | 16.11.2022 – 16.10.2026, saatlik tüketim, kaynak türüne göre üretim, PTF | Güneş sütunu yalnız lisanslı; tüketim - üretim farkı lisanssız üretim **varsayılıp** güneşe eklendi (çıkarım). IPCC katsayıları |
+| https://zenodo.org/records/24711496 (`s10.zip`) | 2022 – 2025, saatlik şebeke emisyon yoğunluğu, lisanssız YEKDEM dahil | Bağımsız kıyas; bakanlık katsayıları. 2023-2025 her yıl ve mevsim 11-14; 2022 yaz 11 ve 13-15, 2022 kış 10-13 |
+
+Sağlama: birinci paketten hesaplanan 2024-2026 saatlik CO₂ ortalaması `data.json` ile en çok 0,9 g/kWh, PTF en çok 25 TL/MWh ayrışıyor (bitiş tarihi 16.10 / 31.10).
+
+**En ucuz saat (PTF) her dönemde öğlen değil:** yıllık ortalamada 2023-2026'da 12; yaz 2023'te 07; kış 2023'te 03, kış 2024'te 04, kış 2026'da (yalnız Ocak-Şubat) 03. "Ucuz saat = yeşil saat" yalnız yıllık ortalama ve toptan fiyat için söylenmeli.
 
 ## IPCC katsayı kıyası (14.12.2026)
 

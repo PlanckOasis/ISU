@@ -10,9 +10,11 @@ en düşük CO2 saatlerinin 11-14 arasında kalıp kalmadığını ve en ucuz sa
 
 Çalıştırma:  python analysis/dogrulama.py
 Gerekenler (data/ham/, git'e girmez): kaggle_full_data.csv, ember_monthly_turkiye.csv
+İsteğe bağlı (CC BY 4.0, girişsiz): zenodo_25017402/phf.zip, zenodo_24711496/s10.zip
 """
 import contextlib
 import io
+import zipfile
 
 import pandas as pd
 
@@ -66,8 +68,50 @@ def epias():
               f"ucuz {x['en_ucuz_saat']}  11-14 içinde={x['ogle_mi']}")
 
 
+PHF_KOMUR = ["Lignite", "Imported Coal", "Asphaltite Coal", "Bituminous Coal"]
+PHF_HIDRO = ["Dam-type (Hydroelectric)", "Run-of-river (Hydroelectric)"]
+
+
+def phf_tablosu(ham):
+    """Zenodo 25017402 tablosunu kaynak sütunlarına çevirir. Güneş yalnız lisanslı santrallerdir;
+    tüketim - toplam üretim farkı lisanssız üretim VARSAYILIP güneşe eklenir (çıkarım)."""
+    fark = (ham["Electricity Consumption (MWh)"] - ham["Total"]).clip(lower=0)
+    return pd.DataFrame({
+        "komur": ham[PHF_KOMUR].sum(axis=1), "dogalgaz": ham["Natural Gas"],
+        "hidro": ham[PHF_HIDRO].sum(axis=1), "ruzgar": ham["Wind"], "gunes": ham["Solar"] + fark,
+        "jeotermal": ham["Geothermal"], "biyokutle": ham["Biomass"], "petrol": ham["Fuel Oil"],
+        "diger": ham["Waste Heat"], "fiyat": ham["Market Clearing Price (TL/MWh)"]}, index=ham.index)
+
+
+def acik_kaynak():
+    """Ham EPİAŞ dosyası olmadan, girişsiz iki açık Zenodo paketiyle yıl ve mevsim ayrımı."""
+    phf = HAM / "zenodo_25017402" / "phf.zip"
+    s10 = HAM / "zenodo_24711496" / "s10.zip"
+    if phf.exists():
+        with zipfile.ZipFile(phf) as z:
+            ham = pd.read_excel(io.BytesIO(z.read("PHF_replication_package/data/data.xlsx")), skiprows=1)
+        ham = ham[ham["Date"].notna()]
+        ham.index = pd.to_datetime(ham.pop("Date"))
+        df = phf_tablosu(ham.apply(pd.to_numeric))
+        print("Zenodo 25017402 (fark güneşe eklendi), yıl ve mevsim ayrı ayrı")
+        for x in donem_ozeti(df[df.index.year >= 2023]):
+            print(f"  {x['yil']} {x['mevsim']:4} ({x['gun']} gün)  yeşil {x['en_yesil_saatler']}  "
+                  f"ucuz {x['en_ucuz_saat']}  11-14 içinde={x['ogle_mi']}")
+    if s10.exists():
+        print("Zenodo 24711496 (lisanssız YEKDEM dahil, bakanlık katsayıları)")
+        with zipfile.ZipFile(s10) as z:
+            for yil in (2022, 2023, 2024, 2025):
+                d = pd.read_csv(io.BytesIO(z.read(f"S10_hourly_CFE_Turkiye_v1/derived/grid_{yil}.csv")),
+                                index_col="time_local", parse_dates=True)
+                for mevsim, aylar in MEVSIMLER:
+                    s = d[d.index.month.isin(aylar)]["ef_tco2e_per_mwh"]
+                    yesil = H.yesil_saatler(s.groupby(s.index.hour).mean())
+                    print(f"  {yil} {mevsim:4}  yeşil {yesil}")
+
+
 def main():
     epias()
+    acik_kaynak()
     if not (HAM / "kaggle_full_data.csv").exists():
         return
     with contextlib.redirect_stdout(io.StringIO()):

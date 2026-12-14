@@ -105,7 +105,7 @@ Kaynak sayısı çok değil, ama jüri için yeterli: sunumda en çok 2 kaynak (
 Süreler tahmindir; roller takımın kararıdır.
 
 **A. Veri ve doğrulama**
-- [ ] Veriyi 2024, 2025, 2026 ve yaz/kış için ayrı hesapla; en düşük CO₂ saati her birinde 11–14 mü? Çıkmıyorsa dürüstçe yaz (20 dk) — **yapılamadı: ham EPİAŞ CSV bu bilgisayarda yok; betik hazır (`analysis/dogrulama.py`)**
+- [x] Veriyi 2024, 2025, 2026 ve yaz/kış için ayrı hesapla — 12 dönemin 12'sinde 11–14 (açık Zenodo verisi, `veri_kaynaklari.md`)
 - [x] IPCC Annex III katsayılarını koddakilerle karşılaştır — ikincil kaynakla uyuşuyor, birincil PDF "doğrulanıyor"
 - [x] EPİAŞ Şeffaflık kullanım koşullarını oku — alt bilgi: kaynak gösterilerek çoğaltılıp kullanılabilir
 - [x] Cihaz kWh değerlerinin kaynağını/varsayımını yaz — `cihazlar.json` tipik değerler, kaynaksız (varsayım)
