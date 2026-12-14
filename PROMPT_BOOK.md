@@ -11,7 +11,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 |---|---|---|---|
 | Emir | [prompt_book/emir.md](prompt_book/emir.md) | 41 | 13 |
 | Enes | [prompt_book/enes.md](prompt_book/enes.md) | 0 | 0 |
-| Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 0 | 0 |
+| Yağız Eren | [prompt_book/eren.md](prompt_book/eren.md) | 11 | 6 |
 | Hasan Emir | [prompt_book/hasan.md](prompt_book/hasan.md) | 0 | 0 |
 
 - Emir'in 13 Aralık kayıtları (E01–E09) **açılış öncesi hazırlıktır**: MCP kurulumu, şartname okuma, takım tanıtımı. Kod, tasarım veya sunum üretilmedi.
@@ -23,6 +23,7 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
 | Araç (model) | Hangi faz | Ne için kullanıldı |
 |---|---|---|
 | Claude (Claude Code) | Faz 1, Faz 2a | Şartname, kılavuz ve organizatör MCP'sini okuyup takım için bağlam dosyası (`HACKATHON_BAGLAM.md`) ve proje bağlamı (`PROJE.md`) hazırlama |
+| Claude Code (Anthropic, Claude Opus 5.5) | Faz 1, Faz 2a | Repo düzeni ve git kuralları, şartname okuma, fikrin belgelenmesi, Python analiz kodu (`analysis/`) ve testlerinin yazılması |
 | | | |
 
 ## Ortak kayıtlar (repoya iş üreten promptlar)
@@ -83,3 +84,12 @@ Her takım üyesinin promptları kendi dosyasında, saat sırasıyla ve **birebi
     2. ISO tarihler (2023-01-05) gün ile ay karıştırılarak okunuyordu.
   - **Gerçek veriyle henüz çalıştırılmadı.** Ortak klasördeki CSV bekleniyor. IPCC katsayıları kaynak tablodan doğrulanmadı. Fuel-oil ve "diğer" için kaynaklı katsayı bulunamadı, doğal gaz katsayısı kullanıldı (kodda not var).
 - **Commit:** `861e22f`, `d00cabe`, `f7920e2`
+
+### P3 · 11.50 · Faz 2a
+- **Araç:** Claude (Claude Code, Opus 5.5)
+- **Amaç:** Fikri net cümlelerle sabitlemek: hedef kitle, esas sorun, çözüm, ana görevler. Kişi dosyasında karşılığı: Eren R11.
+- **Prompt (kısaltılmış, tam metin [eren.md R11](prompt_book/eren.md)):**
+  > … hedef kitlemiz vatandaşlar, sorunumuz yenilenebilir enerjinin depolanamaması ve şebeke arz talep dengesinden dolayı tam verim ile yararlanılamaması, biz buna çözüm olarak kişilerin hangi saatlerde enerji kullanımlarını düzenlerlerse yenilenebilir enerji kaynaklarının daha verimli kullanılabileceğini vatandaşlara sunmak.
+- **Çıktı özeti:** `PROJE.md` başına "Fikrin net tanımı" eklendi: tek cümle, hedef kitle, esas sorun, çözüm, 4 ana görev, beklenen etki. Problem cümlesi, kullanıcı hikâyeleri ve README buna göre güncellendi.
+- **Doğrulama / değişiklik:** "Evin anlık kullanımı" bir sayaç ölçümü olmadığı için "anlatılan alışkanlıklardan çıkarılan saatlik tahmin" olarak yazıldı. "Boşa gidiyor" iddiası kaynak bulunana kadar sunumda kullanılmayacak (PROJE.md §12).
+- **Commit:** `38c6bf1`
