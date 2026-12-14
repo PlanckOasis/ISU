@@ -6,12 +6,12 @@
 > 💡 **Proje: Yeşil Saat → [PROJE.md](PROJE.md)**  
 > Fikir ("elektrik para gibi"), veri, hesap mantığı, doğrulama, mimari ve açık sorular.
 
-**A-Eye** takımının **"İklim Verisinden Akıllı Çözümlere" Öğrenci Hackathonu** reposu (COP31 Antalya Eylem Gündemi temalı, İstanbul İl MEM, 14 Aralık 2026).
+**A-Eye** takımının **"İklim Verisinden Akıllı Çözümlere" Öğrenci Hackathonu** reposu (COP31 Antalya Eylem Gündemi temalı, İstanbul İl MEM, 14 Aralık 2026). Okul: **İstanbul Atatürk Fen Lisesi**.
 
 ## Amaç
 Açık iklim verisini analiz edip yapay zekâyı sorumlu kullanarak, Görev Kartındaki probleme okul, mahalle ya da şehir ölçeğinde **çalışan, tek ekranlı bir prototip** geliştirmek. Net süre 300 dakika. Kesin teslim günün programında **16.00**, şartnamede **15.30**; **15.30'da hazır olun** (bkz. [HACKATHON_BAGLAM.md](HACKATHON_BAGLAM.md) §11).
 
-- Ürün: **Yeşil Saat / GreenHour** (ad kesinleşmedi). Ayrıntılar [PROJE.md](PROJE.md)'de.
+- Ürün: **Yeşil Saat**. Ayrıntılar [PROJE.md](PROJE.md)'de.
 - Tematik alan: TA-1 Temiz Enerji Dönüşümü
 - Görev Kartı: _[DOLDURULACAK]_
 - Esas sorun: Yenilenebilir enerji depolanamıyor ve şebekede arz-talep dengesi her an sağlanmak zorunda. Bu yüzden yenilenebilir enerjiden tam verimle yararlanılamıyor ([PROJE.md](PROJE.md), "Fikrin net tanımı").
@@ -25,7 +25,7 @@ Açık iklim verisini analiz edip yapay zekâyı sorumlu kullanarak, Görev Kart
 | GitHub | Rol (şartname/kılavuz iş bölümü) |
 |---|---|
 | [@PlanckOasis](https://github.com/PlanckOasis) | _[DOLDURULACAK]_ |
-| [@mhdkr2012-ai](https://github.com/mhdkr2012-ai) | _[DOLDURULACAK]_ |
+| [@mhdkr2012-ai](https://github.com/mhdkr2012-ai) | **Takım kaptanı** (teslimi yapar) · _[DOLDURULACAK]_ |
 | [@hasanemirkul9-coder](https://github.com/hasanemirkul9-coder) | _[DOLDURULACAK]_ |
 | [@emirselahattindemirci78-max](https://github.com/emirselahattindemirci78-max) | _[DOLDURULACAK]_ |
 
@@ -80,10 +80,13 @@ python analysis/hesapla.py data/ham/<dosya>.csv
 | `tools/iklim-hackathon-mcp.mjs` | Hackathon bilgi MCP'si; `.mcp.json` ile Claude Code'da kendiliğinden açılır |
 
 ## Yapay zekâ kullanımı
-[PROMPT_BOOK.md](PROMPT_BOOK.md) içindeki YZ Kullanım Beyanı'na bakın.
+Kullanılan araçlar: **Claude Code, Claude, Antigravity, Codex**. Hangi aracın hangi fazda ne için kullanıldığı [PROMPT_BOOK.md](PROMPT_BOOK.md) içindeki YZ Kullanım Beyanı'nda.
+
+## Lisans
+[MIT](LICENSE) © 2026 A-Eye takımı, İstanbul Atatürk Fen Lisesi.
 
 ## Public yapmadan önce
 - [ ] Kodda ve git geçmişinde gizli anahtar ya da `.env` yok
 - [ ] `[DOLDURULACAK]` alanı kalmadı
-- [ ] LICENSE eklendi
+- [x] LICENSE eklendi
 - [ ] Demo videosu ya da ekran görüntüsü bağlantısı eklendi

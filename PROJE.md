@@ -105,7 +105,7 @@ Kesin eşleşme README "Ekip" tablosuna yazılır.
 
 - [ ] Görev Kartı'ndaki hedef kullanıcı ve özel kısıt bu fikre uyuyor mu?
 - [ ] Ortak klasördeki veri paketi hangisi? Fiyat (PTF) sütunu var mı?
-- [ ] Ürün adı kesin mi: "Yeşil Saat" mi, "GreenHour" mı? (Türkçe arayüz için Yeşil Saat, marka olarak GreenHour düşünülebilir.)
+- [x] Ürün adı: **Yeşil Saat** (karar 14.12.2026; GreenHour kullanılmıyor).
 - [ ] YZ asistanı için hangi ücretsiz model ve anahtar? Kullananların yaşı aracın koşullarına uyuyor mu (şartname 8.2f)? (§11)
 - [ ] Anahtar tarayıcıda açıkta kalmasın diye hangi yol seçilecek: kullanıcı kendi anahtarını girer mi, küçük bir sunucu mu? (§11)
 - [ ] Pilot ilçe Sancaktepe mi? İlçe yalnızca bağlam için mi kullanılacak? (§10, §12)
